@@ -1,0 +1,205 @@
+{
+  "piano": {
+    "notes": [
+      "C3",
+      "D#3",
+      "F#3",
+      "A3",
+      "C4",
+      "D#4",
+      "F#4",
+      "A4",
+      "C5",
+      "D#5",
+      "F#5"
+    ],
+    "couches": [
+      "p",
+      "mf",
+      "f"
+    ]
+  },
+  "rhodes": {
+    "notes": [
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "D4",
+      "F4",
+      "B4",
+      "E5",
+      "A5",
+      "D6"
+    ],
+    "couches": [
+      "p",
+      "mf",
+      "f"
+    ]
+  },
+  "basse": {
+    "notes": [
+      "D1",
+      "F1",
+      "G#1",
+      "B1",
+      "D2",
+      "F2",
+      "G#2",
+      "B2",
+      "D3",
+      "F3"
+    ],
+    "couches": [
+      "p",
+      "mf",
+      "f"
+    ]
+  },
+  "batterie": {
+    "kick": [
+      [
+        "kick_1_1.mp3",
+        "kick_1_2.mp3",
+        "kick_1_3.mp3"
+      ],
+      [
+        "kick_2_1.mp3",
+        "kick_2_2.mp3",
+        "kick_2_3.mp3"
+      ],
+      [
+        "kick_3_1.mp3",
+        "kick_3_2.mp3",
+        "kick_3_3.mp3"
+      ],
+      [
+        "kick_4_1.mp3",
+        "kick_4_2.mp3",
+        "kick_4_3.mp3"
+      ]
+    ],
+    "snare": [
+      [
+        "snare_3.mp3",
+        "snare_6.mp3"
+      ],
+      [
+        "snare_9.mp3",
+        "snare_12.mp3"
+      ],
+      [
+        "snare_15.mp3",
+        "snare_18.mp3"
+      ],
+      [
+        "snare_21.mp3",
+        "snare_24.mp3"
+      ],
+      [
+        "snare_27.mp3",
+        "snare_30.mp3"
+      ],
+      [
+        "snare_33.mp3",
+        "snare_36.mp3"
+      ]
+    ],
+    "rim": [
+      [
+        "rim_4.mp3"
+      ],
+      [
+        "rim_8.mp3"
+      ],
+      [
+        "rim_12.mp3"
+      ],
+      [
+        "rim_16.mp3"
+      ]
+    ],
+    "hihat": [
+      [
+        "hihat_1_1.mp3",
+        "hihat_1_2.mp3",
+        "hihat_1_3.mp3"
+      ],
+      [
+        "hihat_2_1.mp3",
+        "hihat_2_2.mp3",
+        "hihat_2_3.mp3"
+      ],
+      [
+        "hihat_3_1.mp3",
+        "hihat_3_2.mp3",
+        "hihat_3_3.mp3"
+      ],
+      [
+        "hihat_4_1.mp3",
+        "hihat_4_2.mp3",
+        "hihat_4_3.mp3"
+      ]
+    ],
+    "pedalHat": [
+      [
+        "pedalHat_1_1.mp3",
+        "pedalHat_1_2.mp3"
+      ],
+      [
+        "pedalHat_2_1.mp3",
+        "pedalHat_2_2.mp3"
+      ],
+      [
+        "pedalHat_3_1.mp3",
+        "pedalHat_3_2.mp3"
+      ]
+    ],
+    "hihatOpen": [
+      [
+        "hihatOpen_2_1.mp3",
+        "hihatOpen_2_2.mp3"
+      ],
+      [
+        "hihatOpen_3_1.mp3",
+        "hihatOpen_3_2.mp3"
+      ],
+      [
+        "hihatOpen_4_1.mp3",
+        "hihatOpen_4_2.mp3"
+      ]
+    ],
+    "ride": [
+      [
+        "ride_1_1.mp3",
+        "ride_1_2.mp3",
+        "ride_1_3.mp3"
+      ],
+      [
+        "ride_2_1.mp3",
+        "ride_2_2.mp3",
+        "ride_2_3.mp3"
+      ],
+      [
+        "ride_3_1.mp3",
+        "ride_3_2.mp3",
+        "ride_3_3.mp3"
+      ]
+    ],
+    "crash": [
+      [
+        "crash_1_1.mp3",
+        "crash_1_2.mp3"
+      ],
+      [
+        "crash_2_1.mp3",
+        "crash_2_2.mp3"
+      ],
+      [
+        "crash_3_1.mp3",
+        "crash_3_2.mp3"
+      ]
+    ]
+  }
+}

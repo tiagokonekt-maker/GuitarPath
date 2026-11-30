@@ -32,6 +32,7 @@ import {
   ScreenHero, SectionTitle, Segmented,
 } from "../design/ui.jsx";
 import { listSampleUrls, SAMPLE_COUNT } from "../audioEngine.js";
+import { CREDITS_SONS } from "./jam/creditsSons.js";
 import { statistiquesActivees, definirStatistiquesActivees, signalNavigateurRefus } from "../analytics.js";
 
 import { useC } from "../design/ThemeContext.jsx";
@@ -255,6 +256,29 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
                 color: audioOffline.ok ? C.greenD : C.dangerInk,
               }}>{audioOffline.msg}</p>
             )}
+          </Card>
+        </SettingsSection>
+
+        {/* Crédits des sons — obligatoires pour les échantillons sous
+            licence CC BY (piano, Rhodes) : src/screens/jam/creditsSons.js. */}
+        <SettingsSection title="Crédits des sons">
+          <Card style={{ display:"flex", flexDirection:"column", gap:12 }}>
+            <p style={{ margin:0, fontSize:T.small, color:C.text2, lineHeight:1.6 }}>
+              Les instruments du backing de la Jam sont de vrais instruments
+              enregistrés, partagés librement par leurs auteurs.
+            </p>
+            <ul style={{ margin:0, padding:0, listStyle:"none", display:"flex", flexDirection:"column", gap:10 }}>
+              {CREDITS_SONS.map(c => (
+                <li key={c.instrument} style={{ fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
+                  <span style={{ fontWeight:700, color:C.text }}>{c.instrument}</span>
+                  {" — "}
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color:C.text2 }}>{c.oeuvre}</a>
+                  {`, ${c.auteur}. Licence `}
+                  <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" style={{ color:C.text2 }}>{c.licence}</a>
+                  {c.licence.startsWith("CC BY") ? ", échantillons convertis en MP3 et raccourcis." : "."}
+                </li>
+              ))}
+            </ul>
           </Card>
         </SettingsSection>
 

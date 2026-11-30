@@ -96,12 +96,18 @@ const VOICINGS = {
  *   triad   → accord plein, fondamentale comprise
  *   shell   → 3e + 7e seules (Freddie Green, comping minimal)
  *   spread  → R-5-(7)-3 écarté, pour les arpèges de ballade
+ *   clavier → 3-5-7-9 serré, sans fondamentale (la basse la tient) : la
+ *             main gauche d'un claviériste de blues ou de soul (Rhodes) ;
+ *             3-5-8 sur une triade
  * Renvoie les intervalles depuis la fondamentale.
  */
 function degresDisposition(quality, disposition) {
   const ch = CHORD_INTERVALS[quality] || CHORD_INTERVALS.dom7;
   const tierce = ch[1], quinteAcc = ch[2], sept = ch[3];
   switch (disposition) {
+    case "clavier": return sept == null ? [tierce, quinteAcc, 12]
+      : quality === "min7b5" ? [tierce, quinteAcc, sept, 12]
+      : [tierce, quinteAcc, sept, 14];
     case "power":  return [0, quinteAcc, 12];
     case "triad":  return ch.slice(0, 4);
     case "shell":  return [tierce, sept ?? quinteAcc];

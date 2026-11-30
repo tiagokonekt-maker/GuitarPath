@@ -90,7 +90,11 @@ export function generateWalkingBar(opts) {
     rng = Math.random,
   } = opts;
 
-  const tones = CHORD_TONES[quality] || CHORD_TONES.dom7;
+  let tones = CHORD_TONES[quality] || CHORD_TONES.dom7;
+  // Blues : la sixte majeure sur l'accord de septième (fondamentale,
+  // tierce, quinte, SIXTE, septième), la couleur de toutes les lignes de
+  // shuffle. Sans elle, la basse arpège sagement l'accord comme en jazz.
+  if (style === "blues" && (quality === "dom7" || quality === "dom9")) tones = [...tones, 9];
   const rootIdx = CHROMATIC.indexOf(rootName);
   if (rootIdx < 0) return [];
 
@@ -232,6 +236,20 @@ export function generateBassBar(opts) {
       rootName, quality, nextRoot, barIndex, energy, rng,
       style: approach === "shuffleWalk" ? "blues" : "jazz",
     });
+    // Shuffle : la petite note en triolet juste avant un temps (« doo-da »),
+    // à peine effleurée, qui annonce la note suivante. C'est elle qui fait
+    // rouler la ligne ; sans elle, quatre noires sèches par mesure.
+    if (approach === "shuffleWalk" && ghostNotes && energy >= 3 && rng() < 0.3 + (energy - 3) * 0.1) {
+      const libres = [0, 1, 2].filter(k => !notes.some(n => n.beat === k + 0.5));
+      if (libres.length) {
+        const k = libres[Math.floor(rng() * libres.length)];
+        const cible = notes.find(n => n.beat === k + 1);
+        if (cible) {
+          notes.push({ beat: k + 0.5, midi: cible.midi, dur: "16n", velocity: 0.34, ghost: true });
+          notes.sort((a, b) => a.beat - b.beat);
+        }
+      }
+    }
     return ghostNotes ? notes : notes.filter(n => !n.ghost);
   }
 

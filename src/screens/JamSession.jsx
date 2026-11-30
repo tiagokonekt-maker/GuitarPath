@@ -19,6 +19,7 @@ import * as Tone from "tone";
 // et les blocs qui suivent le temps de jeu chaque seconde.
 import { makeContexts, appliquerChoix, feelLabel } from "./jam/contextes.js";
 import { MIXAGE } from "./jam/mixage.js";
+import { articulerBasse } from "../jam/music/basseHumaine.js";
 import {
   ROOTS_FR, CHROMATIC, transposeNote, nomsNotesAccord, nomAccord, nomTonique,
   getVoicedChord, getBassPattern, getDrumPattern, getStyle,
@@ -37,7 +38,8 @@ import { CarteContrainte } from "./jam/CarteContrainte.jsx";
 // `Tone.Sequence` plus bas) ; le chargement et la lecture des échantillons
 // (`playDrum`) restent ceux de cet écran.
 import { createPlanner, createDirector } from "../jam/arrangement/arranger.js";
-import { generateDrumBar } from "../jam/generators/drums.js";
+import { generateDrumBar, DRUM_ALIASES } from "../jam/generators/drums.js";
+import { utiliserSonsHD, urlsInstrument, urlsBatterie, creerInstrumentHD, creerKitHD, BASE_HD } from "./jam/sonsHD.js";
 
 import BLUES_SHUFFLE_PACK from "../jam/packs/blues-shuffle.json";
 import FUNK_16_PACK from "../jam/packs/funk-16.json";
@@ -45,7 +47,7 @@ import ROCK_8_PACK from "../jam/packs/rock-8.json";
 import JAZZ_SWING_PACK from "../jam/packs/jazz-swing.json";
 import BOSSA_NOVA_PACK from "../jam/packs/bossa-nova.json";
 import BALLADE_POP_PACK from "../jam/packs/ballade-pop.json";
-import { packPourStyle, bassStylePour, compStylePour, ambiancePour } from "../jam/styles.js";
+import { packPourStyle, bassStylePour, compStylePour, ambiancePour, accompagnementRhodes } from "../jam/styles.js";
 
 // Chaque style a son pack (src/jam/styles.js fait la correspondance) : la
 // batterie, mais aussi la BASSE (`bassStyle`) et l'ACCOMPAGNEMENT
@@ -165,6 +167,7 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
   const snareFilterRef = useRef(null);
   const comperRef      = useRef(null);
   const drumsRef       = useRef(null);
+  const drumsHDRef     = useRef(null); // kit HD (sonsHD.js), prioritaire sur drumsRef
   const drumsLoadedRef = useRef(false);
   const drumRRRef      = useRef({});   // dernier échantillon joué par élément
   const plannerRef     = useRef(null); // forme longue (src/jam) — actif uniquement si un pack existe pour ce style
@@ -255,7 +258,17 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
    * que la fois précédente : c'est ce round-robin qui empêche deux frappes
    * successives de sonner rigoureusement identiques.
    */
-  function playDrum(type, time, velocity = 0.8) {
+  function playDrum(type, time, velocity = 0.8, articulation = null) {
+    // Kit HD : vrais cross-stick et charleston au pied. Les voix virtuelles
+    // (rim, pedalHat) y ont leur propre échantillon : on retire l'atténuation
+    // qui servait à les imiter avec la caisse claire ou la charleston.
+    if (drumsHDRef.current) {
+      const propre = articulation === "rim" || articulation === "pedalHat";
+      const element = propre ? articulation : type;
+      const vel = propre ? Math.min(1, velocity / DRUM_ALIASES[articulation].gain) : velocity;
+      try { if (drumsHDRef.current.jouer(element, time, vel)) return; }
+      catch { /* échantillon absent : kit d'origine */ }
+    }
     const COUNTS = { kick: 3, snare: 2, hihat: 3, hihatOpen: 2, ride: 2, crash: 2, tomLow: 1, tomMid: 1 };
     if (drumsLoadedRef.current && drumsRef.current) {
       const n = COUNTS[type] || 1;
@@ -364,8 +377,8 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
       // jazz et funk, et son timbre laisse de la place à la guitare solo au
       // lieu de lui disputer la même bande de fréquences.
       //
-      // Source : jRhodes de Jeff Learman, licence CC0 (déclarée dans le
-      // fichier d'origine).
+      // Source : jRhodes de Jeff Learman (échantillons sous CC BY 4.0 pour
+      // une diffusion dans une application ; crédit : jam/creditsSons.js).
       // Piano ACOUSTIQUE, pas électrique.
       // Le Rhodes était une erreur de ma part : c'est un instrument
       // électromécanique, il sonne électronique par nature. Pour un rendu
@@ -378,9 +391,32 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
         "Gb4": "Gb4.mp3", "C5": "C5.mp3",
       };
 
+      // Sons HD (sonsHD.js) pour les styles concernés : piano à 3 nuances,
+      // basse à 3 nuances, batterie stéréo multi-micros. En cas d'échec de
+      // chargement, chaque instrument retombe sur ses sons d'origine.
+      const hd = utiliserSonsHD(style);
+      // Accompagnement : Rhodes (blues, rock, funk) ou piano (jazz, bossa,
+      // ballade) — src/jam/styles.js. Deux instruments enregistrés.
+      const rhodesCfg = hd ? accompagnementRhodes(style) : null;
+      if (hd) {
+        const nom = rhodesCfg ? "rhodes" : "piano";
+        try {
+          const buffers = await chargerEchantillons(nom + "-hd", urlsInstrument(nom), BASE_HD + nom + "/", 12000);
+          if (perime()) { libererAudio(); return; }
+          // Relâchement court : l'étouffoir arrête la note en quelques
+          // dixièmes de seconde. À 1,4 s, chaque accord court traînait
+          // comme sous la pédale de sustain, un brouillard pas naturel.
+          samplerRef.current = creerInstrumentHD(Tone, buffers, nom, {
+            release: rhodesCfg ? 0.3 : 0.5,
+            volume: ambiance.pianoDb + (rhodesCfg ? MIXAGE.rhodesDb : 0),
+            mainHumaine: true,
+          });
+        } catch { samplerRef.current = null; }
+      }
+
       // Les buffers décodés viennent du cache (chargerEchantillons) : seul
       // le Sampler, léger, est recréé à chaque lancement.
-      try {
+      if (!samplerRef.current) try {
         const buffers = await chargerEchantillons("piano", RHODES_SAMPLES, "/audio/piano/", 6000);
         if (perime()) { libererAudio(); return; }
         samplerRef.current = new Tone.Sampler({
@@ -441,7 +477,22 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
       };
 
       let bassLoaded = false;
-      try {
+      if (hd) {
+        try {
+          const buffers = await chargerEchantillons("basse-hd", urlsInstrument("basse"), BASE_HD + "basse/", 12000);
+          if (perime()) { libererAudio(); return; }
+          // Relâchement court : le doigt qui attaque la note suivante étouffe
+          // la précédente. À 0,9 s, chaque note bavait sur les deux suivantes.
+          // −13 dB : la Black And Blue sort environ 6 dB plus fort que la basse
+          // d'origine à crête égale (son plus plein, moins d'attaque).
+          bassRef.current = creerInstrumentHD(Tone, buffers, "basse", { release: 0.08, volume: -13 });
+          bassLoaded = true;
+        } catch { bassRef.current = null; }
+      }
+      // Jeu de bassiste (src/jam/music/basseHumaine.js) : seulement avec la
+      // basse HD, dont le relâchement court laisse entendre l'articulation.
+      const basseHD = hd && bassLoaded;
+      if (!bassLoaded) try {
         // Filet de sécurité (délai de 6 s) : si le chargement ne répond pas,
         // on n'attend pas indéfiniment, on bascule sur le repli.
         const buffers = await chargerEchantillons("basse", BASS_SAMPLES, "/audio/bass/", 6000);
@@ -479,7 +530,32 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
       bassCompRef.current = bassComp;
       const basseSub = new Tone.Filter({ type: "highpass", frequency: MIXAGE.bassePasseHaut, rolloff: -12 });
       mixRef.current.push(basseSub);
-      bassRef.current.chain(basseSub, bassFilter, bassComp, compRef.current);
+      // Couleur d'ampli (basses électriques HD) : graves pleins, bas-médiums
+      // dégagés, aigus adoucis, et un soupçon d'harmonique 2 (la chaleur
+      // d'un ampli à lampes), qui fait aussi entendre la basse sur un petit
+      // haut-parleur.
+      const couleurBasse = basseHD
+        ? [new Tone.EQ3({ low: 2, mid: -2.5, high: -7, lowFrequency: 220, highFrequency: 1600 }),
+           new Tone.Chebyshev({ order: 2, wet: 0.12 })]
+        : [];
+      mixRef.current.push(...couleurBasse);
+      bassRef.current.chain(basseSub, ...couleurBasse, bassFilter, bassComp, compRef.current);
+      if (basseHD) {
+        // La basse était le seul instrument totalement sec : le piano passe
+        // par la réverbération, la batterie a ses micros de pièce. Une basse
+        // sèche sonne « collée » par-dessus le mix. Une petite pièce courte,
+        // dont on retire le grave (une réverbération de graves = de la
+        // bouillie), la remet dans la même salle que les autres, sans la
+        // faire reculer.
+        const envoiBasse = new Tone.Gain(MIXAGE.basseSalle);
+        const salleSansGrave = new Tone.Filter({ type: "highpass", frequency: 280, rolloff: -12 });
+        const salleBasse = new Tone.Reverb({ decay: 0.8, preDelay: 0.012, wet: 1 });
+        mixRef.current.push(envoiBasse, salleSansGrave, salleBasse);
+        await salleBasse.generate();
+        if (perime()) { libererAudio(); return; }
+        bassComp.connect(envoiBasse);
+        envoiBasse.chain(salleSansGrave, salleBasse, compRef.current);
+      }
 
       // ── Batterie échantillonnée ───────────────────────────────────
       // Remplace MembraneSynth / NoiseSynth : c'était de la synthèse pure,
@@ -523,8 +599,20 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
         // Mixage HORS du chargement : un souci de mixage ne doit jamais faire
         // basculer la vraie batterie sur le synthé de secours. Au pire, elle
         // reste simplement sèche et centrée.
+        // Kit HD : chargé EN PLUS du kit d'origine, qui garde les toms (le
+        // kit HD n'en a pas encore). Ses échantillons contiennent déjà la
+        // vraie pièce (micros d'ambiance) : moins de réverbération ajoutée.
+        let kitHD = false;
+        if (hd) {
+          try {
+            const buffersHD = await chargerEchantillons("batterie-hd", urlsBatterie(), BASE_HD + "batterie/", 12000);
+            if (perime()) { libererAudio(); return; }
+            drumsHDRef.current = creerKitHD(Tone, buffersHD, busBatterie);
+            kitHD = true;
+          } catch { drumsHDRef.current = null; }
+        }
         try {
-          const envoiBatterie = new Tone.Gain(MIXAGE.batterieReverb);
+          const envoiBatterie = new Tone.Gain(MIXAGE.batterieReverb * (kitHD ? 0.4 : 1));
           busBatterie.connect(envoiBatterie);
           envoiBatterie.connect(reverbRef.current);
           mixRef.current.push(envoiBatterie);
@@ -573,7 +661,7 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
       // rock, fondamentale-quinte de bossa, rondes de ballade ; comping
       // Charleston, croches étouffées, batida, arpèges…
       const bassStyle  = bassStylePour(pack, style);
-      const compStyle  = compStylePour(pack, style);
+      const compStyle  = rhodesCfg || compStylePour(pack, style);
       // Un contexte peut imposer sa disposition (mixolydien : accords
       // pleins, pas de power chords qui effaceraient la b7).
       const disposition = { voicing: context.compVoicing || compStyle.voicing, floor: compStyle.floor };
@@ -654,7 +742,14 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
         // fondamentale s'appuie, une note d'approche reste discrète, une
         // ghost note est presque inaudible. Sans ça, toutes les notes
         // sortent au même niveau et la ligne redevient mécanique.
-        if (!coupe.basse) bassPattern.forEach(({ note, beat: b, dur, velocity }) => {
+        if (!coupe.basse && basseHD) {
+          // Placement, durée et nuance d'un bassiste (basseHumaine.js).
+          const jeu = articulerBasse(bassPattern, {
+            instant, secParTemps, energy: energieMesure,
+            feel: { offsetMs: pack?.humanize?.offsets?.bass ?? 3, jitterMs: (pack?.humanize?.jitterMs ?? 6) * 0.7 },
+          });
+          for (const n of jeu) bassRef.current?.triggerAttackRelease(n.note, n.durSec, n.time, n.velocity);
+        } else if (!coupe.basse) bassPattern.forEach(({ note, beat: b, dur, velocity }) => {
           bassRef.current?.triggerAttackRelease(
             note, dur,
             instant(b),
@@ -680,7 +775,7 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
             bpm: bpmNow,
             energy: section.energy,
           });
-          for (const ev of events) playDrum(ev.instrument, ev.time, ev.velocity);
+          for (const ev of events) playDrum(ev.instrument, ev.time, ev.velocity, ev.articulation);
         }
 
         // Montée de tempo progressive : +5 BPM toutes les deux grilles,
@@ -783,7 +878,7 @@ function BackingTrackPlayer({ context, root, bpm, onBpmChange, onChord, onSecond
     [seqRef, beatSeqRef].forEach(r => {
       try { r.current?.stop(); r.current?.dispose(); r.current = null; } catch { /* déjà arrêté ou libéré */ }
     });
-    [samplerRef, bassRef, kickRef, snareRef, hihatRef, drumsRef, reverbRef, delayRef, compRef,
+    [samplerRef, bassRef, kickRef, snareRef, hihatRef, drumsRef, drumsHDRef, reverbRef, delayRef, compRef,
      bassFilterRef, bassCompRef, kickCompRef, snareFilterRef].forEach(r => {
       try { r.current?.releaseAll?.(); r.current?.dispose(); r.current = null; } catch { /* déjà libéré */ }
     });

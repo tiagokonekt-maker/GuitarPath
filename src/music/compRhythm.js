@@ -165,6 +165,84 @@ const COMP_PATTERNS = {
     ]},
   ],
 
+  // ── Clavier (Rhodes) ─────────────────────────────────────────────────
+  // Un claviériste ne gratte pas : il TIENT ses accords, les relance, et
+  // place des coups secs sur le 2 et le 4. Les motifs de guitare (chanks
+  // étouffés, croches palm mute) joués au clavier sonnaient faux.
+  clavierBlues: [
+    { id: "tenue", weight: 0.22, hits: [
+      { beat: 0,   dur: "1n",  vel: 0.62 },
+    ]},
+    { id: "tenue-relance", weight: 0.22, hits: [
+      { beat: 0,   dur: "2n.", vel: 0.64 },
+      { beat: 3.5, dur: "8n",  vel: 0.62, anticipate: true },
+    ]},
+    // Les coups du shuffle, sur le 2 et le 4, avec la caisse claire.
+    { id: "deuxquatre", weight: 0.22, hits: [
+      { beat: 1,   dur: "8n",  vel: 0.68 },
+      { beat: 3,   dur: "8n",  vel: 0.68 },
+    ]},
+    { id: "shuffle", weight: 0.14, hits: [
+      { beat: 0,   dur: "4n",  vel: 0.66 },
+      { beat: 1.5, dur: "8n",  vel: 0.58 },
+      { beat: 2,   dur: "4n",  vel: 0.64 },
+      { beat: 3.5, dur: "8n",  vel: 0.6, anticipate: true },
+    ]},
+    { id: "blanches", weight: 0.20, hits: [
+      { beat: 0,   dur: "2n",  vel: 0.64 },
+      { beat: 2,   dur: "2n",  vel: 0.6 },
+    ]},
+    { id: "respire", weight: 0.08, hits: [
+      { beat: 0,   dur: "2n",  vel: 0.6 },
+    ]},
+  ],
+  clavierRock: [
+    { id: "tenue", weight: 0.20, hits: [
+      { beat: 0,   dur: "1n",  vel: 0.66 },
+    ]},
+    { id: "pousse", weight: 0.24, hits: [
+      { beat: 0,   dur: "2n",  vel: 0.68 },
+      { beat: 2,   dur: "4n.", vel: 0.62 },
+      { beat: 3.5, dur: "8n",  vel: 0.66, anticipate: true },
+    ]},
+    { id: "noires", weight: 0.18, hits: [0, 1, 2, 3].map(b => (
+      { beat: b, dur: "8n.", vel: b % 2 === 0 ? 0.7 : 0.62 }
+    ))},
+    { id: "blanches", weight: 0.24, hits: [
+      { beat: 0,   dur: "2n",  vel: 0.68 },
+      { beat: 2,   dur: "2n",  vel: 0.64 },
+    ]},
+    { id: "respire", weight: 0.08, hits: [
+      { beat: 0,   dur: "1n",  vel: 0.62 },
+    ]},
+  ],
+  clavierFunk: [
+    { id: "coups", weight: 0.26, hits: [
+      { beat: 1,    dur: "16n", vel: 0.74 },
+      { beat: 3,    dur: "16n", vel: 0.74 },
+      { beat: 3.75, dur: "16n", vel: 0.58 },
+    ]},
+    { id: "syncope", weight: 0.24, hits: [
+      { beat: 0,    dur: "8n",  vel: 0.72 },
+      { beat: 0.75, dur: "16n", vel: 0.6 },
+      { beat: 1.5,  dur: "8n",  vel: 0.64 },
+      { beat: 3,    dur: "8n",  vel: 0.7 },
+    ]},
+    { id: "tenue-coupee", weight: 0.24, hits: [
+      { beat: 0,    dur: "2n",  vel: 0.66 },
+      { beat: 2.5,  dur: "16n", vel: 0.6 },
+      { beat: 3,    dur: "8n",  vel: 0.66 },
+    ]},
+    { id: "anticipe", weight: 0.18, hits: [
+      { beat: 0,    dur: "8n",  vel: 0.7 },
+      { beat: 2,    dur: "16n", vel: 0.6 },
+      { beat: 3.75, dur: "16n", vel: 0.66, anticipate: true },
+    ]},
+    { id: "respire", weight: 0.08, hits: [
+      { beat: 0,    dur: "2n",  vel: 0.62 },
+    ]},
+  ],
+
   // ── Ballade : arpèges en croches ─────────────────────────────────────
   // `voice` = indice de la note dans le voicing (grave → aigu), joué seul ;
   // sans `voice`, l'accord entier.

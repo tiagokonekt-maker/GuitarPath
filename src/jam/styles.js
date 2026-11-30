@@ -48,6 +48,30 @@ export function compStylePour(pack, style) {
 }
 
 /**
+ * Instrument d'accompagnement (sons HD) : un Rhodes enregistré pour le
+ * blues, le rock et le funk (et les modes qui en dépendent), le piano pour
+ * le jazz, la bossa et la ballade. Avec le Rhodes, rythme et disposition de
+ * claviériste : les motifs de guitare des packs (chanks, croches étouffées,
+ * power chords) sonnent faux sur un clavier.
+ *
+ * (Un orgue Hammond aurait été le premier choix, mais aucun orgue enregistré
+ * n'est diffusable librement, et l'orgue de synthèse essayé sonnait
+ * artificiel à l'oreille.)
+ */
+const RHODES = { blues: "clavierBlues", blues12: "clavierBlues", rock: "clavierRock", funk: "clavierFunk" };
+export const instrumentAccompagnement = (style) => (RHODES[style] ? "rhodes" : "piano");
+
+/**
+ * Accompagnement au Rhodes pour ce style (null = piano) : `compStylePour`
+ * ajusté pour un clavier. Une disposition imposée par le contexte
+ * (mixolydien : accords pleins) reste prioritaire, au rendu.
+ */
+export function accompagnementRhodes(style) {
+  const rhythm = RHODES[style];
+  return rhythm ? { rhythm, voicing: "clavier", floor: 50, strumMs: 0 } : null;
+}
+
+/**
  * Ambiance (réverbération, écho, volume du piano) par style. Le jazz et la
  * ballade respirent dans une pièce plus grande ; le rock reste sec.
  */

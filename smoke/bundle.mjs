@@ -29502,6 +29502,81 @@ var COMP_PATTERNS = {
       { beat: 0, dur: "2n", vel: 0.62 }
     ] }
   ],
+  // ── Clavier (Rhodes) ─────────────────────────────────────────────────
+  // Un claviériste ne gratte pas : il TIENT ses accords, les relance, et
+  // place des coups secs sur le 2 et le 4. Les motifs de guitare (chanks
+  // étouffés, croches palm mute) joués au clavier sonnaient faux.
+  clavierBlues: [
+    { id: "tenue", weight: 0.22, hits: [
+      { beat: 0, dur: "1n", vel: 0.62 }
+    ] },
+    { id: "tenue-relance", weight: 0.22, hits: [
+      { beat: 0, dur: "2n.", vel: 0.64 },
+      { beat: 3.5, dur: "8n", vel: 0.62, anticipate: true }
+    ] },
+    // Les coups du shuffle, sur le 2 et le 4, avec la caisse claire.
+    { id: "deuxquatre", weight: 0.22, hits: [
+      { beat: 1, dur: "8n", vel: 0.68 },
+      { beat: 3, dur: "8n", vel: 0.68 }
+    ] },
+    { id: "shuffle", weight: 0.14, hits: [
+      { beat: 0, dur: "4n", vel: 0.66 },
+      { beat: 1.5, dur: "8n", vel: 0.58 },
+      { beat: 2, dur: "4n", vel: 0.64 },
+      { beat: 3.5, dur: "8n", vel: 0.6, anticipate: true }
+    ] },
+    { id: "blanches", weight: 0.2, hits: [
+      { beat: 0, dur: "2n", vel: 0.64 },
+      { beat: 2, dur: "2n", vel: 0.6 }
+    ] },
+    { id: "respire", weight: 0.08, hits: [
+      { beat: 0, dur: "2n", vel: 0.6 }
+    ] }
+  ],
+  clavierRock: [
+    { id: "tenue", weight: 0.2, hits: [
+      { beat: 0, dur: "1n", vel: 0.66 }
+    ] },
+    { id: "pousse", weight: 0.24, hits: [
+      { beat: 0, dur: "2n", vel: 0.68 },
+      { beat: 2, dur: "4n.", vel: 0.62 },
+      { beat: 3.5, dur: "8n", vel: 0.66, anticipate: true }
+    ] },
+    { id: "noires", weight: 0.18, hits: [0, 1, 2, 3].map((b) => ({ beat: b, dur: "8n.", vel: b % 2 === 0 ? 0.7 : 0.62 })) },
+    { id: "blanches", weight: 0.24, hits: [
+      { beat: 0, dur: "2n", vel: 0.68 },
+      { beat: 2, dur: "2n", vel: 0.64 }
+    ] },
+    { id: "respire", weight: 0.08, hits: [
+      { beat: 0, dur: "1n", vel: 0.62 }
+    ] }
+  ],
+  clavierFunk: [
+    { id: "coups", weight: 0.26, hits: [
+      { beat: 1, dur: "16n", vel: 0.74 },
+      { beat: 3, dur: "16n", vel: 0.74 },
+      { beat: 3.75, dur: "16n", vel: 0.58 }
+    ] },
+    { id: "syncope", weight: 0.24, hits: [
+      { beat: 0, dur: "8n", vel: 0.72 },
+      { beat: 0.75, dur: "16n", vel: 0.6 },
+      { beat: 1.5, dur: "8n", vel: 0.64 },
+      { beat: 3, dur: "8n", vel: 0.7 }
+    ] },
+    { id: "tenue-coupee", weight: 0.24, hits: [
+      { beat: 0, dur: "2n", vel: 0.66 },
+      { beat: 2.5, dur: "16n", vel: 0.6 },
+      { beat: 3, dur: "8n", vel: 0.66 }
+    ] },
+    { id: "anticipe", weight: 0.18, hits: [
+      { beat: 0, dur: "8n", vel: 0.7 },
+      { beat: 2, dur: "16n", vel: 0.6 },
+      { beat: 3.75, dur: "16n", vel: 0.66, anticipate: true }
+    ] },
+    { id: "respire", weight: 0.08, hits: [
+      { beat: 0, dur: "2n", vel: 0.62 }
+    ] }
+  ],
   // ── Ballade : arpèges en croches ─────────────────────────────────────
   // `voice` = indice de la note dans le voicing (grave → aigu), joué seul ;
   // sans `voice`, l'accord entier.
@@ -29948,19 +30023,61 @@ function feelLabel(pack) {
 
 // src/screens/jam/mixage.js
 var MIXAGE = {
-  pianoPasseHaut: 160,
-  // Hz — sous ce seuil, le piano laisse la place à la basse
+  pianoPasseHaut: 110,
+  // Hz — sous ce seuil, le piano laisse la place à la basse (à 160, il perdait le corps de ses notes graves : piano maigre)
   pianoPan: 0.18,
   // −1 gauche … +1 droite — légèrement à droite
   charlestonPan: -0.22,
   // légèrement à gauche (basse et grosse caisse restent au centre)
   bassePasseHaut: 45,
   // Hz — infra-basses : inaudibles au téléphone, elles font pomper le compresseur
+  rhodesDb: -3,
+  // Rhodes par rapport au volume de piano du style : il tient ses accords, plus dense qu'un comping de jazz (mesuré : ~13 dB sous le mix)
+  basseSalle: 0.3,
+  // part de la basse HD envoyée dans sa petite pièce (sans le grave)
   batterieReverb: 0.14,
   // part de la batterie envoyée dans la réverbération : même « pièce » que le piano
   limiteurDb: -1
   // plafond final : aucun pic ne dépasse −1 dB
 };
+
+// src/jam/music/basseHumaine.js
+var TEMPS_PAR_DUREE = { "1n": 4, "2n.": 3, "2n": 2, "4n.": 1.5, "4n": 1, "8n.": 0.75, "8n": 0.5, "16n": 0.25 };
+function gauss(rng, sigma) {
+  let u = 0, v = 0;
+  while (u === 0) u = rng();
+  while (v === 0) v = rng();
+  const z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  return Math.max(-2.5, Math.min(2.5, z)) * sigma;
+}
+function articulerBasse(notes, opts) {
+  const {
+    instant,
+    secParTemps,
+    energy = 3,
+    rng = Math.random,
+    feel = {}
+  } = opts;
+  const { offsetMs = 3, jitterMs = 5, velSigma = 0.045 } = feel;
+  const tries = [...notes].sort((a, b) => a.beat - b.beat);
+  const gainEnergie = 0.88 + (energy - 3) * 0.05;
+  return tries.map((n, i) => {
+    const suivante = tries[i + 1];
+    const ecart = (suivante ? suivante.beat : 4) - n.beat;
+    const declaree = TEMPS_PAR_DUREE[n.dur] ?? 1;
+    const temps = Math.min(declaree, ecart);
+    const courte = n.ghost || n.passing || temps <= 0.5;
+    const articulation = n.ghost ? 0.5 : temps >= 2 ? 0.96 : courte ? 0.7 + rng() * 0.15 : 0.8 + rng() * 0.14;
+    const decalage = (offsetMs + gauss(rng, jitterMs / 2)) / 1e3;
+    const velocite = n.ghost ? n.velocity : n.velocity * gainEnergie + gauss(rng, velSigma);
+    return {
+      note: n.note,
+      time: instant(n.beat) + decalage,
+      durSec: Math.max(0.04, temps * secParTemps * articulation),
+      velocity: Math.max(0.05, Math.min(1, velocite))
+    };
+  });
+}
 
 // src/screens/jam/harmonie.js
 init_fretboardUtils();
@@ -30010,7 +30127,8 @@ function generateWalkingBar(opts) {
     energy = 3,
     rng = Math.random
   } = opts;
-  const tones = CHORD_TONES[quality] || CHORD_TONES.dom7;
+  let tones = CHORD_TONES[quality] || CHORD_TONES.dom7;
+  if (style === "blues" && (quality === "dom7" || quality === "dom9")) tones = [...tones, 9];
   const rootIdx = CHROMATIC3.indexOf(rootName);
   if (rootIdx < 0) return [];
   const rootMidi = clampToBass(midiOf2(rootName, 1));
@@ -30117,6 +30235,17 @@ function generateBassBar(opts) {
       rng,
       style: approach === "shuffleWalk" ? "blues" : "jazz"
     });
+    if (approach === "shuffleWalk" && ghostNotes && energy >= 3 && rng() < 0.3 + (energy - 3) * 0.1) {
+      const libres = [0, 1, 2].filter((k) => !notes2.some((n) => n.beat === k + 0.5));
+      if (libres.length) {
+        const k = libres[Math.floor(rng() * libres.length)];
+        const cible = notes2.find((n) => n.beat === k + 1);
+        if (cible) {
+          notes2.push({ beat: k + 0.5, midi: cible.midi, dur: "16n", velocity: 0.34, ghost: true });
+          notes2.sort((a, b) => a.beat - b.beat);
+        }
+      }
+    }
     return ghostNotes ? notes2 : notes2.filter((n) => !n.ghost);
   }
   if (CHROMATIC3.indexOf(rootName) < 0) return [];
@@ -30254,6 +30383,8 @@ function degresDisposition(quality, disposition) {
   const ch = CHORD_INTERVALS[quality] || CHORD_INTERVALS.dom7;
   const tierce = ch[1], quinteAcc = ch[2], sept = ch[3];
   switch (disposition) {
+    case "clavier":
+      return sept == null ? [tierce, quinteAcc, 12] : quality === "min7b5" ? [tierce, quinteAcc, sept, 12] : [tierce, quinteAcc, sept, 14];
     case "power":
       return [0, quinteAcc, 12];
     case "triad":
@@ -30737,6 +30868,323 @@ function generateDrumBar(pack, decision, opts) {
   );
   humanized.sort((a, b) => a.time - b.time);
   return humanized;
+}
+
+// src/screens/jam/sonsHD.json
+var sonsHD_default = {
+  piano: {
+    notes: [
+      "C3",
+      "D#3",
+      "F#3",
+      "A3",
+      "C4",
+      "D#4",
+      "F#4",
+      "A4",
+      "C5",
+      "D#5",
+      "F#5"
+    ],
+    couches: [
+      "p",
+      "mf",
+      "f"
+    ]
+  },
+  rhodes: {
+    notes: [
+      "A2",
+      "D3",
+      "G3",
+      "B3",
+      "D4",
+      "F4",
+      "B4",
+      "E5",
+      "A5",
+      "D6"
+    ],
+    couches: [
+      "p",
+      "mf",
+      "f"
+    ]
+  },
+  basse: {
+    notes: [
+      "D1",
+      "F1",
+      "G#1",
+      "B1",
+      "D2",
+      "F2",
+      "G#2",
+      "B2",
+      "D3",
+      "F3"
+    ],
+    couches: [
+      "p",
+      "mf",
+      "f"
+    ]
+  },
+  batterie: {
+    kick: [
+      [
+        "kick_1_1.mp3",
+        "kick_1_2.mp3",
+        "kick_1_3.mp3"
+      ],
+      [
+        "kick_2_1.mp3",
+        "kick_2_2.mp3",
+        "kick_2_3.mp3"
+      ],
+      [
+        "kick_3_1.mp3",
+        "kick_3_2.mp3",
+        "kick_3_3.mp3"
+      ],
+      [
+        "kick_4_1.mp3",
+        "kick_4_2.mp3",
+        "kick_4_3.mp3"
+      ]
+    ],
+    snare: [
+      [
+        "snare_3.mp3",
+        "snare_6.mp3"
+      ],
+      [
+        "snare_9.mp3",
+        "snare_12.mp3"
+      ],
+      [
+        "snare_15.mp3",
+        "snare_18.mp3"
+      ],
+      [
+        "snare_21.mp3",
+        "snare_24.mp3"
+      ],
+      [
+        "snare_27.mp3",
+        "snare_30.mp3"
+      ],
+      [
+        "snare_33.mp3",
+        "snare_36.mp3"
+      ]
+    ],
+    rim: [
+      [
+        "rim_4.mp3"
+      ],
+      [
+        "rim_8.mp3"
+      ],
+      [
+        "rim_12.mp3"
+      ],
+      [
+        "rim_16.mp3"
+      ]
+    ],
+    hihat: [
+      [
+        "hihat_1_1.mp3",
+        "hihat_1_2.mp3",
+        "hihat_1_3.mp3"
+      ],
+      [
+        "hihat_2_1.mp3",
+        "hihat_2_2.mp3",
+        "hihat_2_3.mp3"
+      ],
+      [
+        "hihat_3_1.mp3",
+        "hihat_3_2.mp3",
+        "hihat_3_3.mp3"
+      ],
+      [
+        "hihat_4_1.mp3",
+        "hihat_4_2.mp3",
+        "hihat_4_3.mp3"
+      ]
+    ],
+    pedalHat: [
+      [
+        "pedalHat_1_1.mp3",
+        "pedalHat_1_2.mp3"
+      ],
+      [
+        "pedalHat_2_1.mp3",
+        "pedalHat_2_2.mp3"
+      ],
+      [
+        "pedalHat_3_1.mp3",
+        "pedalHat_3_2.mp3"
+      ]
+    ],
+    hihatOpen: [
+      [
+        "hihatOpen_2_1.mp3",
+        "hihatOpen_2_2.mp3"
+      ],
+      [
+        "hihatOpen_3_1.mp3",
+        "hihatOpen_3_2.mp3"
+      ],
+      [
+        "hihatOpen_4_1.mp3",
+        "hihatOpen_4_2.mp3"
+      ]
+    ],
+    ride: [
+      [
+        "ride_1_1.mp3",
+        "ride_1_2.mp3",
+        "ride_1_3.mp3"
+      ],
+      [
+        "ride_2_1.mp3",
+        "ride_2_2.mp3",
+        "ride_2_3.mp3"
+      ],
+      [
+        "ride_3_1.mp3",
+        "ride_3_2.mp3",
+        "ride_3_3.mp3"
+      ]
+    ],
+    crash: [
+      [
+        "crash_1_1.mp3",
+        "crash_1_2.mp3"
+      ],
+      [
+        "crash_2_1.mp3",
+        "crash_2_2.mp3"
+      ],
+      [
+        "crash_3_1.mp3",
+        "crash_3_2.mp3"
+      ]
+    ]
+  }
+};
+
+// src/screens/jam/sonsHD.js
+function utiliserSonsHD() {
+  try {
+    return new URLSearchParams(window.location.search).get("sons") !== "classiques";
+  } catch {
+    return true;
+  }
+}
+var BASE_HD = "/audio/hd/";
+var fichierNote = (note2, couche) => `${note2.replace("#", "s")}_${couche}.mp3`;
+function urlsInstrument(nom2) {
+  const { notes, couches } = sonsHD_default[nom2];
+  const urls = {};
+  for (const c of couches) for (const n of notes) urls[`${n}_${c}`] = fichierNote(n, c);
+  return urls;
+}
+function urlsBatterie() {
+  const urls = {};
+  for (const couches of Object.values(sonsHD_default.batterie)) {
+    for (const fichiers of couches) for (const f of fichiers) urls[f.replace(/\.mp3$/, "")] = f;
+  }
+  return urls;
+}
+function coucheDe(velocite, nbCouches, rng = Math.random) {
+  const v = Math.max(0, Math.min(1, velocite + (rng() - 0.5) * 0.1));
+  return Math.min(nbCouches - 1, Math.floor(v * nbCouches));
+}
+function creerInstrumentHD(Tone2, buffers, nom2, { release = 1, volume = 0, mainHumaine = false } = {}) {
+  const { notes, couches } = sonsHD_default[nom2];
+  const sortie = new Tone2.Volume(volume);
+  const samplers = couches.map((c) => new Tone2.Sampler({
+    urls: Object.fromEntries(notes.map((n) => [n, buffers.get(`${n}_${c}`)])),
+    release
+  }).connect(sortie));
+  const jouer = (note2, dur, time, vel2 = 0.8) => {
+    const s = samplers[coucheDe(vel2, samplers.length)];
+    s.triggerAttackRelease(note2, dur, time, 0.5 + 0.5 * Math.max(0, Math.min(1, vel2)));
+  };
+  return {
+    triggerAttackRelease(notes2, dur, time, vel2 = 0.8) {
+      if (!Array.isArray(notes2)) {
+        jouer(notes2, dur, time, vel2);
+        return;
+      }
+      notes2.forEach((n, i) => {
+        if (!mainHumaine) {
+          jouer(n, dur, time, vel2);
+          return;
+        }
+        const dessus = i === notes2.length - 1 && notes2.length > 1;
+        const v = vel2 + (dessus ? 0.05 : 0) + (Math.random() - 0.5) * 0.06;
+        jouer(n, dur, time + (dessus ? 0 : 1e-3 + Math.random() * 4e-3), Math.max(0.05, Math.min(1, v)));
+      });
+    },
+    chain(...noeuds) {
+      sortie.chain(...noeuds);
+      return this;
+    },
+    releaseAll() {
+      for (const s of samplers) {
+        try {
+          s.releaseAll();
+        } catch {
+        }
+      }
+    },
+    dispose() {
+      for (const s of samplers) {
+        try {
+          s.dispose();
+        } catch {
+        }
+      }
+      sortie.dispose();
+    }
+  };
+}
+var NIVEAU_BATTERIE = { kick: -1, snare: -3, rim: -4, hihat: -9, pedalHat: -10, hihatOpen: -11, ride: -10, crash: -10 };
+function creerKitHD(Tone2, buffers, sortie) {
+  const voix = /* @__PURE__ */ new Set();
+  const derniere = {};
+  return {
+    jouer(element, time, velocite) {
+      const couches = sonsHD_default.batterie[element];
+      if (!couches) return false;
+      const fichiers = couches[coucheDe(velocite, couches.length)];
+      let i = Math.floor(Math.random() * fichiers.length);
+      if (fichiers.length > 1 && fichiers[i] === derniere[element]) i = (i + 1) % fichiers.length;
+      derniere[element] = fichiers[i];
+      const src = new Tone2.ToneBufferSource(buffers.get(fichiers[i].replace(/\.mp3$/, "")));
+      src.connect(sortie);
+      voix.add(src);
+      src.onended = () => voix.delete(src);
+      const db = (NIVEAU_BATTERIE[element] ?? -6) + (velocite - 0.8) * 6;
+      src.start(time, 0, void 0, Tone2.dbToGain(db));
+      return true;
+    },
+    dispose() {
+      for (const s of voix) {
+        try {
+          s.stop();
+          s.disconnect();
+        } catch {
+        }
+      }
+      voix.clear();
+    }
+  };
 }
 
 // src/jam/packs/blues-shuffle.json
@@ -31327,6 +31775,11 @@ function compStylePour(pack, style) {
     strumMs: cs.strumMs ?? (cs.voicing === "power" || cs.voicing === "triad" ? 9 : 0)
   };
 }
+var RHODES = { blues: "clavierBlues", blues12: "clavierBlues", rock: "clavierRock", funk: "clavierFunk" };
+function accompagnementRhodes(style) {
+  const rhythm = RHODES[style];
+  return rhythm ? { rhythm, voicing: "clavier", floor: 50, strumMs: 0 } : null;
+}
 var AMBIANCES = {
   jazz: { decay: 2.5, wet: 0.18, delay: true, pianoDb: -22 },
   ballade: { decay: 3, wet: 0.22, delay: true, pianoDb: -19 },
@@ -31427,6 +31880,7 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
   const snareFilterRef = useRef11(null);
   const comperRef = useRef11(null);
   const drumsRef = useRef11(null);
+  const drumsHDRef = useRef11(null);
   const drumsLoadedRef = useRef11(false);
   const drumRRRef = useRef11({});
   const plannerRef = useRef11(null);
@@ -31503,7 +31957,16 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
       ctx.off("statechange", surChangement);
     };
   }, [playing]);
-  function playDrum(type, time, velocity = 0.8) {
+  function playDrum(type, time, velocity = 0.8, articulation = null) {
+    if (drumsHDRef.current) {
+      const propre = articulation === "rim" || articulation === "pedalHat";
+      const element = propre ? articulation : type;
+      const vel2 = propre ? Math.min(1, velocity / DRUM_ALIASES[articulation].gain) : velocity;
+      try {
+        if (drumsHDRef.current.jouer(element, time, vel2)) return;
+      } catch {
+      }
+    }
     const COUNTS = { kick: 3, snare: 2, hihat: 3, hihatOpen: 2, ride: 2, crash: 2, tomLow: 1, tomMid: 1 };
     if (drumsLoadedRef.current && drumsRef.current) {
       const n = COUNTS[type] || 1;
@@ -31628,7 +32091,26 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
         "Gb4": "Gb4.mp3",
         "C5": "C5.mp3"
       };
-      try {
+      const hd = utiliserSonsHD(style);
+      const rhodesCfg = hd ? accompagnementRhodes(style) : null;
+      if (hd) {
+        const nom2 = rhodesCfg ? "rhodes" : "piano";
+        try {
+          const buffers = await chargerEchantillons(nom2 + "-hd", urlsInstrument(nom2), BASE_HD + nom2 + "/", 12e3);
+          if (perime()) {
+            libererAudio();
+            return;
+          }
+          samplerRef.current = creerInstrumentHD(tone_stub_exports, buffers, nom2, {
+            release: rhodesCfg ? 0.3 : 0.5,
+            volume: ambiance.pianoDb + (rhodesCfg ? MIXAGE.rhodesDb : 0),
+            mainHumaine: true
+          });
+        } catch {
+          samplerRef.current = null;
+        }
+      }
+      if (!samplerRef.current) try {
         const buffers = await chargerEchantillons("piano", RHODES_SAMPLES, "/audio/piano/", 6e3);
         if (perime()) {
           libererAudio();
@@ -31683,7 +32165,21 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
         "A4": "A4.mp3"
       };
       let bassLoaded = false;
-      try {
+      if (hd) {
+        try {
+          const buffers = await chargerEchantillons("basse-hd", urlsInstrument("basse"), BASE_HD + "basse/", 12e3);
+          if (perime()) {
+            libererAudio();
+            return;
+          }
+          bassRef.current = creerInstrumentHD(tone_stub_exports, buffers, "basse", { release: 0.08, volume: -13 });
+          bassLoaded = true;
+        } catch {
+          bassRef.current = null;
+        }
+      }
+      const basseHD = hd && bassLoaded;
+      if (!bassLoaded) try {
         const buffers = await chargerEchantillons("basse", BASS_SAMPLES, "/audio/bass/", 6e3);
         if (perime()) {
           libererAudio();
@@ -31716,7 +32212,25 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
       bassCompRef.current = bassComp;
       const basseSub = new Filter({ type: "highpass", frequency: MIXAGE.bassePasseHaut, rolloff: -12 });
       mixRef.current.push(basseSub);
-      bassRef.current.chain(basseSub, bassFilter, bassComp, compRef.current);
+      const couleurBasse = basseHD ? [
+        new (void 0)({ low: 2, mid: -2.5, high: -7, lowFrequency: 220, highFrequency: 1600 }),
+        new (void 0)({ order: 2, wet: 0.12 })
+      ] : [];
+      mixRef.current.push(...couleurBasse);
+      bassRef.current.chain(basseSub, ...couleurBasse, bassFilter, bassComp, compRef.current);
+      if (basseHD) {
+        const envoiBasse = new Gain(MIXAGE.basseSalle);
+        const salleSansGrave = new Filter({ type: "highpass", frequency: 280, rolloff: -12 });
+        const salleBasse = new Reverb({ decay: 0.8, preDelay: 0.012, wet: 1 });
+        mixRef.current.push(envoiBasse, salleSansGrave, salleBasse);
+        await salleBasse.generate();
+        if (perime()) {
+          libererAudio();
+          return;
+        }
+        bassComp.connect(envoiBasse);
+        envoiBasse.chain(salleSansGrave, salleBasse, compRef.current);
+      }
       const DRUM_FILES = {
         kick: ["kick1.mp3", "kick2.mp3", "kick3.mp3"],
         snare: ["snare1.mp3", "snare2.mp3"],
@@ -31752,8 +32266,22 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
       if (drumsLoaded) {
         const busBatterie = new Gain(1).connect(compRef.current);
         mixRef.current.push(busBatterie);
+        let kitHD = false;
+        if (hd) {
+          try {
+            const buffersHD = await chargerEchantillons("batterie-hd", urlsBatterie(), BASE_HD + "batterie/", 12e3);
+            if (perime()) {
+              libererAudio();
+              return;
+            }
+            drumsHDRef.current = creerKitHD(tone_stub_exports, buffersHD, busBatterie);
+            kitHD = true;
+          } catch {
+            drumsHDRef.current = null;
+          }
+        }
         try {
-          const envoiBatterie = new Gain(MIXAGE.batterieReverb);
+          const envoiBatterie = new Gain(MIXAGE.batterieReverb * (kitHD ? 0.4 : 1));
           busBatterie.connect(envoiBatterie);
           envoiBatterie.connect(reverbRef.current);
           mixRef.current.push(envoiBatterie);
@@ -31795,7 +32323,7 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
       }
       const pack = packPourStyle(style, PACKS);
       const bassStyle = bassStylePour(pack, style);
-      const compStyle = compStylePour(pack, style);
+      const compStyle = rhodesCfg || compStylePour(pack, style);
       const disposition = { voicing: context2.compVoicing || compStyle.voicing, floor: compStyle.floor };
       if (pack) {
         plannerRef.current = createPlanner({ baseEnergy: energieRef.current });
@@ -31847,7 +32375,15 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
             samplerRef.current?.triggerAttackRelease(notes, hit.dur, t0, hit.velocity);
           }
         }
-        if (!coupe.basse) bassPattern.forEach(({ note: note2, beat: b, dur, velocity }) => {
+        if (!coupe.basse && basseHD) {
+          const jeu = articulerBasse(bassPattern, {
+            instant,
+            secParTemps,
+            energy: energieMesure,
+            feel: { offsetMs: pack?.humanize?.offsets?.bass ?? 3, jitterMs: (pack?.humanize?.jitterMs ?? 6) * 0.7 }
+          });
+          for (const n of jeu) bassRef.current?.triggerAttackRelease(n.note, n.durSec, n.time, n.velocity);
+        } else if (!coupe.basse) bassPattern.forEach(({ note: note2, beat: b, dur, velocity }) => {
           bassRef.current?.triggerAttackRelease(
             note2,
             dur,
@@ -31865,7 +32401,7 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
             bpm: bpmNow,
             energy: section.energy
           });
-          for (const ev of events) playDrum(ev.instrument, ev.time, ev.velocity);
+          for (const ev of events) playDrum(ev.instrument, ev.time, ev.velocity, ev.articulation);
         }
         if (rampeRef.current && barIdx > 0 && barIdx % (totalBars2 * 2) === 0) {
           const nb = Math.min(BPM_MAX, Math.round(getTransport().bpm.value) + 5);
@@ -31954,6 +32490,7 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
       snareRef,
       hihatRef,
       drumsRef,
+      drumsHDRef,
       reverbRef,
       delayRef,
       compRef,
@@ -32909,6 +33446,42 @@ import { useState as useState18 } from "react";
 init_ui();
 init_audioEngine();
 
+// src/screens/jam/creditsSons.js
+var CREDITS_SONS = [
+  {
+    instrument: "Piano",
+    oeuvre: "Salamander Grand Piano",
+    auteur: "Alexander Holm",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+    url: "https://github.com/sfzinstruments/SalamanderGrandPiano"
+  },
+  {
+    instrument: "Piano \xE9lectrique",
+    oeuvre: "jRhodes3d (Rhodes Mark I Stage 73)",
+    auteur: "Jeff Learman",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    url: "https://github.com/sfzinstruments/jlearman.jRhodes3d"
+  },
+  {
+    instrument: "Basse",
+    oeuvre: "Black And Blue Basses",
+    auteur: "Karoryfer Samples",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    url: "https://github.com/sfzinstruments/karoryfer.black-and-blue-basses"
+  },
+  {
+    instrument: "Batterie",
+    oeuvre: "Virtuosity Drums",
+    auteur: "Versilian Studios et Karoryfer Samples",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    url: "https://github.com/sfzinstruments/virtuosity_drums"
+  }
+];
+
 // stub:supa-stub
 var supabase = { auth: { getSession: async () => ({ data: {} }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {
 } } } }) }, from: () => ({}) };
@@ -33267,6 +33840,17 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
           lineHeight: 1.5,
           color: audioOffline.ok ? C.greenD : C.dangerInk
         }, children: audioOffline.msg })
+      ] }) }),
+      /* @__PURE__ */ jsx21(SettingsSection, { title: "Cr\xE9dits des sons", children: /* @__PURE__ */ jsxs18(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsx21("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "Les instruments du backing de la Jam sont de vrais instruments enregistr\xE9s, partag\xE9s librement par leurs auteurs." }),
+        /* @__PURE__ */ jsx21("ul", { style: { margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }, children: CREDITS_SONS.map((c) => /* @__PURE__ */ jsxs18("li", { style: { fontSize: T.micro, color: C.text2, lineHeight: 1.5 }, children: [
+          /* @__PURE__ */ jsx21("span", { style: { fontWeight: 700, color: C.text }, children: c.instrument }),
+          " \u2014 ",
+          /* @__PURE__ */ jsx21("a", { href: c.url, target: "_blank", rel: "noopener noreferrer", style: { color: C.text2 }, children: c.oeuvre }),
+          `, ${c.auteur}. Licence `,
+          /* @__PURE__ */ jsx21("a", { href: c.licenceUrl, target: "_blank", rel: "noopener noreferrer", style: { color: C.text2 }, children: c.licence }),
+          c.licence.startsWith("CC BY") ? ", \xE9chantillons convertis en MP3 et raccourcis." : "."
+        ] }, c.instrument)) })
       ] }) }),
       /* @__PURE__ */ jsxs18(Card, { style: { border: `2px solid ${C.danger}`, display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }, children: [
         /* @__PURE__ */ jsx21(Eyebrow, { tone: "danger", style: { color: C.dangerInk }, children: "Zone irr\xE9versible" }),

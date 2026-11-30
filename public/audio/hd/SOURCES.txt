@@ -1,0 +1,27 @@
+Échantillons « HD » du backing de la Jam Session (src/screens/jam/sonsHD.js)
+
+piano/     Salamander Grand Piano (Yamaha C5), Alexander Holm
+           Licence Creative Commons Attribution 3.0 (CC-BY 3.0) : attribution obligatoire.
+           https://github.com/sfzinstruments/SalamanderGrandPiano
+           Nuances 5, 9 et 13 (sur 16), une note par tierce mineure de C3 à F#5.
+           7 s par note, fondu à partir de 4,5 s.
+
+rhodes/    jRhodes3d — Rhodes Mark I Stage 73 (1977), Jeff Learman
+           Licence Creative Commons Attribution 4.0 (CC-BY 4.0) : attribution obligatoire
+           (« samples from jRhodes3d - https://github.com/sfzinstruments/jlearman.jRhodes3d »).
+           Version mono, nuances 2, 4 et 5 (sur 5), notes A2 D3 G3 B3 D4 F4 B4 E5 A5 D6.
+           6 s par note, fondu à partir de 4 s ; MP3 112 kbps mono.
+
+basse/     Black And Blue Basses (« darkblack », 5 cordes), Karoryfer Samples
+           CC0 1.0 (domaine public)
+           https://github.com/sfzinstruments/karoryfer.black-and-blue-basses
+           Nuances p, mf et f, une note par tierce mineure de D1 à F3 (les fichiers
+           d'origine sont nommés une octave au-dessus du son réel : darkblack_d2 = D1).
+
+batterie/  Virtuosity Drums — CC0 1.0 (domaine public)
+           https://github.com/sfzinstruments/virtuosity_drums
+           Mélange stéréo des micros de proximité (grosse caisse, caisse claire),
+           overheads et pièce. Plusieurs nuances et variantes par élément.
+
+Conversion : 44,1 kHz, attaque recalée, fin en fondu ; MP3 128 kbps stéréo
+(piano, batterie) et 128 kbps mono (basse).
