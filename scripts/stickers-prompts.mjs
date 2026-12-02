@@ -135,6 +135,8 @@ export function promptBadge(b) {
 // Exercices, Onboarding). Plus le
 // coffre de fin d'unité dans ses quatre états (le verrouillé garde son
 // cadenas). Ids `module_<courseId>` : voir CoursesScreen.jsx.
+const USAGE_ETAPE = "Usage: shown small (about 36 pixels) at the start of a list row, so keep the silhouette compact and roughly square.";
+
 export const PARCOURS = [
   { id: "module_debut",   label: "Premiers pas", tint: "coral",
     motif: "a young two-leaf green sprout growing out of the round soundhole of a small acoustic guitar body" },
@@ -169,6 +171,18 @@ export const PARCOURS = [
     detail: "teaser d'unité verrouillée",
     usage: "Usage: shown small (about 48 pixels) next to a short teaser text, so frame it tight: head, horns and one hand only, the question mark as big as the head.",
     motif: "head-and-shoulders of the bull mascot peeking out from behind a big chunky rounded question mark, one hand gripping its edge, one eyebrow raised and a mischievous, inviting smile" },
+  // Étapes de la séance du jour (écran Pratique), ids `etape_<id de l'étape>`
+  // (voir store/seance.js). Ni médiator ni ampli : les badges d'exercice et de
+  // Jam les ont déjà.
+  { id: "etape_revision", label: "Étape Révision", tint: "primary", cat: "Pratique · séance du jour",
+    detail: "étape de la séance du jour", usage: USAGE_ETAPE,
+    motif: "a small fanned stack of three flash cards, the front one showing a big friendly question mark symbol, with a chunky circular refresh arrow looping around the stack" },
+  { id: "etape_guitare", label: "Étape Guitare en main", tint: "amber", cat: "Pratique · séance du jour",
+    detail: "étape de la séance du jour", usage: USAGE_ETAPE,
+    motif: "an acoustic guitar standing upright next to a small wooden pyramid metronome whose pendulum is caught mid-swing" },
+  { id: "etape_jouer", label: "Étape Jouer (Jam Session)", tint: "pink", cat: "Pratique · séance du jour",
+    detail: "étape de la séance du jour", usage: USAGE_ETAPE,
+    motif: "a vintage stage microphone on a short stand, a soft spotlight cone behind it and a few colorful music notes bouncing around it, ready for a jam" },
 ];
 
 export function promptParcours(p) {

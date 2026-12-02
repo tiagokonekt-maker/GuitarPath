@@ -2,7 +2,7 @@
 
 _Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._
 
-60 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
+63 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
 
 ## Mode d'emploi
 
@@ -889,6 +889,50 @@ Subject: head-and-shoulders of the bull mascot peeking out from behind a big chu
 Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
 
 Usage: shown small (about 48 pixels) next to a short teaser text, so frame it tight: head, horns and one hand only, the question mark as big as the head.
+```
+
+## Pratique · séance du jour
+
+### Étape Révision — `etape_revision.png`
+
+Teinte primary · étape de la séance du jour
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a small fanned stack of three flash cards, the front one showing a big friendly question mark symbol, with a chunky circular refresh arrow looping around the stack.
+
+Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 36 pixels) at the start of a list row, so keep the silhouette compact and roughly square.
+```
+
+### Étape Guitare en main — `etape_guitare.png`
+
+Teinte amber · étape de la séance du jour
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: an acoustic guitar standing upright next to a small wooden pyramid metronome whose pendulum is caught mid-swing.
+
+Main accent color: honey amber #C97B1A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 36 pixels) at the start of a list row, so keep the silhouette compact and roughly square.
+```
+
+### Étape Jouer (Jam Session) — `etape_jouer.png`
+
+Teinte pink · étape de la séance du jour
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a vintage stage microphone on a short stand, a soft spotlight cone behind it and a few colorful music notes bouncing around it, ready for a jam.
+
+Main accent color: magenta #C430A5, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 36 pixels) at the start of a list row, so keep the silhouette compact and roughly square.
 ```
 
 ## Mascotte · poses à refaire

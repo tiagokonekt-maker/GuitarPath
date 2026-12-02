@@ -301,8 +301,12 @@ export function Segmented({ options, value, onChange, label, size = "md", style 
  */
 export function ScreenHero({
   image, color = "#613878", overlay = "rgba(20,14,8,.5)", position = "center",
-  title, subtitle, right, children, style,
+  title, subtitle, right, onBack, backLabel = "Retour", children, style,
 }) {
+  // Retour d'un sous-écran qui garde le décor de son écran parent (Exercices
+  // dans Pratique) : bouton clair translucide, lisible sur la photo.
+  const retour = onBack && <IconButton icon="arrow-left" label={backLabel} onClick={onBack}
+    tint={{ bg: "rgba(255,255,255,.16)", border: "rgba(255,255,255,.5)", icon: "#fff" }} />;
   return (
     <header style={{
       position: "relative", overflow: "hidden",
@@ -315,6 +319,7 @@ export function ScreenHero({
     }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: overlay, pointerEvents: "none" }} />
       <div className="gr-stagger" style={{ position: "relative", zIndex: 1 }}>
+        {retour && <div style={{ marginBottom: 12 }}>{retour}</div>}
         {(title || right) && (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
             {title && <h1 style={{ margin: 0, fontSize: T.h1, fontWeight: 800, color: "#fff", letterSpacing: "-.4px", lineHeight: 1.15 }}>{title}</h1>}

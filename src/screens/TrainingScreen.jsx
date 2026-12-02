@@ -63,6 +63,8 @@ const DOMAINES = [
 /** Exercices d'un domaine : débloqués et verrouillés (règle partagée avec la séance). */
 const exercicesDe = (d, content, state) => exercicesDesModules(content, state, d.modules);
 const exerciceFait = (state, e) => !!state.completedExercises?.[e.id];
+/** Décor de l'en-tête de Pratique, repris par la liste des exercices. */
+const DECOR_PRATIQUE = { image: "/ocean.jpg", color: "#36b3d7", overlay: "rgba(0,60,80,.52)", position: "center 30%" };
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
 const ICONE_ETAPE = { revision: "refresh", guitare: "guitar-pick", jouer: "music" };
@@ -134,8 +136,7 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
 
   return (
     <div>
-      <ScreenHero
-        image="/ocean.jpg" color="#36b3d7" overlay="rgba(0,60,80,.52)" position="center 30%"
+      <ScreenHero {...DECOR_PRATIQUE}
         title="Pratique"
         subtitle={`${gMastery.comprises} compris · ${gMastery.ancrees} ancré${gMastery.ancrees > 1 ? "s" : ""} sur ${gMastery.total} leçons`}
       />
@@ -157,7 +158,7 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
 
         {uniteEnAttente && (
           <Card as="section" tone="amber" soft pad="12px 14px" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <IconTile icon="clipboard-check" tone="amber" solid />
+            <Sticker id="coffre_verif" size={44} deborde={4} repli={<IconTile icon="clipboard-check" tone="amber" solid />} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: 14, fontWeight: 700, color: C.amberD }}>Vérification prête</div>
               <div style={{ fontSize: 12, color: C.amberD, lineHeight: 1.4 }}>{uniteEnAttente.title} : leçons finies, à valider</div>
@@ -219,8 +220,9 @@ function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
                   background: estProchaine ? C.primaryL : "transparent",
                   border: `2px solid ${estProchaine ? C.primaryBorder : "transparent"}`,
                 }}>
-                <IconTile icon={e.fait ? "check" : ICONE_ETAPE[e.id]} tone={e.fait ? "green" : "primary"} solid={e.fait} size={36}
-                  style={e.fait ? undefined : { color: C.primaryD }} />
+                <StickerStatut C={C} id={`etape_${e.id}`} statut={e.fait ? "fait" : null}
+                  repli={<IconTile icon={e.fait ? "check" : ICONE_ETAPE[e.id]} tone={e.fait ? "green" : "primary"} solid={e.fait} size={36}
+                    style={e.fait ? undefined : { color: C.primaryD }} />} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, fontWeight: 700, color: C.text, textDecorationLine: e.fait ? "line-through" : "none", textDecorationColor: C.text3 }}>{e.titre}</div>
                   <div style={{ fontSize: 12, color: C.text2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{e.detail}{reste}</div>
@@ -311,9 +313,7 @@ function CarteDomaine({ C, d, state, content, progression, onOuvrir }) {
       {d.id !== "Impro" && !d.prelude && <Gauge value={niveau} color={k.c} style={{ width: "100%" }} />}
       <div style={{ fontSize: 12, color: C.text2 }}>{detail}</div>
       {detailExos && (
-        <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: C.text2, marginTop: -4 }}>
-          <Ti name="guitar-pick" size={13} color={k.c} /> {detailExos}
-        </div>
+        <div aria-hidden="true" style={{ fontSize: 12, fontWeight: 600, color: C.text2, marginTop: -4 }}>{detailExos}</div>
       )}
     </Card>
   );
@@ -458,7 +458,7 @@ function VueExercices({ domaines, state, content, onExercice, onRetour }) {
   const faits = dispo.filter(e => exerciceFait(state, e)).length;
   return (
     <div className="gr-in-push">
-      <SubHeader onBack={onRetour} backLabel="Retour à Pratique" title="Exercices"
+      <ScreenHero {...DECOR_PRATIQUE} onBack={onRetour} backLabel="Retour à Pratique" title="Exercices"
         subtitle={dispo.length
           ? `${faits} fait${faits > 1 ? "s" : ""} sur ${pluriel(dispo.length, "exercice")} disponible${dispo.length > 1 ? "s" : ""}. Guitare en main, étape par étape.`
           : "Aucun exercice disponible pour l'instant : ils se débloquent avec les leçons du parcours."} />
@@ -495,11 +495,36 @@ function LigneExercice({ C, e, state, onClick }) {
   const enCours = !fait && (state.exerciseProgress?.[e.id]?.length || 0) > 0;
   const statut = fait ? "fait" : enCours ? "en cours" : "à faire";
   const detail = [`${e.dur ?? "?"} min`, e.bpm ? `${e.bpm} BPM` : null, fait ? "Fait · à refaire quand tu veux" : enCours ? "En cours" : `+${e.xp} XP`].filter(Boolean).join(" · ");
+  const icone = fait ? "check" : enCours ? "player-pause" : "guitar-pick";
+  const ton = fait ? "green" : enCours ? "amber" : "neutral";
   return (
     <ListRow onClick={onClick} ariaLabel={`Exercice « ${e.title} », ${e.dur ?? "?"} minutes, ${statut}`}
       title={e.title} detail={detail} detailColor={fait ? C.greenD : undefined}
-      lead={<IconTile size={36} solid={fait}
-        icon={fait ? "check" : enCours ? "player-pause" : "guitar-pick"}
-        tone={fait ? "green" : enCours ? "amber" : "neutral"} />} />
+      lead={<StickerStatut C={C} id={`module_${e.mod}`} statut={fait ? "fait" : enCours ? "en cours" : null}
+        repli={<IconTile size={36} solid={fait} icon={icone} tone={ton} />} />} />
+  );
+}
+
+/**
+ * Sticker de 36 px en tête de ligne (emblème de module, étape de séance), le
+ * statut « fait » ou « en cours » dans une pastille en coin, comme sur les
+ * leçons du parcours. `repli` : la tuile d'avant, statut compris.
+ */
+function StickerStatut({ C, id, statut, repli }) {
+  const couleur = statut === "fait" ? C.green : C.amber;
+  return (
+    <span style={{ position: "relative", display: "inline-flex", flexShrink: 0 }}>
+      <Sticker id={id} size={36} deborde={3} repli={repli}>
+        {statut && (
+          <span aria-hidden="true" style={{
+            position: "absolute", right: -5, bottom: -4, width: 20, height: 20, borderRadius: "50%",
+            background: C.surface, border: `2px solid ${couleur}`,
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <Ti name={statut === "fait" ? "check" : "player-pause"} size={12} color={couleur} stroke={3} />
+          </span>
+        )}
+      </Sticker>
+    </span>
   );
 }
