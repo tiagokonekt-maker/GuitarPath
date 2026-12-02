@@ -477,6 +477,8 @@ function AppInner({ onThemeChange }) {
   // Lien profond vers un outil : `n` change à chaque demande, ce qui remonte
   // l'écran Outils (clé) même s'il était déjà affiché.
   const [cibleOutil, setCibleOutil] = useState(null);
+  // Compteur : chaque incrément demande au Parcours de se recadrer.
+  const [recentrage, setRecentrage] = useState(0);
   const navigate = useCallback((s, { remplacer = false, retour = null, cible = null, domaine = null, outil = null, morceau = null } = {}) => {
     if (!ECRANS_VALIDES.has(s)) return;
     setCibleOutil(prev => (s === "toolbox" && outil ? { outil, morceau, n: (prev?.n || 0) + 1 } : prev && { n: prev.n }));
@@ -497,6 +499,10 @@ function AppInner({ onThemeChange }) {
     // Retaper sur l'onglet déjà affiché ne doit pas empiler une entrée
     // d'historique de plus (sinon il faut appuyer plusieurs fois sur retour).
     const memeEcran = s === ecranRef.current && !showSettingsRef.current;
+    // Retaper sur Parcours alors qu'on y est : le chemin se recadre sur la
+    // progression actuelle (venir d'un autre onglet le fait déjà, l'écran se
+    // remonte).
+    if (memeEcran && (s === "home" || s === "courses")) setRecentrage(n => n + 1);
     setRetourEcran(retour);
     setShowSettings(false);
     setScreen(s);
@@ -627,7 +633,7 @@ function AppInner({ onThemeChange }) {
       // exactement au même endroit que l'Accueil — ce n'est plus qu'un
       // synonyme, pas un écran différent.
       // falls through
-      case "courses":   return <HomeScreen {...props} />;
+      case "courses":   return <HomeScreen {...props} recentrage={recentrage} />;
       // Anciennes routes conservées : « Exercices » et « Quiz » ont fusionné
       // en « Pratique », mais l'app mémorise le dernier écran visité.
       case "training":

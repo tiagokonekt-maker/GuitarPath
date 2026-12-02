@@ -26610,7 +26610,7 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
     ] })
   );
 }
-function CoursesScreen({ state, dispatch, content, navigate, variant = "courses" }) {
+function CoursesScreen({ state, dispatch, content, navigate, variant = "courses", recentrage = 0 }) {
   const C = useC();
   const MODULE_THEME2 = buildModuleTheme(C);
   const [activeLesson, setActiveLesson] = useState9(null);
@@ -26673,6 +26673,20 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
     }, 140);
     return () => clearTimeout(t);
   }, [activeLesson, checkingUnit, focus]);
+  useEffect7(() => {
+    if (!recentrage || activeLesson || checkingUnit) return;
+    const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cible = currentRef.current;
+    if (!cible) {
+      window.scrollTo({ top: 0, behavior: doux ? "smooth" : "auto" });
+      return;
+    }
+    const ecart = cible.getBoundingClientRect().top;
+    if (doux && Math.abs(ecart) > window.innerHeight * 1.5) {
+      window.scrollTo({ top: window.scrollY + ecart - Math.sign(ecart) * window.innerHeight, behavior: "auto" });
+    }
+    cible.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: "start" });
+  }, [recentrage]);
   const claimChest = (unit) => {
     try {
       playChestOpen();

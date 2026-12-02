@@ -575,7 +575,7 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
 // est déjà testé) est rigoureusement identique dans les deux cas — seul
 // l'en-tête change. Voir HomeScreen.jsx, qui n'est plus qu'un fin
 // enrobage : `<CoursesScreen {...props} variant="home" />`.
-function CoursesScreen({ state, dispatch, content, navigate, variant = "courses" }) {
+function CoursesScreen({ state, dispatch, content, navigate, variant = "courses", recentrage = 0 }) {
   const C = useC();
   const MODULE_THEME = buildModuleTheme(C);
   const [activeLesson, setActiveLesson] = useState(null);
@@ -713,6 +713,29 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
     }, 140);
     return ()=>clearTimeout(t);
   }, [activeLesson, checkingUnit, focus]);
+
+  // Retaper sur l'onglet Parcours (`recentrage` incrémenté par App) : on
+  // revient sur la progression actuelle, même cible que ci-dessus, d'où
+  // qu'on ait fait défiler le chemin. Sans effet pendant une leçon ou une
+  // vérification ouverte (rien à recadrer, et on ne la ferme pas d'office) ;
+  // parcours fini (aucune cible) : retour en haut.
+  useEffect(()=>{
+    if (!recentrage || activeLesson || checkingUnit) return;
+    const doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cible = currentRef.current;
+    if (!cible) { window.scrollTo({ top: 0, behavior: doux ? "smooth" : "auto" }); return; }
+    // De loin (le chemin fait des milliers de pixels), un défilement doux
+    // traîne plusieurs secondes : on saute d'abord à un écran de la cible,
+    // puis on finit en douceur — on voit encore d'où l'on arrive.
+    const ecart = cible.getBoundingClientRect().top;
+    if (doux && Math.abs(ecart) > window.innerHeight * 1.5) {
+      window.scrollTo({ top: window.scrollY + ecart - Math.sign(ecart) * window.innerHeight, behavior: "auto" });
+    }
+    cible.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: "start" });
+  // Seul le geste compte : activeLesson / checkingUnit ne doivent pas
+  // relancer le recadrage quand on referme une leçon.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recentrage]);
 
   const claimChest = (unit) => {
     try { playChestOpen(); } catch { /* jamais bloquant */ }
