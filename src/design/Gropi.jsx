@@ -1,7 +1,7 @@
 // Groply — src/design/Gropi.jsx  v3
 // Mascotte officielle (taureau mariachi) — système complet
 // ───────────────────────────────────────────────────────────────────────────
-// 12 poses :  happy · wave · celebrate · think · rocker · idea · pride · listen · zen · mystere · choix · histoire
+// 11 poses :  happy · wave · celebrate · think · rocker · idea · pride · listen · zen · choix · histoire
 // Anims    :  bob (flottement) · pop (apparition) · wiggle (salut) · cheer (joie)
 // Composants:
 //   <Gropi pose size anim/>                      → l'image animée
@@ -12,7 +12,7 @@
 import { useState } from "react";
 import { FONTS, R } from "./tokens.js";
 import { useC } from "./ThemeContext.jsx";
-// Rôle → pose (conseil = idea, anecdote = histoire, verrouillé = mystere…) :
+// Rôle → pose (conseil = idea, anecdote = histoire, verrouillé = choix…) :
 // voir gropiPoses.js, réexporté ici pour les écrans.
 export { POSE_ROLE, POSE_PAR_TYPE } from "./gropiPoses.js";
 
@@ -27,7 +27,9 @@ const POSE_SRC = {
   pride:     "/mascotte-pride.webp",
   listen:    "/mascotte-listen.webp",
   zen:       "/mascotte-zen.webp",
-  mystere:   "/mascotte-mystere.webp",
+  // L'ancien Gropi derrière son rideau (veste orange) n'existe plus : le
+  // teaser verrouillé a son sticker (gropi_mystere) ; alias de compat.
+  mystere:   "/mascotte-choix.webp",
   choix:     "/mascotte-choix.webp",
   histoire:  "/mascotte-histoire.webp",
   // alias de repli
@@ -46,7 +48,7 @@ const POSE_DIMS = {
   pride: [320, 387],
   listen: [320, 391],
   zen: [320, 453],
-  mystere: [239, 420],
+  mystere: [320, 404],
   choix: [320, 404],
   histoire: [320, 395],
   plead: [320, 374],

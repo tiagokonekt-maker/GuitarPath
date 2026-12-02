@@ -12,7 +12,7 @@ export const POSE_ROLE = {
   anecdote:    "histoire",   // fait d'histoire de la musique
   progression: "pride",      // stats, paliers franchis
   serie:       "rocker",     // série de jours, Jam
-  verrouille:  "mystere",    // contenu verrouillé, teaser
+  verrouille:  "choix",      // contenu verrouillé (repli du sticker gropi_mystere)
   ecoute:      "listen",     // oreille, écoute active
   calme:       "zen",        // respiration, pause, recommencer sans stress
   erreur:      "think",      // mauvaise réponse, réflexion

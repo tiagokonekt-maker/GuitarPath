@@ -150,6 +150,56 @@ const BADGES = [
   ...GRADE_BADGES,
 ];
 
+// Pourquoi le badge a été obtenu, au passé (vue trophée de Progrès). Tiré
+// de `cond` : à garder d'accord avec elle. Les grades sont générés plus bas.
+const RAISONS = {
+  first_lesson:   "Tu as terminé ta toute première leçon.",
+  first_exercise: "Tu as fait ton premier exercice, guitare en main.",
+  first_quiz:     "Tu as répondu à ta première question de quiz.",
+  debut_done:     "Tu as terminé toutes les leçons de Premiers pas.",
+  streak_3:  "Tu as pratiqué 3 jours d'affilée.",
+  streak_7:  "Tu as pratiqué 7 jours d'affilée.",
+  streak_30: "Tu as pratiqué 30 jours d'affilée.",
+  xp_500:  "Tu as cumulé 500 XP.",
+  xp_2000: "Tu as cumulé 2 000 XP.",
+  xp_5000: "Tu as cumulé 5 000 XP.",
+  ex_10:  "Tu as terminé 10 exercices différents.",
+  ex_25:  "Tu as terminé 25 exercices différents.",
+  ex_all: "Tu as terminé tous les exercices de l'app.",
+  skill_neck:    "Tu as atteint 80 % de maîtrise du module Manche (exercices et quiz).",
+  skill_scales:  "Tu as atteint 80 % de maîtrise du module Gammes & modes (exercices et quiz).",
+  skill_harmony: "Tu as atteint 80 % de maîtrise du module Harmonie (exercices et quiz).",
+  skill_rhythm:  "Tu as atteint 80 % de maîtrise du module Rythme (exercices et quiz).",
+  skill_impro:   "Tu as atteint 80 % de maîtrise du module Improvisation.",
+  quiz_perfect: "Tu as trouvé une réponse de quiz du premier coup.",
+  quiz_50:      "Tu as réussi 50 questions de quiz.",
+  quiz_100:     "Tu as réussi 100 questions de quiz.",
+  lessons_25: "Tu as terminé 25 leçons.",
+  lessons_50: "Tu as terminé 50 leçons.",
+  practice_10: "Tu as relevé 10 défis libres.",
+  daily_30:    "Tu as relevé 30 défis du jour.",
+  all_modules: "Tu as terminé toutes les leçons des 5 grands modules.",
+  full_week: "Tu as pratiqué tous les jours d'une semaine, 7 séances sur 7.",
+  anchor_1:  "Tu as ancré ta première leçon en y revenant sur plusieurs semaines.",
+  anchor_10: "Tu as ancré 10 leçons en y revenant sur plusieurs semaines.",
+  anchor_30: "Tu as ancré 30 leçons en y revenant sur plusieurs semaines.",
+  comp_first:   "Tu as mené une compétence au niveau 3 en révision.",
+  comp_10:      "Tu as mené 10 compétences au niveau 3 en révision.",
+  comp_manche:  "Tu connais les notes des 6 cordes au niveau 3.",
+  comp_oreille: "Hauteur, intervalles et accords à l'oreille : tout est au niveau 3.",
+  comp_accords: "Triades, accords de septième et notes guides : tout est au niveau 3.",
+  jam_1:   "Tu as joué ta première Jam Session (3 minutes au moins).",
+  jam_10:  "Tu as joué 10 Jam Sessions.",
+  jam_5h:  "Tu as cumulé 5 heures de jeu en Jam Session.",
+  jam_c10: "Tu as tenu 10 contraintes en Jam Session.",
+  jam_c50: "Tu as tenu 50 contraintes en Jam Session.",
+};
+
+/** Raison du déblocage d'un badge, ou null. */
+const raisonBadge = (b) => b.cat === "Grade"
+  ? `Tu as atteint le niveau ${GRADES.find(g => `grade_${g.id}` === b.id)?.minLevel ?? "?"}.`
+  : (RAISONS[b.id] ?? null);
+
 // Compétences générées au niveau 3 (niveau maximal).
 const auMax = (s, familleId) => {
   const h = s.reviewHistory?.[idQuestion(familleId)];
@@ -185,4 +235,4 @@ const computeNewBadges = (state, content) => {
 // REDUCER
 // ═══════════════════════════════════════════════════════════════════════════
 
-export { buildBadgeTints, buildBadgeRarities, BADGE_TINTS, BADGE_RARITIES, BADGES, computeNewBadges, skillMastery };
+export { buildBadgeTints, buildBadgeRarities, BADGE_TINTS, BADGE_RARITIES, BADGES, computeNewBadges, skillMastery, raisonBadge };

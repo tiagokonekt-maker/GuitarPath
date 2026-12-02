@@ -8,7 +8,7 @@ import {
   AnimatedNumber, Button, Card, Eyebrow, IconTile, ListGroup, ListRow,
   ProgressBar, ScreenHero, SectionTitle, StatTile,
 } from "../design/ui.jsx";
-import { BADGES, buildBadgeTints, buildBadgeRarities, skillMastery } from "../store/badges.js";
+import { BADGES, buildBadgeTints, buildBadgeRarities, skillMastery, raisonBadge } from "../store/badges.js";
 import { levelProgress } from "../store/leveling.js";
 import { masteryStats, prochainesAAncrer, MASTERY_LABELS } from "../store/mastery.js";
 import { gradeForLevel } from "../store/grades.js";
@@ -17,6 +17,7 @@ import { GropiTip } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import { stickerSrc } from "../design/stickers.js";
 import { Embleme, Sticker } from "../design/Sticker.jsx";
+import { BadgeTrophee } from "../design/BadgeTrophee.jsx";
 
 // Pastille translucide posée sur la photo du bandeau (statique, donc plate).
 const PASTILLE_HERO = {
@@ -31,6 +32,8 @@ function ProgressScreen({ state, content, onOpenSettings }) {
   const BADGE_RARITIES = buildBadgeRarities(C);
   const { xpToNext, pct: lvlPct, totalForNext } = levelProgress(state.xp);
   const grade = gradeForLevel(state.level);
+  // Badge obtenu ouvert en grand (vue trophée), ou null.
+  const [trophee, setTrophee] = useState(null);
 
   // Recalculés seulement quand la progression bouge : masteryStats parcourt
   // les 108 leçons et toutes leurs questions.
@@ -234,12 +237,19 @@ function ProgressScreen({ state, content, onOpenSettings }) {
                 {badges.map((b, i) => (
                   <Badge key={b.id} C={C} b={b} rang={i}
                     ok={state.unlockedBadges.includes(b.id)}
-                    tint={BADGE_TINTS[b.tint]} rarity={BADGE_RARITIES[b.rarity]} />
+                    tint={BADGE_TINTS[b.tint]} rarity={BADGE_RARITIES[b.rarity]}
+                    onOuvrir={(src) => setTrophee({ b, src })} />
                 ))}
               </div>
             </div>
           ))}
         </section>
+        {trophee && (
+          <BadgeTrophee b={trophee.b} src={trophee.src}
+            tint={BADGE_TINTS[trophee.b.tint]} rarity={BADGE_RARITIES[trophee.b.rarity]}
+            raison={raisonBadge(trophee.b)}
+            onClose={() => setTrophee(null)} />
+        )}
       </div>
     </div>
   );
@@ -254,13 +264,20 @@ function ProgressScreen({ state, content, onOpenSettings }) {
  * Une image qui ne charge pas (hors ligne, pas encore en cache) retombe sur
  * le médaillon à icône.
  */
-function Badge({ C, b, ok, tint, rarity, rang }) {
+function Badge({ C, b, ok, tint, rarity, rang, onOuvrir }) {
   const [imageKo, setImageKo] = useState(false);
   const src = imageKo ? null : stickerSrc(b.id);
+  // Obtenu et illustré : un bouton qui ouvre la vue trophée.
+  const ouvrable = ok && src && onOuvrir;
+  const Racine = ouvrable ? "button" : "div";
   return (
-    <div role="group"
-      aria-label={`${b.label}, rareté ${rarity.label}, ${ok ? "débloqué" : "verrouillé"}`}
+    <Racine {...(ouvrable
+        ? { type: "button", onClick: () => onOuvrir(src), className: "gr-press gr-focus",
+            "aria-label": `${b.label}, rareté ${rarity.label}, débloqué. Voir en grand` }
+        : { role: "group", "aria-label": `${b.label}, rareté ${rarity.label}, ${ok ? "débloqué" : "verrouillé"}` })}
       style={{
+        fontFamily:"inherit", cursor: ouvrable ? "pointer" : undefined,
+        ...(ouvrable ? { "--edge": tint.border, "--depth": "3px" } : null),
         display:"flex", flexDirection:"column", alignItems:"center", gap:6,
         minWidth:0, padding:"12px 6px 10px", textAlign:"center", borderRadius:R.md,
         background: ok ? tint.bg : "transparent",
@@ -298,7 +315,7 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
         letterSpacing:".04em", textTransform:"uppercase",
         background: ok ? rarity.bg : C.surface2, color: ok ? rarity.fg : C.text2,
       }}>{rarity.label}</span>
-    </div>
+    </Racine>
   );
 }
 

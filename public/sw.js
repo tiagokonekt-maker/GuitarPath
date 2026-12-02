@@ -53,9 +53,11 @@
 //    remplacement de tout cache existant chez les utilisateurs qui ont
 //    encore une version antérieure installée.
 
-const VERSION     = 'v11';
+const VERSION     = 'v12';
 const APP_CACHE   = `groply-app-${VERSION}`;
-const MEDIA_CACHE = 'groply-media-v2';
+// v3 : purge les poses de Gropi et stickers d'avant (même nom de fichier,
+// nouveau dessin) restés en cache chez ceux qui avaient déjà l'app.
+const MEDIA_CACHE = 'groply-media-v3';
 const AUDIO_CACHE = 'groply-audio-v1';
 const CACHES = [APP_CACHE, MEDIA_CACHE, AUDIO_CACHE];
 
@@ -121,6 +123,24 @@ async function cacheFirst(request, cacheName, type) {
   }
 }
 
+// Images : réponse immédiate depuis le cache, puis mise à jour en tâche de
+// fond. Une image redessinée sous le même nom (mascotte-zen.webp…) apparaît
+// au chargement suivant au lieu de rester figée pour toujours comme avec
+// cacheFirst.
+async function staleWhileRevalidate(event, request, cacheName, type) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(request);
+  const frais = fetch(request).then(res => {
+    if (res && res.status === 200 && res.type !== 'opaque') cache.put(request, res.clone());
+    return res;
+  });
+  if (hit) {
+    event.waitUntil(frais.catch(() => {}));
+    return hit;
+  }
+  try { return await frais; } catch { return echec(type); }
+}
+
 async function networkFirst(request, cacheName, type) {
   const cache = await caches.open(cacheName);
   try {
@@ -171,7 +191,7 @@ self.addEventListener('fetch', (e) => {
 
   if (isAudio(url))       { e.respondWith(cacheFirst(request, AUDIO_CACHE, 'son'));    return; }
   if (isHashedAsset(url)) { e.respondWith(cacheFirst(request, APP_CACHE, 'script'));   return; }
-  if (isMedia(url))       { e.respondWith(cacheFirst(request, MEDIA_CACHE, 'image'));  return; }
+  if (isMedia(url))       { e.respondWith(staleWhileRevalidate(e, request, MEDIA_CACHE, 'image')); return; }
 
   e.respondWith(networkFirst(request, APP_CACHE, 'fichier'));
 });
