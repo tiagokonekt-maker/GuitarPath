@@ -8,7 +8,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
-import { stickerSrc } from "../design/stickers.js";
+import { Sticker, Embleme } from "../design/Sticker.jsx";
 import {
   AnimatedNumber, Button, Card, Confetti, Eyebrow, IconTile, Modal, ProgressBar,
   ScreenHero, SessionBar, Tag, XPPop,
@@ -39,7 +39,7 @@ import { LeconCartes } from "../lecon/LeconCartes.jsx";
 import { useCorpsLecon } from "../lecon/corpsLecon.js";
 import { MorceauxLies } from "../lecon/MorceauxLies.jsx";
 import { gradeForLevel } from "../store/grades.js";
-import { lessonMastery } from "../store/mastery.js";
+import { lessonMastery, MASTERY } from "../store/mastery.js";
 
 // ── Popup de bienvenue : affiché une fois PAR CHARGEMENT DE PAGE ──────────
 // Volontairement une variable de MODULE, pas un état React ni une donnée
@@ -135,78 +135,19 @@ function sideToX(side, inset) {
   return 50;   // le coffre, toujours centré
 }
 
-// ── Anneau de maîtrise ───────────────────────────────────────────────────
-// 3 segments égaux — Vu / Compris / Ancré — plutôt qu'une barre continue :
-// mastery.js modélise 3 PALIERS DISCRETS, pas un pourcentage. Un anneau
-// continu aurait suggéré une granularité qui n'existe pas dans les données.
-//
-// Trois cercles superposés, chacun tronqué en un seul arc de 104° (via
-// stroke-dasharray) et pivoté de 120° l'un par rapport à l'autre — plutôt
-// qu'un unique cercle avec un dasharray répété, pour pouvoir colorer
-// chaque segment indépendamment selon le palier atteint.
-function AnneauMaitrise({ niveau, size, couleur, decalY = 0, C }) {
-  // L'anneau est visiblement PLUS GRAND que le disque, avec un vrai espace
-  // entre les deux : il se lit comme un halo distinct, pas comme un
-  // renforcement de la bordure. `decalY` le recentre sur l'ensemble disque +
-  // tranche (la moitié de l'épaisseur du relief).
-  const traitLargeur = 3;
-  const ecartExterieur = 6;   // dégage aussi la tranche, sous le disque
-  const rayon = size / 2 + ecartExterieur + traitLargeur / 2;
-  const diametreSvg = (rayon + traitLargeur / 2) * 2;
-  const centre = diametreSvg / 2;
-  const decalage = -(diametreSvg - size) / 2;
-  const circonference = 2 * Math.PI * rayon;
-  const segDeg = 104; // 3 segments de 104° + 3 espaces de 16° = 360°
-  const segLen = circonference * (segDeg / 360);
-  const dash = `${segLen} ${circonference - segLen}`;
-
-  return (
-    <svg
-      aria-hidden="true"
-      width={diametreSvg} height={diametreSvg}
-      style={{ position:"absolute", left:decalage, top:decalage + decalY, pointerEvents:"none" }}
-    >
-      {[0, 1, 2].map(i => (
-        <circle
-          key={i}
-          cx={centre} cy={centre} r={rayon}
-          fill="none"
-          stroke={niveau > i ? couleur : C.border}
-          strokeWidth={traitLargeur}
-          strokeDasharray={dash}
-          strokeLinecap="round"
-          transform={`rotate(${-90 + i * 120} ${centre} ${centre})`}
-        />
-      ))}
-    </svg>
-  );
-}
-
 // ── Nœud de leçon ─────────────────────────────────────────────────────────────
 // Un vrai bouton en relief : un disque posé sur sa tranche, qui s'enfonce au
 // toucher. Quatre états, lisibles sans légende :
-//   fait        aplat de la teinte de l'unité, coche
+//   fait        aplat de la teinte de l'unité, coche (ancre une fois la leçon
+//               « ancrée », retenue dans la durée : le seul palier de maîtrise
+//               montré sur le chemin, le détail Vu / Compris / Ancré vit dans
+//               l'écran Progression)
 //   en cours    aplat, plus grand, halo qui pulse, flottement
 //   disponible  surface claire bordée de la teinte (unité ouverte, pas encore faite)
 //   verrouillé  à plat, atténué, cadenas : rien à presser
-/**
- * Sticker illustré (public/stickers/, voir design/stickers.js), ou `repli`
- * (l'icône d'avant) tant que l'image n'existe pas ou si elle ne charge pas.
- * `children` n'est rendu qu'avec l'image (ex. la pastille « fait », que
- * l'icône de repli porte déjà elle-même).
- */
-function StickerOu({ id, size, repli, children }) {
-  const [ko, setKo] = useState(false);
-  const src = ko ? null : stickerSrc(id);
-  if (!src) return repli;
-  return <>
-    <img src={src} alt="" aria-hidden="true" width={size} height={size}
-      loading="lazy" decoding="async" draggable={false} onError={() => setKo(true)}
-      style={{ width:size, height:size, objectFit:"contain", pointerEvents:"none" }} />
-    {children}
-  </>;
-}
-
+// Quand l'emblème illustré du module existe (design/Sticker.jsx), il prend
+// la place de l'icône ; la pastille « fait » n'accompagne que l'image, l'icône
+// de repli portant déjà la coche.
 function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, layout }) {
   const C = useC();
   const k = toneOf(C, th.tone);
@@ -219,33 +160,29 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
   // Emblème du module de la leçon : les paliers mélangent les modules, le
   // disque dit lequel on travaille. Une leçon verrouillée garde son cadenas.
   const embleme = `module_${lesson.courseId}`;
+  const ancree = done && lessonMastery(lesson, state).level === MASTERY.ANCHORED;
+  const marque = ancree ? "anchor" : "check";
   let fond, bord, tranche = null, icone;
   if (done) {
     fond = k.solid; bord = "transparent"; tranche = k.edge;
     icone = (
-      <StickerOu id={embleme} size={40} repli={<Ti name="check" size={24} color={C.onPrimaryBtn} stroke={3}/>}>
+      <Sticker id={embleme} size={40} repli={<Ti name={marque} size={24} color={C.onPrimaryBtn} stroke={ancree ? 2.5 : 3}/>}>
         <span aria-hidden="true" style={{
           position:"absolute", right:-5, bottom:-3, width:22, height:22, borderRadius:"50%",
           background:C.surface, border:`2px solid ${k.c}`,
           display:"flex", alignItems:"center", justifyContent:"center",
         }}>
-          <Ti name="check" size={13} color={k.c} stroke={3}/>
+          <Ti name={marque} size={13} color={k.c} stroke={ancree ? 2.5 : 3}/>
         </span>
-      </StickerOu>
+      </Sticker>
     );
   }
-  else if (isCurrent){ fond = k.solid;    bord = "transparent"; tranche = k.edge; icone = <StickerOu id={embleme} size={50} repli={<Ti name="player-play" size={28} color={C.onPrimaryBtn}/>}/>; }
+  else if (isCurrent){ fond = k.solid;    bord = "transparent"; tranche = k.edge; icone = <Sticker id={embleme} size={50} repli={<Ti name="player-play" size={28} color={C.onPrimaryBtn}/>}/>; }
   else if (isLocked) { fond = C.surface2; bord = C.border;                        icone = <Ti name="lock" size={18} color={C.text3}/>; }
-  else               { fond = C.surface;  bord = k.b;           tranche = k.b;    icone = <StickerOu id={embleme} size={40} repli={<Ti name="book-2" size={22} color={k.c}/>}/>; } // disponible dans l'unité ouverte
+  else               { fond = C.surface;  bord = k.b;           tranche = k.b;    icone = <Sticker id={embleme} size={40} repli={<Ti name="book-2" size={22} color={k.c}/>}/>; } // disponible dans l'unité ouverte
 
   const sz = isCurrent ? 68 : 56;
   const prof = isCurrent ? 6 : 5;
-  // Uniquement sur une leçon déjà faite : lessonMastery renvoie de toute
-  // façon LOCKED (0) tant que ce n'est pas le cas, et le nœud "en cours"
-  // porte déjà son propre halo — superposer les deux aurait fait double
-  // emploi sur le seul nœud qui ne peut jamais être à la fois "en cours" et
-  // "fait" (isCurrent implique justement que la leçon ne l'est pas encore).
-  const mastery = done ? lessonMastery(lesson, state) : null;
   // Leçon de l'unité ouverte, ni faite ni en cours : elle « apparaît ».
   const nouvelle = !done && !isCurrent && !isLocked;
 
@@ -284,9 +221,6 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
         >
           {icone}
         </button>
-        {mastery && (
-          <AnneauMaitrise niveau={mastery.level} size={sz} couleur={k.c} decalY={prof / 2} C={C} />
-        )}
       </div>
 
       {/* Carte de titre (leçon débloquée). Sur le nœud courant, toute la carte
@@ -384,7 +318,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
             opacity:unlocked?1:.55,
           }}>
           {sticker
-            ? <StickerOu id={sticker} size={54} repli={<Ti name={icon} size={30} color={iconColor}/>}/>
+            ? <Sticker id={sticker} size={54} repli={<Ti name={icon} size={30} color={iconColor}/>}/>
             : <Ti name={icon} size={30} color={iconColor}/>}
         </button>
       </div>
@@ -452,7 +386,11 @@ function CurrentUnitBanner({ stats, MODULE_THEME }) {
 
   return (
     <Card tone={tone} pad="12px 14px" style={{display:"flex",alignItems:"center",gap:12,marginTop:14}}>
-      <IconTile icon={th ? th.icon : "trophy"} tone={tone} size={44}/>
+      {/* Unité d'initiation : emblème de « Premiers pas ». Un palier mélange
+          les modules, il garde son icône d'escalier. */}
+      {u?.prelude
+        ? <Embleme id="module_debut" icon={th.icon} tone={tone} size={44}/>
+        : <IconTile icon={th ? th.icon : "trophy"} tone={tone} size={44}/>}
       <div style={{flex:1,minWidth:0}}>
         <Eyebrow tone={tone}>{u ? `Unité ${u.index+1} sur ${stats.units}` : "Parcours"}</Eyebrow>
         <div style={{fontSize:T.body,fontWeight:800,color:C.text,letterSpacing:"-.2px",marginTop:2}}>

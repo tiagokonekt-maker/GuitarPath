@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { MODULE, R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { Embleme } from "../design/Sticker.jsx";
 import {
   AnimatedNumber, AnswerOption, Button, Card, Chip, Confetti, Eyebrow, IconTile,
   ListGroup, ListRow, ProgressBar, ResultScreen, ScreenHero, StatTile, SubHeader, Tag, XPPop,
@@ -370,7 +371,7 @@ function ExHeader({ ex, onBack }) {
     <SubHeader compact tone={ton} onBack={onBack} backLabel="Retour aux exercices"
       title={ex.title}
       subtitle={`${ex.dur} min${ex.bpm ? ` · ♩ ${ex.bpm} BPM` : ""} · +${ex.xp} XP`}
-      right={<IconTile icon="guitar-pick" tone={ton} size={44} style={{ background: C.surface }} />}>
+      right={<Embleme id={`module_${ex.mod}`} icon="guitar-pick" tone={ton} size={44} style={{ background: C.surface }} />}>
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <Tag tone={TON_NIVEAU[lvl]} style={{ textTransform: "uppercase", letterSpacing: ".06em" }}>{LEVEL_LABELS[lvl]}</Tag>
         <span style={{ fontSize: T.micro, color: toneOf(C, ton).d }}>{DIFF_STARS[lvl]}</span>

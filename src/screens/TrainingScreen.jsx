@@ -26,6 +26,7 @@ import { useState, useMemo } from "react";
 import { R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { Embleme, Sticker } from "../design/Sticker.jsx";
 import { Gropi } from "../design/Gropi.jsx";
 import {
   Button, Card, Eyebrow, Gauge, IconTile, ListGroup, ListRow,
@@ -47,16 +48,17 @@ const CLE_DUREE = "groply:duree-seance";
 const lireDuree = (defaut) => { try { const v = Number(localStorage.getItem(CLE_DUREE)); return DUREES.includes(v) ? v : defaut; } catch { return defaut; } };
 const ecrireDuree = (v) => { try { localStorage.setItem(CLE_DUREE, String(v)); } catch { /* stockage indisponible */ } };
 
-// Domaines : couleur du module, icône, modules d'exercices, outil libre.
+// Domaines : couleur du module, icône, emblème illustré (design/Sticker.jsx),
+// modules d'exercices, outil libre.
 // `prelude` : domaine du module d'initiation — pas de compétences générées
 // ni de jauge de niveau, seulement ses leçons, exercices et questions.
 const DOMAINES = [
-  { id: "Premiers pas", couleur: "coral", icone: "sparkles", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { titre: "Accordeur", detail: "Dans la boîte à outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
-  { id: "Manche",  couleur: "amber",  icone: "map-2",     modules: ["neck"],              objectif: "manche",  libre: { titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
-  { id: "Théorie", couleur: "green",  icone: "stack-2",   modules: ["scales", "harmony"], objectif: "theorie", libre: { titre: "Quiz par module", detail: "Toutes les questions de théorie, à ton rythme", quiz: true } },
-  { id: "Oreille", couleur: "teal",   icone: "ear",       modules: [],                    objectif: null,      libre: { titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
-  { id: "Rythme",  couleur: "blue",   icone: "metronome", modules: ["rhythm"],            objectif: null,      libre: { titre: "Métronome", detail: "Dans la boîte à outils", ecran: "toolbox", outil: "metronome" } },
-  { id: "Impro",   couleur: "pink",   icone: "wand",      modules: ["impro"],             objectif: "impro",   libre: { titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes à tenir", ecran: "jam" } },
+  { id: "Premiers pas", couleur: "coral", icone: "sparkles", embleme: "module_debut", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { titre: "Accordeur", detail: "Dans la boîte à outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
+  { id: "Manche",  couleur: "amber",  icone: "map-2",     embleme: "module_neck",     modules: ["neck"],              objectif: "manche",  libre: { titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
+  { id: "Théorie", couleur: "green",  icone: "stack-2",   embleme: "domaine_theorie", modules: ["scales", "harmony"], objectif: "theorie", libre: { titre: "Quiz par module", detail: "Toutes les questions de théorie, à ton rythme", quiz: true } },
+  { id: "Oreille", couleur: "teal",   icone: "ear",       embleme: "module_ear",      modules: [],                    objectif: null,      libre: { titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
+  { id: "Rythme",  couleur: "blue",   icone: "metronome", embleme: "module_rhythm",   modules: ["rhythm"],            objectif: null,      libre: { titre: "Métronome", detail: "Dans la boîte à outils", ecran: "toolbox", outil: "metronome" } },
+  { id: "Impro",   couleur: "pink",   icone: "wand",      embleme: "module_impro",    modules: ["impro"],             objectif: "impro",   libre: { titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes à tenir", ecran: "jam" } },
 ];
 /** Exercices d'un domaine : débloqués et verrouillés (règle partagée avec la séance). */
 const exercicesDe = (d, content, state) => exercicesDesModules(content, state, d.modules);
@@ -304,7 +306,7 @@ function CarteDomaine({ C, d, state, content, progression, onOuvrir }) {
     <Card onClick={onOuvrir} tone={d.couleur} pad={14}
       aria-label={`${d.id} : ${detail}${commencees.length ? `, niveau moyen ${niveau} sur 3` : ""}${detailExos ? `, ${detailExos}` : ""}`}
       style={{ minHeight: 148, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 }}>
-      <IconTile icon={d.icone} tone={d.couleur} size={40} />
+      <Embleme id={d.embleme} icon={d.icone} tone={d.couleur} size={40} />
       <div style={{ fontSize: T.body, fontWeight: 800, color: C.text }}>{d.id}</div>
       {d.id !== "Impro" && !d.prelude && <Gauge value={niveau} color={k.c} style={{ width: "100%" }} />}
       <div style={{ fontSize: 12, color: C.text2 }}>{detail}</div>
@@ -336,7 +338,7 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
   return (
     <div className="gr-in-push">
       <SubHeader tone={d.couleur} onBack={onRetour} backLabel="Retour à Pratique" title={d.id}
-        right={<IconTile icon={d.icone} tone={d.couleur} size={44} style={{ background: C.surface }} />}>
+        right={<Embleme id={d.embleme} icon={d.icone} tone={d.couleur} size={44} style={{ background: C.surface }} />}>
         {peutReviser ? (
           <Button size="lg" full tone={d.couleur} icon="player-play"
             onClick={() => navigate("review", { domaine: d.id, cible: 10, retour: "training" })}>
@@ -393,10 +395,15 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
   );
 }
 
-function Bloc({ titre, children }) {
+// `embleme` : sticker du domaine devant le titre (rien tant qu'il manque).
+function Bloc({ titre, embleme, children }) {
   return (
     <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <SectionTitle>{titre}</SectionTitle>
+      <SectionTitle>
+        {embleme
+          ? <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Sticker id={embleme} size={26} deborde={2} />{titre}</span>
+          : titre}
+      </SectionTitle>
       <ListGroup>{children}</ListGroup>
     </section>
   );
@@ -457,7 +464,7 @@ function VueExercices({ domaines, state, content, onExercice, onRetour }) {
           : "Aucun exercice disponible pour l'instant : ils se débloquent avec les leçons du parcours."} />
       <div className="gr-stagger" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 16 }}>
         {groupes.map(({ d, dispo: liste, verrouilles }) => (
-          <BlocExercices key={d.id} titre={d.id} exercices={liste} verrouilles={verrouilles}
+          <BlocExercices key={d.id} titre={d.id} embleme={d.embleme} exercices={liste} verrouilles={verrouilles}
             state={state} lecons={lecons} onExercice={onExercice} />
         ))}
       </div>
@@ -466,14 +473,14 @@ function VueExercices({ domaines, state, content, onExercice, onRetour }) {
 }
 
 /** Bloc d'exercices d'un domaine : les débloqués, puis le prochain verrouillé et le compte des autres. */
-function BlocExercices({ titre, exercices, verrouilles, state, lecons, onExercice }) {
+function BlocExercices({ titre, embleme, exercices, verrouilles, state, lecons, onExercice }) {
   const C = useC();
   const faites = state.completedLessons || {};
   const faits = exercices.filter(e => exerciceFait(state, e)).length;
   const prochain = verrouilles[0];
   const leconRequise = prochain && [...(prochain.unlockedBy || []), prochain.courseLink].find(id => id && !faites[id]);
   return (
-    <Bloc titre={exercices.length ? `${titre} · ${faits}/${exercices.length}` : titre}>
+    <Bloc embleme={embleme} titre={exercices.length ? `${titre} · ${faits}/${exercices.length}` : titre}>
       {exercices.map(e => <LigneExercice key={e.id} C={C} e={e} state={state} onClick={() => onExercice(e)} />)}
       {prochain && (
         <ListRow locked title={verrouilles.length > 1 ? `${pluriel(verrouilles.length, "exercice")} à débloquer` : prochain.title}

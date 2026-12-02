@@ -2,7 +2,7 @@
 
 _Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._
 
-57 images : les badges de l'écran Progression, puis les emblèmes de module et le coffre d'unité du Parcours.
+59 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
 
 ## Mode d'emploi
 
@@ -689,11 +689,11 @@ Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns a
 Rarity: legendary — render the main subject in polished gold with a radiant sunburst behind it and a few sparkles, all inside the sticker border.
 ```
 
-## Parcours · modules
+## Modules et domaines
 
 ### Premiers pas — `module_debut.png`
 
-Teinte coral · nœud du parcours
+Teinte coral · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -707,7 +707,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Manche — `module_neck.png`
 
-Teinte amber · nœud du parcours
+Teinte amber · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -721,7 +721,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Gammes & modes — `module_scales.png`
 
-Teinte green · nœud du parcours
+Teinte green · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -735,7 +735,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Harmonie — `module_harmony.png`
 
-Teinte purple · nœud du parcours
+Teinte purple · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -749,7 +749,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Rythme & phrasing — `module_rhythm.png`
 
-Teinte blue · nœud du parcours
+Teinte blue · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -763,7 +763,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Improvisation — `module_impro.png`
 
-Teinte pink · nœud du parcours
+Teinte pink · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -777,7 +777,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Annexes — `module_annexes.png`
 
-Teinte primary · nœud du parcours
+Teinte primary · emblème de module ou de domaine
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -789,11 +789,39 @@ Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns a
 Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.
 ```
 
+### Oreille (domaine Pratique) — `module_ear.png`
+
+Teinte teal · emblème de module ou de domaine
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a tuning fork ringing, with curved sound waves and a small music note radiating from its prongs.
+
+Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and creams.
+
+Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.
+```
+
+### Théorie (domaine Pratique : gammes + harmonie) — `domaine_theorie.png`
+
+Teinte green · emblème de module ou de domaine
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: an open music notebook showing a short staff with a rising scale of notes, a pencil resting across the page.
+
+Main accent color: fresh green #1A8C52, balanced with the mascot's warm browns and creams.
+
+Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.
+```
+
 ## Parcours · coffre d'unité
 
 ### Coffre fermé (unité en cours) — `coffre_ferme.png`
 
-Teinte amber · nœud du parcours
+Teinte amber · coffre du parcours
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -807,7 +835,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Coffre, vérification à passer — `coffre_verif.png`
 
-Teinte primary · nœud du parcours
+Teinte primary · coffre du parcours
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -821,7 +849,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Coffre prêt à ouvrir — `coffre_pret.png`
 
-Teinte amber · nœud du parcours
+Teinte amber · coffre du parcours
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -835,7 +863,7 @@ Usage: shown small inside a round path button (about 40 pixels), so keep the ove
 
 ### Coffre ouvert — `coffre_ouvert.png`
 
-Teinte green · nœud du parcours
+Teinte green · coffre du parcours
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.

@@ -53,7 +53,7 @@ export async function listePrompts() {
     "",
     "_Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._",
     "",
-    `${STICKERS_AVEC_PROMPT.length} images : les badges de l'écran Progression, puis les emblèmes de module et le coffre d'unité du Parcours.`,
+    `${STICKERS_AVEC_PROMPT.length} images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.`,
     "",
     "## Mode d'emploi",
     "",

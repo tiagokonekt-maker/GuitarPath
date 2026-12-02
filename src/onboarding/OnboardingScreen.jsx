@@ -17,6 +17,7 @@ import { FONTS, T, MODULE } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { vibrer } from "../design/hooks.js";
 import { Ti } from "../design/Ti.jsx";
+import { Embleme } from "../design/Sticker.jsx";
 import { Gropi } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import {
@@ -32,9 +33,9 @@ import {
 } from "../store/placementEngine.js";
 
 const GOAL_OPTIONS = [
-  { id: "impro",   module: "impro",   label: "Improviser librement",                icon: "wand" },
-  { id: "theorie", module: "harmony", label: "Comprendre la théorie en profondeur", icon: "stack-2" },
-  { id: "manche",  module: "neck",    label: "Maîtriser le manche",                 icon: "map-2" },
+  { id: "impro",   module: "impro",   label: "Improviser librement",                icon: "wand",    embleme: "module_impro" },
+  { id: "theorie", module: "harmony", label: "Comprendre la théorie en profondeur", icon: "stack-2", embleme: "domaine_theorie" },
+  { id: "manche",  module: "neck",    label: "Maîtriser le manche",                 icon: "map-2",   embleme: "module_neck" },
   { id: "global",  module: null,      label: "Un peu de tout, en équilibre",        icon: "sparkles" },
 ];
 
@@ -444,7 +445,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
                   return (
                     <ListRow key={m} title={th.label || m}
                       style={{ minHeight: 52, textAlign: "left", background: isWeak ? C.primaryL : undefined }}
-                      lead={<IconTile icon={th.icon || "music"} tone={th.color || "neutral"} size={34} />}
+                      lead={<Embleme id={`module_${m}`} icon={th.icon || "music"} tone={th.color || "neutral"} size={34} />}
                       right={<Gauge size="sm" value={value} max={4} tone={th.color || "primary"} />} />
                   );
                 })}
@@ -466,7 +467,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
             subtitle="Le Parcours en tiendra compte, en plus de ton profil, sans jamais sauter les autres domaines.">
             {GOAL_OPTIONS.map(opt => (
               <OptionCard key={opt.id} selected={goal === opt.id} onClick={() => setGoal(opt.id)}
-                icon={opt.icon} label={opt.label} />
+                icon={opt.icon} embleme={opt.embleme} label={opt.label} />
             ))}
             <Button size="lg" full style={{ marginTop: 8 }} disabled={!goal}
               onClick={() => { setPhase("time"); emit("onboarding_step_view", { step: "time" }); }}>
@@ -533,14 +534,19 @@ function StepLayout({ eyebrow, title, subtitle, pose, children }) {
   );
 }
 
-/** Choix d'une étape : carte en relief, teintée et cochée une fois choisie. */
-function OptionCard({ selected, onClick, icon, label, sub }) {
+/**
+ * Choix d'une étape : carte en relief, teintée et cochée une fois choisie.
+ * `embleme` : sticker illustré du module visé, à la place de la tuile.
+ */
+function OptionCard({ selected, onClick, icon, embleme, label, sub }) {
   const C = useC();
   return (
     <Card onClick={onClick} selected={selected} soft={selected} tone={selected ? "primary" : undefined}
       aria-pressed={selected} pad="12px 14px"
       style={{ minHeight: 64, display: "flex", alignItems: "center", gap: 12 }}>
-      {icon && <IconTile icon={icon} tone={selected ? "primary" : "neutral"} solid={selected} size={38} />}
+      {embleme
+        ? <Embleme id={embleme} icon={icon} tone={selected ? "primary" : "neutral"} size={38} />
+        : icon && <IconTile icon={icon} tone={selected ? "primary" : "neutral"} solid={selected} size={38} />}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: T.body, fontWeight: 700, color: selected ? C.primaryD : C.text, lineHeight: 1.35 }}>{label}</div>
         {sub && <div style={{ fontSize: 12, color: C.text2, marginTop: 2, lineHeight: 1.4 }}>{sub}</div>}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { MODULE, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { Embleme } from "../design/Sticker.jsx";
 import {
   AnswerOption, Button, Card, EmptyState, Eyebrow, Feedback, IconTile,
   ProgressBar, QuestionCard, ResultScreen, ScreenHero, SessionBar,
@@ -24,7 +25,7 @@ import { useRenderers } from "../renderers.jsx";
 // ── Données modules quiz ──────────────────────────────────────────────────────
 // Icône, teinte et libellé viennent de la palette des modules (tokens.js).
 const MODULES = ["debut", "neck", "scales", "harmony", "rhythm", "impro"]
-  .map(id => ({ id, label: MODULE[id].label, icon: MODULE[id].icon, tone: MODULE[id].color }));
+  .map(id => ({ id, label: MODULE[id].label, icon: MODULE[id].icon, tone: MODULE[id].color, embleme: `module_${id}` }));
 
 const LETTRES = ["A", "B", "C", "D"];
 
@@ -185,7 +186,7 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
               return (
                 <Card key={m.id} onClick={() => launch(m.id, m.label)} tone={m.tone} pad="10px 12px"
                   style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <IconTile icon={m.icon} tone={m.tone} size={36} />
+                  <Embleme id={m.embleme} icon={m.icon} tone={m.tone} size={36} />
                   <span style={{ fontSize: 14, fontWeight: 700, color: C.text }}>{m.label}</span>
                 </Card>
               );

@@ -16,6 +16,7 @@ import { buildUnits, debutFacultatif } from "../store/pathEngine.js";
 import { GropiTip } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import { stickerSrc } from "../design/stickers.js";
+import { Embleme } from "../design/Sticker.jsx";
 
 // Pastille translucide posée sur la photo du bandeau (statique, donc plate).
 const PASTILLE_HERO = {
@@ -205,7 +206,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
               return (
                 <Card key={sk.label} pad="12px 14px">
                   <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                    <EmblemeModule id={sk.id} repli={<IconTile icon={mod.icon || "music"} tone={mod.color} size={36} />} />
+                    <Embleme id={`module_${sk.id}`} icon={mod.icon || "music"} tone={mod.color} size={36} />
                     <span style={{ fontSize:14, fontWeight:700, color:C.text, flex:1, minWidth:0 }}>{sk.label}</span>
                     <span style={{ fontSize:T.small, fontWeight:800, color: sk.pct > 0 ? k.ink : C.text3, fontVariantNumeric:"tabular-nums" }}>
                       <AnimatedNumber value={sk.pct} />%
@@ -241,22 +242,6 @@ function ProgressScreen({ state, content, onOpenSettings }) {
         </section>
       </div>
     </div>
-  );
-}
-
-/**
- * Emblème illustré du module (public/stickers/module_<id>.webp, le même que
- * sur les nœuds du parcours), ou `repli` (la tuile à icône) tant qu'il
- * n'existe pas ou s'il ne charge pas.
- */
-function EmblemeModule({ id, repli }) {
-  const [ko, setKo] = useState(false);
-  const src = ko ? null : stickerSrc(`module_${id}`);
-  if (!src) return repli;
-  return (
-    <img src={src} alt="" aria-hidden="true" width={40} height={40}
-      loading="lazy" decoding="async" draggable={false} onError={() => setKo(true)}
-      style={{ width:40, height:40, margin:"-2px", flexShrink:0, objectFit:"contain" }} />
   );
 }
 

@@ -29,6 +29,7 @@ export const ICONS = {
   "tuning-fork": [0, "<path d=\"M9 3v7a3 3 0 0 0 6 0v-7\" /> <path d=\"M12 13v8\" /> <path d=\"M8 3h2\" /> <path d=\"M14 3h2\" />"],
   "alert-circle": [0, "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" /> <path d=\"M12 8v4\" /> <path d=\"M12 16h.01\" />"],
   "alert-triangle": [0, "<path d=\"M12 9v4\" /> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\" /> <path d=\"M12 16h.01\" />"],
+  "anchor": [0, "<path d=\"M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2\" /> <path d=\"M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />"],
   "arrow-left": [0, "<path d=\"M5 12l14 0\" /> <path d=\"M5 12l6 6\" /> <path d=\"M5 12l6 -6\" />"],
   "arrow-narrow-right": [0, "<path d=\"M5 12l14 0\" /> <path d=\"M15 16l4 -4\" /> <path d=\"M15 8l4 4\" />"],
   "arrow-right": [0, "<path d=\"M5 12l14 0\" /> <path d=\"M13 18l6 -6\" /> <path d=\"M13 6l6 6\" />"],

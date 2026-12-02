@@ -298,6 +298,7 @@ var init_icons = __esm({
       "tuning-fork": [0, '<path d="M9 3v7a3 3 0 0 0 6 0v-7" /> <path d="M12 13v8" /> <path d="M8 3h2" /> <path d="M14 3h2" />'],
       "alert-circle": [0, '<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 8v4" /> <path d="M12 16h.01" />'],
       "alert-triangle": [0, '<path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" /> <path d="M12 16h.01" />'],
+      "anchor": [0, '<path d="M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2" /> <path d="M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />'],
       "arrow-left": [0, '<path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" />'],
       "arrow-narrow-right": [0, '<path d="M5 12l14 0" /> <path d="M15 16l4 -4" /> <path d="M15 8l4 4" />'],
       "arrow-right": [0, '<path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" />'],
@@ -16883,22 +16884,22 @@ var init_chordShapes = __esm({
 });
 
 // src/fretboard/FretGrid.jsx
-import { useRef as useRef8, useState as useState13 } from "react";
-import { Fragment as Fragment9, jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+import { useRef as useRef8, useState as useState14 } from "react";
+import { Fragment as Fragment10, jsx as jsx14, jsxs as jsxs12 } from "react/jsx-runtime";
 function RepereStandard({ isDouble }) {
   const C = useC();
-  const point = /* @__PURE__ */ jsx13("div", { style: { width: 6, height: 6, borderRadius: "50%", background: C.border } });
-  return /* @__PURE__ */ jsxs11("div", { style: { display: "flex", justifyContent: "center", alignItems: "center", gap: isDouble ? 6 : 0, height: 10, marginTop: 2 }, children: [
+  const point = /* @__PURE__ */ jsx14("div", { style: { width: 6, height: 6, borderRadius: "50%", background: C.border } });
+  return /* @__PURE__ */ jsxs12("div", { style: { display: "flex", justifyContent: "center", alignItems: "center", gap: isDouble ? 6 : 0, height: 10, marginTop: 2 }, children: [
     point,
-    isDouble && /* @__PURE__ */ jsx13("div", { style: { width: 6, height: 6, borderRadius: "50%", background: C.border } })
+    isDouble && /* @__PURE__ */ jsx14("div", { style: { width: 6, height: 6, borderRadius: "50%", background: C.border } })
   ] });
 }
 function RepereDense({ isDouble }) {
   const C = useC();
-  if (!isDouble) return /* @__PURE__ */ jsx13("div", { style: { width: 5, height: 5, borderRadius: "50%", background: C.border, margin: "2px auto 0" } });
-  return /* @__PURE__ */ jsxs11("div", { style: { display: "flex", gap: 4, justifyContent: "center", marginTop: 2 }, children: [
-    /* @__PURE__ */ jsx13("div", { style: { width: 5, height: 5, borderRadius: "50%", background: C.border } }),
-    /* @__PURE__ */ jsx13("div", { style: { width: 5, height: 5, borderRadius: "50%", background: C.border } })
+  if (!isDouble) return /* @__PURE__ */ jsx14("div", { style: { width: 5, height: 5, borderRadius: "50%", background: C.border, margin: "2px auto 0" } });
+  return /* @__PURE__ */ jsxs12("div", { style: { display: "flex", gap: 4, justifyContent: "center", marginTop: 2 }, children: [
+    /* @__PURE__ */ jsx14("div", { style: { width: 5, height: 5, borderRadius: "50%", background: C.border } }),
+    /* @__PURE__ */ jsx14("div", { style: { width: 5, height: 5, borderRadius: "50%", background: C.border } })
   ] });
 }
 function FretGrid({
@@ -16922,7 +16923,7 @@ function FretGrid({
   const C = useC();
   const V = VARIANTES[variant] ?? VARIANTES.standard;
   const colonnes = showOpen ? [0, ...frets] : frets;
-  const [actif, setActif] = useState13(null);
+  const [actif, setActif] = useState14(null);
   const actifValide = actif && CORDES.includes(actif.s) && colonnes.includes(actif.f) ? actif : { s: CORDES[0], f: colonnes[0] };
   const refs = useRef8(/* @__PURE__ */ new Map());
   const focaliser = (s, f) => {
@@ -16995,7 +16996,7 @@ function FretGrid({
     };
   };
   const cursor = interactive ? "pointer" : "default";
-  const ligneCorde = (s, extra) => /* @__PURE__ */ jsx13("div", { style: {
+  const ligneCorde = (s, extra) => /* @__PURE__ */ jsx14("div", { style: {
     position: "absolute",
     left: 0,
     right: 0,
@@ -17005,11 +17006,11 @@ function FretGrid({
     transform: "translateY(-50%)",
     ...extra
   } });
-  const espaceurs = /* @__PURE__ */ jsxs11(Fragment9, { children: [
-    showStringNames && /* @__PURE__ */ jsx13("div", { style: { width: labelW, flexShrink: 0 } }),
-    showOpen && /* @__PURE__ */ jsx13("div", { style: { width: openW, flexShrink: 0 } })
+  const espaceurs = /* @__PURE__ */ jsxs12(Fragment10, { children: [
+    showStringNames && /* @__PURE__ */ jsx14("div", { style: { width: labelW, flexShrink: 0 } }),
+    showOpen && /* @__PURE__ */ jsx14("div", { style: { width: openW, flexShrink: 0 } })
   ] });
-  return /* @__PURE__ */ jsxs11(
+  return /* @__PURE__ */ jsxs12(
     "div",
     {
       role: interactive ? "grid" : "img",
@@ -17017,9 +17018,9 @@ function FretGrid({
       ...interactive && isCellSelected ? { "aria-multiselectable": true } : {},
       style: { ...V.conteneur, "--gr-fret-survol": `${C.primary}${V.survol}` },
       children: [
-        showFretNumbers && /* @__PURE__ */ jsxs11("div", { "aria-hidden": "true", style: { display: "flex", marginBottom: V.margeNumeros }, children: [
+        showFretNumbers && /* @__PURE__ */ jsxs12("div", { "aria-hidden": "true", style: { display: "flex", marginBottom: V.margeNumeros }, children: [
           espaceurs,
-          frets.map((f) => /* @__PURE__ */ jsx13("div", { style: {
+          frets.map((f) => /* @__PURE__ */ jsx14("div", { style: {
             width: cellW,
             flexShrink: 0,
             color: C.text3,
@@ -17028,8 +17029,8 @@ function FretGrid({
             ...V.numero
           }, children: f }, f))
         ] }),
-        CORDES.map((s) => /* @__PURE__ */ jsxs11("div", { role: interactive ? "row" : void 0, style: { display: "flex", alignItems: "center", position: "relative" }, children: [
-          showStringNames && /* @__PURE__ */ jsx13("div", { "aria-hidden": "true", style: {
+        CORDES.map((s) => /* @__PURE__ */ jsxs12("div", { role: interactive ? "row" : void 0, style: { display: "flex", alignItems: "center", position: "relative" }, children: [
+          showStringNames && /* @__PURE__ */ jsx14("div", { "aria-hidden": "true", style: {
             width: labelW,
             height: cellH,
             display: "flex",
@@ -17041,7 +17042,7 @@ function FretGrid({
             fontFamily: FONT_UI,
             flexShrink: 0
           }, children: STRING_LABELS[s] }),
-          showOpen && /* @__PURE__ */ jsxs11(
+          showOpen && /* @__PURE__ */ jsxs12(
             "div",
             {
               className: "gr-fret-cell",
@@ -17058,11 +17059,11 @@ function FretGrid({
               },
               children: [
                 ligneCorde(s),
-                /* @__PURE__ */ jsx13("div", { style: { position: "relative", zIndex: 2 }, children: renderCell(s, 0) })
+                /* @__PURE__ */ jsx14("div", { style: { position: "relative", zIndex: 2 }, children: renderCell(s, 0) })
               ]
             }
           ),
-          frets.map((f, fi) => /* @__PURE__ */ jsxs11(
+          frets.map((f, fi) => /* @__PURE__ */ jsxs12(
             "div",
             {
               className: "gr-fret-cell",
@@ -17078,7 +17079,7 @@ function FretGrid({
                 justifyContent: "center"
               },
               children: [
-                /* @__PURE__ */ jsx13("div", { style: {
+                /* @__PURE__ */ jsx14("div", { style: {
                   position: "absolute",
                   left: 0,
                   top: 0,
@@ -17087,17 +17088,17 @@ function FretGrid({
                   background: fi === 0 ? C.text : C.border
                 } }),
                 ligneCorde(s, { zIndex: 0 }),
-                /* @__PURE__ */ jsx13("div", { style: { position: "relative", zIndex: 2 }, children: renderCell(s, f) })
+                /* @__PURE__ */ jsx14("div", { style: { position: "relative", zIndex: 2 }, children: renderCell(s, f) })
               ]
             },
             f
           ))
         ] }, s)),
-        /* @__PURE__ */ jsxs11("div", { "aria-hidden": "true", style: { display: "flex", marginTop: V.margeReperes }, children: [
+        /* @__PURE__ */ jsxs12("div", { "aria-hidden": "true", style: { display: "flex", marginTop: V.margeReperes }, children: [
           espaceurs,
-          frets.map((f) => /* @__PURE__ */ jsxs11("div", { style: { width: cellW, flexShrink: 0 }, children: [
-            MARKER_FRETS.includes(f) && /* @__PURE__ */ jsx13(V.Repere, { isDouble: false }),
-            DOUBLE_MARKER_FRETS.includes(f) && /* @__PURE__ */ jsx13(V.Repere, { isDouble: true })
+          frets.map((f) => /* @__PURE__ */ jsxs12("div", { style: { width: cellW, flexShrink: 0 }, children: [
+            MARKER_FRETS.includes(f) && /* @__PURE__ */ jsx14(V.Repere, { isDouble: false }),
+            DOUBLE_MARKER_FRETS.includes(f) && /* @__PURE__ */ jsx14(V.Repere, { isDouble: true })
           ] }, f))
         ] })
       ]
@@ -17147,13 +17148,13 @@ var init_FretGrid = __esm({
 });
 
 // src/fretboard/LecteurDiagramme.jsx
-import { jsx as jsx14, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx15, jsxs as jsxs13 } from "react/jsx-runtime";
 function BoutonEcoute({ joue, charge, label, labelArret = "Arr\xEAter", texte, onClick, style }) {
   const C = useC();
   const fond = joue ? C.primaryBtn || C.primary : C.surface;
   const encre = joue ? C.onPrimaryBtn || "#fff" : C.primaryInk || C.primary;
   const icone = charge ? "loader" : joue ? "player-stop-filled" : "player-play-filled";
-  return /* @__PURE__ */ jsxs12(
+  return /* @__PURE__ */ jsxs13(
     "button",
     {
       type: "button",
@@ -17185,7 +17186,7 @@ function BoutonEcoute({ joue, charge, label, labelArret = "Arr\xEAter", texte, o
         ...style
       },
       children: [
-        /* @__PURE__ */ jsx14(
+        /* @__PURE__ */ jsx15(
           Ti,
           {
             name: icone,
@@ -17194,20 +17195,20 @@ function BoutonEcoute({ joue, charge, label, labelArret = "Arr\xEAter", texte, o
             style: charge ? { animation: "gr-spin 0.9s linear infinite" } : void 0
           }
         ),
-        texte && /* @__PURE__ */ jsx14("span", { "aria-hidden": "true", children: texte })
+        texte && /* @__PURE__ */ jsx15("span", { "aria-hidden": "true", children: texte })
       ]
     }
   );
 }
 function BarreEcoute({ children, gauche }) {
-  return /* @__PURE__ */ jsxs12("div", { style: {
+  return /* @__PURE__ */ jsxs13("div", { style: {
     display: "flex",
     alignItems: "center",
     justifyContent: "flex-end",
     gap: 8,
     padding: "8px 8px 0"
   }, children: [
-    gauche && /* @__PURE__ */ jsx14("div", { style: { flex: 1, minWidth: 0 }, children: gauche }),
+    gauche && /* @__PURE__ */ jsx15("div", { style: { flex: 1, minWidth: 0 }, children: gauche }),
     children
   ] });
 }
@@ -17222,13 +17223,13 @@ var init_LecteurDiagramme = __esm({
 });
 
 // src/fretboard/useLecteurDiagramme.js
-import { useCallback as useCallback3, useEffect as useEffect11, useRef as useRef9, useState as useState14 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect11, useRef as useRef9, useState as useState15 } from "react";
 function useLecteurDiagramme() {
   const idRef = useRef9(0);
   if (!idRef.current) idRef.current = prochainId++;
-  const [etat, setEtat] = useState14("repos");
-  const [action, setAction] = useState14(null);
-  const [pas, setPas] = useState14(null);
+  const [etat, setEtat] = useState15("repos");
+  const [action, setAction] = useState15(null);
+  const [pas, setPas] = useState15(null);
   const jeton = useRef9(0);
   const minuteur = useRef9(null);
   const monte = useRef9(true);
@@ -17952,8 +17953,8 @@ __export(Fretboard_exports, {
   FretboardLesson: () => FretboardLesson,
   FretboardQuizQuestion: () => FretboardQuizQuestion
 });
-import { useState as useState15, useMemo as useMemo7, useCallback as useCallback4, useEffect as useEffect12 } from "react";
-import { Fragment as Fragment10, jsx as jsx15, jsxs as jsxs13 } from "react/jsx-runtime";
+import { useState as useState16, useMemo as useMemo7, useCallback as useCallback4, useEffect as useEffect12 } from "react";
+import { Fragment as Fragment11, jsx as jsx16, jsxs as jsxs14 } from "react/jsx-runtime";
 function carteContexte({ mode, root, scale, chord, highlightedNotes, quizTarget, lang }) {
   const langue = lang === "en" ? "en" : "fr";
   if (mode === "scale" && root && scale) return carteNoms(root, { gamme: scale, langue });
@@ -18022,7 +18023,7 @@ function getNoteLabel(note2, interval, degree, displayMode, lang = "fr", noms = 
   }
 }
 function NoteMarker({ label, color, size = 28, anim, style = {} }) {
-  return /* @__PURE__ */ jsx15("div", { className: anim, style: {
+  return /* @__PURE__ */ jsx16("div", { className: anim, style: {
     width: size,
     height: size,
     borderRadius: "50%",
@@ -18042,7 +18043,7 @@ function NoteMarker({ label, color, size = 28, anim, style = {} }) {
   }, children: label });
 }
 function PastilleDense({ label, color, size = 26, opacity = 1, anim }) {
-  return /* @__PURE__ */ jsx15("div", { className: anim, style: {
+  return /* @__PURE__ */ jsx16("div", { className: anim, style: {
     width: size,
     height: size,
     borderRadius: "50%",
@@ -18091,8 +18092,8 @@ function Fretboard({
 }) {
   const C = useC();
   const NOTE_COLORS = useMemo7(() => getNoteColors(C), [C]);
-  const [quizSelected, setQuizSelected] = useState15([]);
-  const [quizRevealed, setQuizRevealed] = useState15(false);
+  const [quizSelected, setQuizSelected] = useState16([]);
+  const [quizRevealed, setQuizRevealed] = useState16(false);
   const activePositions = useMemo7(() => {
     if (mode === "scale" && root && scale) {
       return getScalePositions(root, scale, endFret);
@@ -18145,8 +18146,8 @@ function Fretboard({
   const interactive = mode === "quiz" || !!onNoteClick;
   const rootFr = nomRacine(root, { scale: mode === "scale" ? scale : null, chord: mode === "chord" ? chord : null });
   const resume = (mode === "scale" && root && scale ? `Manche : gamme ${SCALES[scale]?.name ?? scale} de ${rootFr}` : mode === "chord" && root && chord ? `Manche : accord ${rootFr} ${CHORD_TYPES[chord]?.name ?? chord}` : mode === "highlight" && highlightedNotes?.length ? `Manche : notes ${highlightedNotes.map((n) => nomEcrit(n)).join(", ")}` : mode === "quiz" && quizTarget ? `Manche : trouve tous les ${nomEcrit(quizTarget)}` : "Manche de guitare") + `, cases ${startFret} \xE0 ${endFret}`;
-  return /* @__PURE__ */ jsxs13("div", { style: { width: "100%", userSelect: "none" }, children: [
-    /* @__PURE__ */ jsx15("div", { className: "gr-hscroll-wrap", children: /* @__PURE__ */ jsx15("div", { className: "gr-hscroll", role: "group", "aria-label": "Manche de guitare, d\xE9file horizontalement", children: /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsxs14("div", { style: { width: "100%", userSelect: "none" }, children: [
+    /* @__PURE__ */ jsx16("div", { className: "gr-hscroll-wrap", children: /* @__PURE__ */ jsx16("div", { className: "gr-hscroll", role: "group", "aria-label": "Manche de guitare, d\xE9file horizontalement", children: /* @__PURE__ */ jsx16(
       FretGrid,
       {
         frets,
@@ -18166,7 +18167,7 @@ function Fretboard({
         nomNote: nomAffiche
       }
     ) }) }),
-    mode === "quiz" && /* @__PURE__ */ jsx15(
+    mode === "quiz" && /* @__PURE__ */ jsx16(
       QuizControls,
       {
         selected: quizSelected,
@@ -18191,21 +18192,21 @@ function Fretboard({
       if (quizRevealed) {
         if (isCorrect && isSelected) {
           const note2 = getNoteAtPosition(s, f);
-          return /* @__PURE__ */ jsx15(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.correct, size: dotSz, anim: ANIM2.correct });
+          return /* @__PURE__ */ jsx16(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.correct, size: dotSz, anim: ANIM2.correct });
         }
         if (isCorrect && !isSelected) {
           const note2 = getNoteAtPosition(s, f);
-          return /* @__PURE__ */ jsx15(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.missed, size: dotSz, anim: ANIM2.missed });
+          return /* @__PURE__ */ jsx16(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.missed, size: dotSz, anim: ANIM2.missed });
         }
         if (!isCorrect && isSelected) {
           const note2 = getNoteAtPosition(s, f);
-          return /* @__PURE__ */ jsx15(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.wrong, size: dotSz, anim: ANIM2.wrong });
+          return /* @__PURE__ */ jsx16(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.wrong, size: dotSz, anim: ANIM2.wrong });
         }
         return null;
       }
       if (isSelected) {
         const note2 = getNoteAtPosition(s, f);
-        return /* @__PURE__ */ jsx15(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.selected, size: dotSz, anim: ANIM2.selected });
+        return /* @__PURE__ */ jsx16(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.selected, size: dotSz, anim: ANIM2.selected });
       }
       return null;
     }
@@ -18213,7 +18214,7 @@ function Fretboard({
       const isExt = externalSelected.some((p) => p.string === s && p.fret === f);
       if (isExt) {
         const note2 = getNoteAtPosition(s, f);
-        return /* @__PURE__ */ jsx15(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.selected, size: dotSz });
+        return /* @__PURE__ */ jsx16(NoteMarker, { label: nomAffiche(note2), color: NOTE_COLORS.selected, size: dotSz });
       }
     }
     if (!pos) return null;
@@ -18221,7 +18222,7 @@ function Fretboard({
     const baseColor = pos.isRoot ? NOTE_COLORS.root : colorForDegree(pos.degree, false, NOTE_COLORS);
     const flashList = flashNotes == null ? [] : Array.isArray(flashNotes) ? flashNotes : [flashNotes];
     const isFlashing = flashList.some((n) => n && normalizeNote(n) === normalizeNote(pos.note));
-    return /* @__PURE__ */ jsx15(
+    return /* @__PURE__ */ jsx16(
       NoteMarker,
       {
         label,
@@ -18243,24 +18244,24 @@ function QuizControls({ selected, correct, revealed, target, lang, onReveal, onR
   const C = useC();
   const result = checkQuizCompletion(selected, correct);
   const label = nomEcrit(target, lang);
-  return /* @__PURE__ */ jsxs13(Card, { pad: "12px 14px", style: { marginTop: 12, display: "flex", flexDirection: "column", gap: 10 }, children: [
-    /* @__PURE__ */ jsxs13("div", { children: [
-      /* @__PURE__ */ jsxs13("div", { style: { fontSize: T.small, fontWeight: 600, color: C.text }, children: [
+  return /* @__PURE__ */ jsxs14(Card, { pad: "12px 14px", style: { marginTop: 12, display: "flex", flexDirection: "column", gap: 10 }, children: [
+    /* @__PURE__ */ jsxs14("div", { children: [
+      /* @__PURE__ */ jsxs14("div", { style: { fontSize: T.small, fontWeight: 600, color: C.text }, children: [
         "\u{1F3AF} Trouve tous les ",
-        /* @__PURE__ */ jsx15("strong", { children: label })
+        /* @__PURE__ */ jsx16("strong", { children: label })
       ] }),
-      /* @__PURE__ */ jsx15("div", { style: { fontSize: 12, color: C.text2, marginTop: 2, fontVariantNumeric: "tabular-nums" }, children: revealed ? `${result.found}/${result.total} trouv\xE9${result.found > 1 ? "s" : ""} \xB7 ${result.extras} fausse${result.extras > 1 ? "s" : ""} note${result.extras > 1 ? "s" : ""}` : `${selected.length} s\xE9lectionn\xE9${selected.length > 1 ? "s" : ""}` })
+      /* @__PURE__ */ jsx16("div", { style: { fontSize: 12, color: C.text2, marginTop: 2, fontVariantNumeric: "tabular-nums" }, children: revealed ? `${result.found}/${result.total} trouv\xE9${result.found > 1 ? "s" : ""} \xB7 ${result.extras} fausse${result.extras > 1 ? "s" : ""} note${result.extras > 1 ? "s" : ""}` : `${selected.length} s\xE9lectionn\xE9${selected.length > 1 ? "s" : ""}` })
     ] }),
-    /* @__PURE__ */ jsxs13("div", { style: { display: "flex", gap: 8 }, children: [
-      !revealed && /* @__PURE__ */ jsx15(Button, { onClick: onReveal, style: { flex: 1 }, children: "V\xE9rifier" }),
-      /* @__PURE__ */ jsx15(Button, { variant: "secondary", onClick: onReset, style: revealed ? { flex: 1 } : void 0, children: "Reset" })
+    /* @__PURE__ */ jsxs14("div", { style: { display: "flex", gap: 8 }, children: [
+      !revealed && /* @__PURE__ */ jsx16(Button, { onClick: onReveal, style: { flex: 1 }, children: "V\xE9rifier" }),
+      /* @__PURE__ */ jsx16(Button, { variant: "secondary", onClick: onReset, style: revealed ? { flex: 1 } : void 0, children: "Reset" })
     ] }),
-    revealed && /* @__PURE__ */ jsx15(EncartResultat, { reussi: result.complete, children: result.complete ? "\u2705 Parfait ! Tu as trouv\xE9 toutes les positions." : `\u{1F7E1} ${result.misses} position${result.misses > 1 ? "s" : ""} manquante${result.misses > 1 ? "s" : ""} (en orange). ${result.extras > 0 ? `${result.extras} erreur${result.extras > 1 ? "s" : ""} (en rouge).` : ""}` })
+    revealed && /* @__PURE__ */ jsx16(EncartResultat, { reussi: result.complete, children: result.complete ? "\u2705 Parfait ! Tu as trouv\xE9 toutes les positions." : `\u{1F7E1} ${result.misses} position${result.misses > 1 ? "s" : ""} manquante${result.misses > 1 ? "s" : ""} (en orange). ${result.extras > 0 ? `${result.extras} erreur${result.extras > 1 ? "s" : ""} (en rouge).` : ""}` })
   ] });
 }
 function EncartResultat({ reussi, children }) {
   const C = useC();
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx16(
     Card,
     {
       tone: reussi ? "green" : "amber",
@@ -18273,13 +18274,13 @@ function EncartResultat({ reussi, children }) {
   );
 }
 function CadreManche({ children }) {
-  return /* @__PURE__ */ jsx15(Card, { pad: 0, style: { overflow: "hidden" }, children });
+  return /* @__PURE__ */ jsx16(Card, { pad: 0, style: { overflow: "hidden" }, children });
 }
 function FretboardLesson({ block }) {
   const C = useC();
   const defaultDisplay = block.mode === "highlight" || block.mode === "quiz" ? "notes" : block.displayMode || "notes";
-  const [displayMode, setDisplayMode] = useState15(defaultDisplay);
-  const [quizDone, setQuizDone] = useState15(false);
+  const [displayMode, setDisplayMode] = useState16(defaultDisplay);
+  const [quizDone, setQuizDone] = useState16(false);
   const lecteur = useLecteurDiagramme();
   const lecon = useMemo7(() => sequenceLecon(block, {
     racinePc: block.root ? pcDeNom(normalizeNote(block.root)) : null,
@@ -18306,25 +18307,25 @@ function FretboardLesson({ block }) {
     chord: block.mode === "chord" ? block.chord : null,
     lang: block.lang === "en" ? "en" : "fr"
   }) : "";
-  return /* @__PURE__ */ jsxs13(CadreManche, { children: [
-    /* @__PURE__ */ jsxs13("div", { style: {
+  return /* @__PURE__ */ jsxs14(CadreManche, { children: [
+    /* @__PURE__ */ jsxs14("div", { style: {
       padding: "10px 14px",
       borderBottom: `1px solid ${C.border}`,
       display: "flex",
       flexDirection: "column",
       gap: 10
     }, children: [
-      /* @__PURE__ */ jsxs13("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-        /* @__PURE__ */ jsxs13("div", { style: { flex: 1, minWidth: 0 }, children: [
-          /* @__PURE__ */ jsxs13(Eyebrow, { tone: "amber", children: [
+      /* @__PURE__ */ jsxs14("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+        /* @__PURE__ */ jsxs14("div", { style: { flex: 1, minWidth: 0 }, children: [
+          /* @__PURE__ */ jsxs14(Eyebrow, { tone: "amber", children: [
             "\u{1F3B8} ",
             rootLabel,
             " ",
             modeLabel
           ] }),
-          block.caption && /* @__PURE__ */ jsx15("div", { style: { fontSize: T.small, fontWeight: 700, color: C.text, marginTop: 2, lineHeight: 1.4 }, children: block.caption })
+          block.caption && /* @__PURE__ */ jsx16("div", { style: { fontSize: T.small, fontWeight: 700, color: C.text, marginTop: 2, lineHeight: 1.4 }, children: block.caption })
         ] }),
-        lecon && /* @__PURE__ */ jsx15(
+        lecon && /* @__PURE__ */ jsx16(
           BoutonEcoute,
           {
             joue: lecteur.action === "lecon" && lecteur.etat !== "repos",
@@ -18334,7 +18335,7 @@ function FretboardLesson({ block }) {
           }
         )
       ] }),
-      block.mode !== "quiz" && block.mode !== "highlight" && /* @__PURE__ */ jsx15(
+      block.mode !== "quiz" && block.mode !== "highlight" && /* @__PURE__ */ jsx16(
         Segmented,
         {
           size: "sm",
@@ -18349,7 +18350,7 @@ function FretboardLesson({ block }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx15("div", { style: { padding: "10px 8px", background: C.surface2 }, children: /* @__PURE__ */ jsx15(
+    /* @__PURE__ */ jsx16("div", { style: { padding: "10px 8px", background: C.surface2 }, children: /* @__PURE__ */ jsx16(
       Fretboard,
       {
         ...props,
@@ -18360,7 +18361,7 @@ function FretboardLesson({ block }) {
         onQuizComplete: block.mode === "quiz" ? () => setQuizDone(true) : void 0
       }
     ) }),
-    quizDone && /* @__PURE__ */ jsx15("div", { className: "gr-in-pop", style: {
+    quizDone && /* @__PURE__ */ jsx16("div", { className: "gr-in-pop", style: {
       padding: "10px 14px",
       borderTop: `1px solid ${C.border}`,
       textAlign: "center",
@@ -18372,11 +18373,11 @@ function FretboardLesson({ block }) {
 }
 function FretboardQuizQuestion({ question, onComplete, answered, forceReveal }) {
   const C = useC();
-  const [quizSelected, setQuizSelected] = useState15([]);
-  const [revealed, setRevealed] = useState15(false);
-  const [showHint, setShowHint] = useState15(false);
+  const [quizSelected, setQuizSelected] = useState16([]);
+  const [revealed, setRevealed] = useState16(false);
+  const [showHint, setShowHint] = useState16(false);
   const questionKey = question.id;
-  const [lastKey, setLastKey] = useState15(questionKey);
+  const [lastKey, setLastKey] = useState16(questionKey);
   if (lastKey !== questionKey) {
     setQuizSelected([]);
     setRevealed(false);
@@ -18428,15 +18429,15 @@ function FretboardQuizQuestion({ question, onComplete, answered, forceReveal }) 
     if (forceReveal && !revealed) verify();
   }, [forceReveal]);
   const result = revealed ? checkQuizCompletion(stripNeutral(quizSelected), targetPositions) : null;
-  return /* @__PURE__ */ jsxs13(CadreManche, { children: [
-    /* @__PURE__ */ jsxs13("div", { style: { padding: "8px 14px", borderBottom: `1px solid ${C.border}` }, children: [
-      /* @__PURE__ */ jsxs13("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", minHeight: 28 }, children: [
-        /* @__PURE__ */ jsx15(Eyebrow, { tone: "amber", children: "Manche interactif" }),
-        question.hint && !revealed && !showHint && /* @__PURE__ */ jsx15(Button, { variant: "ghost", size: "sm", icon: "bulb", onClick: () => setShowHint(true), style: { padding: 0 }, children: "Afficher un indice" })
+  return /* @__PURE__ */ jsxs14(CadreManche, { children: [
+    /* @__PURE__ */ jsxs14("div", { style: { padding: "8px 14px", borderBottom: `1px solid ${C.border}` }, children: [
+      /* @__PURE__ */ jsxs14("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", minHeight: 28 }, children: [
+        /* @__PURE__ */ jsx16(Eyebrow, { tone: "amber", children: "Manche interactif" }),
+        question.hint && !revealed && !showHint && /* @__PURE__ */ jsx16(Button, { variant: "ghost", size: "sm", icon: "bulb", onClick: () => setShowHint(true), style: { padding: 0 }, children: "Afficher un indice" })
       ] }),
-      question.hint && (revealed || showHint) && /* @__PURE__ */ jsx15("div", { className: "gr-in", style: { fontSize: 12, color: C.text2, marginTop: 2, lineHeight: 1.45 }, children: question.hint })
+      question.hint && (revealed || showHint) && /* @__PURE__ */ jsx16("div", { className: "gr-in", style: { fontSize: 12, color: C.text2, marginTop: 2, lineHeight: 1.45 }, children: question.hint })
     ] }),
-    /* @__PURE__ */ jsx15("div", { style: { padding: "8px 8px 4px", overflowX: "auto", WebkitOverflowScrolling: "touch", background: C.surface2 }, children: /* @__PURE__ */ jsx15(
+    /* @__PURE__ */ jsx16("div", { style: { padding: "8px 8px 4px", overflowX: "auto", WebkitOverflowScrolling: "touch", background: C.surface2 }, children: /* @__PURE__ */ jsx16(
       FretboardQuizCanvas,
       {
         targetPositions,
@@ -18448,11 +18449,11 @@ function FretboardQuizQuestion({ question, onComplete, answered, forceReveal }) 
         question
       }
     ) }),
-    !answered && /* @__PURE__ */ jsxs13("div", { style: { padding: "10px 12px", borderTop: `1px solid ${C.border}`, display: "flex", flexDirection: "column", gap: 8 }, children: [
-      /* @__PURE__ */ jsx15("div", { style: { fontSize: 12, fontWeight: 600, color: C.text2, fontVariantNumeric: "tabular-nums" }, children: revealed ? `${result.found}/${result.total} correct${result.extras > 0 ? ` \xB7 ${result.extras} erreur${result.extras > 1 ? "s" : ""}` : ""}` : `${quizSelected.length} s\xE9lectionn\xE9${quizSelected.length > 1 ? "s" : ""}` }),
-      !revealed && /* @__PURE__ */ jsxs13("div", { style: { display: "flex", gap: 8 }, children: [
-        /* @__PURE__ */ jsx15(Button, { variant: quizSelected.length > 0 ? "primary" : "secondary", onClick: verify, style: { flex: 1 }, children: "V\xE9rifier" }),
-        /* @__PURE__ */ jsx15(Button, { variant: "secondary", onClick: () => setQuizSelected([]), children: "Reset" })
+    !answered && /* @__PURE__ */ jsxs14("div", { style: { padding: "10px 12px", borderTop: `1px solid ${C.border}`, display: "flex", flexDirection: "column", gap: 8 }, children: [
+      /* @__PURE__ */ jsx16("div", { style: { fontSize: 12, fontWeight: 600, color: C.text2, fontVariantNumeric: "tabular-nums" }, children: revealed ? `${result.found}/${result.total} correct${result.extras > 0 ? ` \xB7 ${result.extras} erreur${result.extras > 1 ? "s" : ""}` : ""}` : `${quizSelected.length} s\xE9lectionn\xE9${quizSelected.length > 1 ? "s" : ""}` }),
+      !revealed && /* @__PURE__ */ jsxs14("div", { style: { display: "flex", gap: 8 }, children: [
+        /* @__PURE__ */ jsx16(Button, { variant: quizSelected.length > 0 ? "primary" : "secondary", onClick: verify, style: { flex: 1 }, children: "V\xE9rifier" }),
+        /* @__PURE__ */ jsx16(Button, { variant: "secondary", onClick: () => setQuizSelected([]), children: "Reset" })
       ] })
     ] })
   ] });
@@ -18490,7 +18491,7 @@ function FretboardQuizCanvas({ targetPositions, contextPositions, selected, reve
     const isTarget = targetMap[key];
     const ctx = contextMap[key];
     const note2 = getNoteAtPosition(s, f);
-    const dot = (col, anim) => /* @__PURE__ */ jsx15(PastilleDense, { label: nomsQuestion?.get(note2) ?? noteToFr(note2), color: col, size: DOT, anim });
+    const dot = (col, anim) => /* @__PURE__ */ jsx16(PastilleDense, { label: nomsQuestion?.get(note2) ?? noteToFr(note2), color: col, size: DOT, anim });
     if (revealed) {
       if (isTarget && isSelected) return dot(NOTE_COLORS.correct, ANIM2.correct);
       if (isTarget && !isSelected) return dot(NOTE_COLORS.missed, ANIM2.missed);
@@ -18504,7 +18505,7 @@ function FretboardQuizCanvas({ targetPositions, contextPositions, selected, reve
   }
   const interactive = !revealed && !locked;
   const consigne = question?.q ? ` : ${question.q}` : "";
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx16(
     FretGrid,
     {
       frets: Array.from({ length: 12 }, (_, i) => i + 1),
@@ -18523,13 +18524,13 @@ function FretboardQuizCanvas({ targetPositions, contextPositions, selected, reve
 }
 function FretboardExercise({ ex, onComplete, dispatch }) {
   const C = useC();
-  const [stageIdx, setStageIdx] = useState15(0);
-  const [stageSelected, setStageSelected] = useState15([]);
-  const [stageRevealed, setStageRevealed] = useState15(false);
-  const [stageResult, setStageResult] = useState15(null);
-  const [totalXp, setTotalXp] = useState15(0);
-  const [completedStages, setCompletedStages] = useState15([]);
-  const [allDone, setAllDone] = useState15(false);
+  const [stageIdx, setStageIdx] = useState16(0);
+  const [stageSelected, setStageSelected] = useState16([]);
+  const [stageRevealed, setStageRevealed] = useState16(false);
+  const [stageResult, setStageResult] = useState16(null);
+  const [totalXp, setTotalXp] = useState16(0);
+  const [completedStages, setCompletedStages] = useState16([]);
+  const [allDone, setAllDone] = useState16(false);
   const stage = ex.stages[stageIdx];
   const isLast = stageIdx === ex.stages.length - 1;
   const targetPositions = useMemo7(() => {
@@ -18598,7 +18599,7 @@ function FretboardExercise({ ex, onComplete, dispatch }) {
     }
   };
   if (allDone) {
-    return /* @__PURE__ */ jsxs13(
+    return /* @__PURE__ */ jsxs14(
       Card,
       {
         tone: "green",
@@ -18607,14 +18608,14 @@ function FretboardExercise({ ex, onComplete, dispatch }) {
         className: "gr-in-pop",
         style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" },
         children: [
-          /* @__PURE__ */ jsx15("div", { className: "gr-tada", style: { marginBottom: 8 }, children: /* @__PURE__ */ jsx15(IconTile, { icon: "trophy", tone: "green", solid: true, size: 52 }) }),
-          /* @__PURE__ */ jsx15("div", { style: { fontSize: T.h3, fontWeight: 800, color: C.greenD }, children: "Exercice termin\xE9 !" }),
-          /* @__PURE__ */ jsxs13("div", { style: { fontSize: T.small, fontWeight: 700, color: C.greenD, marginTop: 4, fontVariantNumeric: "tabular-nums" }, children: [
+          /* @__PURE__ */ jsx16("div", { className: "gr-tada", style: { marginBottom: 8 }, children: /* @__PURE__ */ jsx16(IconTile, { icon: "trophy", tone: "green", solid: true, size: 52 }) }),
+          /* @__PURE__ */ jsx16("div", { style: { fontSize: T.h3, fontWeight: 800, color: C.greenD }, children: "Exercice termin\xE9 !" }),
+          /* @__PURE__ */ jsxs14("div", { style: { fontSize: T.small, fontWeight: 700, color: C.greenD, marginTop: 4, fontVariantNumeric: "tabular-nums" }, children: [
             "+",
-            /* @__PURE__ */ jsx15(AnimatedNumber, { value: totalXp }),
+            /* @__PURE__ */ jsx16(AnimatedNumber, { value: totalXp }),
             " XP gagn\xE9s"
           ] }),
-          /* @__PURE__ */ jsxs13("div", { style: { fontSize: 12, color: C.text2, marginTop: 8 }, children: [
+          /* @__PURE__ */ jsxs14("div", { style: { fontSize: 12, color: C.text2, marginTop: 8 }, children: [
             completedStages.filter((s) => s.result?.complete).length,
             "/",
             ex.stages.length,
@@ -18624,33 +18625,33 @@ function FretboardExercise({ ex, onComplete, dispatch }) {
       }
     );
   }
-  return /* @__PURE__ */ jsxs13("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsx15("div", { style: { display: "flex", gap: 4 }, children: ex.stages.map((_, i) => /* @__PURE__ */ jsx15("div", { style: {
+  return /* @__PURE__ */ jsxs14("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsx16("div", { style: { display: "flex", gap: 4 }, children: ex.stages.map((_, i) => /* @__PURE__ */ jsx16("div", { style: {
       flex: 1,
       height: 4,
       borderRadius: R.pill,
       background: i < stageIdx ? C.green : i === stageIdx ? C.primary : C.border,
       transition: "background-color var(--gr-dur-slow) ease"
     } }, i)) }),
-    /* @__PURE__ */ jsxs13(Card, { pad: "10px 14px", children: [
-      /* @__PURE__ */ jsxs13(Eyebrow, { tone: "amber", children: [
+    /* @__PURE__ */ jsxs14(Card, { pad: "10px 14px", children: [
+      /* @__PURE__ */ jsxs14(Eyebrow, { tone: "amber", children: [
         "\u{1F3B8} \xC9tape ",
         stageIdx + 1,
         " / ",
         ex.stages.length
       ] }),
-      /* @__PURE__ */ jsx15("div", { style: { fontSize: 14, fontWeight: 600, color: C.text, marginTop: 4, lineHeight: 1.4 }, children: stage.instruction }),
-      stage.hint && !stageRevealed && /* @__PURE__ */ jsxs13("div", { style: { fontSize: T.micro, color: C.text3, marginTop: 4, fontStyle: "italic" }, children: [
+      /* @__PURE__ */ jsx16("div", { style: { fontSize: 14, fontWeight: 600, color: C.text, marginTop: 4, lineHeight: 1.4 }, children: stage.instruction }),
+      stage.hint && !stageRevealed && /* @__PURE__ */ jsxs14("div", { style: { fontSize: T.micro, color: C.text3, marginTop: 4, fontStyle: "italic" }, children: [
         "\u{1F4A1} ",
         stage.hint
       ] }),
-      /* @__PURE__ */ jsx15("div", { style: { marginTop: 6 }, children: /* @__PURE__ */ jsxs13(Tag, { tone: "primary", children: [
+      /* @__PURE__ */ jsx16("div", { style: { marginTop: 6 }, children: /* @__PURE__ */ jsxs14(Tag, { tone: "primary", children: [
         "+",
         stage.xp || 15,
         " XP"
       ] }) })
     ] }),
-    /* @__PURE__ */ jsx15(CadreManche, { children: /* @__PURE__ */ jsx15("div", { style: { padding: "8px 8px 4px", overflowX: "auto", WebkitOverflowScrolling: "touch", background: C.surface2 }, children: /* @__PURE__ */ jsx15(
+    /* @__PURE__ */ jsx16(CadreManche, { children: /* @__PURE__ */ jsx16("div", { style: { padding: "8px 8px 4px", overflowX: "auto", WebkitOverflowScrolling: "touch", background: C.surface2 }, children: /* @__PURE__ */ jsx16(
       ExerciseCanvas,
       {
         stage,
@@ -18661,20 +18662,20 @@ function FretboardExercise({ ex, onComplete, dispatch }) {
         onCellClick: handleCellClick
       }
     ) }) }),
-    stageRevealed && stageResult && /* @__PURE__ */ jsxs13(EncartResultat, { reussi: stageResult.complete, children: [
+    stageRevealed && stageResult && /* @__PURE__ */ jsxs14(EncartResultat, { reussi: stageResult.complete, children: [
       stageResult.feedback,
-      stage.exp && /* @__PURE__ */ jsx15("div", { style: { marginTop: 4, opacity: 0.85 }, children: stage.exp })
+      stage.exp && /* @__PURE__ */ jsx16("div", { style: { marginTop: 4, opacity: 0.85 }, children: stage.exp })
     ] }),
-    /* @__PURE__ */ jsx15("div", { style: { display: "flex", gap: 8 }, children: !stageRevealed ? /* @__PURE__ */ jsxs13(Fragment10, { children: [
-      /* @__PURE__ */ jsxs13(Button, { onClick: handleVerify, disabled: stageSelected.length === 0, style: { flex: 1 }, children: [
+    /* @__PURE__ */ jsx16("div", { style: { display: "flex", gap: 8 }, children: !stageRevealed ? /* @__PURE__ */ jsxs14(Fragment11, { children: [
+      /* @__PURE__ */ jsxs14(Button, { onClick: handleVerify, disabled: stageSelected.length === 0, style: { flex: 1 }, children: [
         "V\xE9rifier \xB7 ",
         stageSelected.length,
         " s\xE9lectionn\xE9",
         stageSelected.length > 1 ? "s" : ""
       ] }),
-      /* @__PURE__ */ jsx15(Button, { variant: "secondary", onClick: () => setStageSelected([]), children: "Reset" }),
-      /* @__PURE__ */ jsx15(Button, { variant: "ghost", onClick: handleSkip, children: "Passer" })
-    ] }) : /* @__PURE__ */ jsx15(Button, { onClick: handleNext, style: { flex: 1 }, children: isLast ? "Terminer l'exercice" : "\xC9tape suivante \u2192" }) })
+      /* @__PURE__ */ jsx16(Button, { variant: "secondary", onClick: () => setStageSelected([]), children: "Reset" }),
+      /* @__PURE__ */ jsx16(Button, { variant: "ghost", onClick: handleSkip, children: "Passer" })
+    ] }) : /* @__PURE__ */ jsx16(Button, { onClick: handleNext, style: { flex: 1 }, children: isLast ? "Terminer l'exercice" : "\xC9tape suivante \u2192" }) })
   ] });
 }
 function ExerciseCanvas({ stage, targetMap, selected, revealed, onCellClick }) {
@@ -18706,7 +18707,7 @@ function ExerciseCanvas({ stage, targetMap, selected, revealed, onCellClick }) {
     const isTarget = !!targetMap[key];
     const isContext = !!contextMap[key];
     const { showNotes, showIntervals, showDegrees } = stage.display || {};
-    const dot = (lbl, col, opacity, anim) => /* @__PURE__ */ jsx15(PastilleDense, { label: lbl, color: col, size: DOT, opacity, anim });
+    const dot = (lbl, col, opacity, anim) => /* @__PURE__ */ jsx16(PastilleDense, { label: lbl, color: col, size: DOT, opacity, anim });
     const getLabel = (pos) => {
       if (showNotes) return noteToFr(note2);
       if (showIntervals && pos?.interval != null) return INTERVAL_NAMES[pos.interval]?.short ?? "";
@@ -18730,7 +18731,7 @@ function ExerciseCanvas({ stage, targetMap, selected, revealed, onCellClick }) {
   }
   const frets = Array.from({ length: MAX_F - MIN_F }, (_, i) => MIN_F + i + 1);
   const consigne = stage.instruction ? ` : ${stage.instruction}` : "";
-  return /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx16(
     FretGrid,
     {
       frets,
@@ -18775,15 +18776,15 @@ var Metronome_exports = {};
 __export(Metronome_exports, {
   Metronome: () => Metronome
 });
-import { useState as useState20, useRef as useRef12, useEffect as useEffect15, useCallback as useCallback6 } from "react";
-import { jsx as jsx22, jsxs as jsxs19 } from "react/jsx-runtime";
+import { useState as useState21, useRef as useRef12, useEffect as useEffect15, useCallback as useCallback6 } from "react";
+import { jsx as jsx23, jsxs as jsxs20 } from "react/jsx-runtime";
 function Metronome() {
   const C = useC();
-  const [bpm, setBpm] = useState20(90);
-  const [playing, setPlaying] = useState20(false);
-  const [beats, setBeats] = useState20(4);
-  const [current, setCurrent] = useState20(-1);
-  const [timbre, setTimbre] = useState20("bois");
+  const [bpm, setBpm] = useState21(90);
+  const [playing, setPlaying] = useState21(false);
+  const [beats, setBeats] = useState21(4);
+  const [current, setCurrent] = useState21(-1);
+  const [timbre, setTimbre] = useState21("bois");
   const TIMBRES = [
     { id: "bois", label: "Bois" },
     { id: "mecanique", label: "M\xE9canique" },
@@ -18925,7 +18926,7 @@ function Metronome() {
   const ECART_MAX_MS = 2e3;
   const TAPS_MAX = 8;
   const tapsRef = useRef12([]);
-  const [tapCount, setTapCount] = useState20(0);
+  const [tapCount, setTapCount] = useState21(0);
   const tapTempo = () => {
     const now2 = performance.now();
     const taps = tapsRef.current;
@@ -18953,9 +18954,9 @@ function Metronome() {
   };
   const aideTap = tapCount === 0 ? "Tape le tempo au doigt, au moins deux fois." : tapCount === 1 ? "Continue : il faut un second appui pour mesurer." : `Tempo mesur\xE9 sur ${tapCount - 1} intervalle${tapCount > 2 ? "s" : ""}.`;
   const tempoLabel = bpm < 60 ? "Largo" : bpm < 76 ? "Adagio" : bpm < 108 ? "Andante" : bpm < 120 ? "Moderato" : bpm < 156 ? "Allegro" : bpm < 176 ? "Vivace" : "Presto";
-  return /* @__PURE__ */ jsxs19("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsxs19(Card, { style: { display: "flex", flexDirection: "column", alignItems: "center" }, children: [
-      /* @__PURE__ */ jsx22("div", { style: {
+  return /* @__PURE__ */ jsxs20("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsxs20(Card, { style: { display: "flex", flexDirection: "column", alignItems: "center" }, children: [
+      /* @__PURE__ */ jsx23("div", { style: {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -18967,7 +18968,7 @@ function Metronome() {
         const on = current === i;
         const strong = i === 0;
         const teinte = strong ? C.primary : C.amber;
-        return /* @__PURE__ */ jsx22("div", { style: {
+        return /* @__PURE__ */ jsx23("div", { style: {
           width: 24,
           height: 24,
           // taille de boîte constante
@@ -18975,7 +18976,7 @@ function Metronome() {
           alignItems: "center",
           justifyContent: "center",
           flexShrink: 0
-        }, children: /* @__PURE__ */ jsx22("div", { style: {
+        }, children: /* @__PURE__ */ jsx23("div", { style: {
           width: 16,
           height: 16,
           borderRadius: R.pill,
@@ -18988,12 +18989,12 @@ function Metronome() {
           willChange: "transform"
         } }) }, i);
       }) }),
-      /* @__PURE__ */ jsx22("div", { style: { fontSize: 64, fontWeight: 800, color: C.text, letterSpacing: "-2px", lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: bpm }),
-      /* @__PURE__ */ jsxs19(Eyebrow, { style: { marginTop: 4 }, children: [
+      /* @__PURE__ */ jsx23("div", { style: { fontSize: 64, fontWeight: 800, color: C.text, letterSpacing: "-2px", lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: bpm }),
+      /* @__PURE__ */ jsxs20(Eyebrow, { style: { marginTop: 4 }, children: [
         "BPM \xB7 ",
         tempoLabel
       ] }),
-      /* @__PURE__ */ jsx22(
+      /* @__PURE__ */ jsx23(
         "input",
         {
           type: "range",
@@ -19007,9 +19008,9 @@ function Metronome() {
           style: { width: "100%", margin: "16px 0 14px", accentColor: C.primary }
         }
       ),
-      /* @__PURE__ */ jsxs19("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: "100%" }, children: [
-        [-5, -1].map((d) => /* @__PURE__ */ jsx22(Button, { variant: "secondary", onClick: () => nudge(d), "aria-label": `Ralentir de ${-d}`, style: STYLE_PAS, children: d }, d)),
-        /* @__PURE__ */ jsx22(
+      /* @__PURE__ */ jsxs20("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: "100%" }, children: [
+        [-5, -1].map((d) => /* @__PURE__ */ jsx23(Button, { variant: "secondary", onClick: () => nudge(d), "aria-label": `Ralentir de ${-d}`, style: STYLE_PAS, children: d }, d)),
+        /* @__PURE__ */ jsx23(
           "button",
           {
             type: "button",
@@ -19032,22 +19033,22 @@ function Metronome() {
               alignItems: "center",
               justifyContent: "center"
             },
-            children: /* @__PURE__ */ jsx22(Ti, { name: playing ? "player-pause" : "player-play", size: 30, color: "currentColor" })
+            children: /* @__PURE__ */ jsx23(Ti, { name: playing ? "player-pause" : "player-play", size: 30, color: "currentColor" })
           }
         ),
-        [1, 5].map((d) => /* @__PURE__ */ jsxs19(Button, { variant: "secondary", onClick: () => nudge(d), "aria-label": `Acc\xE9l\xE9rer de ${d}`, style: STYLE_PAS, children: [
+        [1, 5].map((d) => /* @__PURE__ */ jsxs20(Button, { variant: "secondary", onClick: () => nudge(d), "aria-label": `Acc\xE9l\xE9rer de ${d}`, style: STYLE_PAS, children: [
           "+",
           d
         ] }, d))
       ] })
     ] }),
-    /* @__PURE__ */ jsxs19(Card, { pad: "12px 14px", children: [
-      /* @__PURE__ */ jsx22(Eyebrow, { style: { marginBottom: 8 }, children: "Son" }),
-      /* @__PURE__ */ jsx22("div", { role: "radiogroup", "aria-label": "Timbre du m\xE9tronome", style: { display: "flex", gap: 6 }, children: TIMBRES.map((t) => {
+    /* @__PURE__ */ jsxs20(Card, { pad: "12px 14px", children: [
+      /* @__PURE__ */ jsx23(Eyebrow, { style: { marginBottom: 8 }, children: "Son" }),
+      /* @__PURE__ */ jsx23("div", { role: "radiogroup", "aria-label": "Timbre du m\xE9tronome", style: { display: "flex", gap: 6 }, children: TIMBRES.map((t) => {
         const actif = timbre === t.id;
         return (
           // Bouton radio : `aria-checked` porte l'état, pas `aria-pressed`.
-          /* @__PURE__ */ jsx22(
+          /* @__PURE__ */ jsx23(
             Chip,
             {
               role: "radio",
@@ -19063,10 +19064,10 @@ function Metronome() {
         );
       }) })
     ] }),
-    /* @__PURE__ */ jsxs19("div", { style: { display: "flex", gap: 10, alignItems: "stretch" }, children: [
-      /* @__PURE__ */ jsxs19(Card, { pad: "12px 14px", style: { flex: 1, minWidth: 0 }, children: [
-        /* @__PURE__ */ jsx22(Eyebrow, { style: { marginBottom: 8 }, children: "Mesure" }),
-        /* @__PURE__ */ jsx22("div", { style: { display: "flex", gap: 6 }, children: [2, 3, 4, 6].map((n) => /* @__PURE__ */ jsx22(
+    /* @__PURE__ */ jsxs20("div", { style: { display: "flex", gap: 10, alignItems: "stretch" }, children: [
+      /* @__PURE__ */ jsxs20(Card, { pad: "12px 14px", style: { flex: 1, minWidth: 0 }, children: [
+        /* @__PURE__ */ jsx23(Eyebrow, { style: { marginBottom: 8 }, children: "Mesure" }),
+        /* @__PURE__ */ jsx23("div", { style: { display: "flex", gap: 6 }, children: [2, 3, 4, 6].map((n) => /* @__PURE__ */ jsx23(
           Chip,
           {
             selected: beats === n,
@@ -19078,7 +19079,7 @@ function Metronome() {
           n
         )) })
       ] }),
-      /* @__PURE__ */ jsxs19(
+      /* @__PURE__ */ jsxs20(
         "button",
         {
           type: "button",
@@ -19104,15 +19105,15 @@ function Metronome() {
             gap: 3
           },
           children: [
-            /* @__PURE__ */ jsx22(Ti, { name: "hand-finger-down", size: 18, color: C.amber }),
-            /* @__PURE__ */ jsx22("span", { style: { whiteSpace: "nowrap" }, children: "Tap tempo" }),
-            /* @__PURE__ */ jsx22("div", { "aria-hidden": "true", style: {
+            /* @__PURE__ */ jsx23(Ti, { name: "hand-finger-down", size: 18, color: C.amber }),
+            /* @__PURE__ */ jsx23("span", { style: { whiteSpace: "nowrap" }, children: "Tap tempo" }),
+            /* @__PURE__ */ jsx23("div", { "aria-hidden": "true", style: {
               height: 6,
               display: "flex",
               gap: 3,
               alignItems: "center",
               justifyContent: "center"
-            }, children: Array.from({ length: TAPS_MAX }).map((_, i) => /* @__PURE__ */ jsx22("div", { style: {
+            }, children: Array.from({ length: TAPS_MAX }).map((_, i) => /* @__PURE__ */ jsx23("div", { style: {
               width: 4,
               height: 4,
               borderRadius: R.pill,
@@ -19123,7 +19124,7 @@ function Metronome() {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx22("div", { role: "status", "aria-live": "polite", style: {
+    /* @__PURE__ */ jsx23("div", { role: "status", "aria-live": "polite", style: {
       minHeight: 18,
       textAlign: "center",
       fontSize: 12,
@@ -19225,8 +19226,8 @@ var Tuner_exports = {};
 __export(Tuner_exports, {
   Tuner: () => Tuner
 });
-import { useState as useState21, useRef as useRef13, useEffect as useEffect16, useCallback as useCallback7 } from "react";
-import { jsx as jsx23, jsxs as jsxs20 } from "react/jsx-runtime";
+import { useState as useState22, useRef as useRef13, useEffect as useEffect16, useCallback as useCallback7 } from "react";
+import { jsx as jsx24, jsxs as jsxs21 } from "react/jsx-runtime";
 function noteToHz(name, oct) {
   const idx = NOTE_NAMES.indexOf(name);
   const midi = (oct + 1) * 12 + idx;
@@ -19250,7 +19251,7 @@ function freqToNote(freq) {
 function TuningPicker({ tuningId, setTuningId, compact = false }) {
   const C = useC();
   const groups = [...new Set(TUNINGS.map((t) => t.group))];
-  return /* @__PURE__ */ jsx23(
+  return /* @__PURE__ */ jsx24(
     "select",
     {
       value: tuningId,
@@ -19278,17 +19279,17 @@ function TuningPicker({ tuningId, setTuningId, compact = false }) {
         backgroundRepeat: "no-repeat",
         backgroundPosition: "right 14px center"
       },
-      children: groups.map((g) => /* @__PURE__ */ jsx23("optgroup", { label: g, children: TUNINGS.filter((t) => t.group === g).map((t) => /* @__PURE__ */ jsx23("option", { value: t.id, children: t.label }, t.id)) }, g))
+      children: groups.map((g) => /* @__PURE__ */ jsx24("optgroup", { label: g, children: TUNINGS.filter((t) => t.group === g).map((t) => /* @__PURE__ */ jsx24("option", { value: t.id, children: t.label }, t.id)) }, g))
     }
   );
 }
 function Tuner() {
   const C = useC();
-  const [active, setActive] = useState21(false);
-  const [freq, setFreq] = useState21(0);
-  const [note2, setNote] = useState21(null);
-  const [error, setError] = useState21(null);
-  const [tuningId, setTuningId] = useState21("standard");
+  const [active, setActive] = useState22(false);
+  const [freq, setFreq] = useState22(0);
+  const [note2, setNote] = useState22(null);
+  const [error, setError] = useState22(null);
+  const [tuningId, setTuningId] = useState22("standard");
   const tuning = TUNINGS.find((t) => t.id === tuningId) || TUNINGS[0];
   const targets = buildTargets(tuning);
   const ctxRef = useRef13(null);
@@ -19306,7 +19307,7 @@ function Tuner() {
   const hasSignalRef = useRef13(false);
   const generationRef = useRef13(0);
   const demarrageRef = useRef13(false);
-  const [demarrage, setDemarrage] = useState21(false);
+  const [demarrage, setDemarrage] = useState22(false);
   const stop = useCallback7(() => {
     generationRef.current += 1;
     demarrageRef.current = false;
@@ -19458,15 +19459,15 @@ function Tuner() {
     const d = Math.abs(1200 * Math.log2(freq / t.hz));
     return d < best.d ? { course: t.course, d } : best;
   }, { course: -1, d: Infinity }).course : -1;
-  return /* @__PURE__ */ jsx23("div", { children: !active ? (
+  return /* @__PURE__ */ jsx24("div", { children: !active ? (
     // `key` : les deux vues sont des <div> au même endroit ; sans elle,
     // React réutiliserait le nœud et l'entrée ne rejouerait pas.
-    /* @__PURE__ */ jsxs20("div", { className: "gr-in", style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 12, padding: "8px 0 4px" }, children: [
-      /* @__PURE__ */ jsx23(Gropi, { pose: "listen", size: 120, anim: "bob" }),
-      /* @__PURE__ */ jsx23("p", { style: { fontSize: T.small, color: C.text2, lineHeight: 1.55, maxWidth: 260, margin: 0 }, children: "Joue une corde \xE0 vide, Gropi \xE9coute et te dit si tu es juste." }),
-      /* @__PURE__ */ jsx23(TuningPicker, { tuningId, setTuningId }),
-      /* @__PURE__ */ jsx23(Button, { size: "lg", icon: "microphone", onClick: start2, loading: demarrage, "aria-busy": demarrage, style: { marginTop: 4 }, children: demarrage ? "Activation\u2026" : "Activer l'accordeur" }),
-      error && /* @__PURE__ */ jsx23(
+    /* @__PURE__ */ jsxs21("div", { className: "gr-in", style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 12, padding: "8px 0 4px" }, children: [
+      /* @__PURE__ */ jsx24(Gropi, { pose: "listen", size: 120, anim: "bob" }),
+      /* @__PURE__ */ jsx24("p", { style: { fontSize: T.small, color: C.text2, lineHeight: 1.55, maxWidth: 260, margin: 0 }, children: "Joue une corde \xE0 vide, Gropi \xE9coute et te dit si tu es juste." }),
+      /* @__PURE__ */ jsx24(TuningPicker, { tuningId, setTuningId }),
+      /* @__PURE__ */ jsx24(Button, { size: "lg", icon: "microphone", onClick: start2, loading: demarrage, "aria-busy": demarrage, style: { marginTop: 4 }, children: demarrage ? "Activation\u2026" : "Activer l'accordeur" }),
+      error && /* @__PURE__ */ jsx24(
         Card,
         {
           as: "p",
@@ -19479,10 +19480,10 @@ function Tuner() {
         }
       )
     ] }, "repos")
-  ) : /* @__PURE__ */ jsxs20("div", { className: "gr-in", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsxs20(Card, { tone: inTune ? "green" : void 0, children: [
-      /* @__PURE__ */ jsxs20("div", { style: { textAlign: "center", marginBottom: 6 }, children: [
-        /* @__PURE__ */ jsxs20("div", { style: {
+  ) : /* @__PURE__ */ jsxs21("div", { className: "gr-in", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsxs21(Card, { tone: inTune ? "green" : void 0, children: [
+      /* @__PURE__ */ jsxs21("div", { style: { textAlign: "center", marginBottom: 6 }, children: [
+        /* @__PURE__ */ jsxs21("div", { style: {
           fontSize: 72,
           fontWeight: 800,
           lineHeight: 1,
@@ -19491,16 +19492,16 @@ function Tuner() {
           transition: "color var(--gr-dur-fast) ease"
         }, children: [
           note2 ? note2.name : "\u2014",
-          note2 && /* @__PURE__ */ jsx23("span", { style: { fontSize: T.h1, fontWeight: 700, color: C.text3 }, children: note2.octave })
+          note2 && /* @__PURE__ */ jsx24("span", { style: { fontSize: T.h1, fontWeight: 700, color: C.text3 }, children: note2.octave })
         ] }),
-        /* @__PURE__ */ jsx23("div", { style: { fontSize: T.small, fontWeight: 600, color: C.text3, marginTop: 2, fontVariantNumeric: "tabular-nums" }, children: freq > 0 ? `${freq.toFixed(1)} Hz` : "Joue une corde\u2026" })
+        /* @__PURE__ */ jsx24("div", { style: { fontSize: T.small, fontWeight: 600, color: C.text3, marginTop: 2, fontVariantNumeric: "tabular-nums" }, children: freq > 0 ? `${freq.toFixed(1)} Hz` : "Joue une corde\u2026" })
       ] }),
-      /* @__PURE__ */ jsxs20("div", { style: { position: "relative", height: 64, margin: "14px 0 8px", overflow: "hidden" }, children: [
-        /* @__PURE__ */ jsx23("div", { style: { position: "absolute", left: 0, right: 0, top: 30, height: 4, background: C.border, borderRadius: R.pill } }),
-        /* @__PURE__ */ jsx23("div", { style: { position: "absolute", left: "45%", width: "10%", top: 26, height: 12, background: `color-mix(in srgb, ${C.green} 20%, transparent)`, borderRadius: R.xs } }),
-        /* @__PURE__ */ jsx23("div", { style: { position: "absolute", left: "50%", top: 18, width: 2, height: 28, background: C.green, transform: "translateX(-50%)" } }),
-        /* @__PURE__ */ jsx23("div", { style: { position: "absolute", left: 0, right: 0, top: 8, pointerEvents: "none" }, children: /* @__PURE__ */ jsxs20("div", { ref: needleRef, style: { width: "100%", transform: "translateX(0%)", willChange: "transform" }, children: [
-          /* @__PURE__ */ jsx23("div", { style: {
+      /* @__PURE__ */ jsxs21("div", { style: { position: "relative", height: 64, margin: "14px 0 8px", overflow: "hidden" }, children: [
+        /* @__PURE__ */ jsx24("div", { style: { position: "absolute", left: 0, right: 0, top: 30, height: 4, background: C.border, borderRadius: R.pill } }),
+        /* @__PURE__ */ jsx24("div", { style: { position: "absolute", left: "45%", width: "10%", top: 26, height: 12, background: `color-mix(in srgb, ${C.green} 20%, transparent)`, borderRadius: R.xs } }),
+        /* @__PURE__ */ jsx24("div", { style: { position: "absolute", left: "50%", top: 18, width: 2, height: 28, background: C.green, transform: "translateX(-50%)" } }),
+        /* @__PURE__ */ jsx24("div", { style: { position: "absolute", left: 0, right: 0, top: 8, pointerEvents: "none" }, children: /* @__PURE__ */ jsxs21("div", { ref: needleRef, style: { width: "100%", transform: "translateX(0%)", willChange: "transform" }, children: [
+          /* @__PURE__ */ jsx24("div", { style: {
             width: 0,
             height: 0,
             margin: "0 auto",
@@ -19509,7 +19510,7 @@ function Tuner() {
             borderTop: `14px solid ${needleColor}`,
             transition: "border-top-color var(--gr-dur-fast) ease"
           } }),
-          /* @__PURE__ */ jsx23("div", { ref: needleLabelRef, style: {
+          /* @__PURE__ */ jsx24("div", { ref: needleLabelRef, style: {
             fontSize: T.micro,
             fontWeight: 700,
             textAlign: "center",
@@ -19519,10 +19520,10 @@ function Tuner() {
             fontVariantNumeric: "tabular-nums"
           } })
         ] }) }),
-        /* @__PURE__ */ jsx23("div", { style: { position: "absolute", left: 0, top: 46, fontSize: T.micro, color: C.text3, fontWeight: 600 }, children: "\u266D trop bas" }),
-        /* @__PURE__ */ jsx23("div", { style: { position: "absolute", right: 0, top: 46, fontSize: T.micro, color: C.text3, fontWeight: 600 }, children: "trop haut \u266F" })
+        /* @__PURE__ */ jsx24("div", { style: { position: "absolute", left: 0, top: 46, fontSize: T.micro, color: C.text3, fontWeight: 600 }, children: "\u266D trop bas" }),
+        /* @__PURE__ */ jsx24("div", { style: { position: "absolute", right: 0, top: 46, fontSize: T.micro, color: C.text3, fontWeight: 600 }, children: "trop haut \u266F" })
       ] }),
-      /* @__PURE__ */ jsx23("div", { "aria-hidden": !inTune, style: { height: 30, display: "flex", alignItems: "center", justifyContent: "center", visibility: inTune ? "visible" : "hidden" }, children: /* @__PURE__ */ jsxs20("div", { className: inTune ? "gr-bump" : void 0, style: {
+      /* @__PURE__ */ jsx24("div", { "aria-hidden": !inTune, style: { height: 30, display: "flex", alignItems: "center", justifyContent: "center", visibility: inTune ? "visible" : "hidden" }, children: /* @__PURE__ */ jsxs21("div", { className: inTune ? "gr-bump" : void 0, style: {
         display: "inline-flex",
         alignItems: "center",
         gap: 6,
@@ -19534,15 +19535,15 @@ function Tuner() {
         fontWeight: 700,
         color: C.greenD
       }, children: [
-        /* @__PURE__ */ jsx23(Ti, { name: "check", size: 15, color: C.green, stroke: 3 }),
+        /* @__PURE__ */ jsx24(Ti, { name: "check", size: 15, color: C.green, stroke: 3 }),
         " Juste !"
       ] }) })
     ] }),
-    /* @__PURE__ */ jsxs20("div", { children: [
-      /* @__PURE__ */ jsx23(Eyebrow, { style: { textAlign: "center" }, children: tuning.label }),
-      /* @__PURE__ */ jsx23("div", { style: { display: "flex", justifyContent: "center", gap: 6, marginTop: 8, flexWrap: "wrap" }, children: tuning.courses.map((course, ci) => {
+    /* @__PURE__ */ jsxs21("div", { children: [
+      /* @__PURE__ */ jsx24(Eyebrow, { style: { textAlign: "center" }, children: tuning.label }),
+      /* @__PURE__ */ jsx24("div", { style: { display: "flex", justifyContent: "center", gap: 6, marginTop: 8, flexWrap: "wrap" }, children: tuning.courses.map((course, ci) => {
         const on = nearestCourse === ci;
-        return /* @__PURE__ */ jsx23("div", { style: {
+        return /* @__PURE__ */ jsx24("div", { style: {
           minWidth: 44,
           boxSizing: "border-box",
           textAlign: "center",
@@ -19551,14 +19552,14 @@ function Tuner() {
           border: `2px solid ${on ? C.primary : C.border}`,
           background: on ? C.primaryL : C.surface,
           transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease"
-        }, children: course.map(([name, oct], k) => /* @__PURE__ */ jsxs20("div", { style: { lineHeight: 1.15 }, children: [
-          /* @__PURE__ */ jsx23("span", { style: { fontSize: T.small, fontWeight: 800, color: on ? C.primaryD : C.text }, children: name }),
-          /* @__PURE__ */ jsx23("span", { style: { fontSize: T.micro, color: C.text3, fontWeight: 600 }, children: oct })
+        }, children: course.map(([name, oct], k) => /* @__PURE__ */ jsxs21("div", { style: { lineHeight: 1.15 }, children: [
+          /* @__PURE__ */ jsx24("span", { style: { fontSize: T.small, fontWeight: 800, color: on ? C.primaryD : C.text }, children: name }),
+          /* @__PURE__ */ jsx24("span", { style: { fontSize: T.micro, color: C.text3, fontWeight: 600 }, children: oct })
         ] }, k)) }, ci);
       }) })
     ] }),
-    /* @__PURE__ */ jsx23(TuningPicker, { tuningId, setTuningId, compact: true }),
-    /* @__PURE__ */ jsx23(Button, { variant: "secondary", full: true, icon: "player-stop", onClick: stop, children: "Arr\xEAter l'accordeur" })
+    /* @__PURE__ */ jsx24(TuningPicker, { tuningId, setTuningId, compact: true }),
+    /* @__PURE__ */ jsx24(Button, { variant: "secondary", full: true, icon: "player-stop", onClick: stop, children: "Arr\xEAter l'accordeur" })
   ] }, "ecoute") });
 }
 var NOTE_NAMES, TUNINGS;
@@ -19653,18 +19654,18 @@ var ChordPlayer_exports = {};
 __export(ChordPlayer_exports, {
   ChordPlayer: () => ChordPlayer
 });
-import { useState as useState22, useRef as useRef14, useEffect as useEffect17, useCallback as useCallback8 } from "react";
-import { Fragment as Fragment15, jsx as jsx24, jsxs as jsxs21 } from "react/jsx-runtime";
+import { useState as useState23, useRef as useRef14, useEffect as useEffect17, useCallback as useCallback8 } from "react";
+import { Fragment as Fragment16, jsx as jsx25, jsxs as jsxs22 } from "react/jsx-runtime";
 function ChordPlayer() {
   const C = useC();
-  const [root, setRoot] = useState22("C");
-  const [family, setFamily] = useState22("base");
-  const [quality, setQuality] = useState22("maj");
-  const [sequence, setSequence] = useState22([]);
-  const [playing, setPlaying] = useState22(false);
-  const [activeIdx, setActiveIdx] = useState22(-1);
-  const [speed, setSpeed] = useState22("normal");
-  const [suiteVidee, setSuiteVidee] = useState22(null);
+  const [root, setRoot] = useState23("C");
+  const [family, setFamily] = useState23("base");
+  const [quality, setQuality] = useState23("maj");
+  const [sequence, setSequence] = useState23([]);
+  const [playing, setPlaying] = useState23(false);
+  const [activeIdx, setActiveIdx] = useState23(-1);
+  const [speed, setSpeed] = useState23("normal");
+  const [suiteVidee, setSuiteVidee] = useState23(null);
   const timerViderRef = useRef14(null);
   useEffect17(() => () => clearTimeout(timerViderRef.current), []);
   const stop = useCallback8(() => {
@@ -19703,11 +19704,11 @@ function ChordPlayer() {
     });
   };
   const toggle = () => playing ? stop() : play();
-  return /* @__PURE__ */ jsxs21("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsxs21(Card, { style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
-      /* @__PURE__ */ jsxs21("div", { children: [
-        /* @__PURE__ */ jsx24(Eyebrow, { style: { marginBottom: 8 }, children: "Fondamentale" }),
-        /* @__PURE__ */ jsx24("div", { style: { display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }, children: CHORD_ROOTS.map((code) => /* @__PURE__ */ jsx24(
+  return /* @__PURE__ */ jsxs22("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsxs22(Card, { style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
+      /* @__PURE__ */ jsxs22("div", { children: [
+        /* @__PURE__ */ jsx25(Eyebrow, { style: { marginBottom: 8 }, children: "Fondamentale" }),
+        /* @__PURE__ */ jsx25("div", { style: { display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }, children: CHORD_ROOTS.map((code) => /* @__PURE__ */ jsx25(
           Chip,
           {
             selected: root === code,
@@ -19718,16 +19719,16 @@ function ChordPlayer() {
           code
         )) })
       ] }),
-      /* @__PURE__ */ jsxs21("div", { children: [
-        /* @__PURE__ */ jsx24(Eyebrow, { style: { marginBottom: 8 }, children: "Famille" }),
-        /* @__PURE__ */ jsx24("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: CHORD_FAMILIES.map((f) => /* @__PURE__ */ jsx24(Chip, { selected: family === f.id, style: STYLE_CHOIX, onClick: () => {
+      /* @__PURE__ */ jsxs22("div", { children: [
+        /* @__PURE__ */ jsx25(Eyebrow, { style: { marginBottom: 8 }, children: "Famille" }),
+        /* @__PURE__ */ jsx25("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: CHORD_FAMILIES.map((f) => /* @__PURE__ */ jsx25(Chip, { selected: family === f.id, style: STYLE_CHOIX, onClick: () => {
           setFamily(f.id);
           setQuality(f.keys[0]);
         }, children: f.label }, f.id)) })
       ] }),
-      /* @__PURE__ */ jsxs21("div", { children: [
-        /* @__PURE__ */ jsx24(Eyebrow, { style: { marginBottom: 8 }, children: "Qualit\xE9" }),
-        /* @__PURE__ */ jsx24("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: (CHORD_FAMILIES.find((f) => f.id === family)?.keys || []).map((key) => /* @__PURE__ */ jsx24(
+      /* @__PURE__ */ jsxs22("div", { children: [
+        /* @__PURE__ */ jsx25(Eyebrow, { style: { marginBottom: 8 }, children: "Qualit\xE9" }),
+        /* @__PURE__ */ jsx25("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: (CHORD_FAMILIES.find((f) => f.id === family)?.keys || []).map((key) => /* @__PURE__ */ jsx25(
           Chip,
           {
             selected: quality === key,
@@ -19738,20 +19739,20 @@ function ChordPlayer() {
           },
           key
         )) }),
-        /* @__PURE__ */ jsx24("div", { style: { fontSize: 12, color: C.text2, marginTop: 8, minHeight: 18 }, children: CHORD_TYPES[quality]?.name })
+        /* @__PURE__ */ jsx25("div", { style: { fontSize: 12, color: C.text2, marginTop: 8, minHeight: 18 }, children: CHORD_TYPES[quality]?.name })
       ] }),
-      /* @__PURE__ */ jsx24(Button, { variant: "soft", full: true, icon: "plus", onClick: addChord, disabled: sequence.length >= MAX_CHORDS, children: "Ajouter \xE0 la suite" })
+      /* @__PURE__ */ jsx25(Button, { variant: "soft", full: true, icon: "plus", onClick: addChord, disabled: sequence.length >= MAX_CHORDS, children: "Ajouter \xE0 la suite" })
     ] }),
-    /* @__PURE__ */ jsxs21(Card, { style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
-      /* @__PURE__ */ jsxs21("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 20 }, children: [
-        /* @__PURE__ */ jsxs21(Eyebrow, { children: [
+    /* @__PURE__ */ jsxs22(Card, { style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
+      /* @__PURE__ */ jsxs22("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 20 }, children: [
+        /* @__PURE__ */ jsxs22(Eyebrow, { children: [
           "Ta suite (",
           sequence.length,
           "/",
           MAX_CHORDS,
           ")"
         ] }),
-        sequence.length > 0 && /* @__PURE__ */ jsx24(
+        sequence.length > 0 && /* @__PURE__ */ jsx25(
           Button,
           {
             variant: "ghost",
@@ -19764,15 +19765,15 @@ function ChordPlayer() {
           }
         )
       ] }),
-      sequence.length === 0 ? /* @__PURE__ */ jsx24("div", { role: "status", style: { textAlign: "center", padding: "10px 0", color: C.text2, fontSize: T.small, lineHeight: 1.5 }, children: suiteVidee ? /* @__PURE__ */ jsxs21(Fragment15, { children: [
+      sequence.length === 0 ? /* @__PURE__ */ jsx25("div", { role: "status", style: { textAlign: "center", padding: "10px 0", color: C.text2, fontSize: T.small, lineHeight: 1.5 }, children: suiteVidee ? /* @__PURE__ */ jsxs22(Fragment16, { children: [
         "Suite vid\xE9e.",
         " ",
-        /* @__PURE__ */ jsx24(Button, { variant: "ghost", size: "sm", onClick: annulerVider, style: { padding: "0 6px" }, children: "Annuler" })
-      ] }) : "Ajoute des accords ci-dessus pour construire ta suite." }) : /* @__PURE__ */ jsx24("div", { style: { display: "flex", flexWrap: "wrap", gap: 8 }, children: sequence.map((c, i) => {
+        /* @__PURE__ */ jsx25(Button, { variant: "ghost", size: "sm", onClick: annulerVider, style: { padding: "0 6px" }, children: "Annuler" })
+      ] }) : "Ajoute des accords ci-dessus pour construire ta suite." }) : /* @__PURE__ */ jsx25("div", { style: { display: "flex", flexWrap: "wrap", gap: 8 }, children: sequence.map((c, i) => {
         const joue = activeIdx === i && playing;
         return (
           // L'accord en cours de lecture s'allume et bat une fois.
-          /* @__PURE__ */ jsxs21("div", { className: joue ? "gr-bump" : void 0, style: {
+          /* @__PURE__ */ jsxs22("div", { className: joue ? "gr-bump" : void 0, style: {
             display: "flex",
             alignItems: "center",
             gap: 2,
@@ -19786,7 +19787,7 @@ function ChordPlayer() {
             transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease, color var(--gr-dur-fast) ease"
           }, children: [
             c.label,
-            /* @__PURE__ */ jsx24(
+            /* @__PURE__ */ jsx25(
               IconButton,
               {
                 icon: "x",
@@ -19800,7 +19801,7 @@ function ChordPlayer() {
           ] }, i)
         );
       }) }),
-      /* @__PURE__ */ jsx24("div", { style: { display: "flex", gap: 6 }, children: SPEED_PRESETS.map((p) => /* @__PURE__ */ jsx24(
+      /* @__PURE__ */ jsx25("div", { style: { display: "flex", gap: 6 }, children: SPEED_PRESETS.map((p) => /* @__PURE__ */ jsx25(
         Chip,
         {
           selected: speed === p.id,
@@ -19811,7 +19812,7 @@ function ChordPlayer() {
         },
         p.id
       )) }),
-      /* @__PURE__ */ jsx24(
+      /* @__PURE__ */ jsx25(
         Button,
         {
           size: "lg",
@@ -20028,8 +20029,8 @@ var TabEditor_exports = {};
 __export(TabEditor_exports, {
   TabEditor: () => TabEditor
 });
-import { useState as useState23, useRef as useRef15, useEffect as useEffect18, useCallback as useCallback9, useMemo as useMemo10, useId } from "react";
-import { jsx as jsx25, jsxs as jsxs22 } from "react/jsx-runtime";
+import { useState as useState24, useRef as useRef15, useEffect as useEffect18, useCallback as useCallback9, useMemo as useMemo10, useId } from "react";
+import { jsx as jsx26, jsxs as jsxs23 } from "react/jsx-runtime";
 function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, colLecture, C }) {
   const grilleRef = useRef15(null);
   const scrollRef = useRef15(null);
@@ -20059,7 +20060,7 @@ function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, co
       el.scrollTo({ left: Math.max(0, x - el.clientWidth * 0.3), behavior: reduit ? "auto" : "smooth" });
     }
   }, [colSuivie, colLecture, res, cellW]);
-  return /* @__PURE__ */ jsxs22(
+  return /* @__PURE__ */ jsxs23(
     "div",
     {
       ref: grilleRef,
@@ -20071,24 +20072,24 @@ function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, co
       "aria-activedescendant": idCase(selection.corde, selection.col),
       style: { position: "relative", display: "flex", border: `2px solid ${C.border}`, borderRadius: R.md, background: C.surface, overflow: "hidden" },
       children: [
-        /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { flexShrink: 0, width: 24, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE }, children: CORDES_LABELS.map((l, i) => /* @__PURE__ */ jsx25("div", { style: { height: CELL_H, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11.5, fontWeight: 800, color: selection.corde === i + 1 ? C.primary : C.text3 }, children: l }, l + i)) }),
-        /* @__PURE__ */ jsx25("div", { ref: scrollRef, style: { overflowX: "auto", WebkitOverflowScrolling: "touch", flex: 1 }, children: /* @__PURE__ */ jsxs22("div", { style: { position: "relative", width: nbCases * cellW, height: HAUT_ENTETE + CELL_H * 6 }, children: [
-          Array.from({ length: nbCols / 4 }, (_, t) => t % 2 === 1 ? /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE, bottom: 0, left: t * casesParTemps * cellW, width: casesParTemps * cellW, background: C.surface2, opacity: 0.55 } }, "t" + t) : null),
-          /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE, bottom: 0, left: selection.col / res * cellW, width: cellW, background: C.primaryL, opacity: 0.6 } }),
-          colLecture != null && /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE, bottom: 0, left: colLecture / res * cellW, width: cellW, background: C.primary, opacity: 0.22 } }),
-          Array.from({ length: nbCols / PAS_PAR_MESURE }, (_, m) => /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", top: 1, left: m * casesParMesure * cellW + 5, fontSize: 10, fontWeight: 700, color: C.text3 }, children: m + 1 }, "n" + m)),
-          Array.from({ length: nbCols / PAS_PAR_MESURE }, (_, m) => m > 0 ? /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE + CELL_H / 2, height: CELL_H * 5, left: m * casesParMesure * cellW - 1, width: 2, background: C.text3 } }, "b" + m) : null),
+        /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { flexShrink: 0, width: 24, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE }, children: CORDES_LABELS.map((l, i) => /* @__PURE__ */ jsx26("div", { style: { height: CELL_H, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11.5, fontWeight: 800, color: selection.corde === i + 1 ? C.primary : C.text3 }, children: l }, l + i)) }),
+        /* @__PURE__ */ jsx26("div", { ref: scrollRef, style: { overflowX: "auto", WebkitOverflowScrolling: "touch", flex: 1 }, children: /* @__PURE__ */ jsxs23("div", { style: { position: "relative", width: nbCases * cellW, height: HAUT_ENTETE + CELL_H * 6 }, children: [
+          Array.from({ length: nbCols / 4 }, (_, t) => t % 2 === 1 ? /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE, bottom: 0, left: t * casesParTemps * cellW, width: casesParTemps * cellW, background: C.surface2, opacity: 0.55 } }, "t" + t) : null),
+          /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE, bottom: 0, left: selection.col / res * cellW, width: cellW, background: C.primaryL, opacity: 0.6 } }),
+          colLecture != null && /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE, bottom: 0, left: colLecture / res * cellW, width: cellW, background: C.primary, opacity: 0.22 } }),
+          Array.from({ length: nbCols / PAS_PAR_MESURE }, (_, m) => /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", top: 1, left: m * casesParMesure * cellW + 5, fontSize: 10, fontWeight: 700, color: C.text3 }, children: m + 1 }, "n" + m)),
+          Array.from({ length: nbCols / PAS_PAR_MESURE }, (_, m) => m > 0 ? /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", top: HAUT_ENTETE + CELL_H / 2, height: CELL_H * 5, left: m * casesParMesure * cellW - 1, width: 2, background: C.text3 } }, "b" + m) : null),
           CORDES_LABELS.map((label, idx) => {
             const corde = idx + 1;
-            return /* @__PURE__ */ jsxs22("div", { role: "row", style: { position: "absolute", top: HAUT_ENTETE + idx * CELL_H, left: 0, height: CELL_H, width: "100%", display: "flex" }, children: [
-              /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", left: 0, right: 0, top: CELL_H / 2, height: 1.5, background: C.border } }),
+            return /* @__PURE__ */ jsxs23("div", { role: "row", style: { position: "absolute", top: HAUT_ENTETE + idx * CELL_H, left: 0, height: CELL_H, width: "100%", display: "flex" }, children: [
+              /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", left: 0, right: 0, top: CELL_H / 2, height: 1.5, background: C.border } }),
               Array.from({ length: nbCases }, (_, d) => {
                 const col = d * res;
                 const cell = lireCase(grille, corde, col);
                 const sel = selection.corde === corde && selection.col === col;
                 const enAttente2 = cell && (cell.lie || cell.slide) && !origines.has(`${corde}-${col}`);
                 const repere = cell?.bend === 2 ? "full" : cell?.bend === 1 ? "\xBD" : enAttente2 ? cell.slide ? "sl\u2026" : "h/p\u2026" : "";
-                return /* @__PURE__ */ jsxs22(
+                return /* @__PURE__ */ jsxs23(
                   "button",
                   {
                     onClick: () => onSelect({ corde, col }),
@@ -20101,7 +20102,7 @@ function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, co
                     "aria-label": `Corde ${label}, mesure ${Math.floor(col / PAS_PAR_MESURE) + 1}, temps ${Math.floor(col % PAS_PAR_MESURE / 4) + 1}${cell ? cell.mute ? ", note \xE9touff\xE9e" : `, case ${cell.fret}` : ", vide"}`,
                     style: { position: "relative", width: cellW, height: CELL_H, flexShrink: 0, padding: 0, background: "transparent", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" },
                     children: [
-                      cell ? /* @__PURE__ */ jsx25("span", { style: {
+                      cell ? /* @__PURE__ */ jsx26("span", { style: {
                         position: "relative",
                         zIndex: 1,
                         minWidth: 18,
@@ -20113,8 +20114,8 @@ function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, co
                         lineHeight: "18px",
                         background: sel ? C.primary : C.surface,
                         color: sel ? C.onPrimaryBtn : C.text
-                      }, children: cell.mute ? "x" : cell.fret }) : sel ? /* @__PURE__ */ jsx25("span", { style: { position: "relative", zIndex: 1, width: 20, height: 20, borderRadius: 5, border: `2px solid ${C.primary}`, background: C.surface } }) : null,
-                      repere && /* @__PURE__ */ jsx25("span", { style: { position: "absolute", top: -1, right: 1, zIndex: 2, fontSize: 9.5, fontWeight: 800, color: enAttente2 ? C.text3 : C.primary }, children: repere })
+                      }, children: cell.mute ? "x" : cell.fret }) : sel ? /* @__PURE__ */ jsx26("span", { style: { position: "relative", zIndex: 1, width: 20, height: 20, borderRadius: 5, border: `2px solid ${C.primary}`, background: C.surface } }) : null,
+                      repere && /* @__PURE__ */ jsx26("span", { style: { position: "absolute", top: -1, right: 1, zIndex: 2, fontSize: 9.5, fontWeight: 800, color: enAttente2 ? C.text3 : C.primary }, children: repere })
                     ]
                   },
                   col
@@ -20127,29 +20128,29 @@ function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, co
             const x2 = e.toCol / res * cellW + cellW / 2;
             const y = HAUT_ENTETE + (e.string - 1) * CELL_H;
             if (e.type === "hammer" || e.type === "pull") {
-              return /* @__PURE__ */ jsxs22("div", { "aria-hidden": "true", style: { pointerEvents: "none" }, children: [
-                /* @__PURE__ */ jsx25("div", { style: { position: "absolute", zIndex: 3, left: x1 + 5, width: Math.max(6, x2 - x1 - 10), top: y + 3, height: 8, border: `1.5px solid ${C.primary}`, borderBottom: "none", borderRadius: "50% 50% 0 0 / 100% 100% 0 0" } }),
-                /* @__PURE__ */ jsx25("div", { style: { position: "absolute", zIndex: 4, left: (x1 + x2) / 2 - 4, top: y - 3, fontSize: 9, fontWeight: 800, lineHeight: "10px", color: C.primary, background: C.surface, padding: "0 1px" }, children: e.type === "hammer" ? "h" : "p" })
+              return /* @__PURE__ */ jsxs23("div", { "aria-hidden": "true", style: { pointerEvents: "none" }, children: [
+                /* @__PURE__ */ jsx26("div", { style: { position: "absolute", zIndex: 3, left: x1 + 5, width: Math.max(6, x2 - x1 - 10), top: y + 3, height: 8, border: `1.5px solid ${C.primary}`, borderBottom: "none", borderRadius: "50% 50% 0 0 / 100% 100% 0 0" } }),
+                /* @__PURE__ */ jsx26("div", { style: { position: "absolute", zIndex: 4, left: (x1 + x2) / 2 - 4, top: y - 3, fontSize: 9, fontWeight: 800, lineHeight: "10px", color: C.primary, background: C.surface, padding: "0 1px" }, children: e.type === "hammer" ? "h" : "p" })
               ] }, "l" + i);
             }
-            return /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", zIndex: 3, pointerEvents: "none", left: (x1 + x2) / 2 - 5, top: y + CELL_H / 2 - 9, fontSize: 14, fontWeight: 800, color: C.primary, lineHeight: "16px" }, children: e.type === "slide_up" ? "/" : "\\" }, "l" + i);
+            return /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", zIndex: 3, pointerEvents: "none", left: (x1 + x2) / 2 - 5, top: y + CELL_H / 2 - 9, fontSize: 14, fontWeight: 800, color: C.primary, lineHeight: "16px" }, children: e.type === "slide_up" ? "/" : "\\" }, "l" + i);
           })
         ] }) }),
-        vide && /* @__PURE__ */ jsx25("div", { "aria-hidden": "true", style: { position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }, children: /* @__PURE__ */ jsx25("div", { className: "gr-in-fade", style: { fontSize: T.small, fontWeight: 600, color: C.text2, background: C.surface, padding: "6px 10px", borderRadius: R.sm, border: `2px solid ${C.border}` }, children: "Touche une case pour placer ta premi\xE8re note" }) })
+        vide && /* @__PURE__ */ jsx26("div", { "aria-hidden": "true", style: { position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }, children: /* @__PURE__ */ jsx26("div", { className: "gr-in-fade", style: { fontSize: T.small, fontWeight: 600, color: C.text2, background: C.surface, padding: "6px 10px", borderRadius: R.sm, border: `2px solid ${C.border}` }, children: "Touche une case pour placer ta premi\xE8re note" }) })
       ]
     }
   );
 }
 function ClavierManche({ cell, onFret, onMute, onEffacer, C }) {
   const fretActif = cell && !cell.mute ? cell.fret : null;
-  const point = (k) => /* @__PURE__ */ jsx25("span", { style: { width: 4, height: 4, borderRadius: 2, background: C.text3 } }, k);
-  return /* @__PURE__ */ jsxs22("div", { role: "group", "aria-label": "Case du manche", style: { display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 5 }, children: [
-    Array.from({ length: 25 }, (_, f) => /* @__PURE__ */ jsxs22(Chip, { selected: fretActif === f, onClick: () => onFret(f), style: TOUCHE, children: [
-      /* @__PURE__ */ jsx25("span", { style: { lineHeight: "16px" }, children: f }),
-      /* @__PURE__ */ jsx25("span", { "aria-hidden": "true", style: { display: "flex", gap: 3, height: 4 }, children: REPERES_DOUBLES.has(f) ? [point(1), point(2)] : REPERES_SIMPLES.has(f) ? [point(1)] : null })
+  const point = (k) => /* @__PURE__ */ jsx26("span", { style: { width: 4, height: 4, borderRadius: 2, background: C.text3 } }, k);
+  return /* @__PURE__ */ jsxs23("div", { role: "group", "aria-label": "Case du manche", style: { display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 5 }, children: [
+    Array.from({ length: 25 }, (_, f) => /* @__PURE__ */ jsxs23(Chip, { selected: fretActif === f, onClick: () => onFret(f), style: TOUCHE, children: [
+      /* @__PURE__ */ jsx26("span", { style: { lineHeight: "16px" }, children: f }),
+      /* @__PURE__ */ jsx26("span", { "aria-hidden": "true", style: { display: "flex", gap: 3, height: 4 }, children: REPERES_DOUBLES.has(f) ? [point(1), point(2)] : REPERES_SIMPLES.has(f) ? [point(1)] : null })
     ] }, f)),
-    /* @__PURE__ */ jsx25(Chip, { selected: !!cell?.mute, onClick: onMute, "aria-label": "Note \xE9touff\xE9e", style: TOUCHE, children: "x" }),
-    /* @__PURE__ */ jsx25(
+    /* @__PURE__ */ jsx26(Chip, { selected: !!cell?.mute, onClick: onMute, "aria-label": "Note \xE9touff\xE9e", style: TOUCHE, children: "x" }),
+    /* @__PURE__ */ jsx26(
       Button,
       {
         variant: "secondary",
@@ -20165,15 +20166,15 @@ function ClavierManche({ cell, onFret, onMute, onEffacer, C }) {
 }
 function TechniquesNote({ cell, onLie, onSlide, onBend }) {
   const aNote = !!cell && !cell.mute && typeof cell.fret === "number";
-  const bouton = (label, actif, onClick) => /* @__PURE__ */ jsx25(Chip, { selected: actif, onClick, disabled: !aNote, style: { ...TOUCHE, flex: 1, flexShrink: 1, minWidth: 0 }, children: label });
-  return /* @__PURE__ */ jsxs22("div", { role: "group", "aria-label": "Technique de la note", style: { display: "flex", gap: 5, marginTop: 5 }, children: [
+  const bouton = (label, actif, onClick) => /* @__PURE__ */ jsx26(Chip, { selected: actif, onClick, disabled: !aNote, style: { ...TOUCHE, flex: 1, flexShrink: 1, minWidth: 0 }, children: label });
+  return /* @__PURE__ */ jsxs23("div", { role: "group", "aria-label": "Technique de la note", style: { display: "flex", gap: 5, marginTop: 5 }, children: [
     bouton("Liaison h/p", !!cell?.lie, onLie),
     bouton("Slide", !!cell?.slide, onSlide),
     bouton(cell?.bend === 2 ? "Bend \xB7 1 ton" : cell?.bend === 1 ? "Bend \xB7 \xBD ton" : "Bend", !!cell?.bend, onBend)
   ] });
 }
 function ItemMenu({ icon, label, onClick, onFermer, danger, C }) {
-  return /* @__PURE__ */ jsxs22("button", { role: "menuitem", onClick: () => {
+  return /* @__PURE__ */ jsxs23("button", { role: "menuitem", onClick: () => {
     onFermer();
     onClick();
   }, className: "gr-row gr-focus", style: {
@@ -20191,7 +20192,7 @@ function ItemMenu({ icon, label, onClick, onFermer, danger, C }) {
     color: danger ? C.dangerInk : C.text,
     fontFamily: "inherit"
   }, children: [
-    /* @__PURE__ */ jsx25(Ti, { name: icon, size: 16, color: danger ? C.danger : C.text2 }),
+    /* @__PURE__ */ jsx26(Ti, { name: icon, size: 16, color: danger ? C.danger : C.text2 }),
     label
   ] });
 }
@@ -20209,19 +20210,19 @@ function initialiserEditeur() {
 }
 function TabEditor() {
   const C = useC();
-  const [edit, setEdit] = useState23(() => ({ grille: initialiserEditeur(), passe: [] }));
+  const [edit, setEdit] = useState24(() => ({ grille: initialiserEditeur(), passe: [] }));
   const grille = edit.grille;
-  const [res, setRes] = useState23(() => compatibleCroches(grille) ? 2 : 1);
-  const [selection, setSelection] = useState23({ corde: 3, col: 0 });
-  const [bpm, setBpm] = useState23(80);
-  const [boucle, setBoucle] = useState23(false);
-  const [jouant, setJouant] = useState23(false);
-  const [colLecture, setColLecture] = useState23(null);
-  const [menuOuvert, setMenuOuvert] = useState23(false);
-  const [importOuvert, setImportOuvert] = useState23(false);
-  const [texteImport, setTexteImport] = useState23("");
-  const [erreurImport, setErreurImport] = useState23(null);
-  const [message, setMessage] = useState23(null);
+  const [res, setRes] = useState24(() => compatibleCroches(grille) ? 2 : 1);
+  const [selection, setSelection] = useState24({ corde: 3, col: 0 });
+  const [bpm, setBpm] = useState24(80);
+  const [boucle, setBoucle] = useState24(false);
+  const [jouant, setJouant] = useState24(false);
+  const [colLecture, setColLecture] = useState24(null);
+  const [menuOuvert, setMenuOuvert] = useState24(false);
+  const [importOuvert, setImportOuvert] = useState24(false);
+  const [texteImport, setTexteImport] = useState24("");
+  const [erreurImport, setErreurImport] = useState24(null);
+  const [message, setMessage] = useState24(null);
   const enLectureRef = useRef15(false);
   const timerBoucleRef = useRef15(null);
   const boucleRef = useRef15(boucle);
@@ -20456,9 +20457,9 @@ function TabEditor() {
     annoncer("Tab effac\xE9e. \xAB Annuler \xBB la fait revenir.");
   };
   const fermerMenu = () => setMenuOuvert(false);
-  return /* @__PURE__ */ jsxs22("div", { children: [
-    /* @__PURE__ */ jsxs22("div", { style: { display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }, children: [
-      /* @__PURE__ */ jsx25(
+  return /* @__PURE__ */ jsxs23("div", { children: [
+    /* @__PURE__ */ jsxs23("div", { style: { display: "flex", alignItems: "center", gap: 6, marginBottom: 8 }, children: [
+      /* @__PURE__ */ jsx26(
         Segmented,
         {
           size: "sm",
@@ -20468,10 +20469,10 @@ function TabEditor() {
           options: [{ value: 2, label: "Croches" }, { value: 1, label: "Doubles" }]
         }
       ),
-      /* @__PURE__ */ jsx25("div", { style: { flex: 1 } }),
-      /* @__PURE__ */ jsx25(Button, { variant: "secondary", size: "sm", onClick: annuler, disabled: edit.passe.length === 0, children: "Annuler" }),
-      /* @__PURE__ */ jsxs22("div", { ref: menuRef, style: { position: "relative" }, children: [
-        /* @__PURE__ */ jsx25(
+      /* @__PURE__ */ jsx26("div", { style: { flex: 1 } }),
+      /* @__PURE__ */ jsx26(Button, { variant: "secondary", size: "sm", onClick: annuler, disabled: edit.passe.length === 0, children: "Annuler" }),
+      /* @__PURE__ */ jsxs23("div", { ref: menuRef, style: { position: "relative" }, children: [
+        /* @__PURE__ */ jsx26(
           Button,
           {
             variant: "secondary",
@@ -20484,7 +20485,7 @@ function TabEditor() {
             children: "\u22EF"
           }
         ),
-        menuOuvert && /* @__PURE__ */ jsxs22("div", { role: "menu", className: "gr-in-pop", style: {
+        menuOuvert && /* @__PURE__ */ jsxs23("div", { role: "menu", className: "gr-in-pop", style: {
           position: "absolute",
           right: 0,
           top: 48,
@@ -20497,15 +20498,15 @@ function TabEditor() {
           boxShadow: `0 4px 0 ${C.border}`,
           overflow: "hidden"
         }, children: [
-          /* @__PURE__ */ jsx25(ItemMenu, { icon: "clipboard-check", label: "Importer une tab texte", onClick: importerTexte, onFermer: fermerMenu, C }),
-          /* @__PURE__ */ jsx25(ItemMenu, { icon: "sparkles", label: "Repartir de l'exemple", onClick: repartirExemple, onFermer: fermerMenu, C }),
-          /* @__PURE__ */ jsx25(ItemMenu, { icon: "trash", label: "Tout effacer", onClick: toutEffacer, onFermer: fermerMenu, danger: true, C })
+          /* @__PURE__ */ jsx26(ItemMenu, { icon: "clipboard-check", label: "Importer une tab texte", onClick: importerTexte, onFermer: fermerMenu, C }),
+          /* @__PURE__ */ jsx26(ItemMenu, { icon: "sparkles", label: "Repartir de l'exemple", onClick: repartirExemple, onFermer: fermerMenu, C }),
+          /* @__PURE__ */ jsx26(ItemMenu, { icon: "trash", label: "Tout effacer", onClick: toutEffacer, onFermer: fermerMenu, danger: true, C })
         ] })
       ] })
     ] }),
-    importOuvert && /* @__PURE__ */ jsxs22(Card, { tone: "neutral", soft: true, pad: 12, className: "gr-in-pop", style: { marginBottom: 10 }, children: [
-      /* @__PURE__ */ jsx25("div", { style: { fontSize: 12, fontWeight: 700, color: C.text2, marginBottom: 6 }, children: "Colle une tab au format texte (6 lignes, une par corde)" }),
-      /* @__PURE__ */ jsx25(
+    importOuvert && /* @__PURE__ */ jsxs23(Card, { tone: "neutral", soft: true, pad: 12, className: "gr-in-pop", style: { marginBottom: 10 }, children: [
+      /* @__PURE__ */ jsx26("div", { style: { fontSize: 12, fontWeight: 700, color: C.text2, marginBottom: 6 }, children: "Colle une tab au format texte (6 lignes, une par corde)" }),
+      /* @__PURE__ */ jsx26(
         "textarea",
         {
           value: texteImport,
@@ -20529,16 +20530,16 @@ function TabEditor() {
           }
         }
       ),
-      erreurImport && /* @__PURE__ */ jsx25("div", { className: "gr-in", style: { fontSize: 12, fontWeight: 600, color: C.dangerInk, marginTop: 4 }, children: erreurImport }),
-      /* @__PURE__ */ jsxs22("div", { style: { display: "flex", gap: 6, marginTop: 8 }, children: [
-        /* @__PURE__ */ jsx25(Button, { size: "sm", onClick: importer, style: { flex: 1 }, children: "Importer" }),
-        /* @__PURE__ */ jsx25(Button, { variant: "secondary", size: "sm", onClick: () => {
+      erreurImport && /* @__PURE__ */ jsx26("div", { className: "gr-in", style: { fontSize: 12, fontWeight: 600, color: C.dangerInk, marginTop: 4 }, children: erreurImport }),
+      /* @__PURE__ */ jsxs23("div", { style: { display: "flex", gap: 6, marginTop: 8 }, children: [
+        /* @__PURE__ */ jsx26(Button, { size: "sm", onClick: importer, style: { flex: 1 }, children: "Importer" }),
+        /* @__PURE__ */ jsx26(Button, { variant: "secondary", size: "sm", onClick: () => {
           setImportOuvert(false);
           setErreurImport(null);
         }, children: "Fermer" })
       ] })
     ] }),
-    /* @__PURE__ */ jsx25(
+    /* @__PURE__ */ jsx26(
       GrilleTab,
       {
         grille,
@@ -20555,7 +20556,7 @@ function TabEditor() {
         C
       }
     ),
-    /* @__PURE__ */ jsx25("div", { role: "status", "aria-live": "polite", style: {
+    /* @__PURE__ */ jsx26("div", { role: "status", "aria-live": "polite", style: {
       minHeight: 34,
       display: "flex",
       alignItems: "center",
@@ -20566,10 +20567,10 @@ function TabEditor() {
       fontWeight: message ? 700 : 500,
       transition: "color var(--gr-dur-fast) ease"
     }, children: aide }),
-    /* @__PURE__ */ jsx25(ClavierManche, { cell: cellSel, onFret, onMute, onEffacer, C }),
-    /* @__PURE__ */ jsx25(TechniquesNote, { cell: cellSel, onLie, onSlide, onBend }),
-    /* @__PURE__ */ jsxs22("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 14 }, children: [
-      /* @__PURE__ */ jsx25(
+    /* @__PURE__ */ jsx26(ClavierManche, { cell: cellSel, onFret, onMute, onEffacer, C }),
+    /* @__PURE__ */ jsx26(TechniquesNote, { cell: cellSel, onLie, onSlide, onBend }),
+    /* @__PURE__ */ jsxs23("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 14 }, children: [
+      /* @__PURE__ */ jsx26(
         Button,
         {
           variant: jouant ? "secondary" : "primary",
@@ -20580,15 +20581,15 @@ function TabEditor() {
           children: jouant ? "Arr\xEAter" : "\xC9couter"
         }
       ),
-      /* @__PURE__ */ jsxs22("div", { role: "group", "aria-label": "Tempo", style: { display: "flex", alignItems: "center", gap: 4 }, children: [
-        /* @__PURE__ */ jsx25(IconButton, { icon: "minus", label: "Ralentir", onClick: () => changerTempo(-5) }),
-        /* @__PURE__ */ jsxs22("div", { style: { minWidth: 40, textAlign: "center" }, children: [
-          /* @__PURE__ */ jsx25("div", { style: { fontSize: T.body, fontWeight: 800, color: C.text, lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: bpm }),
-          /* @__PURE__ */ jsx25("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.text3, marginTop: 2 }, children: "BPM" })
+      /* @__PURE__ */ jsxs23("div", { role: "group", "aria-label": "Tempo", style: { display: "flex", alignItems: "center", gap: 4 }, children: [
+        /* @__PURE__ */ jsx26(IconButton, { icon: "minus", label: "Ralentir", onClick: () => changerTempo(-5) }),
+        /* @__PURE__ */ jsxs23("div", { style: { minWidth: 40, textAlign: "center" }, children: [
+          /* @__PURE__ */ jsx26("div", { style: { fontSize: T.body, fontWeight: 800, color: C.text, lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: bpm }),
+          /* @__PURE__ */ jsx26("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.text3, marginTop: 2 }, children: "BPM" })
         ] }),
-        /* @__PURE__ */ jsx25(IconButton, { icon: "plus", label: "Acc\xE9l\xE9rer", onClick: () => changerTempo(5) })
+        /* @__PURE__ */ jsx26(IconButton, { icon: "plus", label: "Acc\xE9l\xE9rer", onClick: () => changerTempo(5) })
       ] }),
-      /* @__PURE__ */ jsxs22(
+      /* @__PURE__ */ jsxs23(
         Chip,
         {
           selected: boucle,
@@ -20596,8 +20597,8 @@ function TabEditor() {
           "aria-label": "Lecture en boucle",
           style: { flexDirection: "column", gap: 1, width: 56, minHeight: 44, padding: 0 },
           children: [
-            /* @__PURE__ */ jsx25(Ti, { name: "refresh", size: 15, color: "currentColor" }),
-            /* @__PURE__ */ jsx25("span", { style: { fontSize: T.micro }, children: "Boucle" })
+            /* @__PURE__ */ jsx26(Ti, { name: "refresh", size: 15, color: "currentColor" }),
+            /* @__PURE__ */ jsx26("span", { style: { fontSize: T.micro }, children: "Boucle" })
           ]
         }
       )
@@ -20643,8 +20644,8 @@ __export(diagrams_exports, {
   TabBlock: () => TabBlock,
   renderDiagramBlock: () => renderDiagramBlock
 });
-import { useMemo as useMemo11, useState as useState24 } from "react";
-import { Fragment as Fragment16, jsx as jsx26, jsxs as jsxs23 } from "react/jsx-runtime";
+import { useMemo as useMemo11, useState as useState25 } from "react";
+import { Fragment as Fragment17, jsx as jsx27, jsxs as jsxs24 } from "react/jsx-runtime";
 function getNoteColors2(DC) {
   const sur = DC.onPrimaryBtn;
   return {
@@ -20664,10 +20665,10 @@ function getNoteColors2(DC) {
 function DiagramCard({ caption, children, accent, actions }) {
   const DC = useC();
   const dotColor = accent || DC.primary;
-  return /* @__PURE__ */ jsxs23(Card, { pad: 0, style: { overflow: "hidden" }, children: [
-    actions && /* @__PURE__ */ jsx26(BarreEcoute, { children: actions }),
-    /* @__PURE__ */ jsx26("div", { style: { overflowX: "auto", WebkitOverflowScrolling: "touch" }, children }),
-    caption && /* @__PURE__ */ jsxs23("div", { style: {
+  return /* @__PURE__ */ jsxs24(Card, { pad: 0, style: { overflow: "hidden" }, children: [
+    actions && /* @__PURE__ */ jsx27(BarreEcoute, { children: actions }),
+    /* @__PURE__ */ jsx27("div", { style: { overflowX: "auto", WebkitOverflowScrolling: "touch" }, children }),
+    caption && /* @__PURE__ */ jsxs24("div", { style: {
       padding: "8px 14px 10px",
       fontSize: T.micro,
       color: DC.text2,
@@ -20678,7 +20679,7 @@ function DiagramCard({ caption, children, accent, actions }) {
       alignItems: "center",
       gap: 6
     }, children: [
-      /* @__PURE__ */ jsx26("span", { style: { width: 6, height: 6, borderRadius: "50%", background: dotColor, flexShrink: 0 } }),
+      /* @__PURE__ */ jsx27("span", { style: { width: 6, height: 6, borderRadius: "50%", background: dotColor, flexShrink: 0 } }),
       caption
     ] })
   ] });
@@ -20686,7 +20687,7 @@ function DiagramCard({ caption, children, accent, actions }) {
 function FretboardDiagram({ data, caption }) {
   const lecteur = useLecteurDiagramme();
   const notes = useMemo11(() => fretboardBlockToNotes(data), [data]);
-  const actions = notes.length > 0 && /* @__PURE__ */ jsx26(
+  const actions = notes.length > 0 && /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "notes"),
@@ -20695,7 +20696,7 @@ function FretboardDiagram({ data, caption }) {
     }
   );
   const actifs = lecteur.pas != null ? /* @__PURE__ */ new Set([lecteur.pas]) : null;
-  return /* @__PURE__ */ jsx26(FretboardDiagramVue, { data, caption, actions, actifs });
+  return /* @__PURE__ */ jsx27(FretboardDiagramVue, { data, caption, actions, actifs });
 }
 function FretboardDiagramVue({ data, caption, actions, actifs }) {
   const DC = useC();
@@ -20721,7 +20722,7 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
   const sy = (s) => TOP_PAD + (s - 1) * STRING_SPACING;
   const fx = (f) => LEFT_PAD + (f - startFret - 0.5) * FRET_SPACING;
   const displayFrets = Array.from({ length: frets }, (_, i) => startFret + i + 1);
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption, accent: DC.amber, actions, children: /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption, accent: DC.amber, actions, children: /* @__PURE__ */ jsxs24(
     "svg",
     {
       width: "100%",
@@ -20729,7 +20730,7 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
       style: { display: "block", minWidth: Math.min(svgW, 300) },
       "aria-label": caption || "Diagramme de manche",
       children: [
-        startFret === 0 && /* @__PURE__ */ jsx26(
+        startFret === 0 && /* @__PURE__ */ jsx27(
           "rect",
           {
             x: LEFT_PAD - 4,
@@ -20740,7 +20741,7 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
             rx: 2
           }
         ),
-        displayFrets.map((f, i) => /* @__PURE__ */ jsx26(
+        displayFrets.map((f, i) => /* @__PURE__ */ jsx27(
           "line",
           {
             x1: LEFT_PAD + i * FRET_SPACING + FRET_SPACING,
@@ -20752,7 +20753,7 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
           },
           f
         )),
-        Array.from({ length: STRINGS }, (_, i) => i + 1).map((s) => /* @__PURE__ */ jsx26(
+        Array.from({ length: STRINGS }, (_, i) => i + 1).map((s) => /* @__PURE__ */ jsx27(
           "line",
           {
             x1: LEFT_PAD - 4,
@@ -20767,12 +20768,12 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
         markerFrets.filter((f) => f > startFret && f <= startFret + frets).map((f) => {
           const x = fx(f);
           const isDouble = f % 12 === 0 && f !== 0;
-          return isDouble ? /* @__PURE__ */ jsxs23("g", { children: [
-            /* @__PURE__ */ jsx26("circle", { cx: x, cy: sy(2), r: 4, fill: DC.border }),
-            /* @__PURE__ */ jsx26("circle", { cx: x, cy: sy(5), r: 4, fill: DC.border })
-          ] }, f) : /* @__PURE__ */ jsx26("circle", { cx: x, cy: sy(3.5), r: 4, fill: DC.border }, f);
+          return isDouble ? /* @__PURE__ */ jsxs24("g", { children: [
+            /* @__PURE__ */ jsx27("circle", { cx: x, cy: sy(2), r: 4, fill: DC.border }),
+            /* @__PURE__ */ jsx27("circle", { cx: x, cy: sy(5), r: 4, fill: DC.border })
+          ] }, f) : /* @__PURE__ */ jsx27("circle", { cx: x, cy: sy(3.5), r: 4, fill: DC.border }, f);
         }),
-        showFretNumbers && displayFrets.map((f, i) => /* @__PURE__ */ jsx26(
+        showFretNumbers && displayFrets.map((f, i) => /* @__PURE__ */ jsx27(
           "text",
           {
             x: LEFT_PAD + i * FRET_SPACING + FRET_SPACING / 2,
@@ -20785,7 +20786,7 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
           },
           f
         )),
-        showStringNames && Array.from({ length: STRINGS }, (_, i) => i + 1).map((s) => /* @__PURE__ */ jsx26(
+        showStringNames && Array.from({ length: STRINGS }, (_, i) => i + 1).map((s) => /* @__PURE__ */ jsx27(
           "text",
           {
             x: LEFT_PAD - 8,
@@ -20802,27 +20803,27 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
           const { string: s, fret: f, label = "", color = "primary", root = false, open: isOpen = false, muted: isMuted = false } = n;
           const col = NOTE_COLORS[color] || NOTE_COLORS.primary;
           const sonne = !!actifs?.has(`${s}-${isOpen ? 0 : f}`);
-          const halo = sonne ? /* @__PURE__ */ jsx26("circle", { cx: f === 0 || isOpen ? LEFT_PAD - 16 : LEFT_PAD + (f - startFret - 1) * FRET_SPACING + FRET_SPACING / 2, cy: sy(s), r: NOTE_R + 4, fill: "none", stroke: DC.text, strokeWidth: 2.5 }) : null;
+          const halo = sonne ? /* @__PURE__ */ jsx27("circle", { cx: f === 0 || isOpen ? LEFT_PAD - 16 : LEFT_PAD + (f - startFret - 1) * FRET_SPACING + FRET_SPACING / 2, cy: sy(s), r: NOTE_R + 4, fill: "none", stroke: DC.text, strokeWidth: 2.5 }) : null;
           if (isMuted) {
             const x2 = LEFT_PAD - 16;
             const y2 = sy(s);
-            return /* @__PURE__ */ jsx26("text", { x: x2, y: y2 + 4, textAnchor: "middle", fontSize: 13, fill: DC.coral, fontFamily: FONT2, fontWeight: 700, children: "\xD7" }, i);
+            return /* @__PURE__ */ jsx27("text", { x: x2, y: y2 + 4, textAnchor: "middle", fontSize: 13, fill: DC.coral, fontFamily: FONT2, fontWeight: 700, children: "\xD7" }, i);
           }
           if (isOpen) {
             const x2 = LEFT_PAD - 16;
             const y2 = sy(s);
-            return /* @__PURE__ */ jsxs23("g", { children: [
+            return /* @__PURE__ */ jsxs24("g", { children: [
               halo,
-              /* @__PURE__ */ jsx26("circle", { cx: x2, cy: y2, r: NOTE_R - 2, fill: "none", stroke: col.stroke || DC.primary, strokeWidth: 2 })
+              /* @__PURE__ */ jsx27("circle", { cx: x2, cy: y2, r: NOTE_R - 2, fill: "none", stroke: col.stroke || DC.primary, strokeWidth: 2 })
             ] }, i);
           }
           if (f === 0) {
             const x2 = LEFT_PAD - 16;
             const y2 = sy(s);
-            return /* @__PURE__ */ jsxs23("g", { children: [
+            return /* @__PURE__ */ jsxs24("g", { children: [
               halo,
-              /* @__PURE__ */ jsx26("circle", { cx: x2, cy: y2, r: NOTE_R - 2, fill: col.fill, stroke: col.fill, strokeWidth: 2 }),
-              label && /* @__PURE__ */ jsx26(
+              /* @__PURE__ */ jsx27("circle", { cx: x2, cy: y2, r: NOTE_R - 2, fill: col.fill, stroke: col.fill, strokeWidth: 2 }),
+              label && /* @__PURE__ */ jsx27(
                 "text",
                 {
                   x: x2,
@@ -20845,9 +20846,9 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
             }
             return null;
           }
-          return /* @__PURE__ */ jsxs23("g", { children: [
+          return /* @__PURE__ */ jsxs24("g", { children: [
             halo,
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "circle",
               {
                 cx: x,
@@ -20859,7 +20860,7 @@ function FretboardDiagramVue({ data, caption, actions, actifs }) {
                 style: { filter: root ? `drop-shadow(0 0 3px ${col.fill}60)` : "none" }
               }
             ),
-            label && /* @__PURE__ */ jsx26(
+            label && /* @__PURE__ */ jsx27(
               "text",
               {
                 x,
@@ -20905,7 +20906,7 @@ function ScalePattern({ data, caption }) {
     "gamme",
     jouerSequence(sequenceMelodique(monteeDescente(notesGamme), { ecart: 0.32, duree: 0.6 }))
   );
-  const actions = notesGamme.length > 0 && /* @__PURE__ */ jsx26(
+  const actions = notesGamme.length > 0 && /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "gamme"),
@@ -20926,8 +20927,8 @@ function ScalePattern({ data, caption }) {
   const sy = (s) => TOP_PAD + (STRINGS - 1 - s) * STRING_SPACING;
   const fx = (f) => LEFT_PAD + (f - startFret + 0.5) * FRET_SPACING;
   const stringsArr = strings.length === 6 ? strings : Array(6).fill({ frets: [], root: [] });
-  return /* @__PURE__ */ jsxs23(DiagramCard, { caption, accent: NOTE_COLORS[rootColor]?.fill || DC.amber, actions, children: [
-    /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsxs24(DiagramCard, { caption, accent: NOTE_COLORS[rootColor]?.fill || DC.amber, actions, children: [
+    /* @__PURE__ */ jsxs24(
       "svg",
       {
         width: "100%",
@@ -20935,7 +20936,7 @@ function ScalePattern({ data, caption }) {
         style: { display: "block", minWidth: 260 },
         "aria-label": caption || "Pattern de gamme",
         children: [
-          Array.from({ length: displayFrets + 1 }, (_, i) => i).map((i) => /* @__PURE__ */ jsx26(
+          Array.from({ length: displayFrets + 1 }, (_, i) => i).map((i) => /* @__PURE__ */ jsx27(
             "line",
             {
               x1: LEFT_PAD + i * FRET_SPACING,
@@ -20947,7 +20948,7 @@ function ScalePattern({ data, caption }) {
             },
             i
           )),
-          stringsArr.map((_, s) => /* @__PURE__ */ jsx26(
+          stringsArr.map((_, s) => /* @__PURE__ */ jsx27(
             "line",
             {
               x1: LEFT_PAD,
@@ -20959,7 +20960,7 @@ function ScalePattern({ data, caption }) {
             },
             s
           )),
-          Array.from({ length: displayFrets }, (_, i) => startFret + i).map((f, i) => /* @__PURE__ */ jsx26(
+          Array.from({ length: displayFrets }, (_, i) => startFret + i).map((f, i) => /* @__PURE__ */ jsx27(
             "text",
             {
               x: LEFT_PAD + i * FRET_SPACING + FRET_SPACING / 2,
@@ -20972,7 +20973,7 @@ function ScalePattern({ data, caption }) {
             },
             f
           )),
-          ["Mi", "La", "R\xE9", "Sol", "Si", "Mi"].map((name, s) => /* @__PURE__ */ jsx26(
+          ["Mi", "La", "R\xE9", "Sol", "Si", "Mi"].map((name, s) => /* @__PURE__ */ jsx27(
             "text",
             {
               x: LEFT_PAD - 6,
@@ -21002,9 +21003,9 @@ function ScalePattern({ data, caption }) {
               const x = fx(f);
               const y = sy(s);
               const sonne = lecteur.pas === key;
-              return /* @__PURE__ */ jsxs23("g", { children: [
-                sonne && /* @__PURE__ */ jsx26("circle", { cx: x, cy: y, r: NOTE_R + 4, fill: "none", stroke: DC.text, strokeWidth: 2.5 }),
-                /* @__PURE__ */ jsx26(
+              return /* @__PURE__ */ jsxs24("g", { children: [
+                sonne && /* @__PURE__ */ jsx27("circle", { cx: x, cy: y, r: NOTE_R + 4, fill: "none", stroke: DC.text, strokeWidth: 2.5 }),
+                /* @__PURE__ */ jsx27(
                   "circle",
                   {
                     cx: x,
@@ -21016,7 +21017,7 @@ function ScalePattern({ data, caption }) {
                     style: { filter: isRoot ? `drop-shadow(0 0 4px ${col.fill}80)` : "none" }
                   }
                 ),
-                label && /* @__PURE__ */ jsx26(
+                label && /* @__PURE__ */ jsx27(
                   "text",
                   {
                     x,
@@ -21035,13 +21036,13 @@ function ScalePattern({ data, caption }) {
         ]
       }
     ),
-    /* @__PURE__ */ jsxs23("div", { "aria-hidden": "true", style: { display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6, padding: "0 14px 8px", fontSize: T.micro, color: DC.text2 }, children: [
-      /* @__PURE__ */ jsxs23("span", { style: { display: "inline-flex", alignItems: "center", gap: 5 }, children: [
-        /* @__PURE__ */ jsx26("span", { style: { width: 10, height: 10, borderRadius: 5, background: NOTE_COLORS[rootColor]?.fill } }),
+    /* @__PURE__ */ jsxs24("div", { "aria-hidden": "true", style: { display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6, padding: "0 14px 8px", fontSize: T.micro, color: DC.text2 }, children: [
+      /* @__PURE__ */ jsxs24("span", { style: { display: "inline-flex", alignItems: "center", gap: 5 }, children: [
+        /* @__PURE__ */ jsx27("span", { style: { width: 10, height: 10, borderRadius: 5, background: NOTE_COLORS[rootColor]?.fill } }),
         " fondamentale"
       ] }),
-      aDesAccents && /* @__PURE__ */ jsxs23("span", { style: { display: "inline-flex", alignItems: "center", gap: 5 }, children: [
-        /* @__PURE__ */ jsx26("span", { style: { width: 10, height: 10, borderRadius: 5, background: NOTE_COLORS[accentColor]?.fill, boxShadow: `0 0 0 2px ${DC.text}` } }),
+      aDesAccents && /* @__PURE__ */ jsxs24("span", { style: { display: "inline-flex", alignItems: "center", gap: 5 }, children: [
+        /* @__PURE__ */ jsx27("span", { style: { width: 10, height: 10, borderRadius: 5, background: NOTE_COLORS[accentColor]?.fill, boxShadow: `0 0 0 2px ${DC.text}` } }),
         " ",
         accentLabel
       ] })
@@ -21060,7 +21061,7 @@ function CircleOfFifths({ data, caption }) {
     return { x: cx2 + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
   };
   const lecteur = useLecteurDiagramme();
-  const [focusClavier, setFocusClavier] = useState24(null);
+  const [focusClavier, setFocusClavier] = useState25(null);
   const ecouterTon = (nom2) => {
     const notes = accordDuCercle(nom2);
     if (notes) lecteur.basculer(`ton:${nom2}`, jouerSequence([{ t: 0, notes, duree: 2, velocite: 0.85, strum: "down", ecart: 0.03, step: nom2 }]));
@@ -21100,16 +21101,16 @@ function CircleOfFifths({ data, caption }) {
     },
     onBlur: () => setFocusClavier((f) => f === nom2 ? null : f)
   });
-  const anneauFocus = (nom2, x, y, r) => focusClavier === nom2 ? /* @__PURE__ */ jsx26("circle", { cx: x, cy: y, r: r + 4, fill: "none", stroke: "var(--gr-focus)", strokeWidth: 2.5 }) : null;
-  const anneauSon = (nom2, x, y, r) => lecteur.pas === nom2 && lecteur.etat !== "repos" ? /* @__PURE__ */ jsx26("circle", { cx: x, cy: y, r: r + 2.5, fill: "none", stroke: DC.text, strokeWidth: 2 }) : null;
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || "Cercle des quintes", accent: DC.primary, actions: /* @__PURE__ */ jsx26(
+  const anneauFocus = (nom2, x, y, r) => focusClavier === nom2 ? /* @__PURE__ */ jsx27("circle", { cx: x, cy: y, r: r + 4, fill: "none", stroke: "var(--gr-focus)", strokeWidth: 2.5 }) : null;
+  const anneauSon = (nom2, x, y, r) => lecteur.pas === nom2 && lecteur.etat !== "repos" ? /* @__PURE__ */ jsx27("circle", { cx: x, cy: y, r: r + 2.5, fill: "none", stroke: DC.text, strokeWidth: 2 }) : null;
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || "Cercle des quintes", accent: DC.primary, actions: /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "cercle"),
       label: `\xC9couter les accords de ${parcours.length > 1 ? parcours.join(", ") : parcours[0]} majeur, dans l'ordre du cercle`,
       onClick: ecouterTout
     }
-  ), children: /* @__PURE__ */ jsxs23(
+  ), children: /* @__PURE__ */ jsxs24(
     "svg",
     {
       width: "100%",
@@ -21118,15 +21119,15 @@ function CircleOfFifths({ data, caption }) {
       role: "group",
       "aria-label": `${caption || "Cercle des quintes"} \u2014 touche une tonalit\xE9 pour entendre son accord`,
       children: [
-        /* @__PURE__ */ jsx26("circle", { cx: cx2, cy, r: rMaj, fill: "none", stroke: DC.border, strokeWidth: 1 }),
-        showMinors && /* @__PURE__ */ jsx26("circle", { cx: cx2, cy, r: rMin, fill: "none", stroke: DC.border, strokeWidth: 1 }),
+        /* @__PURE__ */ jsx27("circle", { cx: cx2, cy, r: rMaj, fill: "none", stroke: DC.border, strokeWidth: 1 }),
+        showMinors && /* @__PURE__ */ jsx27("circle", { cx: cx2, cy, r: rMin, fill: "none", stroke: DC.border, strokeWidth: 1 }),
         FIFTHS_MAJORS.map((name, i) => {
           const { x, y } = pos(rMaj, i);
           const isHi = highlight.includes(name);
-          return /* @__PURE__ */ jsxs23("g", { ...propsTouche(name), children: [
+          return /* @__PURE__ */ jsxs24("g", { ...propsTouche(name), children: [
             anneauFocus(name, x, y, 15),
             anneauSon(name, x, y, 15),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "circle",
               {
                 cx: x,
@@ -21137,7 +21138,7 @@ function CircleOfFifths({ data, caption }) {
                 strokeWidth: isHi ? 0 : 1.5
               }
             ),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "text",
               {
                 x,
@@ -21155,10 +21156,10 @@ function CircleOfFifths({ data, caption }) {
         showMinors && FIFTHS_MINORS.map((name, i) => {
           const { x, y } = pos(rMin, i);
           const isHi = highlight.includes(FIFTHS_MAJORS[i]);
-          return /* @__PURE__ */ jsxs23("g", { ...propsTouche(name), children: [
+          return /* @__PURE__ */ jsxs24("g", { ...propsTouche(name), children: [
             anneauFocus(name, x, y, 13),
             anneauSon(name, x, y, 13),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "circle",
               {
                 cx: x,
@@ -21169,7 +21170,7 @@ function CircleOfFifths({ data, caption }) {
                 strokeWidth: 1
               }
             ),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "text",
               {
                 x,
@@ -21201,19 +21202,19 @@ function DegreeChart({ data, caption }) {
     lecteur.basculer(`case:${i}`, jouerSequence(r.type === "note" ? [{ t: 0, notes: r.notes[0], duree: 1, velocite: 0.85, step: i }] : [{ t: 0, notes: r.notes, duree: 1.8, velocite: 0.85, strum: "down", ecart: 0.028, step: i }]));
   };
   const quoi = ctx.modeNote ? "les notes" : "les accords";
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || "Les degr\xE9s de la gamme", accent: DC.primary, actions: sons.some(Boolean) && /* @__PURE__ */ jsx26(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || "Les degr\xE9s de la gamme", accent: DC.primary, actions: sons.some(Boolean) && /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "tout"),
       label: `\xC9couter ${quoi} du tableau, dans l'ordre`,
       onClick: () => lecteur.basculer("tout", jouerSequence(sequenceDegres(data, caption)))
     }
-  ), children: /* @__PURE__ */ jsx26("div", { style: { padding: "10px 12px" }, children: boxes.map((b, i) => {
+  ), children: /* @__PURE__ */ jsx27("div", { style: { padding: "10px 12px" }, children: boxes.map((b, i) => {
     const col = NOTE_COLORS[b.tint] || NOTE_COLORS.neutral;
     const son = sons[i];
     const sonne = lecteur.pas === i && lecteur.etat !== "repos";
     const Ligne = son ? "button" : "div";
-    return /* @__PURE__ */ jsxs23(
+    return /* @__PURE__ */ jsxs24(
       Ligne,
       {
         ...son ? {
@@ -21239,7 +21240,7 @@ function DegreeChart({ data, caption }) {
           cursor: son ? "pointer" : "default"
         },
         children: [
-          /* @__PURE__ */ jsx26("span", { style: {
+          /* @__PURE__ */ jsx27("span", { style: {
             minWidth: 28,
             height: 22,
             padding: "0 4px",
@@ -21253,8 +21254,8 @@ function DegreeChart({ data, caption }) {
             color: col.text,
             flexShrink: 0
           }, children: b.top }),
-          /* @__PURE__ */ jsx26("span", { style: { flex: 1, fontSize: 11.5, color: DC.text, fontWeight: 600 }, children: b.label }),
-          b.sub && /* @__PURE__ */ jsx26("span", { style: { fontSize: 10, color: DC.text3, flexShrink: 0 }, children: b.sub })
+          /* @__PURE__ */ jsx27("span", { style: { flex: 1, fontSize: 11.5, color: DC.text, fontWeight: 600 }, children: b.label }),
+          b.sub && /* @__PURE__ */ jsx27("span", { style: { fontSize: 10, color: DC.text3, flexShrink: 0 }, children: b.sub })
         ]
       },
       i
@@ -21275,19 +21276,19 @@ function IntervalChart({ data, caption }) {
     "tout",
     jouerSequence(sequenceIntervalles(enAvant.map((iv) => ({ demiTons: iv.semitones, step: iv.symbol }))))
   );
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || "Les 12 intervalles", accent: DC.primary, actions: /* @__PURE__ */ jsx26(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || "Les 12 intervalles", accent: DC.primary, actions: /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "tout"),
       label: `\xC9couter ${highlight.length ? "les intervalles en surbrillance" : "les 12 intervalles"} depuis Do, l'un apr\xE8s l'autre`,
       onClick: ecouterTout
     }
-  ), children: /* @__PURE__ */ jsxs23("div", { style: { padding: "10px 12px" }, children: [
+  ), children: /* @__PURE__ */ jsxs24("div", { style: { padding: "10px 12px" }, children: [
     INTERVALS.map((iv) => {
       const isHighlighted = highlight.includes(iv.symbol);
       const col = NOTE_COLORS[iv.color] || NOTE_COLORS.neutral;
       const sonne = lecteur.pas === iv.symbol && lecteur.etat !== "repos";
-      return /* @__PURE__ */ jsxs23(
+      return /* @__PURE__ */ jsxs24(
         "button",
         {
           type: "button",
@@ -21311,7 +21312,7 @@ function IntervalChart({ data, caption }) {
             border: sonne ? `2px solid ${DC.text}` : isHighlighted ? `2px solid color-mix(in srgb, ${col.fill} 25%, transparent)` : "2px solid transparent"
           },
           children: [
-            /* @__PURE__ */ jsx26("span", { style: {
+            /* @__PURE__ */ jsx27("span", { style: {
               width: 22,
               height: 22,
               borderRadius: 6,
@@ -21324,23 +21325,23 @@ function IntervalChart({ data, caption }) {
               color: isHighlighted ? col.text : DC.text3,
               flexShrink: 0
             }, children: iv.semitones }),
-            /* @__PURE__ */ jsx26("span", { style: {
+            /* @__PURE__ */ jsx27("span", { style: {
               width: 28,
               fontSize: 11,
               fontWeight: 700,
               color: isHighlighted ? col.ink : DC.text,
               flexShrink: 0
             }, children: iv.symbol }),
-            /* @__PURE__ */ jsx26("span", { style: { flex: 1, fontSize: 11, color: DC.text2 }, children: iv.name }),
-            /* @__PURE__ */ jsx26("span", { style: { fontSize: 10, color: isHighlighted ? col.ink : DC.text3, textAlign: "right", flexShrink: 0 }, children: iv.character })
+            /* @__PURE__ */ jsx27("span", { style: { flex: 1, fontSize: 11, color: DC.text2 }, children: iv.name }),
+            /* @__PURE__ */ jsx27("span", { style: { fontSize: 10, color: isHighlighted ? col.ink : DC.text3, textAlign: "right", flexShrink: 0 }, children: iv.character })
           ]
         },
         iv.symbol
       );
     }),
-    showOnGuitar && /* @__PURE__ */ jsxs23(Card, { tone: "amber", soft: true, pad: "8px 10px", style: { marginTop: 10, borderRadius: R.md }, children: [
-      /* @__PURE__ */ jsx26(Eyebrow, { tone: "amber", style: { marginBottom: 4 }, children: "Sur 1 seule corde" }),
-      /* @__PURE__ */ jsx26("div", { style: { fontSize: T.micro, color: DC.amberD, lineHeight: 1.6 }, children: "Tierce maj = 4 cases \xB7 Quinte = 7 cases \xB7 Octave = 12 cases" })
+    showOnGuitar && /* @__PURE__ */ jsxs24(Card, { tone: "amber", soft: true, pad: "8px 10px", style: { marginTop: 10, borderRadius: R.md }, children: [
+      /* @__PURE__ */ jsx27(Eyebrow, { tone: "amber", style: { marginBottom: 4 }, children: "Sur 1 seule corde" }),
+      /* @__PURE__ */ jsx27("div", { style: { fontSize: T.micro, color: DC.amberD, lineHeight: 1.6 }, children: "Tierce maj = 4 cases \xB7 Quinte = 7 cases \xB7 Octave = 12 cases" })
     ] })
   ] }) });
 }
@@ -21352,8 +21353,8 @@ function ChordDiagram({ data, caption }) {
   const nomFr2 = nomAccordFr(name) || "dessin\xE9";
   const pasLecture = lecteur.etat !== "repos" ? lecteur.pas : null;
   const cordeSonne = (i) => pasLecture === "tout" ? cordes.some((c) => c.index === i) : cordes[pasLecture]?.index === i;
-  const actions = cordes.length > 0 && /* @__PURE__ */ jsxs23(Fragment16, { children: [
-    /* @__PURE__ */ jsx26(
+  const actions = cordes.length > 0 && /* @__PURE__ */ jsxs24(Fragment17, { children: [
+    /* @__PURE__ */ jsx27(
       BoutonEcoute,
       {
         ...etatBouton(lecteur, "arpege"),
@@ -21362,7 +21363,7 @@ function ChordDiagram({ data, caption }) {
         onClick: () => lecteur.basculer("arpege", jouerSequence(sequenceArpege(cordes)))
       }
     ),
-    /* @__PURE__ */ jsx26(
+    /* @__PURE__ */ jsx27(
       BoutonEcoute,
       {
         ...etatBouton(lecteur, "accord"),
@@ -21383,7 +21384,7 @@ function ChordDiagram({ data, caption }) {
   const svgH = TOP_PAD + FRET_ROWS * ROW_H + BOT_PAD;
   const sx = (i) => LEFT_PAD + i * COL_W;
   const fy = (f) => TOP_PAD + (f - startFret + 0.5) * ROW_H;
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || name, accent: DC.primary, actions, children: /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || name, accent: DC.primary, actions, children: /* @__PURE__ */ jsxs24(
     "svg",
     {
       width: "100%",
@@ -21391,7 +21392,7 @@ function ChordDiagram({ data, caption }) {
       style: { display: "block", maxWidth: 200, margin: "0 auto" },
       "aria-label": `Accord ${name}`,
       children: [
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx27(
           "text",
           {
             x: svgW / 2,
@@ -21404,7 +21405,7 @@ function ChordDiagram({ data, caption }) {
             children: name
           }
         ),
-        startFret === 1 ? /* @__PURE__ */ jsx26(
+        startFret === 1 ? /* @__PURE__ */ jsx27(
           "rect",
           {
             x: LEFT_PAD - 2,
@@ -21414,7 +21415,7 @@ function ChordDiagram({ data, caption }) {
             fill: DC.text,
             rx: 2
           }
-        ) : /* @__PURE__ */ jsxs23(
+        ) : /* @__PURE__ */ jsxs24(
           "text",
           {
             x: LEFT_PAD - 6,
@@ -21429,7 +21430,7 @@ function ChordDiagram({ data, caption }) {
             ]
           }
         ),
-        Array.from({ length: FRET_ROWS + 1 }, (_, i) => /* @__PURE__ */ jsx26(
+        Array.from({ length: FRET_ROWS + 1 }, (_, i) => /* @__PURE__ */ jsx27(
           "line",
           {
             x1: LEFT_PAD,
@@ -21441,7 +21442,7 @@ function ChordDiagram({ data, caption }) {
           },
           i
         )),
-        Array.from({ length: STRINGS }, (_, i) => /* @__PURE__ */ jsx26(
+        Array.from({ length: STRINGS }, (_, i) => /* @__PURE__ */ jsx27(
           "line",
           {
             x1: sx(i),
@@ -21453,7 +21454,7 @@ function ChordDiagram({ data, caption }) {
           },
           i
         )),
-        STRING_LABELS2.map((label, i) => /* @__PURE__ */ jsx26(
+        STRING_LABELS2.map((label, i) => /* @__PURE__ */ jsx27(
           "text",
           {
             x: sx(i),
@@ -21466,7 +21467,7 @@ function ChordDiagram({ data, caption }) {
           },
           i
         )),
-        barre && /* @__PURE__ */ jsx26(
+        barre && /* @__PURE__ */ jsx27(
           "rect",
           {
             x: sx(barre.from) - NOTE_R + 2,
@@ -21480,7 +21481,7 @@ function ChordDiagram({ data, caption }) {
         frets.map((f, i) => {
           const x = sx(i);
           if (f === -1) {
-            return /* @__PURE__ */ jsx26(
+            return /* @__PURE__ */ jsx27(
               "text",
               {
                 x,
@@ -21496,7 +21497,7 @@ function ChordDiagram({ data, caption }) {
             );
           }
           if (f === 0) {
-            return /* @__PURE__ */ jsx26(
+            return /* @__PURE__ */ jsx27(
               "circle",
               {
                 cx: x,
@@ -21516,10 +21517,10 @@ function ChordDiagram({ data, caption }) {
           }
           const y = fy(f);
           const finger = fingers[i] || 0;
-          return /* @__PURE__ */ jsxs23("g", { children: [
-            cordeSonne(i) && /* @__PURE__ */ jsx26("circle", { cx: x, cy: y, r: NOTE_R + 3.5, fill: "none", stroke: DC.text, strokeWidth: 2.5 }),
-            /* @__PURE__ */ jsx26("circle", { cx: x, cy: y, r: NOTE_R, fill: DC.primary }),
-            finger > 0 && /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsxs24("g", { children: [
+            cordeSonne(i) && /* @__PURE__ */ jsx27("circle", { cx: x, cy: y, r: NOTE_R + 3.5, fill: "none", stroke: DC.text, strokeWidth: 2.5 }),
+            /* @__PURE__ */ jsx27("circle", { cx: x, cy: y, r: NOTE_R, fill: DC.primary }),
+            finger > 0 && /* @__PURE__ */ jsx27(
               "text",
               {
                 x,
@@ -21549,8 +21550,8 @@ function CAGEDForm({ data, caption }) {
   const cordes = useMemo11(() => cagedVersCordes(data), [data]);
   const pasLecture = lecteur.etat !== "repos" ? lecteur.pas : null;
   const actifs = pasLecture === "tout" ? new Set(cordes.map((c) => c.cle)) : cordes[pasLecture] ? /* @__PURE__ */ new Set([cordes[pasLecture].cle]) : null;
-  const actions = cordes.length > 0 && /* @__PURE__ */ jsxs23(Fragment16, { children: [
-    /* @__PURE__ */ jsx26(
+  const actions = cordes.length > 0 && /* @__PURE__ */ jsxs24(Fragment17, { children: [
+    /* @__PURE__ */ jsx27(
       BoutonEcoute,
       {
         ...etatBouton(lecteur, "arpege"),
@@ -21559,7 +21560,7 @@ function CAGEDForm({ data, caption }) {
         onClick: () => lecteur.basculer("arpege", jouerSequence(sequenceArpege(cordes)))
       }
     ),
-    /* @__PURE__ */ jsx26(
+    /* @__PURE__ */ jsx27(
       BoutonEcoute,
       {
         ...etatBouton(lecteur, "accord"),
@@ -21568,14 +21569,14 @@ function CAGEDForm({ data, caption }) {
       }
     )
   ] });
-  return /* @__PURE__ */ jsxs23("div", { children: [
-    /* @__PURE__ */ jsxs23("div", { style: {
+  return /* @__PURE__ */ jsxs24("div", { children: [
+    /* @__PURE__ */ jsxs24("div", { style: {
       display: "flex",
       alignItems: "center",
       gap: 8,
       marginBottom: 8
     }, children: [
-      /* @__PURE__ */ jsx26("div", { style: {
+      /* @__PURE__ */ jsx27("div", { style: {
         width: 32,
         height: 32,
         borderRadius: R.xs,
@@ -21587,19 +21588,19 @@ function CAGEDForm({ data, caption }) {
         fontWeight: 800,
         color: tint.text
       }, children: form }),
-      /* @__PURE__ */ jsxs23("div", { children: [
-        /* @__PURE__ */ jsxs23("div", { style: { fontSize: 12, fontWeight: 700, color: DC.text }, children: [
+      /* @__PURE__ */ jsxs24("div", { children: [
+        /* @__PURE__ */ jsxs24("div", { style: { fontSize: 12, fontWeight: 700, color: DC.text }, children: [
           root,
           " \u2014 Forme ",
           form
         ] }),
-        /* @__PURE__ */ jsxs23("div", { style: { fontSize: T.micro, color: DC.text3 }, children: [
+        /* @__PURE__ */ jsxs24("div", { style: { fontSize: T.micro, color: DC.text3 }, children: [
           "Fondamentale case ",
           rootFret
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsx26(
+    /* @__PURE__ */ jsx27(
       FretboardDiagramVue,
       {
         data: { frets, startFret, notes, showStringNames: true, showFretNumbers: true },
@@ -21629,7 +21630,7 @@ function NoteGrid({ data, caption }) {
   const lecteur = useLecteurDiagramme();
   const notesCorde = useMemo11(() => noteGridToNotes(data), [data]);
   const caseSonne = lecteur.etat !== "repos" ? lecteur.pas : null;
-  const actions = notesCorde.length > 0 && /* @__PURE__ */ jsx26(
+  const actions = notesCorde.length > 0 && /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "notes"),
@@ -21637,7 +21638,7 @@ function NoteGrid({ data, caption }) {
       onClick: () => lecteur.basculer("notes", jouerSequence(sequenceMelodique(notesCorde, { ecart: 0.42, duree: 0.7 })))
     }
   );
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || `Notes sur la corde ${strNum} (${stringName})`, accent: DC.amber, actions, children: /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || `Notes sur la corde ${strNum} (${stringName})`, accent: DC.amber, actions, children: /* @__PURE__ */ jsxs24(
     "svg",
     {
       width: "100%",
@@ -21645,7 +21646,7 @@ function NoteGrid({ data, caption }) {
       style: { display: "block", minWidth: 280 },
       "aria-label": caption || "Grille de notes",
       children: [
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx27(
           "line",
           {
             x1: LEFT_PAD,
@@ -21656,7 +21657,7 @@ function NoteGrid({ data, caption }) {
             strokeWidth: strNum >= 4 ? 2.2 : 1.4
           }
         ),
-        Array.from({ length: maxFret + 1 }, (_, i) => i).map((f) => /* @__PURE__ */ jsx26(
+        Array.from({ length: maxFret + 1 }, (_, i) => i).map((f) => /* @__PURE__ */ jsx27(
           "line",
           {
             x1: LEFT_PAD + f * CELL_W,
@@ -21668,7 +21669,7 @@ function NoteGrid({ data, caption }) {
           },
           f
         )),
-        MARKER_FRETS2.filter((f) => f <= maxFret).map((f) => /* @__PURE__ */ jsx26(
+        MARKER_FRETS2.filter((f) => f <= maxFret).map((f) => /* @__PURE__ */ jsx27(
           "circle",
           {
             cx: LEFT_PAD + f * CELL_W + CELL_W / 2,
@@ -21682,9 +21683,9 @@ function NoteGrid({ data, caption }) {
           const col = NOTE_COLORS[h.color] || NOTE_COLORS.primary;
           const x = LEFT_PAD + h.fret * CELL_W + (h.fret > 0 ? CELL_W / 2 : 0);
           const y = STRING_Y;
-          return /* @__PURE__ */ jsxs23("g", { children: [
-            caseSonne === h.fret && /* @__PURE__ */ jsx26("circle", { cx: x, cy: y, r: NOTE_R + 3.5, fill: "none", stroke: DC.text, strokeWidth: 2.5 }),
-            /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsxs24("g", { children: [
+            caseSonne === h.fret && /* @__PURE__ */ jsx27("circle", { cx: x, cy: y, r: NOTE_R + 3.5, fill: "none", stroke: DC.text, strokeWidth: 2.5 }),
+            /* @__PURE__ */ jsx27(
               "circle",
               {
                 cx: x,
@@ -21694,7 +21695,7 @@ function NoteGrid({ data, caption }) {
                 style: { filter: `drop-shadow(0 0 3px ${col.fill}80)` }
               }
             ),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "text",
               {
                 x,
@@ -21712,7 +21713,7 @@ function NoteGrid({ data, caption }) {
         Array.from({ length: maxFret + 1 }, (_, f) => f).map((f) => {
           if (hlMap[f]) return null;
           if (!MARKER_FRETS2.includes(f) && f !== 0 && f !== maxFret) return null;
-          return /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsx27(
             "text",
             {
               x: LEFT_PAD + f * CELL_W + (f > 0 ? CELL_W / 2 : 0),
@@ -21748,9 +21749,9 @@ function TabBlock({ data, caption, text }) {
     return (dernier + 2) * spc * 1e3 + 600;
   });
   if (lines.length === 0) {
-    return text ? /* @__PURE__ */ jsx26("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.7, color: DC.text }, children: text }) : null;
+    return text ? /* @__PURE__ */ jsx27("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.7, color: DC.text }, children: text }) : null;
   }
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption, accent: DC.primary, actions: evenements.length > 0 && /* @__PURE__ */ jsx26(BoutonEcoute, { ...etatBouton(lecteur, "tab"), label: "\xC9couter la tablature", onClick: ecouter }), children: /* @__PURE__ */ jsx26("div", { role: "img", "aria-label": text || caption || "Tablature", style: { padding: "12px 14px", width: "max-content", minWidth: "100%", boxSizing: "border-box" }, children: /* @__PURE__ */ jsxs23("pre", { "aria-hidden": "true", style: {
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption, accent: DC.primary, actions: evenements.length > 0 && /* @__PURE__ */ jsx27(BoutonEcoute, { ...etatBouton(lecteur, "tab"), label: "\xC9couter la tablature", onClick: ecouter }), children: /* @__PURE__ */ jsx27("div", { role: "img", "aria-label": text || caption || "Tablature", style: { padding: "12px 14px", width: "max-content", minWidth: "100%", boxSizing: "border-box" }, children: /* @__PURE__ */ jsxs24("pre", { "aria-hidden": "true", style: {
     margin: 0,
     fontFamily: MONO,
     fontSize: 14,
@@ -21760,7 +21761,7 @@ function TabBlock({ data, caption, text }) {
     fontWeight: 600,
     position: "relative"
   }, children: [
-    curseur && /* @__PURE__ */ jsx26("span", { style: {
+    curseur && /* @__PURE__ */ jsx27("span", { style: {
       position: "absolute",
       top: -2,
       bottom: -2,
@@ -21773,9 +21774,9 @@ function TabBlock({ data, caption, text }) {
     lines.map((ligne, i) => {
       const m = /^([A-Za-z]{1,2}\|)?(.*)$/.exec(String(ligne));
       const morceaux = (m[2] || "").split(/(\d+)/);
-      return /* @__PURE__ */ jsxs23("span", { style: { display: "block", position: "relative" }, children: [
-        m[1] && /* @__PURE__ */ jsx26("span", { style: { color: DC.text2, fontWeight: 700 }, children: m[1] }),
-        morceaux.map((t, j) => j % 2 === 1 ? /* @__PURE__ */ jsx26("span", { style: { color: DC.primaryInk || DC.primary, fontWeight: 800 }, children: t }, j) : t)
+      return /* @__PURE__ */ jsxs24("span", { style: { display: "block", position: "relative" }, children: [
+        m[1] && /* @__PURE__ */ jsx27("span", { style: { color: DC.text2, fontWeight: 700 }, children: m[1] }),
+        morceaux.map((t, j) => j % 2 === 1 ? /* @__PURE__ */ jsx27("span", { style: { color: DC.primaryInk || DC.primary, fontWeight: 800 }, children: t }, j) : t)
       ] }, i);
     })
   ] }) }) });
@@ -21784,27 +21785,27 @@ function renderDiagramBlock(block, key) {
   const { type, data, caption } = block;
   switch (type) {
     case "fretboard":
-      return /* @__PURE__ */ jsx26(FretboardDiagram, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(FretboardDiagram, { data, caption }, key);
     case "scale_pattern":
-      return /* @__PURE__ */ jsx26(ScalePattern, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(ScalePattern, { data, caption }, key);
     case "interval_chart":
-      return /* @__PURE__ */ jsx26(IntervalChart, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(IntervalChart, { data, caption }, key);
     case "chord_diagram":
-      return /* @__PURE__ */ jsx26(ChordDiagram, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(ChordDiagram, { data, caption }, key);
     case "caged_form":
-      return /* @__PURE__ */ jsx26(CAGEDForm, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(CAGEDForm, { data, caption }, key);
     case "note_grid":
-      return /* @__PURE__ */ jsx26(NoteGrid, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(NoteGrid, { data, caption }, key);
     case "rhythm_grid":
-      return /* @__PURE__ */ jsx26(RhythmGrid, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(RhythmGrid, { data, caption }, key);
     case "strum_pattern":
-      return /* @__PURE__ */ jsx26(StrumPattern, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(StrumPattern, { data, caption }, key);
     case "circle_of_fifths":
-      return /* @__PURE__ */ jsx26(CircleOfFifths, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(CircleOfFifths, { data, caption }, key);
     case "degree_chart":
-      return /* @__PURE__ */ jsx26(DegreeChart, { data, caption }, key);
+      return /* @__PURE__ */ jsx27(DegreeChart, { data, caption }, key);
     case "tab":
-      return /* @__PURE__ */ jsx26(TabBlock, { data, caption, text: block.text }, key);
+      return /* @__PURE__ */ jsx27(TabBlock, { data, caption, text: block.text }, key);
     default:
       return null;
   }
@@ -21830,7 +21831,7 @@ function RhythmGrid({ data, caption }) {
   const lecteur = useLecteurDiagramme();
   const rythme = useMemo11(() => rhythmBlockToEvents(data), [data]);
   const caseSonne = lecteur.etat !== "repos" ? lecteur.pas : null;
-  const actions = rythme.evenements.length > 0 && /* @__PURE__ */ jsx26(
+  const actions = rythme.evenements.length > 0 && /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "rythme"),
@@ -21861,7 +21862,7 @@ function RhythmGrid({ data, caption }) {
     }
     return "";
   };
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || label, accent: DC.green, actions, children: /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || label, accent: DC.green, actions, children: /* @__PURE__ */ jsxs24(
     "svg",
     {
       width: "100%",
@@ -21869,7 +21870,7 @@ function RhythmGrid({ data, caption }) {
       style: { display: "block", minWidth: 240 },
       "aria-label": caption || "Grille rythmique",
       children: [
-        Array.from({ length: beats }, (_, b) => /* @__PURE__ */ jsx26(
+        Array.from({ length: beats }, (_, b) => /* @__PURE__ */ jsx27(
           "text",
           {
             x: LEFT_PAD + b * (subdivision / 4) * CELL_W + CELL_W / 2,
@@ -21883,7 +21884,7 @@ function RhythmGrid({ data, caption }) {
           },
           b
         )),
-        Array.from({ length: beats + 1 }, (_, b) => /* @__PURE__ */ jsx26(
+        Array.from({ length: beats + 1 }, (_, b) => /* @__PURE__ */ jsx27(
           "line",
           {
             x1: LEFT_PAD + b * (subdivision / 4) * CELL_W,
@@ -21899,8 +21900,8 @@ function RhythmGrid({ data, caption }) {
           const col = getColor(i);
           const x = LEFT_PAD + i * CELL_W;
           const counter = getCounter(i);
-          return /* @__PURE__ */ jsxs23("g", { children: [
-            /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsxs24("g", { children: [
+            /* @__PURE__ */ jsx27(
               "rect",
               {
                 x: x + 1,
@@ -21913,7 +21914,7 @@ function RhythmGrid({ data, caption }) {
                 strokeWidth: caseSonne === i ? 2.5 : 0
               }
             ),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "text",
               {
                 x: x + CELL_W / 2,
@@ -21931,7 +21932,7 @@ function RhythmGrid({ data, caption }) {
         Array.from({ length: total - 1 }, (_, i) => {
           if ((i + 1) % (subdivision / 4) === 0) return null;
           const x = LEFT_PAD + (i + 1) * CELL_W;
-          return /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsx27(
             "line",
             {
               x1: x,
@@ -21944,7 +21945,7 @@ function RhythmGrid({ data, caption }) {
             i
           );
         }),
-        label && /* @__PURE__ */ jsx26(
+        label && /* @__PURE__ */ jsx27(
           "text",
           {
             x: svgW / 2,
@@ -21996,7 +21997,7 @@ function StrumPattern({ data, caption }) {
   const lecteur = useLecteurDiagramme();
   const grattage = useMemo11(() => strumBlockToEvents(data), [data]);
   const caseSonne = lecteur.etat !== "repos" ? lecteur.pas : null;
-  const actions = grattage.evenements.some((e) => e.notes?.length) && /* @__PURE__ */ jsx26(
+  const actions = grattage.evenements.some((e) => e.notes?.length) && /* @__PURE__ */ jsx27(
     BoutonEcoute,
     {
       ...etatBouton(lecteur, "grattage"),
@@ -22004,7 +22005,7 @@ function StrumPattern({ data, caption }) {
       onClick: () => lecteur.basculer("grattage", jouerSequence(grattage.evenements))
     }
   );
-  return /* @__PURE__ */ jsx26(DiagramCard, { caption: caption || `Pattern ${style}${bpm ? ` \xB7 ${bpm} BPM` : ""}`, accent, actions, children: /* @__PURE__ */ jsxs23(
+  return /* @__PURE__ */ jsx27(DiagramCard, { caption: caption || `Pattern ${style}${bpm ? ` \xB7 ${bpm} BPM` : ""}`, accent, actions, children: /* @__PURE__ */ jsxs24(
     "svg",
     {
       width: "100%",
@@ -22015,7 +22016,7 @@ function StrumPattern({ data, caption }) {
         Array.from({ length: beats }, (_, b) => {
           const cellsPerBeat = pattern.length / beats;
           const x = LEFT_PAD + b * cellsPerBeat * CELL_W + cellsPerBeat * CELL_W / 2;
-          return /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsx27(
             "text",
             {
               x,
@@ -22033,8 +22034,8 @@ function StrumPattern({ data, caption }) {
         pattern.map((p, i) => {
           const col = STRUM_COLORS[p] || STRUM_COLORS["-"];
           const x = LEFT_PAD + i * CELL_W;
-          return /* @__PURE__ */ jsxs23("g", { children: [
-            /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsxs24("g", { children: [
+            /* @__PURE__ */ jsx27(
               "rect",
               {
                 x: x + 2,
@@ -22047,7 +22048,7 @@ function StrumPattern({ data, caption }) {
                 strokeWidth: caseSonne === i ? 2.5 : 0
               }
             ),
-            /* @__PURE__ */ jsx26(
+            /* @__PURE__ */ jsx27(
               "text",
               {
                 x: x + CELL_W / 2,
@@ -22065,7 +22066,7 @@ function StrumPattern({ data, caption }) {
         Array.from({ length: beats + 1 }, (_, b) => {
           const cellsPerBeat = pattern.length / beats;
           const x = LEFT_PAD + b * cellsPerBeat * CELL_W;
-          return /* @__PURE__ */ jsx26(
+          return /* @__PURE__ */ jsx27(
             "line",
             {
               x1: x,
@@ -22078,7 +22079,7 @@ function StrumPattern({ data, caption }) {
             b
           );
         }),
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx27(
           "text",
           {
             x: svgW / 2,
@@ -22168,8 +22169,8 @@ var Morceaux_exports = {};
 __export(Morceaux_exports, {
   Morceaux: () => Morceaux
 });
-import { useState as useState25, useRef as useRef16, useEffect as useEffect19, useCallback as useCallback10, useMemo as useMemo12, useId as useId2 } from "react";
-import { jsx as jsx27, jsxs as jsxs24 } from "react/jsx-runtime";
+import { useState as useState26, useRef as useRef16, useEffect as useEffect19, useCallback as useCallback10, useMemo as useMemo12, useId as useId2 } from "react";
+import { jsx as jsx28, jsxs as jsxs25 } from "react/jsx-runtime";
 function lireFiltres() {
   try {
     const f = JSON.parse(localStorage.getItem(STOCKAGE_FILTRES) || "null");
@@ -22179,19 +22180,19 @@ function lireFiltres() {
   return { niveau: "tous", type: "tous" };
 }
 function Etiquettes({ morceau, complet = false, style }) {
-  return /* @__PURE__ */ jsxs24("span", { style: { display: "flex", flexWrap: "wrap", gap: 4, ...style }, children: [
-    /* @__PURE__ */ jsx27(Tag, { tone: morceau.niveau === "debutant" ? "green" : "purple", children: NIVEAUX[morceau.niveau] }),
-    /* @__PURE__ */ jsx27(Tag, { tone: "neutral", children: TYPES[morceau.type] }),
-    /* @__PURE__ */ jsxs24(Tag, { tone: "neutral", children: [
+  return /* @__PURE__ */ jsxs25("span", { style: { display: "flex", flexWrap: "wrap", gap: 4, ...style }, children: [
+    /* @__PURE__ */ jsx28(Tag, { tone: morceau.niveau === "debutant" ? "green" : "purple", children: NIVEAUX[morceau.niveau] }),
+    /* @__PURE__ */ jsx28(Tag, { tone: "neutral", children: TYPES[morceau.type] }),
+    /* @__PURE__ */ jsxs25(Tag, { tone: "neutral", children: [
       morceau.tempo,
       " BPM"
     ] }),
-    complet && /* @__PURE__ */ jsx27(Tag, { tone: "neutral", children: morceau.tonalite }),
-    complet && /* @__PURE__ */ jsx27(Tag, { tone: "neutral", children: morceau.mesure })
+    complet && /* @__PURE__ */ jsx28(Tag, { tone: "neutral", children: morceau.tonalite }),
+    complet && /* @__PURE__ */ jsx28(Tag, { tone: "neutral", children: morceau.mesure })
   ] });
 }
 function ListeMorceaux({ onOuvrir, dernierOuvert, C }) {
-  const [filtres, setFiltresBruts] = useState25(lireFiltres);
+  const [filtres, setFiltresBruts] = useState26(lireFiltres);
   const setFiltre = (cle2, valeur) => {
     const f = { ...filtres, [cle2]: valeur };
     setFiltresBruts(f);
@@ -22204,19 +22205,19 @@ function ListeMorceaux({ onOuvrir, dernierOuvert, C }) {
   useEffect19(() => {
     if (dernierOuvert) document.getElementById(`morceau-${dernierOuvert}`)?.focus({ preventScroll: false });
   }, [dernierOuvert]);
-  const groupe = (cle2, label, options) => /* @__PURE__ */ jsx27("div", { role: "group", "aria-label": label, className: "gr-hscroll", style: { display: "flex", gap: 6 }, children: [["tous", "Tous"], ...Object.entries(options)].map(([v, l]) => /* @__PURE__ */ jsx27(Chip, { selected: filtres[cle2] === v, onClick: () => setFiltre(cle2, v), children: l }, v)) });
-  return /* @__PURE__ */ jsxs24("div", { children: [
-    /* @__PURE__ */ jsx27("p", { style: { margin: "0 0 12px", fontSize: T.small, color: C.text2, lineHeight: 1.45 }, children: "Des airs du domaine public et des riffs originaux, \xE0 \xE9couter puis jouer \xE0 ton rythme." }),
-    /* @__PURE__ */ jsxs24("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 10 }, children: [
+  const groupe = (cle2, label, options) => /* @__PURE__ */ jsx28("div", { role: "group", "aria-label": label, className: "gr-hscroll", style: { display: "flex", gap: 6 }, children: [["tous", "Tous"], ...Object.entries(options)].map(([v, l]) => /* @__PURE__ */ jsx28(Chip, { selected: filtres[cle2] === v, onClick: () => setFiltre(cle2, v), children: l }, v)) });
+  return /* @__PURE__ */ jsxs25("div", { children: [
+    /* @__PURE__ */ jsx28("p", { style: { margin: "0 0 12px", fontSize: T.small, color: C.text2, lineHeight: 1.45 }, children: "Des airs du domaine public et des riffs originaux, \xE0 \xE9couter puis jouer \xE0 ton rythme." }),
+    /* @__PURE__ */ jsxs25("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 10 }, children: [
       groupe("niveau", "Filtrer par niveau", NIVEAUX),
       groupe("type", "Filtrer par type", TYPES)
     ] }),
-    /* @__PURE__ */ jsxs24("div", { role: "status", style: { fontSize: T.micro, color: C.text3, fontWeight: 700, marginBottom: 8 }, children: [
+    /* @__PURE__ */ jsxs25("div", { role: "status", style: { fontSize: T.micro, color: C.text3, fontWeight: 700, marginBottom: 8 }, children: [
       liste2.length,
       " morceau",
       liste2.length > 1 ? "x" : ""
     ] }),
-    liste2.length === 0 ? /* @__PURE__ */ jsx27(EmptyState, { children: "Aucun morceau ne correspond \xE0 ces filtres." }) : /* @__PURE__ */ jsx27("ul", { className: "gr-stagger", style: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }, children: liste2.map((m) => /* @__PURE__ */ jsx27("li", { children: /* @__PURE__ */ jsxs24(
+    liste2.length === 0 ? /* @__PURE__ */ jsx28(EmptyState, { children: "Aucun morceau ne correspond \xE0 ces filtres." }) : /* @__PURE__ */ jsx28("ul", { className: "gr-stagger", style: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }, children: liste2.map((m) => /* @__PURE__ */ jsx28("li", { children: /* @__PURE__ */ jsxs25(
       Card,
       {
         onClick: () => onOuvrir(m.id),
@@ -22224,13 +22225,13 @@ function ListeMorceaux({ onOuvrir, dernierOuvert, C }) {
         pad: "12px 14px",
         style: { minHeight: 64, display: "flex", alignItems: "center", gap: 12 },
         children: [
-          /* @__PURE__ */ jsx27(IconTile, { icon: iconeType(m.type), size: 40 }),
-          /* @__PURE__ */ jsxs24("span", { style: { flex: 1, minWidth: 0 }, children: [
-            /* @__PURE__ */ jsx27("span", { style: { display: "block", fontSize: T.body, fontWeight: 800, lineHeight: 1.25 }, children: m.titre }),
-            /* @__PURE__ */ jsx27("span", { style: { display: "block", fontSize: T.micro, color: C.text3, marginTop: 2 }, children: m.auteur }),
-            /* @__PURE__ */ jsx27(Etiquettes, { morceau: m, style: { marginTop: 6 } })
+          /* @__PURE__ */ jsx28(IconTile, { icon: iconeType(m.type), size: 40 }),
+          /* @__PURE__ */ jsxs25("span", { style: { flex: 1, minWidth: 0 }, children: [
+            /* @__PURE__ */ jsx28("span", { style: { display: "block", fontSize: T.body, fontWeight: 800, lineHeight: 1.25 }, children: m.titre }),
+            /* @__PURE__ */ jsx28("span", { style: { display: "block", fontSize: T.micro, color: C.text3, marginTop: 2 }, children: m.auteur }),
+            /* @__PURE__ */ jsx28(Etiquettes, { morceau: m, style: { marginTop: 6 } })
           ] }),
-          /* @__PURE__ */ jsx27(Ti, { name: "chevron-right", size: 18, color: C.text3 })
+          /* @__PURE__ */ jsx28(Ti, { name: "chevron-right", size: 18, color: C.text3 })
         ]
       }
     ) }, m.id)) })
@@ -22255,9 +22256,9 @@ function TabLecture({ morceau, analyse, colCourante, debut, fin, C }) {
       el.scrollTo({ left: Math.max(0, x - el.clientWidth * 0.3), behavior: mouvementReduit() ? "auto" : "smooth" });
     }
   }, [cible, colCourante]);
-  return /* @__PURE__ */ jsxs24("div", { style: { display: "flex", border: `2px solid ${C.border}`, borderRadius: R.md, background: C.surface, overflow: "hidden" }, children: [
-    /* @__PURE__ */ jsx27("div", { "aria-hidden": "true", style: { flexShrink: 0, width: 22, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE2 }, children: CORDES_LABELS2.map((l, i) => /* @__PURE__ */ jsx27("div", { style: { height: HAUT_CORDE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: T.micro, fontWeight: 800, color: C.text3 }, children: l }, l + i)) }),
-    /* @__PURE__ */ jsx27(
+  return /* @__PURE__ */ jsxs25("div", { style: { display: "flex", border: `2px solid ${C.border}`, borderRadius: R.md, background: C.surface, overflow: "hidden" }, children: [
+    /* @__PURE__ */ jsx28("div", { "aria-hidden": "true", style: { flexShrink: 0, width: 22, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE2 }, children: CORDES_LABELS2.map((l, i) => /* @__PURE__ */ jsx28("div", { style: { height: HAUT_CORDE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: T.micro, fontWeight: 800, color: C.text3 }, children: l }, l + i)) }),
+    /* @__PURE__ */ jsx28(
       "div",
       {
         ref: scrollRef,
@@ -22266,21 +22267,21 @@ function TabLecture({ morceau, analyse, colCourante, debut, fin, C }) {
         role: "region",
         "aria-label": `Tablature, ${analyse.nbMesures} mesures (d\xE9filement horizontal)`,
         style: { overflowX: "auto", WebkitOverflowScrolling: "touch", flex: 1 },
-        children: /* @__PURE__ */ jsxs24("div", { "aria-hidden": "true", style: { position: "relative", width: largeur + 4, height: hauteur }, children: [
-          !passageEntier && /* @__PURE__ */ jsx27("div", { style: { position: "absolute", top: 0, bottom: 0, left: debut * largeurMesure, width: (fin - debut + 1) * largeurMesure, background: C.primaryL } }),
-          Array.from({ length: Math.ceil(analyse.nbMesures * W / pasTemps) }, (_, t) => t % 2 === 1 ? /* @__PURE__ */ jsx27("div", { style: { position: "absolute", top: HAUT_ENTETE2, bottom: 0, left: t * pasTemps * LARGEUR_COL, width: pasTemps * LARGEUR_COL, background: C.surface2, opacity: 0.35 } }, "t" + t) : null),
-          colCourante != null && /* @__PURE__ */ jsx27("div", { style: { position: "absolute", top: HAUT_ENTETE2, bottom: 0, left: colCourante * LARGEUR_COL - 2, width: LARGEUR_COL + 4, borderRadius: 4, background: C.primary, opacity: 0.28 } }),
-          CORDES_LABELS2.map((l, i) => /* @__PURE__ */ jsx27("div", { style: { position: "absolute", left: 0, right: 0, top: HAUT_ENTETE2 + i * HAUT_CORDE + HAUT_CORDE / 2, height: 1.5, background: C.border } }, "c" + i)),
-          Array.from({ length: analyse.nbMesures }, (_, m) => /* @__PURE__ */ jsxs24("div", { children: [
-            /* @__PURE__ */ jsxs24("div", { style: { position: "absolute", top: 3, left: m * largeurMesure + 4, fontSize: T.micro, fontWeight: 700, color: C.text3, lineHeight: "14px", whiteSpace: "nowrap" }, children: [
+        children: /* @__PURE__ */ jsxs25("div", { "aria-hidden": "true", style: { position: "relative", width: largeur + 4, height: hauteur }, children: [
+          !passageEntier && /* @__PURE__ */ jsx28("div", { style: { position: "absolute", top: 0, bottom: 0, left: debut * largeurMesure, width: (fin - debut + 1) * largeurMesure, background: C.primaryL } }),
+          Array.from({ length: Math.ceil(analyse.nbMesures * W / pasTemps) }, (_, t) => t % 2 === 1 ? /* @__PURE__ */ jsx28("div", { style: { position: "absolute", top: HAUT_ENTETE2, bottom: 0, left: t * pasTemps * LARGEUR_COL, width: pasTemps * LARGEUR_COL, background: C.surface2, opacity: 0.35 } }, "t" + t) : null),
+          colCourante != null && /* @__PURE__ */ jsx28("div", { style: { position: "absolute", top: HAUT_ENTETE2, bottom: 0, left: colCourante * LARGEUR_COL - 2, width: LARGEUR_COL + 4, borderRadius: 4, background: C.primary, opacity: 0.28 } }),
+          CORDES_LABELS2.map((l, i) => /* @__PURE__ */ jsx28("div", { style: { position: "absolute", left: 0, right: 0, top: HAUT_ENTETE2 + i * HAUT_CORDE + HAUT_CORDE / 2, height: 1.5, background: C.border } }, "c" + i)),
+          Array.from({ length: analyse.nbMesures }, (_, m) => /* @__PURE__ */ jsxs25("div", { children: [
+            /* @__PURE__ */ jsxs25("div", { style: { position: "absolute", top: 3, left: m * largeurMesure + 4, fontSize: T.micro, fontWeight: 700, color: C.text3, lineHeight: "14px", whiteSpace: "nowrap" }, children: [
               m + 1,
-              morceau.grille?.[m] && /* @__PURE__ */ jsx27("span", { style: { marginLeft: 6, color: C.primaryInk, fontWeight: 800 }, children: nomAccord2(morceau.grille[m]) })
+              morceau.grille?.[m] && /* @__PURE__ */ jsx28("span", { style: { marginLeft: 6, color: C.primaryInk, fontWeight: 800 }, children: nomAccord2(morceau.grille[m]) })
             ] }),
-            /* @__PURE__ */ jsx27("div", { style: { position: "absolute", top: HAUT_ENTETE2 + HAUT_CORDE / 2, height: HAUT_CORDE * 5 + 1.5, left: (m + 1) * largeurMesure - 1, width: 2, background: C.text3 } })
+            /* @__PURE__ */ jsx28("div", { style: { position: "absolute", top: HAUT_ENTETE2 + HAUT_CORDE / 2, height: HAUT_CORDE * 5 + 1.5, left: (m + 1) * largeurMesure - 1, width: 2, background: C.text3 } })
           ] }, "m" + m)),
           analyse.evenements.map((ev, i) => {
             const actif = colCourante === ev.col;
-            return /* @__PURE__ */ jsx27("span", { style: {
+            return /* @__PURE__ */ jsx28("span", { style: {
               position: "absolute",
               left: ev.col * LARGEUR_COL,
               top: HAUT_ENTETE2 + (ev.string - 1) * HAUT_CORDE + HAUT_CORDE / 2 - 9,
@@ -22303,15 +22304,15 @@ function TabLecture({ morceau, analyse, colCourante, debut, fin, C }) {
   ] });
 }
 function Accords({ morceau, mesureCourante, C }) {
-  return /* @__PURE__ */ jsxs24("section", { "aria-labelledby": "morceau-accords", children: [
-    /* @__PURE__ */ jsx27(SectionTitle, { as: "h3", id: "morceau-accords", style: { margin: "0 0 8px" }, children: "Accords" }),
-    /* @__PURE__ */ jsx27("div", { className: "gr-hscroll", style: { display: "flex", gap: 8 }, children: morceau.accords.map((s) => {
+  return /* @__PURE__ */ jsxs25("section", { "aria-labelledby": "morceau-accords", children: [
+    /* @__PURE__ */ jsx28(SectionTitle, { as: "h3", id: "morceau-accords", style: { margin: "0 0 8px" }, children: "Accords" }),
+    /* @__PURE__ */ jsx28("div", { className: "gr-hscroll", style: { display: "flex", gap: 8 }, children: morceau.accords.map((s) => {
       const f = FORMES_ACCORDS[s];
-      return f ? /* @__PURE__ */ jsx27("div", { style: { flexShrink: 0, width: 128 }, children: /* @__PURE__ */ jsx27(ChordDiagram, { data: { name: f.nom, frets: f.frets, fingers: f.fingers, startFret: 1, barre: f.barre }, caption: `${f.nom} (${s})` }) }, s) : null;
+      return f ? /* @__PURE__ */ jsx28("div", { style: { flexShrink: 0, width: 128 }, children: /* @__PURE__ */ jsx28(ChordDiagram, { data: { name: f.nom, frets: f.frets, fingers: f.fingers, startFret: 1, barre: f.barre }, caption: `${f.nom} (${s})` }) }, s) : null;
     }) }),
-    morceau.grille && /* @__PURE__ */ jsx27("ol", { "aria-label": "Grille, un accord par mesure", style: { listStyle: "none", margin: "10px 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }, children: morceau.grille.map((s, i) => {
+    morceau.grille && /* @__PURE__ */ jsx28("ol", { "aria-label": "Grille, un accord par mesure", style: { listStyle: "none", margin: "10px 0 0", padding: 0, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }, children: morceau.grille.map((s, i) => {
       const actif = mesureCourante === i;
-      return /* @__PURE__ */ jsxs24("li", { "aria-current": actif ? "true" : void 0, style: {
+      return /* @__PURE__ */ jsxs25("li", { "aria-current": actif ? "true" : void 0, style: {
         padding: "8px 4px",
         borderRadius: R.sm,
         textAlign: "center",
@@ -22322,7 +22323,7 @@ function Accords({ morceau, mesureCourante, C }) {
         color: actif ? C.primaryD : C.text,
         transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease"
       }, children: [
-        /* @__PURE__ */ jsx27("span", { style: { fontSize: T.micro, fontWeight: 600, color: C.text3, marginRight: 4 }, children: i + 1 }),
+        /* @__PURE__ */ jsx28("span", { style: { fontSize: T.micro, fontWeight: 600, color: C.text3, marginRight: 4 }, children: i + 1 }),
         nomAccord2(s)
       ] }, i);
     }) })
@@ -22352,15 +22353,15 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
   const analyse = useMemo12(() => analyserMorceau(morceau), [morceau]);
   const derniere = analyse.nbMesures - 1;
   const idVitesse = useId2();
-  const [vitesse, setVitesse] = useState25(100);
-  const [debut, setDebut] = useState25(0);
-  const [fin, setFin] = useState25(derniere);
-  const [boucle, setBoucle] = useState25(false);
-  const [decompte, setDecompte] = useState25(true);
-  const [etat, setEtat] = useState25("arret");
+  const [vitesse, setVitesse] = useState26(100);
+  const [debut, setDebut] = useState26(0);
+  const [fin, setFin] = useState26(derniere);
+  const [boucle, setBoucle] = useState26(false);
+  const [decompte, setDecompte] = useState26(true);
+  const [etat, setEtat] = useState26("arret");
   const jouant = etat === "lecture";
-  const [colCourante, setColCourante] = useState25(null);
-  const [clic, setClic] = useState25(null);
+  const [colCourante, setColCourante] = useState26(null);
+  const [clic, setClic] = useState26(null);
   useTempsDeJeu(jouant, dispatch);
   const reglagesRef = useRef16({ vitesse, debut, fin, boucle, decompte });
   const majReglages = (champs) => {
@@ -22493,7 +22494,7 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
   const bpm = bpmEffectif(morceau.tempo, vitesse);
   const mesureCourante = colCourante != null ? Math.floor(colCourante / analyse.colsParMesure) : null;
   const passageEntier = debut === 0 && fin === derniere;
-  const optionsMesures = Array.from({ length: analyse.nbMesures }, (_, i) => /* @__PURE__ */ jsx27("option", { value: i, children: i + 1 }, i));
+  const optionsMesures = Array.from({ length: analyse.nbMesures }, (_, i) => /* @__PURE__ */ jsx28("option", { value: i, children: i + 1 }, i));
   const colsPassage = (fin - debut + 1) * analyse.colsParMesure;
   const avancement = colCourante == null ? 0 : (colCourante - debut * analyse.colsParMesure + 1) / colsPassage * 100;
   const styleSelect = {
@@ -22510,29 +22511,29 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
   const titreCarte = { fontSize: T.small, fontWeight: 800, color: C.text };
   const bordEntete = `2px solid ${C.primaryBorder}`;
   const statut = jouant ? clic ? `D\xE9compte : ${clic}` : `Lecture ${passageEntier ? "du morceau" : `des mesures ${debut + 1} \xE0 ${fin + 1}`} \xE0 ${vitesse} %${boucle ? ", en boucle" : ""}.` : etat === "pause" ? `En pause, mesure ${mesureCourante != null ? mesureCourante + 1 : debut + 1}.` : "";
-  return /* @__PURE__ */ jsxs24("div", { className: "gr-in-push", children: [
-    /* @__PURE__ */ jsx27(
+  return /* @__PURE__ */ jsxs25("div", { className: "gr-in-push", children: [
+    /* @__PURE__ */ jsx28(
       SubHeader,
       {
         compact: true,
         onBack: onRetour,
         backLabel: "Retour \xE0 la liste des morceaux",
-        title: /* @__PURE__ */ jsx27("span", { ref: titreRef, tabIndex: -1, style: { outline: "none" }, children: morceau.titre }),
+        title: /* @__PURE__ */ jsx28("span", { ref: titreRef, tabIndex: -1, style: { outline: "none" }, children: morceau.titre }),
         subtitle: morceau.auteur,
         style: { borderRadius: R.lg, borderTop: bordEntete, borderLeft: bordEntete, borderRight: bordEntete }
       }
     ),
-    /* @__PURE__ */ jsxs24("div", { style: { display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }, children: [
-      /* @__PURE__ */ jsxs24("div", { children: [
-        /* @__PURE__ */ jsx27("p", { style: { margin: "0 0 8px", fontSize: T.small, color: C.text2, lineHeight: 1.45 }, children: morceau.description }),
-        /* @__PURE__ */ jsx27(Etiquettes, { morceau, complet: true })
+    /* @__PURE__ */ jsxs25("div", { style: { display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }, children: [
+      /* @__PURE__ */ jsxs25("div", { children: [
+        /* @__PURE__ */ jsx28("p", { style: { margin: "0 0 8px", fontSize: T.small, color: C.text2, lineHeight: 1.45 }, children: morceau.description }),
+        /* @__PURE__ */ jsx28(Etiquettes, { morceau, complet: true })
       ] }),
-      /* @__PURE__ */ jsxs24("div", { children: [
-        /* @__PURE__ */ jsx27(TabLecture, { morceau, analyse, colCourante, debut, fin, C }),
-        /* @__PURE__ */ jsx27(ProgressBar, { pct: avancement, h: 8, label: "Avancement de la lecture", style: { marginTop: 8 } }),
-        /* @__PURE__ */ jsx27("div", { "aria-hidden": "true", style: { height: 28, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, marginTop: 6 }, children: clic && Array.from({ length: clic }, (_, i) => /* @__PURE__ */ jsx27("span", { className: "gr-in-pop", style: { fontSize: T.h3, fontWeight: 800, color: i === clic - 1 ? C.primary : C.text3 }, children: i + 1 }, i)) }),
-        /* @__PURE__ */ jsxs24("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, minHeight: 56 }, children: [
-          /* @__PURE__ */ jsx27(
+      /* @__PURE__ */ jsxs25("div", { children: [
+        /* @__PURE__ */ jsx28(TabLecture, { morceau, analyse, colCourante, debut, fin, C }),
+        /* @__PURE__ */ jsx28(ProgressBar, { pct: avancement, h: 8, label: "Avancement de la lecture", style: { marginTop: 8 } }),
+        /* @__PURE__ */ jsx28("div", { "aria-hidden": "true", style: { height: 28, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, marginTop: 6 }, children: clic && Array.from({ length: clic }, (_, i) => /* @__PURE__ */ jsx28("span", { className: "gr-in-pop", style: { fontSize: T.h3, fontWeight: 800, color: i === clic - 1 ? C.primary : C.text3 }, children: i + 1 }, i)) }),
+        /* @__PURE__ */ jsxs25("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, minHeight: 56 }, children: [
+          /* @__PURE__ */ jsx28(
             Button,
             {
               size: "lg",
@@ -22543,7 +22544,7 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
               children: jouant ? "Pause" : etat === "pause" ? "Reprendre" : "\xC9couter"
             }
           ),
-          etat !== "arret" && /* @__PURE__ */ jsx27(
+          etat !== "arret" && /* @__PURE__ */ jsx28(
             IconButton,
             {
               icon: "player-stop",
@@ -22554,19 +22555,19 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
             }
           )
         ] }),
-        /* @__PURE__ */ jsx27("div", { role: "status", "aria-live": "polite", style: { minHeight: 20, fontSize: T.micro, color: C.text2, marginTop: 4, textAlign: "center" }, children: statut })
+        /* @__PURE__ */ jsx28("div", { role: "status", "aria-live": "polite", style: { minHeight: 20, fontSize: T.micro, color: C.text2, marginTop: 4, textAlign: "center" }, children: statut })
       ] }),
-      /* @__PURE__ */ jsxs24(Card, { pad: "12px 14px", children: [
-        /* @__PURE__ */ jsxs24("label", { htmlFor: idVitesse, style: { display: "flex", justifyContent: "space-between", ...titreCarte }, children: [
-          /* @__PURE__ */ jsx27("span", { children: "Vitesse" }),
-          /* @__PURE__ */ jsxs24("span", { style: { color: C.primaryInk }, children: [
+      /* @__PURE__ */ jsxs25(Card, { pad: "12px 14px", children: [
+        /* @__PURE__ */ jsxs25("label", { htmlFor: idVitesse, style: { display: "flex", justifyContent: "space-between", ...titreCarte }, children: [
+          /* @__PURE__ */ jsx28("span", { children: "Vitesse" }),
+          /* @__PURE__ */ jsxs25("span", { style: { color: C.primaryInk }, children: [
             vitesse,
             " % \xB7 ",
             bpm,
             " BPM"
           ] })
         ] }),
-        /* @__PURE__ */ jsx27(
+        /* @__PURE__ */ jsx28(
           "input",
           {
             id: idVitesse,
@@ -22581,16 +22582,16 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
             style: { width: "100%", height: TAP.min, accentColor: C.primary, margin: 0 }
           }
         ),
-        /* @__PURE__ */ jsx27("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [50, 75, 100].map((v) => /* @__PURE__ */ jsxs24(Chip, { selected: vitesse === v, onClick: () => changerVitesse(v), style: TACTILE, children: [
+        /* @__PURE__ */ jsx28("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: [50, 75, 100].map((v) => /* @__PURE__ */ jsxs25(Chip, { selected: vitesse === v, onClick: () => changerVitesse(v), style: TACTILE, children: [
           v,
           " %"
         ] }, v)) })
       ] }),
-      /* @__PURE__ */ jsxs24(Card, { pad: "12px 14px", children: [
-        /* @__PURE__ */ jsx27("div", { style: { ...titreCarte, marginBottom: 8 }, children: "Passage \xE0 travailler" }),
-        /* @__PURE__ */ jsxs24("div", { role: "group", "aria-label": "Passage, de la mesure A \xE0 la mesure B", style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ jsx27("span", { "aria-hidden": "true", style: { fontSize: T.small, color: C.text2 }, children: "Mesure" }),
-          /* @__PURE__ */ jsx27(
+      /* @__PURE__ */ jsxs25(Card, { pad: "12px 14px", children: [
+        /* @__PURE__ */ jsx28("div", { style: { ...titreCarte, marginBottom: 8 }, children: "Passage \xE0 travailler" }),
+        /* @__PURE__ */ jsxs25("div", { role: "group", "aria-label": "Passage, de la mesure A \xE0 la mesure B", style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", style: { fontSize: T.small, color: C.text2 }, children: "Mesure" }),
+          /* @__PURE__ */ jsx28(
             "select",
             {
               value: debut,
@@ -22601,8 +22602,8 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
               children: optionsMesures
             }
           ),
-          /* @__PURE__ */ jsx27("span", { "aria-hidden": "true", style: { fontSize: T.small, color: C.text2 }, children: "\xE0" }),
-          /* @__PURE__ */ jsx27(
+          /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", style: { fontSize: T.small, color: C.text2 }, children: "\xE0" }),
+          /* @__PURE__ */ jsx28(
             "select",
             {
               value: fin,
@@ -22613,20 +22614,20 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
               children: optionsMesures
             }
           ),
-          !passageEntier && /* @__PURE__ */ jsx27(Button, { variant: "secondary", size: "sm", onClick: toutLeMorceau, className: "gr-in-pop", style: TACTILE, children: "Tout" })
+          !passageEntier && /* @__PURE__ */ jsx28(Button, { variant: "secondary", size: "sm", onClick: toutLeMorceau, className: "gr-in-pop", style: TACTILE, children: "Tout" })
         ] }),
-        /* @__PURE__ */ jsxs24("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }, children: [
-          /* @__PURE__ */ jsx27(Chip, { selected: boucle, icon: "refresh", onClick: basculerBoucle, style: TACTILE, children: "En boucle" }),
-          /* @__PURE__ */ jsx27(Chip, { selected: decompte, icon: "metronome", onClick: basculerDecompte, style: TACTILE, children: "D\xE9compte" })
+        /* @__PURE__ */ jsxs25("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }, children: [
+          /* @__PURE__ */ jsx28(Chip, { selected: boucle, icon: "refresh", onClick: basculerBoucle, style: TACTILE, children: "En boucle" }),
+          /* @__PURE__ */ jsx28(Chip, { selected: decompte, icon: "metronome", onClick: basculerDecompte, style: TACTILE, children: "D\xE9compte" })
         ] })
       ] }),
-      morceau.accords && /* @__PURE__ */ jsx27(Accords, { morceau, mesureCourante, C }),
-      /* @__PURE__ */ jsxs24("details", { children: [
-        /* @__PURE__ */ jsx27("summary", { className: "gr-focus", style: { cursor: "pointer", minHeight: TAP.min, display: "flex", alignItems: "center", fontSize: T.small, fontWeight: 800, color: C.text }, children: "Tab au format texte" }),
-        /* @__PURE__ */ jsx27("pre", { style: { margin: "6px 0 0", padding: 10, borderRadius: R.sm, background: C.surface2, color: C.text, fontSize: 12, lineHeight: 1.4, overflowX: "auto" }, children: morceau.tab.trim() })
+      morceau.accords && /* @__PURE__ */ jsx28(Accords, { morceau, mesureCourante, C }),
+      /* @__PURE__ */ jsxs25("details", { children: [
+        /* @__PURE__ */ jsx28("summary", { className: "gr-focus", style: { cursor: "pointer", minHeight: TAP.min, display: "flex", alignItems: "center", fontSize: T.small, fontWeight: 800, color: C.text }, children: "Tab au format texte" }),
+        /* @__PURE__ */ jsx28("pre", { style: { margin: "6px 0 0", padding: 10, borderRadius: R.sm, background: C.surface2, color: C.text, fontSize: 12, lineHeight: 1.4, overflowX: "auto" }, children: morceau.tab.trim() })
       ] }),
-      /* @__PURE__ */ jsxs24("p", { style: { margin: 0, fontSize: T.micro, color: C.text3, lineHeight: 1.45 }, children: [
-        /* @__PURE__ */ jsx27(Ti, { name: "info-circle", size: 13, color: C.text3, style: { display: "inline-block", verticalAlign: "-2px", marginRight: 4 } }),
+      /* @__PURE__ */ jsxs25("p", { style: { margin: 0, fontSize: T.micro, color: C.text3, lineHeight: 1.45 }, children: [
+        /* @__PURE__ */ jsx28(Ti, { name: "info-circle", size: 13, color: C.text3, style: { display: "inline-block", verticalAlign: "-2px", marginRight: 4 } }),
         morceau.licence
       ] })
     ] })
@@ -22634,8 +22635,8 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
 }
 function Morceaux({ morceauInitial = null, dispatch = null } = {}) {
   const C = useC();
-  const [ouvert, setOuvert] = useState25(() => morceauParId(morceauInitial) ? morceauInitial : null);
-  const [dernierOuvert, setDernierOuvert] = useState25(null);
+  const [ouvert, setOuvert] = useState26(() => morceauParId(morceauInitial) ? morceauInitial : null);
+  const [dernierOuvert, setDernierOuvert] = useState26(null);
   const morceau = ouvert ? morceauParId(ouvert) : null;
   const ouvrir = (id) => {
     setOuvert(id);
@@ -22645,7 +22646,7 @@ function Morceaux({ morceauInitial = null, dispatch = null } = {}) {
     setDernierOuvert(ouvert);
     setOuvert(null);
   };
-  return morceau ? /* @__PURE__ */ jsx27(LecteurMorceau, { morceau, onRetour: retour, C, dispatch }, morceau.id) : /* @__PURE__ */ jsx27(ListeMorceaux, { onOuvrir: ouvrir, dernierOuvert, C });
+  return morceau ? /* @__PURE__ */ jsx28(LecteurMorceau, { morceau, onRetour: retour, C, dispatch }, morceau.id) : /* @__PURE__ */ jsx28(ListeMorceaux, { onOuvrir: ouvrir, dernierOuvert, C });
 }
 var CORDES_LABELS2, LARGEUR_COL, HAUT_CORDE, HAUT_ENTETE2, STOCKAGE_FILTRES, mouvementReduit, TACTILE, iconeType;
 var init_Morceaux = __esm({
@@ -22675,19 +22676,19 @@ var FretboardExplorer_exports = {};
 __export(FretboardExplorer_exports, {
   FretboardExplorer: () => FretboardExplorer
 });
-import { useState as useState26, useMemo as useMemo13, useRef as useRef17, useEffect as useEffect20 } from "react";
-import { jsx as jsx28, jsxs as jsxs25 } from "react/jsx-runtime";
+import { useState as useState27, useMemo as useMemo13, useRef as useRef17, useEffect as useEffect20 } from "react";
+import { jsx as jsx29, jsxs as jsxs26 } from "react/jsx-runtime";
 function FretboardExplorer({ onBack, embedded = false }) {
   const C = useC();
-  const [tab, setTab] = useState26("scale");
-  const [root, setRoot] = useState26("A");
-  const [scaleKey, setScaleKey] = useState26("pentatonic_minor");
-  const [chordKey, setChordKey] = useState26("min7");
-  const [displayMode, setDisplayMode] = useState26("notes");
-  const [showRootPicker, setShowRootPicker] = useState26(false);
-  const [isPlaying, setIsPlaying] = useState26(false);
-  const [flashNotes, setFlashNotes] = useState26(null);
-  const [arpeggio, setArpeggio] = useState26(true);
+  const [tab, setTab] = useState27("scale");
+  const [root, setRoot] = useState27("A");
+  const [scaleKey, setScaleKey] = useState27("pentatonic_minor");
+  const [chordKey, setChordKey] = useState27("min7");
+  const [displayMode, setDisplayMode] = useState27("notes");
+  const [showRootPicker, setShowRootPicker] = useState27(false);
+  const [isPlaying, setIsPlaying] = useState27(false);
+  const [flashNotes, setFlashNotes] = useState27(null);
+  const [arpeggio, setArpeggio] = useState27(true);
   const shapes = useMemo13(() => {
     if (tab !== "chord") return [];
     return getChordShapes(
@@ -22768,7 +22769,7 @@ function FretboardExplorer({ onBack, embedded = false }) {
     setRoot(ROOTS[next]);
   };
   const sousTitre = `${rootFr} - ${activeLabel}`;
-  const boutonEcouter = /* @__PURE__ */ jsx28(
+  const boutonEcouter = /* @__PURE__ */ jsx29(
     IconButton,
     {
       variant: "primary",
@@ -22778,11 +22779,11 @@ function FretboardExplorer({ onBack, embedded = false }) {
     }
   );
   const libelle = { width: 60, flexShrink: 0, color: C.text2 };
-  return /* @__PURE__ */ jsxs25("div", { className: embedded ? void 0 : "gr-in-push", style: embedded ? { display: "flex", flexDirection: "column" } : { display: "flex", flexDirection: "column", minHeight: "100dvh", background: C.bg }, children: [
-    embedded ? /* @__PURE__ */ jsxs25("div", { style: { paddingBottom: 12, display: "flex", alignItems: "center", gap: 10 }, children: [
-      /* @__PURE__ */ jsx28("div", { style: { flex: 1, minWidth: 0, fontSize: T.small, fontWeight: 700, color: C.text2 }, children: sousTitre }),
+  return /* @__PURE__ */ jsxs26("div", { className: embedded ? void 0 : "gr-in-push", style: embedded ? { display: "flex", flexDirection: "column" } : { display: "flex", flexDirection: "column", minHeight: "100dvh", background: C.bg }, children: [
+    embedded ? /* @__PURE__ */ jsxs26("div", { style: { paddingBottom: 12, display: "flex", alignItems: "center", gap: 10 }, children: [
+      /* @__PURE__ */ jsx29("div", { style: { flex: 1, minWidth: 0, fontSize: T.small, fontWeight: 700, color: C.text2 }, children: sousTitre }),
       boutonEcouter
-    ] }) : /* @__PURE__ */ jsx28(
+    ] }) : /* @__PURE__ */ jsx29(
       SubHeader,
       {
         compact: true,
@@ -22794,8 +22795,8 @@ function FretboardExplorer({ onBack, embedded = false }) {
         style: { position: "sticky", top: 0, zIndex: 10 }
       }
     ),
-    /* @__PURE__ */ jsxs25("div", { style: { padding: embedded ? "0 0 8px" : "14px 16px 32px", display: "flex", flexDirection: "column", gap: 12, overflowY: "auto" }, children: [
-      /* @__PURE__ */ jsx28(
+    /* @__PURE__ */ jsxs26("div", { style: { padding: embedded ? "0 0 8px" : "14px 16px 32px", display: "flex", flexDirection: "column", gap: 12, overflowY: "auto" }, children: [
+      /* @__PURE__ */ jsx29(
         Segmented,
         {
           label: "Gammes ou accords",
@@ -22804,11 +22805,11 @@ function FretboardExplorer({ onBack, embedded = false }) {
           options: [{ value: "scale", label: "Gammes", icon: "music" }, { value: "chord", label: "Accords", icon: "guitar-pick" }]
         }
       ),
-      /* @__PURE__ */ jsxs25("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-        /* @__PURE__ */ jsxs25("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-          /* @__PURE__ */ jsx28(Eyebrow, { tone: "neutral", style: libelle, children: "Tonique" }),
-          /* @__PURE__ */ jsx28(IconButton, { icon: "chevron-left", label: "Tonique : un demi-ton plus bas", size: 46, onClick: () => transposeSemitone(-1) }),
-          /* @__PURE__ */ jsx28(
+      /* @__PURE__ */ jsxs26("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+        /* @__PURE__ */ jsxs26("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+          /* @__PURE__ */ jsx29(Eyebrow, { tone: "neutral", style: libelle, children: "Tonique" }),
+          /* @__PURE__ */ jsx29(IconButton, { icon: "chevron-left", label: "Tonique : un demi-ton plus bas", size: 46, onClick: () => transposeSemitone(-1) }),
+          /* @__PURE__ */ jsx29(
             Button,
             {
               variant: "soft",
@@ -22818,9 +22819,9 @@ function FretboardExplorer({ onBack, embedded = false }) {
               children: rootFr
             }
           ),
-          /* @__PURE__ */ jsx28(IconButton, { icon: "chevron-right", label: "Tonique : un demi-ton plus haut", size: 46, onClick: () => transposeSemitone(1) })
+          /* @__PURE__ */ jsx29(IconButton, { icon: "chevron-right", label: "Tonique : un demi-ton plus haut", size: 46, onClick: () => transposeSemitone(1) })
         ] }),
-        showRootPicker && /* @__PURE__ */ jsx28(Card, { pad: 10, className: "gr-in-pop", style: { display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }, children: ROOTS.map((r) => /* @__PURE__ */ jsx28(
+        showRootPicker && /* @__PURE__ */ jsx29(Card, { pad: 10, className: "gr-in-pop", style: { display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }, children: ROOTS.map((r) => /* @__PURE__ */ jsx29(
           Chip,
           {
             selected: root === r,
@@ -22834,14 +22835,14 @@ function FretboardExplorer({ onBack, embedded = false }) {
           r
         )) })
       ] }),
-      /* @__PURE__ */ jsxs25("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-        /* @__PURE__ */ jsx28(Eyebrow, { tone: "neutral", style: libelle, children: tab === "scale" ? "Gamme" : "Accord" }),
-        /* @__PURE__ */ jsx28("div", { className: "gr-hscroll", style: { flex: 1, minWidth: 0 }, children: /* @__PURE__ */ jsx28("div", { style: { display: "flex", gap: 6, width: "max-content" }, children: (tab === "scale" ? SCALE_OPTIONS : CHORD_OPTIONS).map((opt) => {
+      /* @__PURE__ */ jsxs26("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+        /* @__PURE__ */ jsx29(Eyebrow, { tone: "neutral", style: libelle, children: tab === "scale" ? "Gamme" : "Accord" }),
+        /* @__PURE__ */ jsx29("div", { className: "gr-hscroll", style: { flex: 1, minWidth: 0 }, children: /* @__PURE__ */ jsx29("div", { style: { display: "flex", gap: 6, width: "max-content" }, children: (tab === "scale" ? SCALE_OPTIONS : CHORD_OPTIONS).map((opt) => {
           const active = tab === "scale" ? scaleKey === opt.key : chordKey === opt.key;
-          return /* @__PURE__ */ jsx28(Chip, { selected: active, onClick: () => tab === "scale" ? setScaleKey(opt.key) : setChordKey(opt.key), children: opt.label }, opt.key);
+          return /* @__PURE__ */ jsx29(Chip, { selected: active, onClick: () => tab === "scale" ? setScaleKey(opt.key) : setChordKey(opt.key), children: opt.label }, opt.key);
         }) }) })
       ] }),
-      /* @__PURE__ */ jsx28(
+      /* @__PURE__ */ jsx29(
         Segmented,
         {
           label: "Affichage sur le manche",
@@ -22851,7 +22852,7 @@ function FretboardExplorer({ onBack, embedded = false }) {
           options: [{ value: "notes", label: "Notes" }, { value: "intervals", label: "Intervalles" }, { value: "degrees", label: "Degres" }]
         }
       ),
-      /* @__PURE__ */ jsx28(Card, { pad: 0, style: { overflow: "hidden" }, children: /* @__PURE__ */ jsx28("div", { className: "gr-hscroll", style: { padding: "10px 8px 6px" }, children: /* @__PURE__ */ jsx28(
+      /* @__PURE__ */ jsx29(Card, { pad: 0, style: { overflow: "hidden" }, children: /* @__PURE__ */ jsx29("div", { className: "gr-hscroll", style: { padding: "10px 8px 6px" }, children: /* @__PURE__ */ jsx29(
         Fretboard,
         {
           mode: tab === "scale" ? "scale" : "chord",
@@ -22864,7 +22865,7 @@ function FretboardExplorer({ onBack, embedded = false }) {
           flashNotes
         }
       ) }) }),
-      tab === "chord" && /* @__PURE__ */ jsx28("div", { className: "gr-in", children: /* @__PURE__ */ jsx28(
+      tab === "chord" && /* @__PURE__ */ jsx29("div", { className: "gr-in", children: /* @__PURE__ */ jsx29(
         Segmented,
         {
           label: "Mode d'\xE9coute",
@@ -22875,21 +22876,21 @@ function FretboardExplorer({ onBack, embedded = false }) {
             { id: false, label: "Plaqu\xE9", hint: "d'un bloc" }
           ].map((m) => ({
             value: m.id,
-            label: /* @__PURE__ */ jsxs25("span", { style: { display: "flex", flexDirection: "column", lineHeight: 1.25 }, children: [
-              /* @__PURE__ */ jsx28("span", { children: m.label }),
-              /* @__PURE__ */ jsx28("span", { style: { fontSize: T.micro, fontWeight: 500 }, children: m.hint })
+            label: /* @__PURE__ */ jsxs26("span", { style: { display: "flex", flexDirection: "column", lineHeight: 1.25 }, children: [
+              /* @__PURE__ */ jsx29("span", { children: m.label }),
+              /* @__PURE__ */ jsx29("span", { style: { fontSize: T.micro, fontWeight: 500 }, children: m.hint })
             ] })
           }))
         }
       ) }),
-      tab === "chord" && shapes.length > 0 && /* @__PURE__ */ jsxs25("div", { className: "gr-in", children: [
-        /* @__PURE__ */ jsxs25(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 8 }, children: [
+      tab === "chord" && shapes.length > 0 && /* @__PURE__ */ jsxs26("div", { className: "gr-in", children: [
+        /* @__PURE__ */ jsxs26(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 8 }, children: [
           shapes.length,
           " fa\xE7on",
           shapes.length > 1 ? "s" : "",
           " de le jouer"
         ] }),
-        /* @__PURE__ */ jsx28("div", { className: "gr-hscroll", style: { display: "flex", gap: 10 }, children: shapes.map((sh, i) => /* @__PURE__ */ jsx28("div", { style: { flexShrink: 0, width: 150 }, children: /* @__PURE__ */ jsx28(
+        /* @__PURE__ */ jsx29("div", { className: "gr-hscroll", style: { display: "flex", gap: 10 }, children: shapes.map((sh, i) => /* @__PURE__ */ jsx29("div", { style: { flexShrink: 0, width: 150 }, children: /* @__PURE__ */ jsx29(
           ChordDiagram,
           {
             data: { name: rootFr, frets: sh.frets, fingers: sh.fingers, startFret: sh.startFret, barre: sh.barre },
@@ -22897,28 +22898,28 @@ function FretboardExplorer({ onBack, embedded = false }) {
           }
         ) }, i)) })
       ] }),
-      /* @__PURE__ */ jsxs25(Card, { pad: "12px 14px", children: [
-        /* @__PURE__ */ jsxs25(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 8 }, children: [
+      /* @__PURE__ */ jsxs26(Card, { pad: "12px 14px", children: [
+        /* @__PURE__ */ jsxs26(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 8 }, children: [
           "Notes - ",
           rootFr,
           " ",
           activeLabel
         ] }),
-        /* @__PURE__ */ jsx28("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: activeNotes.map((note2, i) => /* @__PURE__ */ jsxs25(Tag, { tone: i === 0 ? "amber" : "primary", style: { padding: "5px 10px", fontSize: T.small }, children: [
+        /* @__PURE__ */ jsx29("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: activeNotes.map((note2, i) => /* @__PURE__ */ jsxs26(Tag, { tone: i === 0 ? "amber" : "primary", style: { padding: "5px 10px", fontSize: T.small }, children: [
           nomsActifs[i] ?? note2,
           i === 0 ? " R" : ""
         ] }, note2)) }),
-        tab === "chord" && CHORD_INFO[chordKey] && /* @__PURE__ */ jsxs25("div", { style: { marginTop: 8, fontSize: 12, color: C.text3 }, children: [
+        tab === "chord" && CHORD_INFO[chordKey] && /* @__PURE__ */ jsxs26("div", { style: { marginTop: 8, fontSize: 12, color: C.text3 }, children: [
           "Formule : ",
-          /* @__PURE__ */ jsx28("strong", { style: { color: C.text2 }, children: CHORD_INFO[chordKey].formula })
+          /* @__PURE__ */ jsx29("strong", { style: { color: C.text2 }, children: CHORD_INFO[chordKey].formula })
         ] })
       ] }),
-      info && /* @__PURE__ */ jsxs25(Card, { pad: "12px 14px", children: [
-        /* @__PURE__ */ jsx28(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 6 }, children: "Contexte" }),
-        /* @__PURE__ */ jsx28("p", { style: { margin: "0 0 6px", fontSize: T.small, color: C.text, lineHeight: 1.55 }, children: info.desc }),
-        "usage" in info && /* @__PURE__ */ jsxs25("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-          /* @__PURE__ */ jsx28(Ti, { name: "music", size: 12, color: C.text3 }),
-          /* @__PURE__ */ jsx28("span", { style: { fontSize: T.micro, color: C.text3 }, children: info.usage })
+      info && /* @__PURE__ */ jsxs26(Card, { pad: "12px 14px", children: [
+        /* @__PURE__ */ jsx29(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 6 }, children: "Contexte" }),
+        /* @__PURE__ */ jsx29("p", { style: { margin: "0 0 6px", fontSize: T.small, color: C.text, lineHeight: 1.55 }, children: info.desc }),
+        "usage" in info && /* @__PURE__ */ jsxs26("div", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+          /* @__PURE__ */ jsx29(Ti, { name: "music", size: 12, color: C.text3 }),
+          /* @__PURE__ */ jsx29("span", { style: { fontSize: T.micro, color: C.text3 }, children: info.usage })
         ] })
       ] })
     ] })
@@ -23001,7 +23002,10 @@ __export(CoursesScreen_exports, {
 init_tokens();
 init_ThemeContext();
 init_Ti();
-import { useState as useState8, useMemo as useMemo4, useEffect as useEffect7, useRef as useRef5 } from "react";
+import { useState as useState9, useMemo as useMemo4, useEffect as useEffect7, useRef as useRef5 } from "react";
+
+// src/design/Sticker.jsx
+import { useState as useState5 } from "react";
 
 // src/design/stickers.js
 var STICKERS = /* @__PURE__ */ new Set([
@@ -23020,6 +23024,7 @@ var STICKERS = /* @__PURE__ */ new Set([
   "comp_oreille",
   "daily_30",
   "debut_done",
+  "domaine_theorie",
   "ex_10",
   "ex_25",
   "ex_all",
@@ -23030,6 +23035,7 @@ var STICKERS = /* @__PURE__ */ new Set([
   "grade_bebe_rockeur",
   "grade_campeur_feu_camp",
   "grade_chevalier_riffs",
+  "grade_gratteur_dimanche",
   "grade_seigneur_solo",
   "grade_star_legendaire",
   "jam_1",
@@ -23041,6 +23047,7 @@ var STICKERS = /* @__PURE__ */ new Set([
   "lessons_50",
   "module_annexes",
   "module_debut",
+  "module_ear",
   "module_harmony",
   "module_impro",
   "module_neck",
@@ -23063,6 +23070,45 @@ var STICKERS = /* @__PURE__ */ new Set([
   "xp_5000"
 ]);
 var stickerSrc = (id) => STICKERS.has(id) ? `/stickers/${id}.webp` : null;
+
+// src/design/Sticker.jsx
+init_ui();
+import { Fragment as Fragment2, jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
+function Sticker({ id, size, repli = null, deborde = 0, style, children }) {
+  const [ko, setKo] = useState5(false);
+  const src = ko ? null : stickerSrc(id);
+  if (!src) return repli;
+  const cote = size + deborde * 2;
+  return /* @__PURE__ */ jsxs3(Fragment2, { children: [
+    /* @__PURE__ */ jsx5(
+      "img",
+      {
+        src,
+        alt: "",
+        "aria-hidden": "true",
+        width: cote,
+        height: cote,
+        loading: "lazy",
+        decoding: "async",
+        draggable: false,
+        onError: () => setKo(true),
+        style: { width: cote, height: cote, margin: -deborde, flexShrink: 0, objectFit: "contain", pointerEvents: "none", ...style }
+      }
+    ),
+    children
+  ] });
+}
+function Embleme({ id, size = 36, icon, tone, style }) {
+  return /* @__PURE__ */ jsx5(
+    Sticker,
+    {
+      id,
+      size,
+      deborde: 3,
+      repli: /* @__PURE__ */ jsx5(IconTile, { icon, tone, size, style })
+    }
+  );
+}
 
 // src/screens/CoursesScreen.jsx
 init_ui();
@@ -23512,7 +23558,7 @@ init_Gropi();
 init_gropiPoses();
 init_ui();
 init_hooks();
-import { useState as useState5, useRef as useRef2 } from "react";
+import { useState as useState6, useRef as useRef2 } from "react";
 
 // src/store/unitCheckSampler.js
 var MAX_RAPPEL = 3;
@@ -23586,18 +23632,18 @@ function melangerOptions(q) {
 }
 
 // src/screens/UnitCheckScreen.jsx
-import { Fragment as Fragment2, jsx as jsx5, jsxs as jsxs3 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
 var REPERES = ["A", "B", "C", "D"];
 function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
   const C = useC();
   const completedLessons = state?.completedLessons ?? {};
   const derniereTentative = useRef2([]);
-  const [questions, setQuestions] = useState5(() => buildSample(unit, content, completedLessons).map(melangerOptions));
-  const [idx, setIdx] = useState5(0);
-  const [sel, setSel] = useState5(null);
-  const [score, setScore] = useState5(0);
-  const [wrongIds, setWrongIds] = useState5([]);
-  const [finished, setFinished] = useState5(false);
+  const [questions, setQuestions] = useState6(() => buildSample(unit, content, completedLessons).map(melangerOptions));
+  const [idx, setIdx] = useState6(0);
+  const [sel, setSel] = useState6(null);
+  const [score, setScore] = useState6(0);
+  const [wrongIds, setWrongIds] = useState6([]);
+  const [finished, setFinished] = useState6(false);
   if (questions.length === 0) {
     dispatch({ type: "SUBMIT_UNIT_CHECK", unitId: unit.id, pct: 100, passPct: UNIT_CHECK_PASS_PCT, wrongIds: [] });
     onDone();
@@ -23637,14 +23683,14 @@ function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
     const lessonsToReview = [...new Set(
       wrongIds.map((id) => questions.find((qq) => qq.id === id)?.lessonId).filter(Boolean)
     )].map((lid) => unit.lessons.find((l) => l.id === lid)).filter(Boolean);
-    return /* @__PURE__ */ jsx5("div", { children: /* @__PURE__ */ jsx5(
+    return /* @__PURE__ */ jsx6("div", { children: /* @__PURE__ */ jsx6(
       ResultScreen,
       {
         confetti: passed,
         pose: passed ? POSE_ROLE.reussite : POSE_ROLE.erreur,
         anim: passed ? "cheer" : "pop",
         gropiSize: 110,
-        title: /* @__PURE__ */ jsx5("h1", { style: { margin: 0, font: "inherit", letterSpacing: "inherit" }, children: passed ? "Unit\xE9 valid\xE9e !" : "Pas encore tout \xE0 fait" }),
+        title: /* @__PURE__ */ jsx6("h1", { style: { margin: 0, font: "inherit", letterSpacing: "inherit" }, children: passed ? "Unit\xE9 valid\xE9e !" : "Pas encore tout \xE0 fait" }),
         subtitle: passed ? "Le coffre de cette unit\xE9 est maintenant \xE0 toi." : `Il faut ${bonnesReponsesRequises(questions.length)} bonnes r\xE9ponses sur ${questions.length} pour valider l'unit\xE9. Tu peux r\xE9essayer, aucune limite de tentatives.`,
         stats: [{
           value: score,
@@ -23653,22 +23699,22 @@ function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
         }],
         pct,
         pctTone: passed ? "green" : "coral",
-        actions: passed ? /* @__PURE__ */ jsx5(Button, { size: "lg", full: true, icon: "trophy", onClick: onDone, children: "R\xE9clamer le coffre" }) : /* @__PURE__ */ jsxs3(Fragment2, { children: [
-          /* @__PURE__ */ jsx5(Button, { size: "lg", full: true, onClick: onDone, children: "Revoir les le\xE7ons" }),
-          /* @__PURE__ */ jsx5(Button, { size: "lg", full: true, variant: "secondary", icon: "refresh", onClick: retry, children: "R\xE9essayer maintenant" })
+        actions: passed ? /* @__PURE__ */ jsx6(Button, { size: "lg", full: true, icon: "trophy", onClick: onDone, children: "R\xE9clamer le coffre" }) : /* @__PURE__ */ jsxs4(Fragment3, { children: [
+          /* @__PURE__ */ jsx6(Button, { size: "lg", full: true, onClick: onDone, children: "Revoir les le\xE7ons" }),
+          /* @__PURE__ */ jsx6(Button, { size: "lg", full: true, variant: "secondary", icon: "refresh", onClick: retry, children: "R\xE9essayer maintenant" })
         ] }),
-        children: !passed && lessonsToReview.length > 0 && /* @__PURE__ */ jsxs3("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-          /* @__PURE__ */ jsx5(Eyebrow, { tone: "neutral", style: { color: C.text2 }, children: "\xC0 revoir en priorit\xE9" }),
-          /* @__PURE__ */ jsx5(ListGroup, { children: lessonsToReview.map((l) => /* @__PURE__ */ jsx5(ListRow, { title: l.title, lead: /* @__PURE__ */ jsx5(IconTile, { icon: "book-2", tone: "neutral", size: 36 }) }, l.id)) })
+        children: !passed && lessonsToReview.length > 0 && /* @__PURE__ */ jsxs4("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+          /* @__PURE__ */ jsx6(Eyebrow, { tone: "neutral", style: { color: C.text2 }, children: "\xC0 revoir en priorit\xE9" }),
+          /* @__PURE__ */ jsx6(ListGroup, { children: lessonsToReview.map((l) => /* @__PURE__ */ jsx6(ListRow, { title: l.title, lead: /* @__PURE__ */ jsx6(IconTile, { icon: "book-2", tone: "neutral", size: 36 }) }, l.id)) })
         ] })
       }
     ) });
   }
   const juste = sel === q.a;
-  return /* @__PURE__ */ jsxs3("div", { className: "gr-in-push", style: { padding: "14px 20px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsx5(SessionBar, { onClose: onDone, current: idx + 1, total: questions.length }),
-    /* @__PURE__ */ jsx5(QuestionCard, { eyebrow: `V\xE9rification \xB7 ${unit.title}`, children: q.q }, idx),
-    /* @__PURE__ */ jsx5("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 6 }, children: q.o.map((opt, i) => /* @__PURE__ */ jsx5(
+  return /* @__PURE__ */ jsxs4("div", { className: "gr-in-push", style: { padding: "14px 20px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsx6(SessionBar, { onClose: onDone, current: idx + 1, total: questions.length }),
+    /* @__PURE__ */ jsx6(QuestionCard, { eyebrow: `V\xE9rification \xB7 ${unit.title}`, children: q.q }, idx),
+    /* @__PURE__ */ jsx6("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 6 }, children: q.o.map((opt, i) => /* @__PURE__ */ jsx6(
       AnswerOption,
       {
         marker: REPERES[i],
@@ -23679,12 +23725,12 @@ function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
       },
       i
     )) }, `reponses-${idx}`),
-    answered && /* @__PURE__ */ jsxs3(Fragment2, { children: [
-      /* @__PURE__ */ jsxs3("div", { style: { display: "flex", gap: 10, alignItems: "flex-end" }, children: [
-        /* @__PURE__ */ jsx5(Gropi, { pose: juste ? POSE_ROLE.bonne : POSE_ROLE.erreur, size: 48, anim: "pop" }, juste ? "ok" : "ko"),
-        /* @__PURE__ */ jsx5(Feedback, { correct: juste, title: juste ? "Correct" : "Pas tout \xE0 fait", style: { flex: 1, minWidth: 0 }, children: q.exp })
+    answered && /* @__PURE__ */ jsxs4(Fragment3, { children: [
+      /* @__PURE__ */ jsxs4("div", { style: { display: "flex", gap: 10, alignItems: "flex-end" }, children: [
+        /* @__PURE__ */ jsx6(Gropi, { pose: juste ? POSE_ROLE.bonne : POSE_ROLE.erreur, size: 48, anim: "pop" }, juste ? "ok" : "ko"),
+        /* @__PURE__ */ jsx6(Feedback, { correct: juste, title: juste ? "Correct" : "Pas tout \xE0 fait", style: { flex: 1, minWidth: 0 }, children: q.exp })
       ] }),
-      /* @__PURE__ */ jsx5(Button, { size: "lg", full: true, className: "gr-in", iconRight: "arrow-right", onClick: next, children: idx + 1 >= questions.length ? "Voir le r\xE9sultat" : "Continuer" })
+      /* @__PURE__ */ jsx6(Button, { size: "lg", full: true, className: "gr-in", iconRight: "arrow-right", onClick: next, children: idx + 1 >= questions.length ? "Voir le r\xE9sultat" : "Continuer" })
     ] })
   ] });
 }
@@ -25175,7 +25221,7 @@ init_ThemeContext();
 init_Ti();
 init_ui();
 init_Gropi();
-import { useState as useState6, useEffect as useEffect5, useMemo as useMemo2, useRef as useRef4, useCallback } from "react";
+import { useState as useState7, useEffect as useEffect5, useMemo as useMemo2, useRef as useRef4, useCallback } from "react";
 init_audioEngine();
 
 // src/lecon/clic.js
@@ -25392,18 +25438,18 @@ var morceauxDeLecon = (lessonId) => LIENS_MORCEAUX[lessonId] || [];
 // src/lecon/MorceauxLies.jsx
 init_catalogue();
 init_morceaux();
-import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 var ICONE_TYPE = { melodie: "music", riff: "bolt", accords: "guitar-pick" };
 function MorceauxLies({ lessonId, onJouer, style }) {
   const C = useC();
   const morceaux = morceauxDeLecon(lessonId).map(morceauParId).filter(Boolean);
   if (!onJouer || morceaux.length === 0) return null;
-  return /* @__PURE__ */ jsxs4("section", { "aria-label": "Joue-le maintenant", style: { display: "flex", flexDirection: "column", gap: 8, ...style }, children: [
-    /* @__PURE__ */ jsxs4(Eyebrow, { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-      /* @__PURE__ */ jsx6(Ti, { name: "headphones", size: 14, color: "currentColor" }),
+  return /* @__PURE__ */ jsxs5("section", { "aria-label": "Joue-le maintenant", style: { display: "flex", flexDirection: "column", gap: 8, ...style }, children: [
+    /* @__PURE__ */ jsxs5(Eyebrow, { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+      /* @__PURE__ */ jsx7(Ti, { name: "headphones", size: 14, color: "currentColor" }),
       "Joue-le maintenant"
     ] }),
-    morceaux.map((m) => /* @__PURE__ */ jsxs4(
+    morceaux.map((m) => /* @__PURE__ */ jsxs5(
       Card,
       {
         onClick: () => onJouer(m.id),
@@ -25413,12 +25459,12 @@ function MorceauxLies({ lessonId, onJouer, style }) {
         "aria-label": `Jouer \xAB ${m.titre} \xBB dans Outils, Morceaux \xB7 ${NIVEAUX[m.niveau] || ""}`,
         style: { minHeight: TAP.comfy, display: "flex", alignItems: "center", gap: 12 },
         children: [
-          /* @__PURE__ */ jsx6(IconTile, { icon: ICONE_TYPE[m.type] || "music", tone: "primary", size: 36, style: { background: C.surface } }),
-          /* @__PURE__ */ jsxs4("span", { style: { flex: 1, minWidth: 0 }, children: [
-            /* @__PURE__ */ jsx6("span", { style: { display: "block", fontSize: T.body, fontWeight: 800, color: C.text, lineHeight: 1.3 }, children: m.titre }),
-            /* @__PURE__ */ jsx6("span", { style: { display: "block", fontSize: T.small, color: C.text2, marginTop: 2 }, children: [NIVEAUX[m.niveau], TYPES[m.type], m.tonalite].filter(Boolean).join(" \xB7 ") })
+          /* @__PURE__ */ jsx7(IconTile, { icon: ICONE_TYPE[m.type] || "music", tone: "primary", size: 36, style: { background: C.surface } }),
+          /* @__PURE__ */ jsxs5("span", { style: { flex: 1, minWidth: 0 }, children: [
+            /* @__PURE__ */ jsx7("span", { style: { display: "block", fontSize: T.body, fontWeight: 800, color: C.text, lineHeight: 1.3 }, children: m.titre }),
+            /* @__PURE__ */ jsx7("span", { style: { display: "block", fontSize: T.small, color: C.text2, marginTop: 2 }, children: [NIVEAUX[m.niveau], TYPES[m.type], m.tonalite].filter(Boolean).join(" \xB7 ") })
           ] }),
-          /* @__PURE__ */ jsx6(Ti, { name: "player-play", size: 18, color: C.primaryInk })
+          /* @__PURE__ */ jsx7(Ti, { name: "player-play", size: 18, color: C.primaryInk })
         ]
       },
       m.id
@@ -25427,7 +25473,7 @@ function MorceauxLies({ lessonId, onJouer, style }) {
 }
 
 // src/lecon/LeconCartes.jsx
-import { Fragment as Fragment3, jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
 var stockage = () => {
   try {
     return typeof window !== "undefined" ? window.localStorage : null;
@@ -25453,17 +25499,17 @@ function dansZoneDefilante(cible, racine) {
 function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInitiale, done, onFinish, onJouerMorceau }) {
   const C = useC();
   const { renderDiagramBlock: rendreDiagramme, FretboardLesson: FretboardLesson2 } = useRenderers();
-  const renderDiagramBlock2 = useCallback((bloc, cle2) => bloc?.type === "fretboard_interactive" ? FretboardLesson2 ? /* @__PURE__ */ jsx7(FretboardLesson2, { block: bloc }, cle2) : null : rendreDiagramme?.(bloc, cle2), [rendreDiagramme, FretboardLesson2]);
+  const renderDiagramBlock2 = useCallback((bloc, cle2) => bloc?.type === "fretboard_interactive" ? FretboardLesson2 ? /* @__PURE__ */ jsx8(FretboardLesson2, { block: bloc }, cle2) : null : rendreDiagramme?.(bloc, cle2), [rendreDiagramme, FretboardLesson2]);
   const quizParId = useMemo2(() => new Map((quiz140 || []).map((q) => [q.id, q])), [quiz140]);
   const cartes = useMemo2(
     () => (lesson.cartes || []).filter((c) => c.type !== "question" || resoudreQuestion(c, quizParId)),
     [lesson.cartes, quizParId]
   );
   const n = cartes.length;
-  const [index, setIndex] = useState6(() => carteInitiale != null ? bornerIndex(carteInitiale, n) : done ? 0 : lireReprise(stockage(), lesson.id, n));
-  const [sens, setSens] = useState6(0);
-  const [reponses, setReponses] = useState6({});
-  const [bilan, setBilan] = useState6(false);
+  const [index, setIndex] = useState7(() => carteInitiale != null ? bornerIndex(carteInitiale, n) : done ? 0 : lireReprise(stockage(), lesson.id, n));
+  const [sens, setSens] = useState7(0);
+  const [reponses, setReponses] = useState7({});
+  const [bilan, setBilan] = useState7(false);
   const titreRef = useRef4(null);
   const racineRef = useRef4(null);
   const toucher = useRef4(null);
@@ -25553,28 +25599,28 @@ function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInit
   if (bilan) {
     const questions = cartes.map((c, i) => [c, i]).filter(([c]) => c.type === "question");
     const bonnes = questions.filter(([c, i]) => reponses[i] !== void 0 && reponses[i] === resoudreQuestion(c, quizParId)?.a).length;
-    return /* @__PURE__ */ jsx7("div", { ref: racineRef, children: /* @__PURE__ */ jsx7(
+    return /* @__PURE__ */ jsx8("div", { ref: racineRef, children: /* @__PURE__ */ jsx8(
       ResultScreen,
       {
         confetti: true,
         pose: "celebrate",
         anim: "cheer",
         gropiSize: 120,
-        title: /* @__PURE__ */ jsx7("h2", { ref: titreRef, tabIndex: -1, style: { margin: 0, font: "inherit", letterSpacing: "inherit" }, children: "Le\xE7on compl\xE9t\xE9e !" }),
+        title: /* @__PURE__ */ jsx8("h2", { ref: titreRef, tabIndex: -1, style: { margin: 0, font: "inherit", letterSpacing: "inherit" }, children: "Le\xE7on compl\xE9t\xE9e !" }),
         subtitle: nbQuiz > 0 ? `Ses ${nbQuiz} question${nbQuiz > 1 ? "s" : ""} de quiz reviendront dans ta r\xE9vision, au bon moment.` : void 0,
         stats: [
           { value: 30, prefix: "+", label: "XP", tone: "primary" },
           ...questions.length > 0 ? [{ value: bonnes, label: `bonne${bonnes > 1 ? "s" : ""} r\xE9ponse${bonnes > 1 ? "s" : ""} sur ${questions.length}`, tone: "green" }] : []
         ],
-        actions: /* @__PURE__ */ jsxs5(Fragment3, { children: [
-          /* @__PURE__ */ jsx7(Button, { tone: "green", size: "lg", full: true, onClick: onBack, children: "Retour au parcours" }),
-          /* @__PURE__ */ jsx7(Button, { variant: "ghost", tone: "green", onClick: () => {
+        actions: /* @__PURE__ */ jsxs6(Fragment4, { children: [
+          /* @__PURE__ */ jsx8(Button, { tone: "green", size: "lg", full: true, onClick: onBack, children: "Retour au parcours" }),
+          /* @__PURE__ */ jsx8(Button, { variant: "ghost", tone: "green", onClick: () => {
             setBilan(false);
             setSens(-1);
             setIndex(0);
           }, children: "Revoir les cartes" })
         ] }),
-        children: /* @__PURE__ */ jsx7(MorceauxLies, { lessonId: lesson.id, onJouer: jouerMorceau })
+        children: /* @__PURE__ */ jsx8(MorceauxLies, { lessonId: lesson.id, onJouer: jouerMorceau })
       }
     ) });
   }
@@ -25584,18 +25630,18 @@ function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInit
   const repondue = reponses[index] !== void 0;
   const passer = carte.type === "question" && !repondue;
   const titreCarte = carte.type === "question" ? question.q : carte.type === "recap" ? "Ce que tu retiens" : carte.titre || (carte.type === "a-toi" ? "\xC0 toi de jouer" : "");
-  return /* @__PURE__ */ jsxs5("div", { ref: racineRef, onTouchStart: debutToucher, onTouchEnd: finToucher, style: { padding: "14px 20px 24px" }, children: [
-    /* @__PURE__ */ jsx7(
+  return /* @__PURE__ */ jsxs6("div", { ref: racineRef, onTouchStart: debutToucher, onTouchEnd: finToucher, style: { padding: "14px 20px 24px" }, children: [
+    /* @__PURE__ */ jsx8(
       SessionBar,
       {
         onClose: onBack,
         closeLabel: "Retour au parcours",
         pct: prog.pct,
-        right: /* @__PURE__ */ jsx7("span", { "aria-hidden": "true", style: { fontSize: T.small, fontWeight: 800, color: C.text2, fontVariantNumeric: "tabular-nums", flexShrink: 0 }, children: prog.libelle })
+        right: /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", style: { fontSize: T.small, fontWeight: 800, color: C.text2, fontVariantNumeric: "tabular-nums", flexShrink: 0 }, children: prog.libelle })
       }
     ),
-    /* @__PURE__ */ jsx7("div", { style: { marginTop: 10, fontSize: T.small, fontWeight: 700, color: C.text2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }, children: lesson.title }),
-    /* @__PURE__ */ jsxs5(
+    /* @__PURE__ */ jsx8("div", { style: { marginTop: 10, fontSize: T.small, fontWeight: 700, color: C.text2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }, children: lesson.title }),
+    /* @__PURE__ */ jsxs6(
       Card,
       {
         as: "section",
@@ -25605,8 +25651,8 @@ function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInit
         pad: "16px 16px 18px",
         style: { marginTop: 10, minHeight: "52vh", display: "flex", flexDirection: "column", gap: 14 },
         children: [
-          /* @__PURE__ */ jsx7(Tag, { tone: entete.teinte, icon: entete.icone, style: { alignSelf: "flex-start", padding: "4px 10px", fontWeight: 800, letterSpacing: ".07em", textTransform: "uppercase" }, children: entete.libelle }),
-          /* @__PURE__ */ jsx7(
+          /* @__PURE__ */ jsx8(Tag, { tone: entete.teinte, icon: entete.icone, style: { alignSelf: "flex-start", padding: "4px 10px", fontWeight: 800, letterSpacing: ".07em", textTransform: "uppercase" }, children: entete.libelle }),
+          /* @__PURE__ */ jsx8(
             "h2",
             {
               ref: titreRef,
@@ -25615,21 +25661,21 @@ function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInit
               children: titreCarte
             }
           ),
-          carte.type === "idee" && /* @__PURE__ */ jsxs5(Fragment3, { children: [
-            paragraphes(carte).map((p, i) => /* @__PURE__ */ jsx7("p", { style: { margin: 0, fontSize: 16, lineHeight: 1.65, color: C.text }, children: p }, i)),
+          carte.type === "idee" && /* @__PURE__ */ jsxs6(Fragment4, { children: [
+            paragraphes(carte).map((p, i) => /* @__PURE__ */ jsx8("p", { style: { margin: 0, fontSize: 16, lineHeight: 1.65, color: C.text }, children: p }, i)),
             carte.bloc && renderDiagramBlock2?.(carte.bloc, "bloc")
           ] }),
-          carte.type === "question" && /* @__PURE__ */ jsx7(QuestionCarte, { question, choix: reponses[index], onChoisir: (i) => choisir3(i, question) }),
-          carte.type === "a-toi" && /* @__PURE__ */ jsx7(AToiCarte, { carte, renderDiagramBlock: renderDiagramBlock2 }),
-          carte.type === "recap" && /* @__PURE__ */ jsxs5(Fragment3, { children: [
-            /* @__PURE__ */ jsx7("ul", { style: { margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }, children: carte.points.map((p, i) => /* @__PURE__ */ jsxs5("li", { style: { display: "flex", gap: 10, alignItems: "flex-start" }, children: [
-              /* @__PURE__ */ jsx7("span", { "aria-hidden": "true", style: { marginTop: 2, flexShrink: 0 }, children: /* @__PURE__ */ jsx7(Ti, { name: "circle-check-filled", size: 20, color: C.green }) }),
-              /* @__PURE__ */ jsx7("span", { style: { fontSize: 16, lineHeight: 1.55, color: C.text }, children: p })
+          carte.type === "question" && /* @__PURE__ */ jsx8(QuestionCarte, { question, choix: reponses[index], onChoisir: (i) => choisir3(i, question) }),
+          carte.type === "a-toi" && /* @__PURE__ */ jsx8(AToiCarte, { carte, renderDiagramBlock: renderDiagramBlock2 }),
+          carte.type === "recap" && /* @__PURE__ */ jsxs6(Fragment4, { children: [
+            /* @__PURE__ */ jsx8("ul", { style: { margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }, children: carte.points.map((p, i) => /* @__PURE__ */ jsxs6("li", { style: { display: "flex", gap: 10, alignItems: "flex-start" }, children: [
+              /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", style: { marginTop: 2, flexShrink: 0 }, children: /* @__PURE__ */ jsx8(Ti, { name: "circle-check-filled", size: 20, color: C.green }) }),
+              /* @__PURE__ */ jsx8("span", { style: { fontSize: 16, lineHeight: 1.55, color: C.text }, children: p })
             ] }, i)) }),
-            lesson.gropiTip && /* @__PURE__ */ jsx7(GropiCoach, { variant: "tip", eyebrow: "Le conseil de Gropi", children: lesson.gropiTip }),
-            /* @__PURE__ */ jsx7(MorceauxLies, { lessonId: lesson.id, onJouer: jouerMorceau }),
-            nbQuiz > 0 && /* @__PURE__ */ jsxs5("p", { style: { margin: 0, fontSize: T.small, color: C.text2, display: "flex", gap: 8, alignItems: "center" }, children: [
-              /* @__PURE__ */ jsx7(Ti, { name: "notebook", size: 16, color: C.primaryInk }),
+            lesson.gropiTip && /* @__PURE__ */ jsx8(GropiCoach, { variant: "tip", eyebrow: "Le conseil de Gropi", children: lesson.gropiTip }),
+            /* @__PURE__ */ jsx8(MorceauxLies, { lessonId: lesson.id, onJouer: jouerMorceau }),
+            nbQuiz > 0 && /* @__PURE__ */ jsxs6("p", { style: { margin: 0, fontSize: T.small, color: C.text2, display: "flex", gap: 8, alignItems: "center" }, children: [
+              /* @__PURE__ */ jsx8(Ti, { name: "notebook", size: 16, color: C.primaryInk }),
               nbQuiz,
               " question",
               nbQuiz > 1 ? "s" : "",
@@ -25640,9 +25686,9 @@ function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInit
       },
       index
     ),
-    /* @__PURE__ */ jsxs5("div", { style: { display: "flex", gap: 10, marginTop: 16 }, children: [
-      index > 0 && /* @__PURE__ */ jsx7(Button, { variant: "secondary", size: "lg", icon: "chevron-left", onClick: () => aller(index - 1), children: "Retour" }),
-      /* @__PURE__ */ jsx7(
+    /* @__PURE__ */ jsxs6("div", { style: { display: "flex", gap: 10, marginTop: 16 }, children: [
+      index > 0 && /* @__PURE__ */ jsx8(Button, { variant: "secondary", size: "lg", icon: "chevron-left", onClick: () => aller(index - 1), children: "Retour" }),
+      /* @__PURE__ */ jsx8(
         Button,
         {
           size: "lg",
@@ -25655,17 +25701,17 @@ function LeconCartes({ lesson, state, dispatch, onBack, quiz: quiz140, carteInit
         }
       )
     ] }),
-    index === 0 && !done && /* @__PURE__ */ jsx7("p", { style: { margin: "10px 0 0", fontSize: 12, color: C.text3, textAlign: "center" }, children: "Une id\xE9e par carte. Balaie l'\xE9cran ou utilise les boutons pour avancer." })
+    index === 0 && !done && /* @__PURE__ */ jsx8("p", { style: { margin: "10px 0 0", fontSize: 12, color: C.text3, textAlign: "center" }, children: "Une id\xE9e par carte. Balaie l'\xE9cran ou utilise les boutons pour avancer." })
   ] });
 }
 function QuestionCarte({ question, choix, onChoisir }) {
   const repondue = choix !== void 0;
   const ev = repondue ? evaluerReponse(question, choix) : null;
-  return /* @__PURE__ */ jsxs5(Fragment3, { children: [
-    /* @__PURE__ */ jsx7("div", { role: "group", "aria-label": "Choix de r\xE9ponse", style: { display: "flex", flexDirection: "column", gap: 6 }, children: question.o.map((o, i) => {
+  return /* @__PURE__ */ jsxs6(Fragment4, { children: [
+    /* @__PURE__ */ jsx8("div", { role: "group", "aria-label": "Choix de r\xE9ponse", style: { display: "flex", flexDirection: "column", gap: 6 }, children: question.o.map((o, i) => {
       const bonne = i === question.a, choisie = i === choix;
       const etat = !repondue ? "idle" : bonne ? "correct" : choisie ? "wrong" : "muted";
-      return /* @__PURE__ */ jsx7(
+      return /* @__PURE__ */ jsx8(
         AnswerOption,
         {
           etat,
@@ -25678,27 +25724,27 @@ function QuestionCarte({ question, choix, onChoisir }) {
         i
       );
     }) }),
-    /* @__PURE__ */ jsx7("div", { role: "status", "aria-live": "polite", children: ev && /* @__PURE__ */ jsxs5("div", { style: { display: "flex", gap: 10, alignItems: "flex-end" }, children: [
-      /* @__PURE__ */ jsx7(Gropi, { pose: ev.pose, size: 56, anim: "pop" }),
-      /* @__PURE__ */ jsx7(Feedback, { correct: ev.correct, title: ev.titre, style: { flex: 1, minWidth: 0 }, children: ev.message })
+    /* @__PURE__ */ jsx8("div", { role: "status", "aria-live": "polite", children: ev && /* @__PURE__ */ jsxs6("div", { style: { display: "flex", gap: 10, alignItems: "flex-end" }, children: [
+      /* @__PURE__ */ jsx8(Gropi, { pose: ev.pose, size: 56, anim: "pop" }),
+      /* @__PURE__ */ jsx8(Feedback, { correct: ev.correct, title: ev.titre, style: { flex: 1, minWidth: 0 }, children: ev.message })
     ] }) })
   ] });
 }
 function AToiCarte({ carte, renderDiagramBlock: renderDiagramBlock2 }) {
   const C = useC();
-  return /* @__PURE__ */ jsxs5(Fragment3, { children: [
-    /* @__PURE__ */ jsx7("p", { style: { margin: 0, fontSize: 16, lineHeight: 1.65, color: C.text }, children: carte.consigne }),
+  return /* @__PURE__ */ jsxs6(Fragment4, { children: [
+    /* @__PURE__ */ jsx8("p", { style: { margin: 0, fontSize: 16, lineHeight: 1.65, color: C.text }, children: carte.consigne }),
     carte.bloc && renderDiagramBlock2?.(carte.bloc, "bloc"),
-    (carte.bpm || carte.minuteur) && /* @__PURE__ */ jsxs5("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-      carte.bpm && /* @__PURE__ */ jsx7(Clic, { bpm: carte.bpm }),
-      carte.minuteur && /* @__PURE__ */ jsx7(Minuteur, { secondes: carte.minuteur })
+    (carte.bpm || carte.minuteur) && /* @__PURE__ */ jsxs6("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+      carte.bpm && /* @__PURE__ */ jsx8(Clic, { bpm: carte.bpm }),
+      carte.minuteur && /* @__PURE__ */ jsx8(Minuteur, { secondes: carte.minuteur })
     ] })
   ] });
 }
 function Clic({ bpm }) {
   const C = useC();
-  const [actif, setActif] = useState6(false);
-  const [temps, setTemps] = useState6(-1);
+  const [actif, setActif] = useState7(false);
+  const [temps, setTemps] = useState7(-1);
   const arret = useRef4(null);
   const jeton = useRef4(0);
   const couper = useCallback(() => {
@@ -25725,8 +25771,8 @@ function Clic({ bpm }) {
     }
     arret.current = stop;
   };
-  return /* @__PURE__ */ jsxs5(Card, { tone: "neutral", soft: true, pad: "10px 12px", style: { display: "flex", alignItems: "center", gap: 12 }, children: [
-    /* @__PURE__ */ jsx7(
+  return /* @__PURE__ */ jsxs6(Card, { tone: "neutral", soft: true, pad: "10px 12px", style: { display: "flex", alignItems: "center", gap: 12 }, children: [
+    /* @__PURE__ */ jsx8(
       Button,
       {
         onClick: basculer,
@@ -25737,14 +25783,14 @@ function Clic({ bpm }) {
         children: actif ? "Arr\xEAter le clic" : `Lancer le clic \xB7 ${bpm} BPM`
       }
     ),
-    /* @__PURE__ */ jsx7("div", { "aria-hidden": "true", style: { display: "flex", alignItems: "center", gap: 6 }, children: [0, 1, 2, 3].map((b) => /* @__PURE__ */ jsx7("span", { style: { width: b === 0 ? 14 : 11, height: b === 0 ? 14 : 11, borderRadius: "50%", background: temps === b ? b === 0 ? C.primary : C.amber : C.border, transition: "background-color var(--gr-dur-press) ease" } }, b)) })
+    /* @__PURE__ */ jsx8("div", { "aria-hidden": "true", style: { display: "flex", alignItems: "center", gap: 6 }, children: [0, 1, 2, 3].map((b) => /* @__PURE__ */ jsx8("span", { style: { width: b === 0 ? 14 : 11, height: b === 0 ? 14 : 11, borderRadius: "50%", background: temps === b ? b === 0 ? C.primary : C.amber : C.border, transition: "background-color var(--gr-dur-press) ease" } }, b)) })
   ] });
 }
 var mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 function Minuteur({ secondes: secondes2 }) {
   const C = useC();
-  const [reste, setReste] = useState6(secondes2);
-  const [etat, setEtat] = useState6("pret");
+  const [reste, setReste] = useState7(secondes2);
+  const [etat, setEtat] = useState7("pret");
   const fin = useRef4(0);
   useEffect5(() => {
     if (etat !== "en-cours") return void 0;
@@ -25767,10 +25813,10 @@ function Minuteur({ secondes: secondes2 }) {
     setEtat("en-cours");
   };
   const libelle = secondes2 === 60 ? "la minute" : secondes2 % 60 === 0 ? `les ${secondes2 / 60} minutes` : `les ${secondes2} secondes`;
-  return /* @__PURE__ */ jsxs5(Card, { tone: "neutral", soft: true, pad: 12, style: { textAlign: "center" }, children: [
-    /* @__PURE__ */ jsx7("div", { role: "timer", "aria-label": `Temps restant : ${mmss(reste)}`, style: { fontSize: 40, fontWeight: 800, fontVariantNumeric: "tabular-nums", color: etat === "fini" ? C.greenInk : C.text, lineHeight: 1.1 }, children: mmss(reste) }),
-    /* @__PURE__ */ jsx7("div", { role: "status", "aria-live": "polite", style: { fontSize: T.small, color: C.text2, minHeight: 18, marginTop: 2 }, children: etat === "en-cours" ? "C'est parti, ne t'arr\xEAte pas !" : etat === "fini" ? "Temps \xE9coul\xE9 ! Note ton score, tu le battras demain." : "" }),
-    /* @__PURE__ */ jsx7(
+  return /* @__PURE__ */ jsxs6(Card, { tone: "neutral", soft: true, pad: 12, style: { textAlign: "center" }, children: [
+    /* @__PURE__ */ jsx8("div", { role: "timer", "aria-label": `Temps restant : ${mmss(reste)}`, style: { fontSize: 40, fontWeight: 800, fontVariantNumeric: "tabular-nums", color: etat === "fini" ? C.greenInk : C.text, lineHeight: 1.1 }, children: mmss(reste) }),
+    /* @__PURE__ */ jsx8("div", { role: "status", "aria-live": "polite", style: { fontSize: T.small, color: C.text2, minHeight: 18, marginTop: 2 }, children: etat === "en-cours" ? "C'est parti, ne t'arr\xEAte pas !" : etat === "fini" ? "Temps \xE9coul\xE9 ! Note ton score, tu le battras demain." : "" }),
+    /* @__PURE__ */ jsx8(
       Button,
       {
         size: "lg",
@@ -25789,7 +25835,7 @@ function Minuteur({ secondes: secondes2 }) {
 }
 
 // src/lecon/corpsLecon.js
-import { useEffect as useEffect6, useMemo as useMemo3, useState as useState7 } from "react";
+import { useEffect as useEffect6, useMemo as useMemo3, useState as useState8 } from "react";
 
 // src/content/corps-lecons.js
 var CORPS = {
@@ -25953,8 +25999,8 @@ function chargerCorpsLecon(id) {
 function useCorpsLecon(lecon) {
   const id = lecon?.id;
   const aCharger = !!lecon && !aSonCorps(lecon) && !!CORPS[id];
-  const [resultat, setResultat] = useState7(null);
-  const [essai, setEssai] = useState7(0);
+  const [resultat, setResultat] = useState8(null);
+  const [essai, setEssai] = useState8(0);
   useEffect6(() => {
     if (!aCharger || CACHE.has(id)) return;
     let actif = true;
@@ -26144,7 +26190,7 @@ function prochainesAAncrer(content, state, limite = 5) {
 }
 
 // src/screens/CoursesScreen.jsx
-import { Fragment as Fragment4, jsx as jsx8, jsxs as jsxs6 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
 var popupDejaAffiche = false;
 function themeUnite(unit, MODULE_THEME2) {
   if (unit.annexe) return { ...MODULE_THEME2.palier, icon: "ti-books", tone: "primary" };
@@ -26172,65 +26218,6 @@ function sideToX(side, inset) {
   if (side === "right") return Math.min(92, Math.max(50, 100 - pct));
   return 50;
 }
-function AnneauMaitrise({ niveau, size, couleur, decalY = 0, C }) {
-  const traitLargeur = 3;
-  const ecartExterieur = 6;
-  const rayon = size / 2 + ecartExterieur + traitLargeur / 2;
-  const diametreSvg = (rayon + traitLargeur / 2) * 2;
-  const centre = diametreSvg / 2;
-  const decalage = -(diametreSvg - size) / 2;
-  const circonference = 2 * Math.PI * rayon;
-  const segDeg = 104;
-  const segLen = circonference * (segDeg / 360);
-  const dash = `${segLen} ${circonference - segLen}`;
-  return /* @__PURE__ */ jsx8(
-    "svg",
-    {
-      "aria-hidden": "true",
-      width: diametreSvg,
-      height: diametreSvg,
-      style: { position: "absolute", left: decalage, top: decalage + decalY, pointerEvents: "none" },
-      children: [0, 1, 2].map((i) => /* @__PURE__ */ jsx8(
-        "circle",
-        {
-          cx: centre,
-          cy: centre,
-          r: rayon,
-          fill: "none",
-          stroke: niveau > i ? couleur : C.border,
-          strokeWidth: traitLargeur,
-          strokeDasharray: dash,
-          strokeLinecap: "round",
-          transform: `rotate(${-90 + i * 120} ${centre} ${centre})`
-        },
-        i
-      ))
-    }
-  );
-}
-function StickerOu({ id, size, repli, children }) {
-  const [ko, setKo] = useState8(false);
-  const src = ko ? null : stickerSrc(id);
-  if (!src) return repli;
-  return /* @__PURE__ */ jsxs6(Fragment4, { children: [
-    /* @__PURE__ */ jsx8(
-      "img",
-      {
-        src,
-        alt: "",
-        "aria-hidden": "true",
-        width: size,
-        height: size,
-        loading: "lazy",
-        decoding: "async",
-        draggable: false,
-        onError: () => setKo(true),
-        style: { width: size, height: size, objectFit: "contain", pointerEvents: "none" }
-      }
-    ),
-    children
-  ] });
-}
 function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, layout }) {
   const C = useC();
   const k = toneOf(C, th.tone);
@@ -26238,12 +26225,14 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
   const { side, inset } = layout;
   const textSide = side;
   const embleme = `module_${lesson.courseId}`;
+  const ancree = done && lessonMastery(lesson, state).level === MASTERY.ANCHORED;
+  const marque = ancree ? "anchor" : "check";
   let fond, bord, tranche = null, icone;
   if (done) {
     fond = k.solid;
     bord = "transparent";
     tranche = k.edge;
-    icone = /* @__PURE__ */ jsx8(StickerOu, { id: embleme, size: 40, repli: /* @__PURE__ */ jsx8(Ti, { name: "check", size: 24, color: C.onPrimaryBtn, stroke: 3 }), children: /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", style: {
+    icone = /* @__PURE__ */ jsx9(Sticker, { id: embleme, size: 40, repli: /* @__PURE__ */ jsx9(Ti, { name: marque, size: 24, color: C.onPrimaryBtn, stroke: ancree ? 2.5 : 3 }), children: /* @__PURE__ */ jsx9("span", { "aria-hidden": "true", style: {
       position: "absolute",
       right: -5,
       bottom: -3,
@@ -26255,27 +26244,26 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
       display: "flex",
       alignItems: "center",
       justifyContent: "center"
-    }, children: /* @__PURE__ */ jsx8(Ti, { name: "check", size: 13, color: k.c, stroke: 3 }) }) });
+    }, children: /* @__PURE__ */ jsx9(Ti, { name: marque, size: 13, color: k.c, stroke: ancree ? 2.5 : 3 }) }) });
   } else if (isCurrent) {
     fond = k.solid;
     bord = "transparent";
     tranche = k.edge;
-    icone = /* @__PURE__ */ jsx8(StickerOu, { id: embleme, size: 50, repli: /* @__PURE__ */ jsx8(Ti, { name: "player-play", size: 28, color: C.onPrimaryBtn }) });
+    icone = /* @__PURE__ */ jsx9(Sticker, { id: embleme, size: 50, repli: /* @__PURE__ */ jsx9(Ti, { name: "player-play", size: 28, color: C.onPrimaryBtn }) });
   } else if (isLocked) {
     fond = C.surface2;
     bord = C.border;
-    icone = /* @__PURE__ */ jsx8(Ti, { name: "lock", size: 18, color: C.text3 });
+    icone = /* @__PURE__ */ jsx9(Ti, { name: "lock", size: 18, color: C.text3 });
   } else {
     fond = C.surface;
     bord = k.b;
     tranche = k.b;
-    icone = /* @__PURE__ */ jsx8(StickerOu, { id: embleme, size: 40, repli: /* @__PURE__ */ jsx8(Ti, { name: "book-2", size: 22, color: k.c }) });
+    icone = /* @__PURE__ */ jsx9(Sticker, { id: embleme, size: 40, repli: /* @__PURE__ */ jsx9(Ti, { name: "book-2", size: 22, color: k.c }) });
   }
   const sz = isCurrent ? 68 : 56;
   const prof = isCurrent ? 6 : 5;
-  const mastery = done ? lessonMastery(lesson, state) : null;
   const nouvelle = !done && !isCurrent && !isLocked;
-  return /* @__PURE__ */ jsxs6("div", { style: {
+  return /* @__PURE__ */ jsxs7("div", { style: {
     display: "flex",
     flexDirection: "column",
     alignItems: side === "left" ? "flex-start" : "flex-end",
@@ -26287,8 +26275,8 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
     paddingRight: side === "right" ? inset : 0,
     marginBottom: 4
   }, children: [
-    /* @__PURE__ */ jsxs6("div", { className: isCurrent ? "gr-bob" : void 0, style: { position: "relative", width: sz }, children: [
-      isCurrent && /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", className: "gr-pulse", style: {
+    /* @__PURE__ */ jsxs7("div", { className: isCurrent ? "gr-bob" : void 0, style: { position: "relative", width: sz }, children: [
+      isCurrent && /* @__PURE__ */ jsx9("span", { "aria-hidden": "true", className: "gr-pulse", style: {
         position: "absolute",
         left: -9,
         top: -9,
@@ -26299,7 +26287,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
         border: `3px solid ${k.c}`,
         pointerEvents: "none"
       } }),
-      /* @__PURE__ */ jsx8(
+      /* @__PURE__ */ jsx9(
         "button",
         {
           onClick: () => !isLocked && onSelect(lesson),
@@ -26321,10 +26309,9 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
           },
           children: icone
         }
-      ),
-      mastery && /* @__PURE__ */ jsx8(AnneauMaitrise, { niveau: mastery.level, size: sz, couleur: k.c, decalY: prof / 2, C })
+      )
     ] }),
-    !isLocked && /* @__PURE__ */ jsxs6(
+    !isLocked && /* @__PURE__ */ jsxs7(
       Card,
       {
         onClick: isCurrent ? () => onSelect(lesson) : void 0,
@@ -26338,13 +26325,13 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
           alignSelf: textSide === "left" ? "flex-start" : "flex-end"
         },
         children: [
-          isCurrent && /* @__PURE__ */ jsx8(Eyebrow, { tone: th.tone, style: { marginBottom: 3 }, children: "En cours" }),
-          /* @__PURE__ */ jsx8("div", { style: { fontSize: T.small, fontWeight: 700, color: done || isCurrent ? k.d : C.text, lineHeight: 1.3 }, children: lesson.title }),
-          /* @__PURE__ */ jsxs6("div", { style: { fontSize: T.micro, color: C.text2, marginTop: 3 }, children: [
+          isCurrent && /* @__PURE__ */ jsx9(Eyebrow, { tone: th.tone, style: { marginBottom: 3 }, children: "En cours" }),
+          /* @__PURE__ */ jsx9("div", { style: { fontSize: T.small, fontWeight: 700, color: done || isCurrent ? k.d : C.text, lineHeight: 1.3 }, children: lesson.title }),
+          /* @__PURE__ */ jsxs7("div", { style: { fontSize: T.micro, color: C.text2, marginTop: 3 }, children: [
             lesson.duration,
             " min"
           ] }),
-          isCurrent && /* @__PURE__ */ jsx8(
+          isCurrent && /* @__PURE__ */ jsx9(
             Tag,
             {
               tone: th.tone,
@@ -26357,7 +26344,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
         ]
       }
     ),
-    isCurrent && gropiTip && /* @__PURE__ */ jsx8("div", { style: { marginTop: 10, alignSelf: textSide === "left" ? "flex-start" : "flex-end" }, children: /* @__PURE__ */ jsx8(
+    isCurrent && gropiTip && /* @__PURE__ */ jsx9("div", { style: { marginTop: 10, alignSelf: textSide === "left" ? "flex-start" : "flex-end" }, children: /* @__PURE__ */ jsx9(
       GropiBubble,
       {
         pose: lesson.gropiTip ? POSE_ROLE.conseil : POSE_ROLE.accueil,
@@ -26413,8 +26400,8 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
     iconColor = C.text3;
     label = "Coffre verrouill\xE9";
   }
-  return /* @__PURE__ */ jsxs6("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", margin: "14px 0 8px" }, children: [
-    /* @__PURE__ */ jsx8("div", { className: action ? "gr-bob" : void 0, children: /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsxs7("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", margin: "14px 0 8px" }, children: [
+    /* @__PURE__ */ jsx9("div", { className: action ? "gr-bob" : void 0, children: /* @__PURE__ */ jsx9(
       "button",
       {
         onClick: () => action?.(),
@@ -26436,10 +26423,10 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
           justifyContent: "center",
           opacity: unlocked ? 1 : 0.55
         },
-        children: sticker ? /* @__PURE__ */ jsx8(StickerOu, { id: sticker, size: 54, repli: /* @__PURE__ */ jsx8(Ti, { name: icon, size: 30, color: iconColor }) }) : /* @__PURE__ */ jsx8(Ti, { name: icon, size: 30, color: iconColor })
+        children: sticker ? /* @__PURE__ */ jsx9(Sticker, { id: sticker, size: 54, repli: /* @__PURE__ */ jsx9(Ti, { name: icon, size: 30, color: iconColor }) }) : /* @__PURE__ */ jsx9(Ti, { name: icon, size: 30, color: iconColor })
       }
     ) }),
-    /* @__PURE__ */ jsx8("div", { style: {
+    /* @__PURE__ */ jsx9("div", { style: {
       fontSize: T.micro,
       fontWeight: 700,
       letterSpacing: ".08em",
@@ -26458,13 +26445,13 @@ function PathConnector({ from, to, done }) {
   const ecart = Math.abs(x2 - x1);
   const h = ecart < 12 ? 26 : ecart < 40 ? 34 : 42;
   const d = `M ${x1} 0 C ${x1} ${h * 0.55}, ${x2} ${h * 0.45}, ${x2} ${h}`;
-  return /* @__PURE__ */ jsx8("div", { style: { position: "relative", height: h, overflow: "visible" }, "aria-hidden": "true", children: /* @__PURE__ */ jsx8(
+  return /* @__PURE__ */ jsx9("div", { style: { position: "relative", height: h, overflow: "visible" }, "aria-hidden": "true", children: /* @__PURE__ */ jsx9(
     "svg",
     {
       viewBox: `0 0 100 ${h}`,
       preserveAspectRatio: "none",
       style: { position: "absolute", inset: 0, width: "100%", height: "100%" },
-      children: /* @__PURE__ */ jsx8(
+      children: /* @__PURE__ */ jsx9(
         "path",
         {
           d,
@@ -26484,15 +26471,15 @@ function CurrentUnitBanner({ stats, MODULE_THEME: MODULE_THEME2 }) {
   const u = stats.currentUnit;
   const th = u ? themeUnite({ prelude: u.prelude }, MODULE_THEME2) : null;
   const tone = th ? th.tone : "green";
-  return /* @__PURE__ */ jsxs6(Card, { tone, pad: "12px 14px", style: { display: "flex", alignItems: "center", gap: 12, marginTop: 14 }, children: [
-    /* @__PURE__ */ jsx8(IconTile, { icon: th ? th.icon : "trophy", tone, size: 44 }),
-    /* @__PURE__ */ jsxs6("div", { style: { flex: 1, minWidth: 0 }, children: [
-      /* @__PURE__ */ jsx8(Eyebrow, { tone, children: u ? `Unit\xE9 ${u.index + 1} sur ${stats.units}` : "Parcours" }),
-      /* @__PURE__ */ jsx8("div", { style: { fontSize: T.body, fontWeight: 800, color: C.text, letterSpacing: "-.2px", marginTop: 2 }, children: u ? `${u.title} \xB7 ${u.done}/${u.total} le\xE7ons` : "Parcours termin\xE9 ! \u{1F389}" }),
-      /* @__PURE__ */ jsxs6("div", { style: { display: "flex", alignItems: "center", gap: 10, marginTop: 8 }, children: [
-        /* @__PURE__ */ jsx8(ProgressBar, { pct: stats.pct, color: toneOf(C, tone).c, h: 8, label: "Progression du parcours", style: { flex: 1 } }),
-        /* @__PURE__ */ jsxs6("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text2, fontVariantNumeric: "tabular-nums", flexShrink: 0 }, children: [
-          /* @__PURE__ */ jsx8(AnimatedNumber, { value: stats.doneLessons }),
+  return /* @__PURE__ */ jsxs7(Card, { tone, pad: "12px 14px", style: { display: "flex", alignItems: "center", gap: 12, marginTop: 14 }, children: [
+    u?.prelude ? /* @__PURE__ */ jsx9(Embleme, { id: "module_debut", icon: th.icon, tone, size: 44 }) : /* @__PURE__ */ jsx9(IconTile, { icon: th ? th.icon : "trophy", tone, size: 44 }),
+    /* @__PURE__ */ jsxs7("div", { style: { flex: 1, minWidth: 0 }, children: [
+      /* @__PURE__ */ jsx9(Eyebrow, { tone, children: u ? `Unit\xE9 ${u.index + 1} sur ${stats.units}` : "Parcours" }),
+      /* @__PURE__ */ jsx9("div", { style: { fontSize: T.body, fontWeight: 800, color: C.text, letterSpacing: "-.2px", marginTop: 2 }, children: u ? `${u.title} \xB7 ${u.done}/${u.total} le\xE7ons` : "Parcours termin\xE9 ! \u{1F389}" }),
+      /* @__PURE__ */ jsxs7("div", { style: { display: "flex", alignItems: "center", gap: 10, marginTop: 8 }, children: [
+        /* @__PURE__ */ jsx9(ProgressBar, { pct: stats.pct, color: toneOf(C, tone).c, h: 8, label: "Progression du parcours", style: { flex: 1 } }),
+        /* @__PURE__ */ jsxs7("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text2, fontVariantNumeric: "tabular-nums", flexShrink: 0 }, children: [
+          /* @__PURE__ */ jsx9(AnimatedNumber, { value: stats.doneLessons }),
           " / ",
           stats.totalLessons
         ] })
@@ -26506,16 +26493,16 @@ function UnitHeader({ unit, th, teaser = false }) {
   const opt = !!unit.optional;
   const trait = `2px ${opt ? "dashed" : "solid"} ${unit.unlocked ? k.b : C.border}`;
   const filet = { flex: 1, height: 0, borderTop: trait };
-  return /* @__PURE__ */ jsxs6("div", { style: {
+  return /* @__PURE__ */ jsxs7("div", { style: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     gap: 6,
     margin: unit.index === 0 ? "4px 0 16px" : "26px 0 16px"
   }, children: [
-    /* @__PURE__ */ jsxs6("div", { style: { display: "flex", alignItems: "center", gap: 10, width: "100%" }, children: [
-      /* @__PURE__ */ jsx8("div", { style: filet }),
-      /* @__PURE__ */ jsx8(
+    /* @__PURE__ */ jsxs7("div", { style: { display: "flex", alignItems: "center", gap: 10, width: "100%" }, children: [
+      /* @__PURE__ */ jsx9("div", { style: filet }),
+      /* @__PURE__ */ jsx9(
         Tag,
         {
           tone: unit.unlocked ? th.tone : "neutral",
@@ -26535,12 +26522,12 @@ function UnitHeader({ unit, th, teaser = false }) {
           children: unit.title
         }
       ),
-      /* @__PURE__ */ jsx8("div", { style: filet })
+      /* @__PURE__ */ jsx9("div", { style: filet })
     ] }),
-    opt && /* @__PURE__ */ jsx8(Tag, { tone: "neutral", style: { background: C.surface, color: C.text2 }, children: unit.annexe ? "Facultatif \xB7 \xE0 lire quand tu veux" : "Facultatif \xB7 tu peux passer \xE0 la suite" }),
-    teaser && /* @__PURE__ */ jsxs6("div", { style: { display: "flex", alignItems: "center", gap: 8, maxWidth: 280 }, children: [
-      /* @__PURE__ */ jsx8(Gropi, { pose: POSE_ROLE.verrouille, size: 34, anim: "bob" }),
-      /* @__PURE__ */ jsxs6("span", { style: { fontSize: 12, lineHeight: 1.4, color: C.text2 }, children: [
+    opt && /* @__PURE__ */ jsx9(Tag, { tone: "neutral", style: { background: C.surface, color: C.text2 }, children: unit.annexe ? "Facultatif \xB7 \xE0 lire quand tu veux" : "Facultatif \xB7 tu peux passer \xE0 la suite" }),
+    teaser && /* @__PURE__ */ jsxs7("div", { style: { display: "flex", alignItems: "center", gap: 8, maxWidth: 280 }, children: [
+      /* @__PURE__ */ jsx9(Gropi, { pose: POSE_ROLE.verrouille, size: 34, anim: "bob" }),
+      /* @__PURE__ */ jsxs7("span", { style: { fontSize: 12, lineHeight: 1.4, color: C.text2 }, children: [
         unit.total,
         " le\xE7on",
         unit.total > 1 ? "s" : "",
@@ -26561,8 +26548,8 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
   return (
     // overflowX masqué : le bandeau photo épouse les coins arrondis du panneau
     // (qui garde son défilement vertical sur les petits écrans).
-    /* @__PURE__ */ jsxs6(Modal, { label: "Bienvenue", onClose, pad: 0, panelStyle: { overflowX: "hidden" }, children: [
-      /* @__PURE__ */ jsx8(
+    /* @__PURE__ */ jsxs7(Modal, { label: "Bienvenue", onClose, pad: 0, panelStyle: { overflowX: "hidden" }, children: [
+      /* @__PURE__ */ jsx9(
         ScreenHero,
         {
           image: "/alhambra.jpg",
@@ -26570,35 +26557,35 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
           overlay: "rgba(20,10,5,.65)",
           position: "center 35%",
           title: "Bonjour !",
-          subtitle: /* @__PURE__ */ jsx8("span", { style: { textTransform: "capitalize" }, children: dateStr }),
-          right: /* @__PURE__ */ jsxs6("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
-            /* @__PURE__ */ jsx8("img", { src: "/logo.svg", alt: "", style: { height: 20, width: 20 } }),
-            /* @__PURE__ */ jsx8("span", { style: { fontSize: T.small, fontWeight: 800, color: "#fff", letterSpacing: "-.1px" }, children: "Groply" })
+          subtitle: /* @__PURE__ */ jsx9("span", { style: { textTransform: "capitalize" }, children: dateStr }),
+          right: /* @__PURE__ */ jsxs7("div", { style: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }, children: [
+            /* @__PURE__ */ jsx9("img", { src: "/logo.svg", alt: "", style: { height: 20, width: 20 } }),
+            /* @__PURE__ */ jsx9("span", { style: { fontSize: T.small, fontWeight: 800, color: "#fff", letterSpacing: "-.1px" }, children: "Groply" })
           ] }),
           style: { padding: "20px 20px 18px", borderRadius: 0 }
         }
       ),
-      /* @__PURE__ */ jsxs6("div", { className: "gr-stagger", style: { padding: "16px 18px 18px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-        /* @__PURE__ */ jsxs6("div", { style: { display: "flex", gap: 8 }, children: [
-          /* @__PURE__ */ jsxs6(Card, { tone: "primary", soft: true, pad: "9px 11px", style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8 }, children: [
-            /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", className: state.streak > 0 ? "gr-flame" : void 0, style: { display: "flex" }, children: /* @__PURE__ */ jsx8(Ti, { name: "flame", size: 20, color: state.streak > 0 ? C.primary : C.text3 }) }),
-            /* @__PURE__ */ jsxs6("div", { style: { minWidth: 0 }, children: [
-              /* @__PURE__ */ jsx8("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }, children: /* @__PURE__ */ jsx8(AnimatedNumber, { value: state.streak }) }),
-              /* @__PURE__ */ jsx8("div", { style: { fontSize: T.micro, fontWeight: 700, color: C.text2, textTransform: "uppercase", letterSpacing: ".05em" }, children: state.streak > 1 ? "jours de s\xE9rie" : "jour de s\xE9rie" })
+      /* @__PURE__ */ jsxs7("div", { className: "gr-stagger", style: { padding: "16px 18px 18px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsxs7("div", { style: { display: "flex", gap: 8 }, children: [
+          /* @__PURE__ */ jsxs7(Card, { tone: "primary", soft: true, pad: "9px 11px", style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8 }, children: [
+            /* @__PURE__ */ jsx9("span", { "aria-hidden": "true", className: state.streak > 0 ? "gr-flame" : void 0, style: { display: "flex" }, children: /* @__PURE__ */ jsx9(Ti, { name: "flame", size: 20, color: state.streak > 0 ? C.primary : C.text3 }) }),
+            /* @__PURE__ */ jsxs7("div", { style: { minWidth: 0 }, children: [
+              /* @__PURE__ */ jsx9("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }, children: /* @__PURE__ */ jsx9(AnimatedNumber, { value: state.streak }) }),
+              /* @__PURE__ */ jsx9("div", { style: { fontSize: T.micro, fontWeight: 700, color: C.text2, textTransform: "uppercase", letterSpacing: ".05em" }, children: state.streak > 1 ? "jours de s\xE9rie" : "jour de s\xE9rie" })
             ] })
           ] }),
-          /* @__PURE__ */ jsxs6(Card, { tone: "amber", soft: true, pad: "9px 11px", style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8 }, children: [
-            /* @__PURE__ */ jsx8(Ti, { name: "medal", size: 20, color: C.amber }),
-            /* @__PURE__ */ jsxs6("div", { style: { minWidth: 0 }, children: [
-              /* @__PURE__ */ jsx8("div", { style: { fontSize: T.small, fontWeight: 800, color: C.text, lineHeight: 1.25, overflowWrap: "anywhere" }, children: grade.label }),
-              /* @__PURE__ */ jsxs6("div", { style: { fontSize: T.micro, fontWeight: 700, color: C.text2, textTransform: "uppercase", letterSpacing: ".05em" }, children: [
+          /* @__PURE__ */ jsxs7(Card, { tone: "amber", soft: true, pad: "9px 11px", style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8 }, children: [
+            /* @__PURE__ */ jsx9(Ti, { name: "medal", size: 20, color: C.amber }),
+            /* @__PURE__ */ jsxs7("div", { style: { minWidth: 0 }, children: [
+              /* @__PURE__ */ jsx9("div", { style: { fontSize: T.small, fontWeight: 800, color: C.text, lineHeight: 1.25, overflowWrap: "anywhere" }, children: grade.label }),
+              /* @__PURE__ */ jsxs7("div", { style: { fontSize: T.micro, fontWeight: 700, color: C.text2, textTransform: "uppercase", letterSpacing: ".05em" }, children: [
                 "Niveau ",
-                /* @__PURE__ */ jsx8(AnimatedNumber, { value: state.level })
+                /* @__PURE__ */ jsx9(AnimatedNumber, { value: state.level })
               ] })
             ] })
           ] })
         ] }),
-        /* @__PURE__ */ jsx8(
+        /* @__PURE__ */ jsx9(
           Button,
           {
             variant: "soft",
@@ -26607,18 +26594,18 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
             icon: defiFait ? "check" : "bolt",
             iconRight: defiFait ? void 0 : "arrow-right",
             onClick: allerAuDefi,
-            children: /* @__PURE__ */ jsx8("span", { style: { flex: 1, textAlign: "left" }, children: defiFait ? "D\xE9fi du jour relev\xE9" : "D\xE9fi du jour" })
+            children: /* @__PURE__ */ jsx9("span", { style: { flex: 1, textAlign: "left" }, children: defiFait ? "D\xE9fi du jour relev\xE9" : "D\xE9fi du jour" })
           }
         ),
-        /* @__PURE__ */ jsxs6("div", { style: { display: "flex", gap: 10, alignItems: "flex-start" }, children: [
-          /* @__PURE__ */ jsx8(Gropi, { pose: tip.pose, size: 48, anim: "pop" }, tip.id),
-          /* @__PURE__ */ jsxs6("div", { style: { flex: 1, minWidth: 0 }, children: [
-            /* @__PURE__ */ jsx8(Eyebrow, { style: { marginBottom: 3 }, children: tip.label }),
-            /* @__PURE__ */ jsx8("p", { style: { margin: 0, fontSize: T.small, lineHeight: 1.5, fontWeight: 500, color: C.text }, children: tip.text }),
-            onAutreConseil && /* @__PURE__ */ jsx8(Button, { variant: "ghost", size: "sm", icon: "refresh", onClick: onAutreConseil, style: { padding: 0, marginTop: 2 }, children: "Un autre conseil" })
+        /* @__PURE__ */ jsxs7("div", { style: { display: "flex", gap: 10, alignItems: "flex-start" }, children: [
+          /* @__PURE__ */ jsx9(Gropi, { pose: tip.pose, size: 48, anim: "pop" }, tip.id),
+          /* @__PURE__ */ jsxs7("div", { style: { flex: 1, minWidth: 0 }, children: [
+            /* @__PURE__ */ jsx9(Eyebrow, { style: { marginBottom: 3 }, children: tip.label }),
+            /* @__PURE__ */ jsx9("p", { style: { margin: 0, fontSize: T.small, lineHeight: 1.5, fontWeight: 500, color: C.text }, children: tip.text }),
+            onAutreConseil && /* @__PURE__ */ jsx9(Button, { variant: "ghost", size: "sm", icon: "refresh", onClick: onAutreConseil, style: { padding: 0, marginTop: 2 }, children: "Un autre conseil" })
           ] })
         ] }),
-        /* @__PURE__ */ jsx8(Button, { size: "lg", full: true, onClick: onClose, children: "Commencer" })
+        /* @__PURE__ */ jsx9(Button, { size: "lg", full: true, onClick: onClose, children: "Commencer" })
       ] })
     ] })
   );
@@ -26626,11 +26613,11 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
 function CoursesScreen({ state, dispatch, content, navigate, variant = "courses" }) {
   const C = useC();
   const MODULE_THEME2 = buildModuleTheme(C);
-  const [activeLesson, setActiveLesson] = useState8(null);
-  const [checkingUnit, setCheckingUnit] = useState8(null);
-  const [chestPop, setChestPop] = useState8(null);
+  const [activeLesson, setActiveLesson] = useState9(null);
+  const [checkingUnit, setCheckingUnit] = useState9(null);
+  const [chestPop, setChestPop] = useState9(null);
   const currentRef = useRef5(null);
-  const [tipDismissed, setTipDismissed] = useState8(() => popupDejaAffiche);
+  const [tipDismissed, setTipDismissed] = useState9(() => popupDejaAffiche);
   const fermerPopup = () => {
     popupDejaAffiche = true;
     setTipDismissed(true);
@@ -26704,7 +26691,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
     setChestPop(unit.id);
     setTimeout(() => setChestPop(null), 1400);
   };
-  if (activeLesson) return /* @__PURE__ */ jsx8(
+  if (activeLesson) return /* @__PURE__ */ jsx9(
     LessonView,
     {
       lesson: activeLesson,
@@ -26715,7 +26702,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
       onJouerMorceau: (id) => navigate("toolbox", { outil: "morceaux", morceau: id, retour: "home" })
     }
   );
-  if (checkingUnit) return /* @__PURE__ */ jsx8(
+  if (checkingUnit) return /* @__PURE__ */ jsx9(
     UnitCheckScreen,
     {
       unit: checkingUnit,
@@ -26725,10 +26712,10 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
       onDone: () => setCheckingUnit(null)
     }
   );
-  return /* @__PURE__ */ jsxs6("div", { children: [
-    chestPop != null && /* @__PURE__ */ jsx8(XPPop, { amount: UNIT_BONUS_XP, onDone: () => {
+  return /* @__PURE__ */ jsxs7("div", { children: [
+    chestPop != null && /* @__PURE__ */ jsx9(XPPop, { amount: UNIT_BONUS_XP, onDone: () => {
     } }),
-    popupVisible && /* @__PURE__ */ jsx8(
+    popupVisible && /* @__PURE__ */ jsx9(
       WelcomeModal,
       {
         state,
@@ -26738,7 +26725,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
         onAutreConseil: autreConseil
       }
     ),
-    variant !== "home" && /* @__PURE__ */ jsx8(
+    variant !== "home" && /* @__PURE__ */ jsx9(
       ScreenHero,
       {
         image: "/lavender.jpg",
@@ -26747,19 +26734,19 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
         position: "center 60%",
         title: "Parcours",
         subtitle: `${stats.units} unit\xE9s \xB7 ${stats.totalLessons} le\xE7ons \xB7 ${stats.pct}%`,
-        children: /* @__PURE__ */ jsx8(CurrentUnitBanner, { stats, MODULE_THEME: MODULE_THEME2 })
+        children: /* @__PURE__ */ jsx9(CurrentUnitBanner, { stats, MODULE_THEME: MODULE_THEME2 })
       }
     ),
-    /* @__PURE__ */ jsxs6("div", { style: { padding: "8px 20px 40px" }, children: [
+    /* @__PURE__ */ jsxs7("div", { style: { padding: "8px 20px 40px" }, children: [
       path.map((unit) => {
         const th = themeUnite(unit, MODULE_THEME2);
         const currentLessonId = unit.isCurrent ? unit.lessons.find((l) => !state.completedLessons[l.id])?.id ?? null : null;
-        return /* @__PURE__ */ jsxs6("div", { children: [
-          unit.annexe && /* @__PURE__ */ jsxs6("div", { style: { textAlign: "center", margin: "40px 0 -10px" }, children: [
-            /* @__PURE__ */ jsx8("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }, children: "Annexes" }),
-            /* @__PURE__ */ jsx8("div", { style: { fontSize: T.small, color: C.text2, marginTop: 3, lineHeight: 1.45 }, children: "Des le\xE7ons pratiques hors parcours, ouvertes \xE0 tout moment. Elles ne bloquent rien." })
+        return /* @__PURE__ */ jsxs7("div", { children: [
+          unit.annexe && /* @__PURE__ */ jsxs7("div", { style: { textAlign: "center", margin: "40px 0 -10px" }, children: [
+            /* @__PURE__ */ jsx9("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }, children: "Annexes" }),
+            /* @__PURE__ */ jsx9("div", { style: { fontSize: T.small, color: C.text2, marginTop: 3, lineHeight: 1.45 }, children: "Des le\xE7ons pratiques hors parcours, ouvertes \xE0 tout moment. Elles ne bloquent rien." })
           ] }),
-          /* @__PURE__ */ jsx8(UnitHeader, { unit, th, teaser: unit.id === premiereVerrouillee }),
+          /* @__PURE__ */ jsx9(UnitHeader, { unit, th, teaser: unit.id === premiereVerrouillee }),
           unit.lessons.map((lesson, li) => {
             const isCurrent = lesson.id === currentLessonId;
             const lay = unitLayouts[unit.id][li];
@@ -26773,13 +26760,13 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
                 gropiTip = remaining > 1 ? `Plus que ${remaining} le\xE7ons avant la v\xE9rification de l'unit\xE9 ${unit.index + 1}. Tu peux les faire dans l'ordre que tu veux.` : `Derni\xE8re le\xE7on de l'unit\xE9. La v\xE9rification t'attend juste apr\xE8s, tu es pr\xEAt.`;
               }
             }
-            return /* @__PURE__ */ jsxs6(
+            return /* @__PURE__ */ jsxs7(
               "div",
               {
                 ref: focus?.type === "lesson" && focus.id === lesson.id ? currentRef : null,
                 style: focus?.type === "lesson" && focus.id === lesson.id ? { scrollMarginTop: 16 } : void 0,
                 children: [
-                  li > 0 && /* @__PURE__ */ jsx8(
+                  li > 0 && /* @__PURE__ */ jsx9(
                     PathConnector,
                     {
                       from: prevLay,
@@ -26787,7 +26774,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
                       done: !!state.completedLessons[unit.lessons[li - 1].id]
                     }
                   ),
-                  /* @__PURE__ */ jsx8(
+                  /* @__PURE__ */ jsx9(
                     PathNode,
                     {
                       lesson,
@@ -26806,8 +26793,8 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
               lesson.id
             );
           }),
-          !unit.annexe && /* @__PURE__ */ jsxs6(Fragment4, { children: [
-            /* @__PURE__ */ jsx8(
+          !unit.annexe && /* @__PURE__ */ jsxs7(Fragment5, { children: [
+            /* @__PURE__ */ jsx9(
               PathConnector,
               {
                 from: unitLayouts[unit.id][unit.lessons.length - 1],
@@ -26815,12 +26802,12 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
                 done: unit.complete
               }
             ),
-            /* @__PURE__ */ jsx8(
+            /* @__PURE__ */ jsx9(
               "div",
               {
                 ref: focus?.type === "chest" && focus.id === unit.id ? currentRef : null,
                 style: focus?.type === "chest" && focus.id === unit.id ? { scrollMarginTop: 16 } : void 0,
-                children: /* @__PURE__ */ jsx8(
+                children: /* @__PURE__ */ jsx9(
                   UnitChest,
                   {
                     unit,
@@ -26835,25 +26822,25 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
           ] })
         ] }, unit.id);
       }),
-      stats.pct === 100 && /* @__PURE__ */ jsxs6("div", { className: "gr-in", style: { textAlign: "center", marginTop: 20 }, children: [
-        /* @__PURE__ */ jsx8(Gropi, { pose: "celebrate", size: 130, anim: "cheer", style: { margin: "0 auto" } }),
-        /* @__PURE__ */ jsx8("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.greenD, marginTop: 8, letterSpacing: "-.2px" }, children: "Parcours compl\xE9t\xE9 ! \u{1F389}" }),
-        /* @__PURE__ */ jsx8("div", { style: { fontSize: 12, color: C.text2, marginTop: 4 }, children: "Continue avec les r\xE9visions, la Jam et les d\xE9fis pour entretenir tout \xE7a." })
+      stats.pct === 100 && /* @__PURE__ */ jsxs7("div", { className: "gr-in", style: { textAlign: "center", marginTop: 20 }, children: [
+        /* @__PURE__ */ jsx9(Gropi, { pose: "celebrate", size: 130, anim: "cheer", style: { margin: "0 auto" } }),
+        /* @__PURE__ */ jsx9("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.greenD, marginTop: 8, letterSpacing: "-.2px" }, children: "Parcours compl\xE9t\xE9 ! \u{1F389}" }),
+        /* @__PURE__ */ jsx9("div", { style: { fontSize: 12, color: C.text2, marginTop: 4 }, children: "Continue avec les r\xE9visions, la Jam et les d\xE9fis pour entretenir tout \xE7a." })
       ] })
     ] })
   ] });
 }
 function ChargementLecon({ lesson, onBack, reessayer }) {
   const C = useC();
-  return /* @__PURE__ */ jsxs6("div", { style: { padding: "14px 20px 24px" }, children: [
-    /* @__PURE__ */ jsx8(SessionBar, { onClose: onBack, closeLabel: "Retour au parcours", pct: 0 }),
-    /* @__PURE__ */ jsxs6("div", { role: "status", "aria-live": "polite", style: { padding: "28px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center" }, children: [
-      /* @__PURE__ */ jsx8(Gropi, { pose: reessayer ? POSE_ROLE.erreur : POSE_ROLE.calme, size: 84, anim: "bob" }),
-      /* @__PURE__ */ jsx8("h1", { style: { margin: 0, fontSize: T.h3, fontWeight: 800, color: C.text }, children: lesson.title }),
-      reessayer ? /* @__PURE__ */ jsxs6(Fragment4, { children: [
-        /* @__PURE__ */ jsx8("p", { style: { fontSize: 14, color: C.text2, margin: "0 0 6px", lineHeight: 1.5 }, children: "Impossible d'ouvrir cette le\xE7on pour l'instant. V\xE9rifie ta connexion, puis r\xE9essaie." }),
-        /* @__PURE__ */ jsx8(Button, { icon: "refresh", onClick: reessayer, children: "R\xE9essayer" })
-      ] }) : /* @__PURE__ */ jsx8("p", { style: { fontSize: 14, color: C.text2, margin: 0 }, children: "Ouverture de la le\xE7on\u2026" })
+  return /* @__PURE__ */ jsxs7("div", { style: { padding: "14px 20px 24px" }, children: [
+    /* @__PURE__ */ jsx9(SessionBar, { onClose: onBack, closeLabel: "Retour au parcours", pct: 0 }),
+    /* @__PURE__ */ jsxs7("div", { role: "status", "aria-live": "polite", style: { padding: "28px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, textAlign: "center" }, children: [
+      /* @__PURE__ */ jsx9(Gropi, { pose: reessayer ? POSE_ROLE.erreur : POSE_ROLE.calme, size: 84, anim: "bob" }),
+      /* @__PURE__ */ jsx9("h1", { style: { margin: 0, fontSize: T.h3, fontWeight: 800, color: C.text }, children: lesson.title }),
+      reessayer ? /* @__PURE__ */ jsxs7(Fragment5, { children: [
+        /* @__PURE__ */ jsx9("p", { style: { fontSize: 14, color: C.text2, margin: "0 0 6px", lineHeight: 1.5 }, children: "Impossible d'ouvrir cette le\xE7on pour l'instant. V\xE9rifie ta connexion, puis r\xE9essaie." }),
+        /* @__PURE__ */ jsx9(Button, { icon: "refresh", onClick: reessayer, children: "R\xE9essayer" })
+      ] }) : /* @__PURE__ */ jsx9("p", { style: { fontSize: 14, color: C.text2, margin: 0 }, children: "Ouverture de la le\xE7on\u2026" })
     ] })
   ] });
 }
@@ -26862,9 +26849,9 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
   const lesson = corps.lecon;
   const { renderDiagramBlock: renderDiagramBlock2, FretboardLesson: FretboardLesson2 } = useRenderers();
   const C = useC();
-  const [done, setDone] = useState8(!!state.completedLessons[lesson.id]);
-  const [pop, setPop] = useState8(false);
-  const [fete, setFete] = useState8(false);
+  const [done, setDone] = useState9(!!state.completedLessons[lesson.id]);
+  const [pop, setPop] = useState9(false);
+  const [fete, setFete] = useState9(false);
   const popTimerRef = useRef5(null);
   useWakeLock(true);
   useEffect7(() => {
@@ -26892,11 +26879,11 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
       popTimerRef.current = setTimeout(() => setPop(false), 1e3);
     }
   };
-  if (corps.statut !== "pret") return /* @__PURE__ */ jsx8("div", { className: "gr-in-push", children: /* @__PURE__ */ jsx8(ChargementLecon, { lesson, onBack, reessayer: corps.reessayer }) });
-  if (lesson.cartes?.length) return /* @__PURE__ */ jsxs6("div", { className: "gr-in-push", children: [
-    pop && /* @__PURE__ */ jsx8(XPPop, { amount: 30, onDone: () => {
+  if (corps.statut !== "pret") return /* @__PURE__ */ jsx9("div", { className: "gr-in-push", children: /* @__PURE__ */ jsx9(ChargementLecon, { lesson, onBack, reessayer: corps.reessayer }) });
+  if (lesson.cartes?.length) return /* @__PURE__ */ jsxs7("div", { className: "gr-in-push", children: [
+    pop && /* @__PURE__ */ jsx9(XPPop, { amount: 30, onDone: () => {
     } }),
-    /* @__PURE__ */ jsx8(
+    /* @__PURE__ */ jsx9(
       LeconCartes,
       {
         lesson,
@@ -26913,44 +26900,44 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
     )
   ] });
   const blocs = lesson.content || [];
-  return /* @__PURE__ */ jsxs6("div", { className: "gr-in-push", children: [
-    pop && /* @__PURE__ */ jsx8(XPPop, { amount: 30, onDone: () => {
+  return /* @__PURE__ */ jsxs7("div", { className: "gr-in-push", children: [
+    pop && /* @__PURE__ */ jsx9(XPPop, { amount: 30, onDone: () => {
     } }),
-    fete && /* @__PURE__ */ jsx8(Confetti, {}),
-    /* @__PURE__ */ jsxs6("div", { style: { padding: "14px 20px 24px" }, children: [
-      /* @__PURE__ */ jsx8(SessionBar, { onClose: onBack, closeLabel: "Retour au parcours", pct: done ? 100 : 0 }),
-      /* @__PURE__ */ jsx8("h1", { style: { margin: "18px 0 6px", fontSize: T.h2, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-.3px", color: C.text }, children: lesson.title }),
-      /* @__PURE__ */ jsxs6("p", { style: { fontSize: T.micro, color: C.text3, margin: "0 0 20px", letterSpacing: ".05em", textTransform: "uppercase", fontWeight: 700 }, children: [
+    fete && /* @__PURE__ */ jsx9(Confetti, {}),
+    /* @__PURE__ */ jsxs7("div", { style: { padding: "14px 20px 24px" }, children: [
+      /* @__PURE__ */ jsx9(SessionBar, { onClose: onBack, closeLabel: "Retour au parcours", pct: done ? 100 : 0 }),
+      /* @__PURE__ */ jsx9("h1", { style: { margin: "18px 0 6px", fontSize: T.h2, fontWeight: 800, lineHeight: 1.25, letterSpacing: "-.3px", color: C.text }, children: lesson.title }),
+      /* @__PURE__ */ jsxs7("p", { style: { fontSize: T.micro, color: C.text3, margin: "0 0 20px", letterSpacing: ".05em", textTransform: "uppercase", fontWeight: 700 }, children: [
         lesson.duration,
         " MIN \xB7 ",
         (lesson.quiz || []).length,
         " QUESTIONS"
       ] }),
-      /* @__PURE__ */ jsxs6("div", { style: { display: "flex", flexDirection: "column", gap: 14, marginBottom: 20 }, children: [
+      /* @__PURE__ */ jsxs7("div", { style: { display: "flex", flexDirection: "column", gap: 14, marginBottom: 20 }, children: [
         blocs.map((b, i) => {
-          if (b.type === "h") return /* @__PURE__ */ jsx8("h3", { style: { margin: "8px 0 0", fontSize: T.lead, fontWeight: 800, color: C.primaryInk, letterSpacing: "-.2px" }, children: b.text }, i);
-          if (b.type === "tip") return /* @__PURE__ */ jsx8(GropiCoach, { variant: "tip", children: b.text }, i);
-          if (b.type === "img") return /* @__PURE__ */ jsxs6("div", { style: { textAlign: "center" }, children: [
-            /* @__PURE__ */ jsx8("img", { src: b.src, alt: b.alt || "", style: { maxWidth: "56%", maxHeight: 150, width: "auto", height: "auto", margin: "0 auto", display: "block" } }),
-            b.caption && /* @__PURE__ */ jsx8("p", { style: { fontSize: 12, color: C.text3, marginTop: 8, fontStyle: "italic" }, children: b.caption })
+          if (b.type === "h") return /* @__PURE__ */ jsx9("h3", { style: { margin: "8px 0 0", fontSize: T.lead, fontWeight: 800, color: C.primaryInk, letterSpacing: "-.2px" }, children: b.text }, i);
+          if (b.type === "tip") return /* @__PURE__ */ jsx9(GropiCoach, { variant: "tip", children: b.text }, i);
+          if (b.type === "img") return /* @__PURE__ */ jsxs7("div", { style: { textAlign: "center" }, children: [
+            /* @__PURE__ */ jsx9("img", { src: b.src, alt: b.alt || "", style: { maxWidth: "56%", maxHeight: 150, width: "auto", height: "auto", margin: "0 auto", display: "block" } }),
+            b.caption && /* @__PURE__ */ jsx9("p", { style: { fontSize: 12, color: C.text3, marginTop: 8, fontStyle: "italic" }, children: b.caption })
           ] }, i);
-          if (b.type === "ref") return /* @__PURE__ */ jsx8(GropiCoach, { variant: "ref", children: b.text }, i);
+          if (b.type === "ref") return /* @__PURE__ */ jsx9(GropiCoach, { variant: "ref", children: b.text }, i);
           const diagram = renderDiagramBlock2 ? renderDiagramBlock2(b, i) : null;
           if (diagram) return diagram;
-          if (b.type === "fretboard_interactive" && FretboardLesson2) return /* @__PURE__ */ jsx8("div", { children: /* @__PURE__ */ jsx8(FretboardLesson2, { block: b }) }, i);
-          if (b.img) return /* @__PURE__ */ jsxs6("div", { style: { overflow: "hidden" }, children: [
-            /* @__PURE__ */ jsx8("img", { src: b.img, alt: b.imgAlt || "", loading: "lazy", decoding: "async", style: {
+          if (b.type === "fretboard_interactive" && FretboardLesson2) return /* @__PURE__ */ jsx9("div", { children: /* @__PURE__ */ jsx9(FretboardLesson2, { block: b }) }, i);
+          if (b.img) return /* @__PURE__ */ jsxs7("div", { style: { overflow: "hidden" }, children: [
+            /* @__PURE__ */ jsx9("img", { src: b.img, alt: b.imgAlt || "", loading: "lazy", decoding: "async", style: {
               float: b.imgSide === "left" ? "left" : "right",
               width: "34%",
               maxWidth: 124,
               height: "auto",
               margin: b.imgSide === "left" ? "0 14px 4px 0" : "0 0 4px 14px"
             } }),
-            /* @__PURE__ */ jsx8("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.7, color: C.text }, children: b.text })
+            /* @__PURE__ */ jsx9("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.7, color: C.text }, children: b.text })
           ] }, i);
-          return /* @__PURE__ */ jsx8("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.7, color: C.text }, children: b.text }, i);
+          return /* @__PURE__ */ jsx9("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.7, color: C.text }, children: b.text }, i);
         }),
-        lesson.gropiTip && /* @__PURE__ */ jsx8(
+        lesson.gropiTip && /* @__PURE__ */ jsx9(
           GropiCoach,
           {
             variant: "tip",
@@ -26960,9 +26947,9 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
           }
         )
       ] }),
-      (lesson.quiz || []).length > 0 && /* @__PURE__ */ jsxs6(Card, { tone: "primary", soft: true, pad: "11px 14px", style: { marginBottom: 14, display: "flex", gap: 10, alignItems: "center" }, children: [
-        /* @__PURE__ */ jsx8(Ti, { name: "notebook", size: 18, color: C.primary }),
-        /* @__PURE__ */ jsxs6("p", { style: { margin: 0, fontSize: T.small, color: C.primaryD, lineHeight: 1.45 }, children: [
+      (lesson.quiz || []).length > 0 && /* @__PURE__ */ jsxs7(Card, { tone: "primary", soft: true, pad: "11px 14px", style: { marginBottom: 14, display: "flex", gap: 10, alignItems: "center" }, children: [
+        /* @__PURE__ */ jsx9(Ti, { name: "notebook", size: 18, color: C.primary }),
+        /* @__PURE__ */ jsxs7("p", { style: { margin: 0, fontSize: T.small, color: C.primaryD, lineHeight: 1.45 }, children: [
           "Cette le\xE7on est associ\xE9e \xE0 ",
           (lesson.quiz || []).length,
           " question",
@@ -26970,7 +26957,7 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
           " de quiz."
         ] })
       ] }),
-      /* @__PURE__ */ jsx8(
+      /* @__PURE__ */ jsx9(
         MorceauxLies,
         {
           lessonId: lesson.id,
@@ -26981,7 +26968,7 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
           } : null
         }
       ),
-      done ? /* @__PURE__ */ jsxs6(
+      done ? /* @__PURE__ */ jsxs7(
         Card,
         {
           tone: "green",
@@ -26990,17 +26977,17 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz: quiz140
           className: fete ? "gr-in-pop" : void 0,
           style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" },
           children: [
-            /* @__PURE__ */ jsx8(Gropi, { pose: "celebrate", size: 120, anim: "cheer" }),
-            /* @__PURE__ */ jsx8("div", { style: { fontSize: T.h3, fontWeight: 800, color: C.greenD, letterSpacing: "-.3px", marginTop: 8 }, children: "Le\xE7on compl\xE9t\xE9e !" }),
-            /* @__PURE__ */ jsxs6("div", { style: { fontSize: T.small, color: C.greenD, marginTop: 4 }, children: [
+            /* @__PURE__ */ jsx9(Gropi, { pose: "celebrate", size: 120, anim: "cheer" }),
+            /* @__PURE__ */ jsx9("div", { style: { fontSize: T.h3, fontWeight: 800, color: C.greenD, letterSpacing: "-.3px", marginTop: 8 }, children: "Le\xE7on compl\xE9t\xE9e !" }),
+            /* @__PURE__ */ jsxs7("div", { style: { fontSize: T.small, color: C.greenD, marginTop: 4 }, children: [
               "+",
-              /* @__PURE__ */ jsx8(AnimatedNumber, { value: 30 }),
+              /* @__PURE__ */ jsx9(AnimatedNumber, { value: 30 }),
               " XP \xB7 Continue sur ta lanc\xE9e"
             ] }),
-            /* @__PURE__ */ jsx8(Button, { tone: "green", size: "lg", onClick: onBack, style: { marginTop: 16 }, children: "Retour au parcours" })
+            /* @__PURE__ */ jsx9(Button, { tone: "green", size: "lg", onClick: onBack, style: { marginTop: 16 }, children: "Retour au parcours" })
           ]
         }
-      ) : /* @__PURE__ */ jsx8(Button, { size: "lg", full: true, onClick: finish, children: "Terminer la le\xE7on \xB7 +30 XP" })
+      ) : /* @__PURE__ */ jsx9(Button, { size: "lg", full: true, onClick: finish, children: "Terminer la le\xE7on \xB7 +30 XP" })
     ] })
   ] });
 }
@@ -27014,12 +27001,12 @@ __export(QuizScreen_exports, {
 init_tokens();
 init_ThemeContext();
 init_Ti();
+import { useState as useState10 } from "react";
 init_ui();
 init_hooks();
 init_Gropi();
 init_gropiPoses();
 init_audioEngine();
-import { useState as useState9 } from "react";
 
 // src/music/shapeQuestions.js
 init_chordShapes();
@@ -27094,8 +27081,8 @@ function makeShapeQuestion(level = 1, rng = Math.random) {
 }
 
 // src/screens/QuizScreen.jsx
-import { Fragment as Fragment5, jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
-var MODULES = ["debut", "neck", "scales", "harmony", "rhythm", "impro"].map((id) => ({ id, label: MODULE[id].label, icon: MODULE[id].icon, tone: MODULE[id].color }));
+import { Fragment as Fragment6, jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
+var MODULES = ["debut", "neck", "scales", "harmony", "rhythm", "impro"].map((id) => ({ id, label: MODULE[id].label, icon: MODULE[id].icon, tone: MODULE[id].color, embleme: `module_${id}` }));
 var LETTRES = ["A", "B", "C", "D"];
 function unlockedQuizLvl(state, content, courseId) {
   const course = content.courses.find((c) => c.id === courseId);
@@ -27108,8 +27095,8 @@ function unlockedQuizLvl(state, content, courseId) {
 }
 function QuizScreen({ state, dispatch, content, embedded = false }) {
   const C = useC();
-  const [showModules, setShowModules] = useState9(false);
-  const [mode, setMode] = useState9(null);
+  const [showModules, setShowModules] = useState10(false);
+  const [mode, setMode] = useState10(null);
   const totalAnswered = Object.keys(state.quizResults).length;
   const totalQ = content.quiz.length;
   const pctDone = totalQ ? Math.round(totalAnswered / totalQ * 100) : 0;
@@ -27144,11 +27131,11 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
   });
   const launch = (id, label) => setMode({ id, label, pool: pools[id]() });
   if (mode) {
-    const player = /* @__PURE__ */ jsx9(QuizPlayer, { pool: mode.pool, title: mode.label, state, dispatch, content, onDone: () => setMode(null) });
-    return embedded ? /* @__PURE__ */ jsx9("div", { style: { margin: "0 -16px" }, children: player }) : player;
+    const player = /* @__PURE__ */ jsx10(QuizPlayer, { pool: mode.pool, title: mode.label, state, dispatch, content, onDone: () => setMode(null) });
+    return embedded ? /* @__PURE__ */ jsx10("div", { style: { margin: "0 -16px" }, children: player }) : player;
   }
-  return /* @__PURE__ */ jsxs7("div", { children: [
-    !embedded && /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsxs8("div", { children: [
+    !embedded && /* @__PURE__ */ jsx10(
       ScreenHero,
       {
         image: "/ocean.jpg",
@@ -27157,24 +27144,24 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
         position: "center 30%",
         title: "Quiz",
         subtitle: `${totalAnswered} / ${totalQ} questions r\xE9pondues`,
-        children: /* @__PURE__ */ jsxs7("div", { style: { marginTop: 14 }, children: [
-          /* @__PURE__ */ jsxs7("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 5 }, children: [
-            /* @__PURE__ */ jsxs7("span", { style: { fontSize: 12, fontWeight: 700, color: "white" }, children: [
+        children: /* @__PURE__ */ jsxs8("div", { style: { marginTop: 14 }, children: [
+          /* @__PURE__ */ jsxs8("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 5 }, children: [
+            /* @__PURE__ */ jsxs8("span", { style: { fontSize: 12, fontWeight: 700, color: "white" }, children: [
               pctDone,
               "% ma\xEEtris\xE9"
             ] }),
-            wrongCount > 0 && /* @__PURE__ */ jsxs7("span", { style: { fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,.88)" }, children: [
+            wrongCount > 0 && /* @__PURE__ */ jsxs8("span", { style: { fontSize: 12, fontWeight: 700, color: "rgba(255,255,255,.88)" }, children: [
               wrongCount,
               " \xE0 r\xE9viser"
             ] })
           ] }),
-          /* @__PURE__ */ jsx9(ProgressBar, { pct: pctDone, color: C.teal, track: "rgba(255,255,255,.3)" })
+          /* @__PURE__ */ jsx10(ProgressBar, { pct: pctDone, color: C.teal, track: "rgba(255,255,255,.3)" })
         ] })
       }
     ),
-    /* @__PURE__ */ jsxs7("div", { className: "gr-stagger", style: { padding: embedded ? "4px 0 24px" : "16px 16px 24px", display: "flex", flexDirection: "column", gap: 10 }, children: [
-      /* @__PURE__ */ jsx9(Eyebrow, { tone: "neutral", style: { color: C.text3, margin: "0 4px" }, children: "Aujourd'hui" }),
-      /* @__PURE__ */ jsxs7(
+    /* @__PURE__ */ jsxs8("div", { className: "gr-stagger", style: { padding: embedded ? "4px 0 24px" : "16px 16px 24px", display: "flex", flexDirection: "column", gap: 10 }, children: [
+      /* @__PURE__ */ jsx10(Eyebrow, { tone: "neutral", style: { color: C.text3, margin: "0 4px" }, children: "Aujourd'hui" }),
+      /* @__PURE__ */ jsxs8(
         Card,
         {
           onClick: () => launch("daily", "Quiz du jour"),
@@ -27182,17 +27169,17 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
           soft: true,
           style: { display: "flex", gap: 14, alignItems: "center" },
           children: [
-            /* @__PURE__ */ jsx9(IconTile, { icon: "star", tone: "primary", solid: true, size: 52 }),
-            /* @__PURE__ */ jsxs7("div", { style: { flex: 1, minWidth: 0 }, children: [
-              /* @__PURE__ */ jsx9(Eyebrow, { style: { marginBottom: 3 }, children: "Recommand\xE9 \xB7 7 questions" }),
-              /* @__PURE__ */ jsx9("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }, children: "Quiz du jour" }),
-              /* @__PURE__ */ jsx9("div", { style: { fontSize: 12, color: C.text2, marginTop: 2 }, children: "Adapt\xE9 \xE0 ta progression \xB7 ~5 min" })
+            /* @__PURE__ */ jsx10(IconTile, { icon: "star", tone: "primary", solid: true, size: 52 }),
+            /* @__PURE__ */ jsxs8("div", { style: { flex: 1, minWidth: 0 }, children: [
+              /* @__PURE__ */ jsx10(Eyebrow, { style: { marginBottom: 3 }, children: "Recommand\xE9 \xB7 7 questions" }),
+              /* @__PURE__ */ jsx10("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }, children: "Quiz du jour" }),
+              /* @__PURE__ */ jsx10("div", { style: { fontSize: 12, color: C.text2, marginTop: 2 }, children: "Adapt\xE9 \xE0 ta progression \xB7 ~5 min" })
             ] }),
-            /* @__PURE__ */ jsx9(Ti, { name: "arrow-right", size: 20, color: C.primaryInk })
+            /* @__PURE__ */ jsx10(Ti, { name: "arrow-right", size: 20, color: C.primaryInk })
           ]
         }
       ),
-      /* @__PURE__ */ jsxs7(
+      /* @__PURE__ */ jsxs8(
         "button",
         {
           onClick: () => setShowModules((v) => !v),
@@ -27210,15 +27197,15 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
             textAlign: "left"
           },
           children: [
-            /* @__PURE__ */ jsx9(Ti, { name: showModules ? "chevron-down" : "chevron-right", size: 16, color: C.text3 }),
-            /* @__PURE__ */ jsx9("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text3, letterSpacing: ".07em", textTransform: "uppercase" }, children: "Cibler un module" })
+            /* @__PURE__ */ jsx10(Ti, { name: showModules ? "chevron-down" : "chevron-right", size: 16, color: C.text3 }),
+            /* @__PURE__ */ jsx10("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text3, letterSpacing: ".07em", textTransform: "uppercase" }, children: "Cibler un module" })
           ]
         }
       ),
-      showModules && /* @__PURE__ */ jsx9("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }, children: MODULES.map((m) => {
+      showModules && /* @__PURE__ */ jsx10("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }, children: MODULES.map((m) => {
         const total = content.quiz.filter((q) => q.courseId === m.id && isUnlocked(q)).length;
         if (total === 0) return null;
-        return /* @__PURE__ */ jsxs7(
+        return /* @__PURE__ */ jsxs8(
           Card,
           {
             onClick: () => launch(m.id, m.label),
@@ -27226,8 +27213,8 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
             pad: "10px 12px",
             style: { display: "flex", alignItems: "center", gap: 10 },
             children: [
-              /* @__PURE__ */ jsx9(IconTile, { icon: m.icon, tone: m.tone, size: 36 }),
-              /* @__PURE__ */ jsx9("span", { style: { fontSize: 14, fontWeight: 700, color: C.text }, children: m.label })
+              /* @__PURE__ */ jsx10(Embleme, { id: m.embleme, icon: m.icon, tone: m.tone, size: 36 }),
+              /* @__PURE__ */ jsx10("span", { style: { fontSize: 14, fontWeight: 700, color: C.text }, children: m.label })
             ]
           },
           m.id
@@ -27239,7 +27226,7 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
 function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
   const { FretboardQuizQuestion: FretboardQuizQuestion2 } = useRenderers();
   const C = useC();
-  const [questions] = useState9(() => {
+  const [questions] = useState10(() => {
     const base = [...pool];
     if (base.length < 3) return base;
     const harmonyLvl = unlockedQuizLvl(state, content, "harmony");
@@ -27257,13 +27244,13 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
     }
     return base;
   });
-  const [idx, setIdx] = useState9(0);
-  const [sel, setSel] = useState9(null);
-  const [fretAnswered, setFretAnswered] = useState9(false);
-  const [fretCorrect, setFretCorrect] = useState9(null);
-  const [score, setScore] = useState9(0);
-  const [finished, setFinished] = useState9(false);
-  if (questions.length === 0) return /* @__PURE__ */ jsx9(EmptyState, { action: /* @__PURE__ */ jsx9(Button, { onClick: onDone, children: "Retour" }), children: "Aucune question disponible." });
+  const [idx, setIdx] = useState10(0);
+  const [sel, setSel] = useState10(null);
+  const [fretAnswered, setFretAnswered] = useState10(false);
+  const [fretCorrect, setFretCorrect] = useState10(null);
+  const [score, setScore] = useState10(0);
+  const [finished, setFinished] = useState10(false);
+  if (questions.length === 0) return /* @__PURE__ */ jsx10(EmptyState, { action: /* @__PURE__ */ jsx10(Button, { onClick: onDone, children: "Retour" }), children: "Aucune question disponible." });
   const q = questions[idx];
   const isFretQ = q.type === "fretboard";
   const answered = isFretQ ? fretAnswered : sel !== null;
@@ -27308,7 +27295,7 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
     const heading = redeemed ? "Tu as enfin r\xE9ussi !" : isPerfect ? "Parfait !" : isGood ? "Tr\xE8s bien !" : "Continue !";
     const subtitle = redeemed ? "Ces questions te r\xE9sistaient, et tu les as enfin eues. Gropi est fier de toi." : isPerfect ? "Toutes les r\xE9ponses correctes. Gropi est fier de toi." : isGood ? "Bon travail ! Les questions rat\xE9es reviendront en r\xE9vision." : "Pas de panique, les erreurs repassent dans la r\xE9vision intelligente.";
     const xpEarned = score * 30;
-    return /* @__PURE__ */ jsx9(
+    return /* @__PURE__ */ jsx10(
       ResultScreen,
       {
         pose,
@@ -27324,7 +27311,7 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
         ],
         pct,
         pctTone: isPerfect ? "green" : isGood ? "primary" : "pink",
-        actions: /* @__PURE__ */ jsx9(Button, { size: "lg", full: true, onClick: onDone, children: "Retour" })
+        actions: /* @__PURE__ */ jsx10(Button, { size: "lg", full: true, onClick: onDone, children: "Retour" })
       }
     );
   }
@@ -27332,8 +27319,8 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
   const linkedCourse = q.courseId ? content.courses.find((c) => c.id === q.courseId) : null;
   const last = idx + 1 >= questions.length;
   const etatDe = (i) => !answered ? "idle" : i === q.a ? "correct" : i === sel ? "wrong" : "muted";
-  return /* @__PURE__ */ jsxs7("div", { className: "gr-in-push", style: { padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsxs8("div", { className: "gr-in-push", style: { padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsx10(
       SessionBar,
       {
         onClose: onDone,
@@ -27342,41 +27329,41 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
         pct: (idx + (answered ? 1 : 0)) / questions.length * 100
       }
     ),
-    /* @__PURE__ */ jsx9(QuestionCard, { eyebrow: /* @__PURE__ */ jsxs7(Fragment5, { children: [
+    /* @__PURE__ */ jsx10(QuestionCard, { eyebrow: /* @__PURE__ */ jsxs8(Fragment6, { children: [
       linkedCourse?.title,
       " \xB7 Niv. ",
       q.lvl,
-      isFretQ && /* @__PURE__ */ jsx9("span", { style: { marginLeft: 6, color: C.amberInk }, children: "\xB7 Manche" })
+      isFretQ && /* @__PURE__ */ jsx10("span", { style: { marginLeft: 6, color: C.amberInk }, children: "\xB7 Manche" })
     ] }), children: q.q }, idx),
-    q.type === "ear" && /* @__PURE__ */ jsx9(Button, { variant: "soft", size: "lg", full: true, icon: "volume", onClick: async () => {
+    q.type === "ear" && /* @__PURE__ */ jsx10(Button, { variant: "soft", size: "lg", full: true, icon: "volume", onClick: async () => {
       await loadAudio();
       q.play?.();
     }, children: "\xC9couter" }),
-    isFretQ ? /* @__PURE__ */ jsxs7(Fragment5, { children: [
-      FretboardQuizQuestion2 && /* @__PURE__ */ jsx9(FretboardQuizQuestion2, { question: q, onComplete: handleFretComplete, answered: fretAnswered }),
-      fretAnswered && /* @__PURE__ */ jsx9(FeedbackBox, { ok: fretCorrect, xp: q.xp || 40, exp: q.exp, lesson: null, onNext: next, last })
-    ] }) : /* @__PURE__ */ jsxs7(Fragment5, { children: [
-      /* @__PURE__ */ jsx9("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8 }, children: q.o.map((opt, i) => /* @__PURE__ */ jsx9(AnswerOption, { etat: etatDe(i), marker: LETTRES[i], locked: answered, onClick: () => choose(i), children: opt }, i)) }, idx),
-      answered && /* @__PURE__ */ jsx9(FeedbackBox, { ok: sel === q.a, xp: q.xp || 30, exp: q.exp || q.x, lesson: linkedLesson, onNext: next, last })
+    isFretQ ? /* @__PURE__ */ jsxs8(Fragment6, { children: [
+      FretboardQuizQuestion2 && /* @__PURE__ */ jsx10(FretboardQuizQuestion2, { question: q, onComplete: handleFretComplete, answered: fretAnswered }),
+      fretAnswered && /* @__PURE__ */ jsx10(FeedbackBox, { ok: fretCorrect, xp: q.xp || 40, exp: q.exp, lesson: null, onNext: next, last })
+    ] }) : /* @__PURE__ */ jsxs8(Fragment6, { children: [
+      /* @__PURE__ */ jsx10("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8 }, children: q.o.map((opt, i) => /* @__PURE__ */ jsx10(AnswerOption, { etat: etatDe(i), marker: LETTRES[i], locked: answered, onClick: () => choose(i), children: opt }, i)) }, idx),
+      answered && /* @__PURE__ */ jsx10(FeedbackBox, { ok: sel === q.a, xp: q.xp || 30, exp: q.exp || q.x, lesson: linkedLesson, onNext: next, last })
     ] })
   ] });
 }
 function FeedbackBox({ ok, xp, exp, lesson, onNext, last }) {
-  return /* @__PURE__ */ jsx9(
+  return /* @__PURE__ */ jsx10(
     Feedback,
     {
       correct: ok,
       title: ok ? `Correct \xB7 +${xp} XP` : "Pas tout \xE0 fait\u2026",
-      action: /* @__PURE__ */ jsx9(Button, { size: "lg", full: true, tone: ok ? "green" : "primary", iconRight: last ? void 0 : "arrow-right", onClick: onNext, children: last ? "Voir les r\xE9sultats" : "Suivant" }),
-      children: /* @__PURE__ */ jsxs7("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 }, children: [
-        /* @__PURE__ */ jsxs7("div", { style: { flex: 1, minWidth: 0 }, children: [
+      action: /* @__PURE__ */ jsx10(Button, { size: "lg", full: true, tone: ok ? "green" : "primary", iconRight: last ? void 0 : "arrow-right", onClick: onNext, children: last ? "Voir les r\xE9sultats" : "Suivant" }),
+      children: /* @__PURE__ */ jsxs8("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 }, children: [
+        /* @__PURE__ */ jsxs8("div", { style: { flex: 1, minWidth: 0 }, children: [
           exp,
-          lesson && /* @__PURE__ */ jsxs7("div", { style: { fontSize: 12, fontWeight: 600, marginTop: 6 }, children: [
+          lesson && /* @__PURE__ */ jsxs8("div", { style: { fontSize: 12, fontWeight: 600, marginTop: 6 }, children: [
             "Pour approfondir : ",
-            /* @__PURE__ */ jsx9("em", { children: lesson.title })
+            /* @__PURE__ */ jsx10("em", { children: lesson.title })
           ] })
         ] }),
-        /* @__PURE__ */ jsx9(Gropi, { pose: ok ? POSE_ROLE.bonne : POSE_ROLE.erreur, size: 40, anim: "pop" }, ok ? "ok" : "ko")
+        /* @__PURE__ */ jsx10(Gropi, { pose: ok ? POSE_ROLE.bonne : POSE_ROLE.erreur, size: 40, anim: "pop" }, ok ? "ok" : "ko")
       ] })
     }
   );
@@ -27394,7 +27381,7 @@ init_Gropi();
 init_ui();
 init_hooks();
 init_gropiPoses();
-import { useState as useState10, useEffect as useEffect8 } from "react";
+import { useState as useState11, useEffect as useEffect8 } from "react";
 
 // src/store/generateurs.js
 init_notes();
@@ -28248,27 +28235,27 @@ function progressionFamilles(state) {
 
 // src/screens/ReviewSession.jsx
 init_audioEngine();
-import { Fragment as Fragment6, jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
 var LETTRES2 = ["A", "B", "C", "D"];
 function MiniGrille({ grille, C, active }) {
   const sonne = new Set(grille.attaques);
-  return /* @__PURE__ */ jsx10("div", { "aria-hidden": "true", style: { display: "flex", gap: 3, flex: 1 }, children: Array.from({ length: 4 }, (_, t) => /* @__PURE__ */ jsx10("div", { style: { display: "flex", gap: 2, flex: 1, paddingLeft: t ? 4 : 0, borderLeft: t ? `1.5px solid ${C.border}` : "none" }, children: Array.from({ length: grille.pas }, (_2, k) => {
+  return /* @__PURE__ */ jsx11("div", { "aria-hidden": "true", style: { display: "flex", gap: 3, flex: 1 }, children: Array.from({ length: 4 }, (_, t) => /* @__PURE__ */ jsx11("div", { style: { display: "flex", gap: 2, flex: 1, paddingLeft: t ? 4 : 0, borderLeft: t ? `1.5px solid ${C.border}` : "none" }, children: Array.from({ length: grille.pas }, (_2, k) => {
     const i = t * grille.pas + k;
-    return /* @__PURE__ */ jsx10("div", { style: { flex: 1, height: 20, borderRadius: 4, background: sonne.has(i) ? active || C.primary : C.surface2, border: `1px solid ${sonne.has(i) ? "transparent" : C.border}` } }, k);
+    return /* @__PURE__ */ jsx11("div", { style: { flex: 1, height: 20, borderRadius: 4, background: sonne.has(i) ? active || C.primary : C.surface2, border: `1px solid ${sonne.has(i) ? "transparent" : C.border}` } }, k);
   }) }, t)) });
 }
 function ReviewSession({ questions, state, dispatch, onDone }) {
   const { FretboardQuizQuestion: FretboardQuizQuestion2 } = useRenderers();
   const C = useC();
-  const [idx, setIdx] = useState10(0);
-  const [sel, setSel] = useState10(null);
-  const [fretAnswered, setFretAnswered] = useState10(false);
-  const [fretCorrect, setFretCorrect] = useState10(null);
-  const [results, setResults] = useState10([]);
-  const [finished, setFinished] = useState10(false);
-  const [suiviFamille, setSuiviFamille] = useState10(null);
-  const [ecoutee, setEcoutee] = useState10(false);
-  const [sansSon, setSansSon] = useState10(false);
+  const [idx, setIdx] = useState11(0);
+  const [sel, setSel] = useState11(null);
+  const [fretAnswered, setFretAnswered] = useState11(false);
+  const [fretCorrect, setFretCorrect] = useState11(null);
+  const [results, setResults] = useState11([]);
+  const [finished, setFinished] = useState11(false);
+  const [suiviFamille, setSuiviFamille] = useState11(null);
+  const [ecoutee, setEcoutee] = useState11(false);
+  const [sansSon, setSansSon] = useState11(false);
   useEffect8(() => () => {
     try {
       stopAll();
@@ -28353,7 +28340,7 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
     const vues = [...new Set(results.map((r) => r.id))].map((id) => ({ id, fam: familleDe(id) })).filter((x) => x.fam && questions.find((q2) => q2.id === x.id)?.genere);
     const h = state.reviewHistory || {};
     const details = vues.length > 0 || wrongItems.length > 0 || pct >= 80;
-    return /* @__PURE__ */ jsx10(
+    return /* @__PURE__ */ jsx11(
       ResultScreen,
       {
         pose: pct >= 80 ? "celebrate" : pct >= 50 ? "pride" : "think",
@@ -28369,34 +28356,34 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
         ],
         pct,
         pctTone: pct >= 80 ? "green" : pct >= 50 ? "primary" : "coral",
-        actions: /* @__PURE__ */ jsx10(Button, { size: "lg", full: true, onClick: onDone, children: "Retour \xE0 l'accueil" }),
-        children: details && /* @__PURE__ */ jsxs8("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-          vues.length > 0 && /* @__PURE__ */ jsxs8(Card, { pad: 14, children: [
-            /* @__PURE__ */ jsx10(Eyebrow, { tone: "neutral", style: { color: C.text3, marginBottom: 8 }, children: "Tes comp\xE9tences" }),
+        actions: /* @__PURE__ */ jsx11(Button, { size: "lg", full: true, onClick: onDone, children: "Retour \xE0 l'accueil" }),
+        children: details && /* @__PURE__ */ jsxs9("div", { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+          vues.length > 0 && /* @__PURE__ */ jsxs9(Card, { pad: 14, children: [
+            /* @__PURE__ */ jsx11(Eyebrow, { tone: "neutral", style: { color: C.text3, marginBottom: 8 }, children: "Tes comp\xE9tences" }),
             vues.map(({ id, fam }) => {
               const n = niveauFamille(h[id]);
-              return /* @__PURE__ */ jsxs8("div", { style: { display: "flex", alignItems: "center", gap: 10, padding: "6px 0" }, children: [
-                /* @__PURE__ */ jsx10("div", { style: { flex: 1, fontSize: T.small, color: C.text }, children: fam.titre }),
-                /* @__PURE__ */ jsx10(Gauge, { size: "sm", value: n, max: 3, label: `niveau ${n} sur 3` })
+              return /* @__PURE__ */ jsxs9("div", { style: { display: "flex", alignItems: "center", gap: 10, padding: "6px 0" }, children: [
+                /* @__PURE__ */ jsx11("div", { style: { flex: 1, fontSize: T.small, color: C.text }, children: fam.titre }),
+                /* @__PURE__ */ jsx11(Gauge, { size: "sm", value: n, max: 3, label: `niveau ${n} sur 3` })
               ] }, id);
             })
           ] }),
-          wrongItems.length > 0 && /* @__PURE__ */ jsxs8(Card, { tone: "coral", soft: true, pad: "12px 14px", children: [
-            /* @__PURE__ */ jsxs8(Eyebrow, { tone: "coral", style: { marginBottom: 8 }, children: [
+          wrongItems.length > 0 && /* @__PURE__ */ jsxs9(Card, { tone: "coral", soft: true, pad: "12px 14px", children: [
+            /* @__PURE__ */ jsxs9(Eyebrow, { tone: "coral", style: { marginBottom: 8 }, children: [
               "A retravailler (",
               wrongItems.length,
               ")"
             ] }),
-            wrongItems.map((q2, i) => /* @__PURE__ */ jsxs8("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, marginBottom: i < wrongItems.length - 1 ? 8 : 0 }, children: [
-              /* @__PURE__ */ jsx10("div", { style: { width: 18, height: 18, borderRadius: R.pill, background: C.coral, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }, children: /* @__PURE__ */ jsx10(Ti, { name: "x", size: 10, color: C.onPrimaryBtn }) }),
-              /* @__PURE__ */ jsxs8("div", { style: { fontSize: 12, color: C.coralD, lineHeight: 1.45 }, children: [
+            wrongItems.map((q2, i) => /* @__PURE__ */ jsxs9("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, marginBottom: i < wrongItems.length - 1 ? 8 : 0 }, children: [
+              /* @__PURE__ */ jsx11("div", { style: { width: 18, height: 18, borderRadius: R.pill, background: C.coral, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }, children: /* @__PURE__ */ jsx11(Ti, { name: "x", size: 10, color: C.onPrimaryBtn }) }),
+              /* @__PURE__ */ jsxs9("div", { style: { fontSize: 12, color: C.coralD, lineHeight: 1.45 }, children: [
                 q2.q?.substring(0, 80),
                 q2.q?.length > 80 ? "..." : ""
               ] })
             ] }, q2.id)),
-            /* @__PURE__ */ jsx10("div", { style: { fontSize: T.micro, color: C.coralD, marginTop: 8, fontStyle: "italic" }, children: "Ces questions auront une priorite elevee lors de ta prochaine session." })
+            /* @__PURE__ */ jsx11("div", { style: { fontSize: T.micro, color: C.coralD, marginTop: 8, fontStyle: "italic" }, children: "Ces questions auront une priorite elevee lors de ta prochaine session." })
           ] }),
-          pct >= 80 && /* @__PURE__ */ jsx10(Card, { tone: "green", soft: true, pad: "12px 14px", style: { fontSize: 12, color: C.greenD, lineHeight: 1.5 }, children: "Bien joue ! Les questions reussies ont ete reportees. Tu les reverras moins souvent." })
+          pct >= 80 && /* @__PURE__ */ jsx11(Card, { tone: "green", soft: true, pad: "12px 14px", style: { fontSize: 12, color: C.greenD, lineHeight: 1.5 }, children: "Bien joue ! Les questions reussies ont ete reportees. Tu les reverras moins souvent." })
         ] })
       }
     );
@@ -28420,23 +28407,23 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
   const derniere = prochaine(idx, sansSon) >= questions.length;
   const etatDe = (i) => !answered ? "idle" : i === q.a ? "correct" : i === sel ? "wrong" : "muted";
   const monte = suiviFamille && suiviFamille.apres > suiviFamille.avant;
-  const retour = (explication, avant = null) => /* @__PURE__ */ jsx10(
+  const retour = (explication, avant = null) => /* @__PURE__ */ jsx11(
     Feedback,
     {
       correct: isCorrect,
       title: isCorrect ? `Correct${xpReelle > 0 ? ` \xB7 +${xpReelle} XP` : ""}` : "Pas tout \xE0 fait\u2026",
-      action: /* @__PURE__ */ jsxs8(Fragment6, { children: [
+      action: /* @__PURE__ */ jsxs9(Fragment7, { children: [
         avant,
-        /* @__PURE__ */ jsx10(Button, { size: "lg", full: true, tone: isCorrect ? "green" : "primary", iconRight: derniere ? void 0 : "arrow-right", onClick: () => next(), children: derniere ? "Voir les r\xE9sultats" : "Suivant" })
+        /* @__PURE__ */ jsx11(Button, { size: "lg", full: true, tone: isCorrect ? "green" : "primary", iconRight: derniere ? void 0 : "arrow-right", onClick: () => next(), children: derniere ? "Voir les r\xE9sultats" : "Suivant" })
       ] }),
-      children: /* @__PURE__ */ jsxs8("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 }, children: [
-        /* @__PURE__ */ jsx10("div", { style: { flex: 1, minWidth: 0 }, children: explication }),
-        /* @__PURE__ */ jsx10(Gropi, { pose: isCorrect ? POSE_ROLE.bonne : POSE_ROLE.erreur, size: 40, anim: "pop" }, isCorrect ? "ok" : "ko")
+      children: /* @__PURE__ */ jsxs9("div", { style: { display: "flex", alignItems: "flex-start", gap: 8 }, children: [
+        /* @__PURE__ */ jsx11("div", { style: { flex: 1, minWidth: 0 }, children: explication }),
+        /* @__PURE__ */ jsx11(Gropi, { pose: isCorrect ? POSE_ROLE.bonne : POSE_ROLE.erreur, size: 40, anim: "pop" }, isCorrect ? "ok" : "ko")
       ] })
     }
   );
-  return /* @__PURE__ */ jsxs8("div", { style: { padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-    /* @__PURE__ */ jsx10(
+  return /* @__PURE__ */ jsxs9("div", { style: { padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+    /* @__PURE__ */ jsx11(
       SessionBar,
       {
         onClose: onDone,
@@ -28445,20 +28432,20 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
         pct: (idx + (answered ? 1 : 0)) / questions.length * 100
       }
     ),
-    /* @__PURE__ */ jsx10(QuestionCard, { eyebrow: /* @__PURE__ */ jsxs8("span", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }, children: [
-      /* @__PURE__ */ jsx10(Tag, { tone: isFret ? "amber" : "primary", children: q.genere ? `${q.famille} \xB7 niveau ${q.niveauFamille}/3` : `${isFret ? "Manche" : "QCM"} \xB7 Niv. ${q.lvl}` }),
-      q.genere && /* @__PURE__ */ jsx10("span", { style: { textTransform: "none", letterSpacing: 0, fontWeight: 600 }, children: q.libelleNiveau })
+    /* @__PURE__ */ jsx11(QuestionCard, { eyebrow: /* @__PURE__ */ jsxs9("span", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }, children: [
+      /* @__PURE__ */ jsx11(Tag, { tone: isFret ? "amber" : "primary", children: q.genere ? `${q.famille} \xB7 niveau ${q.niveauFamille}/3` : `${isFret ? "Manche" : "QCM"} \xB7 Niv. ${q.lvl}` }),
+      q.genere && /* @__PURE__ */ jsx11("span", { style: { textTransform: "none", letterSpacing: 0, fontWeight: 600 }, children: q.libelleNiveau })
     ] }), children: q.q }, idx),
-    q.grilleQuestion && /* @__PURE__ */ jsx10(Card, { pad: "10px 12px", children: /* @__PURE__ */ jsx10(MiniGrille, { grille: q.grilleQuestion, C }) }),
-    q.audio && /* @__PURE__ */ jsxs8("div", { children: [
-      /* @__PURE__ */ jsx10(Button, { size: "lg", full: true, icon: "volume", variant: ecoutee ? "secondary" : "primary", onClick: ecouter, children: ecoutee ? "R\xE9\xE9couter" : "\xC9couter" }),
-      /* @__PURE__ */ jsxs8("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 4 }, children: [
-        /* @__PURE__ */ jsx10("span", { style: { fontSize: 12, color: C.text3 }, children: attendEcoute ? "\xC9coute d'abord, puis choisis." : "Tu peux r\xE9\xE9couter autant que tu veux." }),
-        !answered && /* @__PURE__ */ jsx10(Button, { variant: "ghost", tone: "neutral", size: "sm", onClick: passerSansSon, style: { padding: "0 4px", minHeight: 44, color: C.text2 }, children: "Pas de son maintenant" })
+    q.grilleQuestion && /* @__PURE__ */ jsx11(Card, { pad: "10px 12px", children: /* @__PURE__ */ jsx11(MiniGrille, { grille: q.grilleQuestion, C }) }),
+    q.audio && /* @__PURE__ */ jsxs9("div", { children: [
+      /* @__PURE__ */ jsx11(Button, { size: "lg", full: true, icon: "volume", variant: ecoutee ? "secondary" : "primary", onClick: ecouter, children: ecoutee ? "R\xE9\xE9couter" : "\xC9couter" }),
+      /* @__PURE__ */ jsxs9("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 4 }, children: [
+        /* @__PURE__ */ jsx11("span", { style: { fontSize: 12, color: C.text3 }, children: attendEcoute ? "\xC9coute d'abord, puis choisis." : "Tu peux r\xE9\xE9couter autant que tu veux." }),
+        !answered && /* @__PURE__ */ jsx11(Button, { variant: "ghost", tone: "neutral", size: "sm", onClick: passerSansSon, style: { padding: "0 4px", minHeight: 44, color: C.text2 }, children: "Pas de son maintenant" })
       ] })
     ] }),
-    isFret ? /* @__PURE__ */ jsxs8(Fragment6, { children: [
-      FretboardQuizQuestion2 && /* @__PURE__ */ jsx10(
+    isFret ? /* @__PURE__ */ jsxs9(Fragment7, { children: [
+      FretboardQuizQuestion2 && /* @__PURE__ */ jsx11(
         FretboardQuizQuestion2,
         {
           question: q,
@@ -28469,8 +28456,8 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
       fretAnswered && retour(q.exp)
     ] }) : (
       /* QCM */
-      /* @__PURE__ */ jsxs8(Fragment6, { children: [
-        /* @__PURE__ */ jsx10("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8 }, children: q.o.map((opt, i) => /* @__PURE__ */ jsx10(
+      /* @__PURE__ */ jsxs9(Fragment7, { children: [
+        /* @__PURE__ */ jsx11("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8 }, children: q.o.map((opt, i) => /* @__PURE__ */ jsx11(
           AnswerOption,
           {
             etat: etatDe(i),
@@ -28480,22 +28467,22 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
             "aria-label": q.grilles ? opt : void 0,
             style: attendEcoute ? { opacity: 0.45 } : void 0,
             onClick: () => choose(i),
-            children: q.grilles ? /* @__PURE__ */ jsx10(MiniGrille, { grille: q.grilles[i], C, active: answered && i === q.a ? C.green : answered && i === sel ? C.danger : null }) : opt
+            children: q.grilles ? /* @__PURE__ */ jsx11(MiniGrille, { grille: q.grilles[i], C, active: answered && i === q.a ? C.green : answered && i === sel ? C.danger : null }) : opt
           },
           i
         )) }, idx),
-        answered && retour(q.exp || q.x, suiviFamille && /* @__PURE__ */ jsxs8("div", { role: "status", style: { display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12, lineHeight: 1.45, color: C.text2, background: C.surface, border: `2px solid ${C.border}`, borderRadius: R.md, padding: "10px 12px" }, children: [
-          /* @__PURE__ */ jsx10(Ti, { name: monte ? "sparkles" : "target-arrow", size: 15, color: monte ? C.primary : C.text3 }),
-          /* @__PURE__ */ jsx10("span", { children: monte ? suiviFamille.retour ? /* @__PURE__ */ jsxs8(Fragment6, { children: [
-            /* @__PURE__ */ jsxs8("b", { style: { color: C.primaryD }, children: [
+        answered && retour(q.exp || q.x, suiviFamille && /* @__PURE__ */ jsxs9("div", { role: "status", style: { display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12, lineHeight: 1.45, color: C.text2, background: C.surface, border: `2px solid ${C.border}`, borderRadius: R.md, padding: "10px 12px" }, children: [
+          /* @__PURE__ */ jsx11(Ti, { name: monte ? "sparkles" : "target-arrow", size: 15, color: monte ? C.primary : C.text3 }),
+          /* @__PURE__ */ jsx11("span", { children: monte ? suiviFamille.retour ? /* @__PURE__ */ jsxs9(Fragment7, { children: [
+            /* @__PURE__ */ jsxs9("b", { style: { color: C.primaryD }, children: [
               "De retour au niveau ",
               suiviFamille.apres
             ] }),
             " : ",
             suiviFamille.libelle,
             "."
-          ] }) : /* @__PURE__ */ jsxs8(Fragment6, { children: [
-            /* @__PURE__ */ jsxs8("b", { style: { color: C.primaryD }, children: [
+          ] }) : /* @__PURE__ */ jsxs9(Fragment7, { children: [
+            /* @__PURE__ */ jsxs9("b", { style: { color: C.primaryD }, children: [
               "Niveau ",
               suiviFamille.apres,
               " d\xE9bloqu\xE9"
@@ -28503,13 +28490,13 @@ function ReviewSession({ questions, state, dispatch, onDone }) {
             " : ",
             suiviFamille.libelle,
             "."
-          ] }) : suiviFamille.apres < suiviFamille.avant ? /* @__PURE__ */ jsxs8(Fragment6, { children: [
+          ] }) : suiviFamille.apres < suiviFamille.avant ? /* @__PURE__ */ jsxs9(Fragment7, { children: [
             "On consolide au niveau ",
             suiviFamille.apres,
             " (",
             suiviFamille.libelle,
             ") avant de remonter."
-          ] }) : suiviFamille.restant == null ? /* @__PURE__ */ jsx10(Fragment6, { children: "Niveau maximal atteint pour cette comp\xE9tence. Elle reviendra de temps en temps pour rester ancr\xE9e." }) : /* @__PURE__ */ jsxs8(Fragment6, { children: [
+          ] }) : suiviFamille.restant == null ? /* @__PURE__ */ jsx11(Fragment7, { children: "Niveau maximal atteint pour cette comp\xE9tence. Elle reviendra de temps en temps pour rester ancr\xE9e." }) : /* @__PURE__ */ jsxs9(Fragment7, { children: [
             "Encore ",
             suiviFamille.restant,
             " r\xE9ussite",
@@ -28535,19 +28522,19 @@ __export(ExercisesScreen_exports, {
 init_tokens();
 init_ThemeContext();
 init_Ti();
+import { useState as useState12, useEffect as useEffect9, useRef as useRef6, useMemo as useMemo5 } from "react";
 init_ui();
 init_hooks();
-import { useState as useState11, useEffect as useEffect9, useRef as useRef6, useMemo as useMemo5 } from "react";
-import { Fragment as Fragment7, jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
 var LEVEL_LABELS = { 1: "Fondamentaux", 2: "Interm\xE9diaire", 3: "Avanc\xE9" };
 var DIFF_STARS = { 1: "\u2605\u2606\u2606", 2: "\u2605\u2605\u2606", 3: "\u2605\u2605\u2605" };
 var TON_NIVEAU = { 1: "green", 2: "amber", 3: "pink" };
 var tonModule = (mod) => (MODULE[mod] || MODULE.neck).color;
 function ExercisesScreen({ state, dispatch, content, embedded = false }) {
-  const [showFilters, setShowFilters] = useState11(false);
+  const [showFilters, setShowFilters] = useState12(false);
   const C = useC();
-  const [filter, setFilter] = useState11("all");
-  const [active, setActive] = useState11(null);
+  const [filter, setFilter] = useState12("all");
+  const [active, setActive] = useState12(null);
   const cats = [
     { id: "all", label: "Tous" },
     { id: "debut", label: "Premiers pas" },
@@ -28575,9 +28562,9 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
     });
     return groups;
   }, [allEx, filter]);
-  if (active) return /* @__PURE__ */ jsx11(ExerciseDetail, { ex: active, state, dispatch, onBack: () => setActive(null), content });
-  return /* @__PURE__ */ jsxs9("div", { children: [
-    !embedded && /* @__PURE__ */ jsx11(
+  if (active) return /* @__PURE__ */ jsx12(ExerciseDetail, { ex: active, state, dispatch, onBack: () => setActive(null), content });
+  return /* @__PURE__ */ jsxs10("div", { children: [
+    !embedded && /* @__PURE__ */ jsx12(
       ScreenHero,
       {
         image: "/beach.jpg",
@@ -28586,23 +28573,23 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
         position: "center 55%",
         title: "Exercices",
         subtitle: `${totalDone} / ${allEx.length} compl\xE9t\xE9s \xB7 ${totalXP} XP gagn\xE9s`,
-        children: /* @__PURE__ */ jsxs9("div", { style: { marginTop: 14 }, children: [
-          /* @__PURE__ */ jsxs9("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 5 }, children: [
-            /* @__PURE__ */ jsxs9("span", { style: { fontSize: 12, fontWeight: 700, color: "white" }, children: [
+        children: /* @__PURE__ */ jsxs10("div", { style: { marginTop: 14 }, children: [
+          /* @__PURE__ */ jsxs10("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 5 }, children: [
+            /* @__PURE__ */ jsxs10("span", { style: { fontSize: 12, fontWeight: 700, color: "white" }, children: [
               pctGlobal,
               "% termin\xE9"
             ] }),
-            /* @__PURE__ */ jsxs9("span", { style: { fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,.88)" }, children: [
+            /* @__PURE__ */ jsxs10("span", { style: { fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,.88)" }, children: [
               allEx.length - totalDone,
               " restants"
             ] })
           ] }),
-          /* @__PURE__ */ jsx11(ProgressBar, { pct: pctGlobal, color: C.amber, track: "rgba(255,255,255,.3)" })
+          /* @__PURE__ */ jsx12(ProgressBar, { pct: pctGlobal, color: C.amber, track: "rgba(255,255,255,.3)" })
         ] })
       }
     ),
-    /* @__PURE__ */ jsxs9("div", { className: "gr-stagger", style: { padding: embedded ? "4px 0 24px" : "12px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-      /* @__PURE__ */ jsxs9(
+    /* @__PURE__ */ jsxs10("div", { className: "gr-stagger", style: { padding: embedded ? "4px 0 24px" : "12px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+      /* @__PURE__ */ jsxs10(
         "button",
         {
           onClick: () => setShowFilters((v) => !v),
@@ -28620,15 +28607,15 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
             textAlign: "left"
           },
           children: [
-            /* @__PURE__ */ jsx11(Ti, { name: showFilters ? "chevron-down" : "chevron-right", size: 16, color: C.text3 }),
-            /* @__PURE__ */ jsx11("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text3, letterSpacing: ".07em", textTransform: "uppercase" }, children: filter === "all" ? "Cibler une mati\xE8re" : `Filtr\xE9 : ${cats.find((c) => c.id === filter)?.label}` })
+            /* @__PURE__ */ jsx12(Ti, { name: showFilters ? "chevron-down" : "chevron-right", size: 16, color: C.text3 }),
+            /* @__PURE__ */ jsx12("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text3, letterSpacing: ".07em", textTransform: "uppercase" }, children: filter === "all" ? "Cibler une mati\xE8re" : `Filtr\xE9 : ${cats.find((c) => c.id === filter)?.label}` })
           ]
         }
       ),
-      showFilters && /* @__PURE__ */ jsx11("div", { style: { display: "flex", gap: 8, overflowX: "auto", padding: "2px 2px 6px" }, children: cats.map((c) => /* @__PURE__ */ jsx11(Chip, { selected: filter === c.id, onClick: () => setFilter(c.id), children: c.label }, c.id)) }),
-      recommended && /* @__PURE__ */ jsxs9("section", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-        /* @__PURE__ */ jsx11(Eyebrow, { tone: "neutral", style: { color: C.text3, margin: "0 4px" }, children: "Recommand\xE9 pour toi" }),
-        /* @__PURE__ */ jsxs9(
+      showFilters && /* @__PURE__ */ jsx12("div", { style: { display: "flex", gap: 8, overflowX: "auto", padding: "2px 2px 6px" }, children: cats.map((c) => /* @__PURE__ */ jsx12(Chip, { selected: filter === c.id, onClick: () => setFilter(c.id), children: c.label }, c.id)) }),
+      recommended && /* @__PURE__ */ jsxs10("section", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+        /* @__PURE__ */ jsx12(Eyebrow, { tone: "neutral", style: { color: C.text3, margin: "0 4px" }, children: "Recommand\xE9 pour toi" }),
+        /* @__PURE__ */ jsxs10(
           Card,
           {
             onClick: () => setActive(recommended),
@@ -28636,31 +28623,31 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
             soft: true,
             style: { display: "flex", gap: 14, alignItems: "center" },
             children: [
-              /* @__PURE__ */ jsx11(IconTile, { icon: "player-play", tone: "primary", solid: true, size: 52 }),
-              /* @__PURE__ */ jsxs9("div", { style: { flex: 1, minWidth: 0 }, children: [
-                /* @__PURE__ */ jsxs9(Eyebrow, { style: { marginBottom: 3 }, children: [
+              /* @__PURE__ */ jsx12(IconTile, { icon: "player-play", tone: "primary", solid: true, size: 52 }),
+              /* @__PURE__ */ jsxs10("div", { style: { flex: 1, minWidth: 0 }, children: [
+                /* @__PURE__ */ jsxs10(Eyebrow, { style: { marginBottom: 3 }, children: [
                   LEVEL_LABELS[recommended.lvl || 1],
                   " \xB7 ",
                   DIFF_STARS[recommended.lvl || 1]
                 ] }),
-                /* @__PURE__ */ jsx11("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }, children: recommended.title }),
-                /* @__PURE__ */ jsxs9("div", { style: { display: "flex", gap: 8, marginTop: 4, alignItems: "center", fontSize: 12, color: C.text2 }, children: [
-                  /* @__PURE__ */ jsxs9("span", { children: [
+                /* @__PURE__ */ jsx12("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }, children: recommended.title }),
+                /* @__PURE__ */ jsxs10("div", { style: { display: "flex", gap: 8, marginTop: 4, alignItems: "center", fontSize: 12, color: C.text2 }, children: [
+                  /* @__PURE__ */ jsxs10("span", { children: [
                     recommended.dur,
                     " min"
                   ] }),
-                  recommended.bpm && /* @__PURE__ */ jsxs9("span", { children: [
+                  recommended.bpm && /* @__PURE__ */ jsxs10("span", { children: [
                     "\u2669 ",
                     recommended.bpm
                   ] }),
-                  /* @__PURE__ */ jsxs9(Tag, { children: [
+                  /* @__PURE__ */ jsxs10(Tag, { children: [
                     "+",
                     recommended.xp,
                     " XP"
                   ] })
                 ] })
               ] }),
-              /* @__PURE__ */ jsx11(Ti, { name: "arrow-right", size: 20, color: C.primaryInk })
+              /* @__PURE__ */ jsx12(Ti, { name: "arrow-right", size: 20, color: C.primaryInk })
             ]
           }
         )
@@ -28671,32 +28658,32 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
         const lvlDone = exos.filter((e) => state.completedExercises[e.id]).length;
         const lvlPct = Math.round(lvlDone / exos.length * 100);
         const k = toneOf(C, TON_NIVEAU[lvl]);
-        return /* @__PURE__ */ jsxs9("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-          /* @__PURE__ */ jsxs9(Card, { tone: TON_NIVEAU[lvl], soft: true, pad: "12px 14px", children: [
-            /* @__PURE__ */ jsxs9("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }, children: [
-              /* @__PURE__ */ jsxs9("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-                /* @__PURE__ */ jsx11("div", { style: { width: 8, height: 8, borderRadius: R.pill, background: k.c } }),
-                /* @__PURE__ */ jsx11("span", { style: { fontSize: T.small, fontWeight: 800, color: k.d }, children: LEVEL_LABELS[lvl] }),
-                /* @__PURE__ */ jsx11("span", { style: { fontSize: T.micro, color: k.d, opacity: 0.7 }, children: DIFF_STARS[lvl] })
+        return /* @__PURE__ */ jsxs10("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+          /* @__PURE__ */ jsxs10(Card, { tone: TON_NIVEAU[lvl], soft: true, pad: "12px 14px", children: [
+            /* @__PURE__ */ jsxs10("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }, children: [
+              /* @__PURE__ */ jsxs10("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+                /* @__PURE__ */ jsx12("div", { style: { width: 8, height: 8, borderRadius: R.pill, background: k.c } }),
+                /* @__PURE__ */ jsx12("span", { style: { fontSize: T.small, fontWeight: 800, color: k.d }, children: LEVEL_LABELS[lvl] }),
+                /* @__PURE__ */ jsx12("span", { style: { fontSize: T.micro, color: k.d, opacity: 0.7 }, children: DIFF_STARS[lvl] })
               ] }),
-              /* @__PURE__ */ jsxs9("span", { style: { fontSize: 12, fontWeight: 700, color: k.d }, children: [
+              /* @__PURE__ */ jsxs10("span", { style: { fontSize: 12, fontWeight: 700, color: k.d }, children: [
                 lvlDone,
                 "/",
                 exos.length
               ] })
             ] }),
-            /* @__PURE__ */ jsx11(ProgressBar, { pct: lvlPct, color: k.c, h: 8, track: C.surface })
+            /* @__PURE__ */ jsx12(ProgressBar, { pct: lvlPct, color: k.c, h: 8, track: C.surface })
           ] }),
-          /* @__PURE__ */ jsx11(ListGroup, { children: exos.map((ex) => {
+          /* @__PURE__ */ jsx12(ListGroup, { children: exos.map((ex) => {
             const done = !!state.completedExercises[ex.id];
             const inProgress = (state.exerciseProgress[ex.id]?.length || 0) > 0;
             const count = state.completedExercises[ex.id]?.count || 0;
-            return /* @__PURE__ */ jsx11(
+            return /* @__PURE__ */ jsx12(
               ListRow,
               {
                 onClick: () => setActive(ex),
-                lead: /* @__PURE__ */ jsxs9("div", { style: { position: "relative", flexShrink: 0 }, children: [
-                  /* @__PURE__ */ jsx11(
+                lead: /* @__PURE__ */ jsxs10("div", { style: { position: "relative", flexShrink: 0 }, children: [
+                  /* @__PURE__ */ jsx12(
                     IconTile,
                     {
                       size: 44,
@@ -28705,7 +28692,7 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
                       tone: done ? "green" : inProgress ? "amber" : tonModule(ex.mod)
                     }
                   ),
-                  count > 1 && /* @__PURE__ */ jsx11("div", { style: {
+                  count > 1 && /* @__PURE__ */ jsx12("div", { style: {
                     position: "absolute",
                     top: -5,
                     right: -5,
@@ -28724,18 +28711,18 @@ function ExercisesScreen({ state, dispatch, content, embedded = false }) {
                     color: C.onPrimaryBtn
                   }, children: count })
                 ] }),
-                title: /* @__PURE__ */ jsx11("span", { style: { color: done ? C.text2 : C.text, textDecorationLine: done ? "line-through" : "none", textDecorationColor: C.text3 }, children: ex.title }),
-                detail: /* @__PURE__ */ jsxs9("span", { style: { display: "flex", gap: 6, marginTop: 3, flexWrap: "wrap", alignItems: "center" }, children: [
-                  /* @__PURE__ */ jsxs9("span", { children: [
+                title: /* @__PURE__ */ jsx12("span", { style: { color: done ? C.text2 : C.text, textDecorationLine: done ? "line-through" : "none", textDecorationColor: C.text3 }, children: ex.title }),
+                detail: /* @__PURE__ */ jsxs10("span", { style: { display: "flex", gap: 6, marginTop: 3, flexWrap: "wrap", alignItems: "center" }, children: [
+                  /* @__PURE__ */ jsxs10("span", { children: [
                     ex.dur,
                     " min"
                   ] }),
-                  ex.bpm && /* @__PURE__ */ jsxs9("span", { children: [
+                  ex.bpm && /* @__PURE__ */ jsxs10("span", { children: [
                     "\u2669",
                     ex.bpm
                   ] }),
-                  /* @__PURE__ */ jsx11(Tag, { tone: done ? "green" : "primary", icon: done ? "check" : void 0, children: done ? `${ex.xp} XP` : `+${ex.xp} XP` }),
-                  inProgress && !done && /* @__PURE__ */ jsx11(Tag, { tone: "amber", children: "En cours" })
+                  /* @__PURE__ */ jsx12(Tag, { tone: done ? "green" : "primary", icon: done ? "check" : void 0, children: done ? `${ex.xp} XP` : `+${ex.xp} XP` }),
+                  inProgress && !done && /* @__PURE__ */ jsx12(Tag, { tone: "amber", children: "En cours" })
                 ] })
               },
               ex.id
@@ -28750,10 +28737,10 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
   const { FretboardExercise: FretboardExercise2 } = useRenderers();
   const C = useC();
   const saved = state.exerciseProgress[ex.id] || [];
-  const [checked, setChecked] = useState11(saved);
-  const [done, setDone] = useState11(false);
-  const [pop, setPop] = useState11(false);
-  const [fete, setFete] = useState11(false);
+  const [checked, setChecked] = useState12(saved);
+  const [done, setDone] = useState12(false);
+  const [pop, setPop] = useState12(false);
+  const [fete, setFete] = useState12(false);
   const popTimerRef = useRef6(null);
   useEffect9(() => () => {
     if (popTimerRef.current) clearTimeout(popTimerRef.current);
@@ -28779,13 +28766,13 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
       }
     };
     const linkedLesson2 = ex.courseLink ? content.courses.flatMap((c) => c.lessons).find((l) => l.id === ex.courseLink) : null;
-    return /* @__PURE__ */ jsxs9("div", { className: "gr-in-push", children: [
-      fete && /* @__PURE__ */ jsx11(Confetti, {}),
-      /* @__PURE__ */ jsx11(ExHeader, { ex, onBack }),
-      /* @__PURE__ */ jsxs9("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-        linkedLesson2 && /* @__PURE__ */ jsx11(LinkedLesson, { lesson: linkedLesson2 }),
-        FretboardExercise2 && /* @__PURE__ */ jsx11(FretboardExercise2, { ex, onComplete: finishFretboard, dispatch }),
-        ex.tip && /* @__PURE__ */ jsx11(Tip, { text: ex.tip })
+    return /* @__PURE__ */ jsxs10("div", { className: "gr-in-push", children: [
+      fete && /* @__PURE__ */ jsx12(Confetti, {}),
+      /* @__PURE__ */ jsx12(ExHeader, { ex, onBack }),
+      /* @__PURE__ */ jsxs10("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+        linkedLesson2 && /* @__PURE__ */ jsx12(LinkedLesson, { lesson: linkedLesson2 }),
+        FretboardExercise2 && /* @__PURE__ */ jsx12(FretboardExercise2, { ex, onComplete: finishFretboard, dispatch }),
+        ex.tip && /* @__PURE__ */ jsx12(Tip, { text: ex.tip })
       ] })
     ] });
   }
@@ -28804,27 +28791,27 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
     popTimerRef.current = setTimeout(() => setPop(false), 1200);
   };
   const linkedLesson = ex.courseLink ? content.courses.flatMap((c) => c.lessons).find((l) => l.id === ex.courseLink) : null;
-  return /* @__PURE__ */ jsxs9("div", { className: "gr-in-push", children: [
-    pop && /* @__PURE__ */ jsx11(XPPop, { amount: ex.xp, onDone: () => {
+  return /* @__PURE__ */ jsxs10("div", { className: "gr-in-push", children: [
+    pop && /* @__PURE__ */ jsx12(XPPop, { amount: ex.xp, onDone: () => {
     } }),
-    /* @__PURE__ */ jsx11(ExHeader, { ex, onBack }),
-    /* @__PURE__ */ jsxs9("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-      linkedLesson && /* @__PURE__ */ jsx11(LinkedLesson, { lesson: linkedLesson }),
-      /* @__PURE__ */ jsxs9("div", { children: [
-        /* @__PURE__ */ jsxs9("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 5 }, children: [
-          /* @__PURE__ */ jsx11("span", { style: { fontSize: 12, fontWeight: 700, color: C.text2 }, children: "\xC9tapes" }),
-          /* @__PURE__ */ jsxs9("span", { style: { fontSize: 12, fontWeight: 800, color: C.greenInk, fontVariantNumeric: "tabular-nums" }, children: [
+    /* @__PURE__ */ jsx12(ExHeader, { ex, onBack }),
+    /* @__PURE__ */ jsxs10("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+      linkedLesson && /* @__PURE__ */ jsx12(LinkedLesson, { lesson: linkedLesson }),
+      /* @__PURE__ */ jsxs10("div", { children: [
+        /* @__PURE__ */ jsxs10("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 5 }, children: [
+          /* @__PURE__ */ jsx12("span", { style: { fontSize: 12, fontWeight: 700, color: C.text2 }, children: "\xC9tapes" }),
+          /* @__PURE__ */ jsxs10("span", { style: { fontSize: 12, fontWeight: 800, color: C.greenInk, fontVariantNumeric: "tabular-nums" }, children: [
             checked.length,
             "/",
             (ex.steps || []).length
           ] })
         ] }),
-        /* @__PURE__ */ jsx11(ProgressBar, { pct: checked.length / (ex.steps || [1]).length * 100, color: C.green })
+        /* @__PURE__ */ jsx12(ProgressBar, { pct: checked.length / (ex.steps || [1]).length * 100, color: C.green })
       ] }),
-      !done ? /* @__PURE__ */ jsxs9(Fragment7, { children: [
-        /* @__PURE__ */ jsx11("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: (ex.steps || []).map((s, i) => {
+      !done ? /* @__PURE__ */ jsxs10(Fragment8, { children: [
+        /* @__PURE__ */ jsx12("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: (ex.steps || []).map((s, i) => {
           const ck = checked.includes(i);
-          return /* @__PURE__ */ jsx11(
+          return /* @__PURE__ */ jsx12(
             AnswerOption,
             {
               etat: ck ? "correct" : "idle",
@@ -28839,13 +28826,13 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
             i
           );
         }) }),
-        ex.tip && /* @__PURE__ */ jsx11(Tip, { text: ex.tip }),
-        /* @__PURE__ */ jsx11(Button, { size: "lg", full: true, tone: "green", icon: allDone ? "check" : void 0, disabled: !allDone, onClick: finish, children: allDone ? /* @__PURE__ */ jsxs9(Fragment7, { children: [
+        ex.tip && /* @__PURE__ */ jsx12(Tip, { text: ex.tip }),
+        /* @__PURE__ */ jsx12(Button, { size: "lg", full: true, tone: "green", icon: allDone ? "check" : void 0, disabled: !allDone, onClick: finish, children: allDone ? /* @__PURE__ */ jsxs10(Fragment8, { children: [
           "Exercice termin\xE9 \xB7 +",
           ex.xp,
           " XP"
         ] }) : `${checked.length} / ${(ex.steps || []).length} \xE9tapes compl\xE9t\xE9es` })
-      ] }) : /* @__PURE__ */ jsx11(Card, { tone: "green", soft: true, pad: 0, children: /* @__PURE__ */ jsx11(
+      ] }) : /* @__PURE__ */ jsx12(Card, { tone: "green", soft: true, pad: 0, children: /* @__PURE__ */ jsx12(
         ResultScreen,
         {
           confetti: true,
@@ -28854,16 +28841,16 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
           gropiSize: 130,
           title: "Bien jou\xE9 !",
           subtitle: "Gropi a tout entendu depuis ici. Continue comme \xE7a. \u{1F3B8}",
-          actions: /* @__PURE__ */ jsx11(Button, { size: "lg", full: true, tone: "green", onClick: onBack, children: "Retour" }),
+          actions: /* @__PURE__ */ jsx12(Button, { size: "lg", full: true, tone: "green", onClick: onBack, children: "Retour" }),
           style: { padding: "20px 16px" },
-          children: /* @__PURE__ */ jsx11("div", { style: { display: "flex", justifyContent: "center" }, children: /* @__PURE__ */ jsx11(
+          children: /* @__PURE__ */ jsx12("div", { style: { display: "flex", justifyContent: "center" }, children: /* @__PURE__ */ jsx12(
             StatTile,
             {
               tone: "green",
               label: "XP gagn\xE9s",
-              value: /* @__PURE__ */ jsxs9(Fragment7, { children: [
+              value: /* @__PURE__ */ jsxs10(Fragment8, { children: [
                 "+",
-                /* @__PURE__ */ jsx11(AnimatedNumber, { value: ex.xp })
+                /* @__PURE__ */ jsx12(AnimatedNumber, { value: ex.xp })
               ] }),
               style: { minWidth: 150, background: C.surface }
             }
@@ -28877,7 +28864,7 @@ function ExHeader({ ex, onBack }) {
   const C = useC();
   const lvl = ex.lvl || 1;
   const ton = tonModule(ex.mod);
-  return /* @__PURE__ */ jsx11(
+  return /* @__PURE__ */ jsx12(
     SubHeader,
     {
       compact: true,
@@ -28886,29 +28873,29 @@ function ExHeader({ ex, onBack }) {
       backLabel: "Retour aux exercices",
       title: ex.title,
       subtitle: `${ex.dur} min${ex.bpm ? ` \xB7 \u2669 ${ex.bpm} BPM` : ""} \xB7 +${ex.xp} XP`,
-      right: /* @__PURE__ */ jsx11(IconTile, { icon: "guitar-pick", tone: ton, size: 44, style: { background: C.surface } }),
-      children: /* @__PURE__ */ jsxs9("div", { style: { display: "flex", gap: 8, alignItems: "center" }, children: [
-        /* @__PURE__ */ jsx11(Tag, { tone: TON_NIVEAU[lvl], style: { textTransform: "uppercase", letterSpacing: ".06em" }, children: LEVEL_LABELS[lvl] }),
-        /* @__PURE__ */ jsx11("span", { style: { fontSize: T.micro, color: toneOf(C, ton).d }, children: DIFF_STARS[lvl] })
+      right: /* @__PURE__ */ jsx12(Embleme, { id: `module_${ex.mod}`, icon: "guitar-pick", tone: ton, size: 44, style: { background: C.surface } }),
+      children: /* @__PURE__ */ jsxs10("div", { style: { display: "flex", gap: 8, alignItems: "center" }, children: [
+        /* @__PURE__ */ jsx12(Tag, { tone: TON_NIVEAU[lvl], style: { textTransform: "uppercase", letterSpacing: ".06em" }, children: LEVEL_LABELS[lvl] }),
+        /* @__PURE__ */ jsx12("span", { style: { fontSize: T.micro, color: toneOf(C, ton).d }, children: DIFF_STARS[lvl] })
       ] })
     }
   );
 }
 function LinkedLesson({ lesson }) {
   const C = useC();
-  return /* @__PURE__ */ jsxs9(Card, { tone: "primary", soft: true, pad: "10px 14px", style: { display: "flex", gap: 8, alignItems: "center" }, children: [
-    /* @__PURE__ */ jsx11(Ti, { name: "book-2", size: 16, color: C.primary }),
-    /* @__PURE__ */ jsxs9("div", { style: { fontSize: 12, color: C.primaryD }, children: [
+  return /* @__PURE__ */ jsxs10(Card, { tone: "primary", soft: true, pad: "10px 14px", style: { display: "flex", gap: 8, alignItems: "center" }, children: [
+    /* @__PURE__ */ jsx12(Ti, { name: "book-2", size: 16, color: C.primary }),
+    /* @__PURE__ */ jsxs10("div", { style: { fontSize: 12, color: C.primaryD }, children: [
       "Li\xE9 \xE0 la le\xE7on : ",
-      /* @__PURE__ */ jsx11("strong", { children: lesson.title })
+      /* @__PURE__ */ jsx12("strong", { children: lesson.title })
     ] })
   ] });
 }
 function Tip({ text }) {
   const C = useC();
-  return /* @__PURE__ */ jsxs9(Card, { tone: "amber", soft: true, pad: "12px 14px", style: { display: "flex", gap: 10, alignItems: "flex-start" }, children: [
-    /* @__PURE__ */ jsx11(Ti, { name: "bulb", size: 18, color: C.amber, style: { flexShrink: 0, marginTop: 1 } }),
-    /* @__PURE__ */ jsx11("p", { style: { margin: 0, fontSize: T.small, color: C.amberD, lineHeight: 1.55 }, children: text })
+  return /* @__PURE__ */ jsxs10(Card, { tone: "amber", soft: true, pad: "12px 14px", style: { display: "flex", gap: 10, alignItems: "flex-start" }, children: [
+    /* @__PURE__ */ jsx12(Ti, { name: "bulb", size: 18, color: C.amber, style: { flexShrink: 0, marginTop: 1 } }),
+    /* @__PURE__ */ jsx12("p", { style: { margin: 0, fontSize: T.small, color: C.amberD, lineHeight: 1.55 }, children: text })
   ] });
 }
 
@@ -28925,9 +28912,9 @@ init_gropiPoses();
 init_ui();
 init_hooks();
 init_audioEngine();
-import { useState as useState12, useEffect as useEffect10, useRef as useRef7, useCallback as useCallback2, useMemo as useMemo6 } from "react";
+import { useState as useState13, useEffect as useEffect10, useRef as useRef7, useCallback as useCallback2, useMemo as useMemo6 } from "react";
 init_oreille();
-import { Fragment as Fragment8, jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
 var MODES = [
   { key: "interval", label: "Intervalles", icon: "arrows-up-down" },
   { key: "chord_quality", label: "Qualit\xE9 d'accord", icon: "music" },
@@ -28951,18 +28938,18 @@ var SESSION_LENGTH = 8;
 var XP_PAR_REPONSE = 25;
 function EarTraining({ onBack, dispatch, state }) {
   const C = useC();
-  const [audioReady, setAudioReady] = useState12(isAudioLoaded());
-  const [audioError, setAudioError] = useState12(false);
-  const [mode, setMode] = useState12("interval");
-  const [sens, setSens] = useState12("ascending");
-  const [libre, setLibre] = useState12(false);
-  const [question, setQuestion] = useState12(null);
-  const [selected, setSelected] = useState12(null);
-  const [saisie, setSaisie] = useState12([]);
-  const [isPlaying, setIsPlaying] = useState12(false);
-  const [score, setScore] = useState12({ correct: 0, total: 0 });
-  const [sessionDone, setSessionDone] = useState12(false);
-  const [answers, setAnswers] = useState12([]);
+  const [audioReady, setAudioReady] = useState13(isAudioLoaded());
+  const [audioError, setAudioError] = useState13(false);
+  const [mode, setMode] = useState13("interval");
+  const [sens, setSens] = useState13("ascending");
+  const [libre, setLibre] = useState13(false);
+  const [question, setQuestion] = useState13(null);
+  const [selected, setSelected] = useState13(null);
+  const [saisie, setSaisie] = useState13([]);
+  const [isPlaying, setIsPlaying] = useState13(false);
+  const [score, setScore] = useState13({ correct: 0, total: 0 });
+  const [sessionDone, setSessionDone] = useState13(false);
+  const [answers, setAnswers] = useState13([]);
   const finTimerRef = useRef7(null);
   const precedentRef = useRef7(null);
   const hist = useMemo6(() => state?.reviewHistory || {}, [state?.reviewHistory]);
@@ -29098,7 +29085,7 @@ function EarTraining({ onBack, dispatch, state }) {
   const xpReelle = state?.lastGain?.kind === "review" ? state.lastGain.xp || 0 : 0;
   if (sessionDone) {
     const pct = Math.round(score.correct / score.total * 100);
-    return /* @__PURE__ */ jsx12(
+    return /* @__PURE__ */ jsx13(
       ResultScreen,
       {
         pose: pct >= 75 ? POSE_ROLE.reussite : pct >= 50 ? POSE_ROLE.ecoute : POSE_ROLE.calme,
@@ -29112,9 +29099,9 @@ function EarTraining({ onBack, dispatch, state }) {
         ],
         pct,
         pctTone: pct >= 75 ? "green" : pct >= 50 ? "primary" : "danger",
-        actions: /* @__PURE__ */ jsxs10(Fragment8, { children: [
-          /* @__PURE__ */ jsx12(Button, { size: "lg", full: true, tone: "teal", onClick: onBack, children: "Retour" }),
-          /* @__PURE__ */ jsx12(
+        actions: /* @__PURE__ */ jsxs11(Fragment9, { children: [
+          /* @__PURE__ */ jsx13(Button, { size: "lg", full: true, tone: "teal", onClick: onBack, children: "Retour" }),
+          /* @__PURE__ */ jsx13(
             Button,
             {
               size: "lg",
@@ -29142,19 +29129,19 @@ function EarTraining({ onBack, dispatch, state }) {
   const teinte = toneOf(C, "teal");
   const derniere = repondu ? answers[answers.length - 1] : null;
   const poseGropi = !derniere ? POSE_ROLE.ecoute : derniere.correct ? POSE_ROLE.bonne : POSE_ROLE.calme;
-  const explication = !repondu || !question ? null : mode === "dictation" ? /* @__PURE__ */ jsxs10(Fragment8, { children: [
+  const explication = !repondu || !question ? null : mode === "dictation" ? /* @__PURE__ */ jsxs11(Fragment9, { children: [
     "M\xE9lodie : ",
     question.noms.join(" \u2013 "),
     " (degr\xE9s ",
     question.degres.map((d) => d + 1).join(" - "),
     ")."
-  ] }) : mode === "interval" ? /* @__PURE__ */ jsxs10(Fragment8, { children: [
+  ] }) : mode === "interval" ? /* @__PURE__ */ jsxs11(Fragment9, { children: [
     question.detail,
     ". Rep\xE8re : ",
     question.repere
   ] }) : question.repere || null;
-  return /* @__PURE__ */ jsxs10("div", { className: "gr-in-push", style: { display: "flex", flexDirection: "column", minHeight: "100vh", background: C.bg }, children: [
-    /* @__PURE__ */ jsx12(
+  return /* @__PURE__ */ jsxs11("div", { className: "gr-in-push", style: { display: "flex", flexDirection: "column", minHeight: "100vh", background: C.bg }, children: [
+    /* @__PURE__ */ jsx13(
       SubHeader,
       {
         compact: true,
@@ -29162,23 +29149,23 @@ function EarTraining({ onBack, dispatch, state }) {
         onBack,
         title: "Oreille",
         style: { position: "sticky", top: 0, zIndex: 10 },
-        subtitle: /* @__PURE__ */ jsxs10("span", { role: "status", "aria-live": "polite", style: { fontVariantNumeric: "tabular-nums" }, children: [
+        subtitle: /* @__PURE__ */ jsxs11("span", { role: "status", "aria-live": "polite", style: { fontVariantNumeric: "tabular-nums" }, children: [
           score.total,
           "/",
           SESSION_LENGTH,
           " \xB7 ",
-          /* @__PURE__ */ jsx12(AnimatedNumber, { value: score.correct }),
+          /* @__PURE__ */ jsx13(AnimatedNumber, { value: score.correct }),
           " correcte",
           score.correct > 1 ? "s" : ""
         ] }),
-        right: /* @__PURE__ */ jsx12(Gropi, { pose: poseGropi, size: 46, anim: derniere ? "pop" : "bob" }, poseGropi)
+        right: /* @__PURE__ */ jsx13(Gropi, { pose: poseGropi, size: 46, anim: derniere ? "pop" : "bob" }, poseGropi)
       }
     ),
-    /* @__PURE__ */ jsxs10("div", { style: { padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
-      /* @__PURE__ */ jsxs10("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-        /* @__PURE__ */ jsx12("div", { "aria-hidden": "true", style: { display: "flex", gap: 4 }, children: Array.from({ length: SESSION_LENGTH }).map((_, i) => {
+    /* @__PURE__ */ jsxs11("div", { style: { padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }, children: [
+      /* @__PURE__ */ jsxs11("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsx13("div", { "aria-hidden": "true", style: { display: "flex", gap: 4 }, children: Array.from({ length: SESSION_LENGTH }).map((_, i) => {
           const ans = answers[i];
-          return /* @__PURE__ */ jsx12("div", { style: {
+          return /* @__PURE__ */ jsx13("div", { style: {
             flex: 1,
             height: 8,
             borderRadius: R.pill,
@@ -29186,10 +29173,10 @@ function EarTraining({ onBack, dispatch, state }) {
             transition: "background-color var(--gr-dur) ease"
           } }, i);
         }) }),
-        /* @__PURE__ */ jsx12("div", { role: "group", "aria-label": "Mode d'entra\xEEnement", style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }, children: MODES.map((m, i) => {
+        /* @__PURE__ */ jsx13("div", { role: "group", "aria-label": "Mode d'entra\xEEnement", style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }, children: MODES.map((m, i) => {
           const actif = mode === m.key;
           const seule = i === MODES.length - 1 && MODES.length % 2 === 1;
-          return /* @__PURE__ */ jsxs10(
+          return /* @__PURE__ */ jsxs11(
             Card,
             {
               onClick: () => changeMode(m.key),
@@ -29200,14 +29187,14 @@ function EarTraining({ onBack, dispatch, state }) {
               pad: "8px 10px",
               style: { display: "flex", alignItems: "center", gap: 10, minHeight: 52, gridColumn: seule ? "1 / -1" : void 0 },
               children: [
-                /* @__PURE__ */ jsx12(IconTile, { icon: m.icon, tone: actif ? "teal" : "neutral", solid: actif, size: 32 }),
-                /* @__PURE__ */ jsx12("span", { style: { flex: 1, minWidth: 0, fontSize: T.small, fontWeight: 700, lineHeight: 1.25, color: actif ? C.tealD : C.text }, children: m.label })
+                /* @__PURE__ */ jsx13(IconTile, { icon: m.icon, tone: actif ? "teal" : "neutral", solid: actif, size: 32 }),
+                /* @__PURE__ */ jsx13("span", { style: { flex: 1, minWidth: 0, fontSize: T.small, fontWeight: 700, lineHeight: 1.25, color: actif ? C.tealD : C.text }, children: m.label })
               ]
             },
             m.key
           );
         }) }),
-        mode === "interval" && /* @__PURE__ */ jsx12("div", { role: "group", "aria-label": "Sens de l'intervalle", style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: SENS2.map((s) => /* @__PURE__ */ jsx12(
+        mode === "interval" && /* @__PURE__ */ jsx13("div", { role: "group", "aria-label": "Sens de l'intervalle", style: { display: "flex", flexWrap: "wrap", gap: 6 }, children: SENS2.map((s) => /* @__PURE__ */ jsx13(
           Chip,
           {
             tone: "teal",
@@ -29218,11 +29205,11 @@ function EarTraining({ onBack, dispatch, state }) {
           },
           s.key
         )) }),
-        /* @__PURE__ */ jsxs10(Card, { pad: "8px 12px", style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ jsxs10("div", { style: { flex: 1, minWidth: 160, fontSize: 12, color: C.text2, lineHeight: 1.45 }, children: [
-            cfg && vivier && /* @__PURE__ */ jsxs10(Fragment8, { children: [
+        /* @__PURE__ */ jsxs11(Card, { pad: "8px 12px", style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ jsxs11("div", { style: { flex: 1, minWidth: 160, fontSize: 12, color: C.text2, lineHeight: 1.45 }, children: [
+            cfg && vivier && /* @__PURE__ */ jsxs11(Fragment9, { children: [
               "Vivier : ",
-              /* @__PURE__ */ jsxs10("b", { style: { color: C.text }, children: [
+              /* @__PURE__ */ jsxs11("b", { style: { color: C.text }, children: [
                 vivier.pool.length,
                 "/",
                 vivier.total
@@ -29230,9 +29217,9 @@ function EarTraining({ onBack, dispatch, state }) {
               " ",
               cfg.unite
             ] }),
-            mode === "dictation" && /* @__PURE__ */ jsxs10(Fragment8, { children: [
+            mode === "dictation" && /* @__PURE__ */ jsxs11(Fragment9, { children: [
               "Niveau ",
-              /* @__PURE__ */ jsxs10("b", { style: { color: C.text }, children: [
+              /* @__PURE__ */ jsxs11("b", { style: { color: C.text }, children: [
                 niveauDictee,
                 "/",
                 NIVEAUX_DICTEE.length
@@ -29240,21 +29227,21 @@ function EarTraining({ onBack, dispatch, state }) {
               " \xB7 ",
               NIVEAUX_DICTEE[niveauDictee - 1].libelle
             ] }),
-            precisionMode != null && /* @__PURE__ */ jsxs10(Fragment8, { children: [
+            precisionMode != null && /* @__PURE__ */ jsxs11(Fragment9, { children: [
               " \xB7 pr\xE9cision ",
               precisionMode,
               " %"
             ] }),
-            mode === "progression" && leconChiffres && /* @__PURE__ */ jsxs10(Fragment8, { children: [
+            mode === "progression" && leconChiffres && /* @__PURE__ */ jsxs11(Fragment9, { children: [
               " \xB7 chiffres romains : ",
               Math.round(partRomains * 100),
               " % des questions"
             ] })
           ] }),
-          cfg && /* @__PURE__ */ jsx12(Chip, { tone: "teal", selected: libre, onClick: basculerLibre, children: libre ? "Vivier complet" : "Tout d\xE9bloquer" })
+          cfg && /* @__PURE__ */ jsx13(Chip, { tone: "teal", selected: libre, onClick: basculerLibre, children: libre ? "Vivier complet" : "Tout d\xE9bloquer" })
         ] })
       ] }),
-      cfg && vivier?.nouveau != null && /* @__PURE__ */ jsxs10(
+      cfg && vivier?.nouveau != null && /* @__PURE__ */ jsxs11(
         Card,
         {
           role: "status",
@@ -29264,20 +29251,20 @@ function EarTraining({ onBack, dispatch, state }) {
           className: "gr-in-pop",
           style: { display: "flex", gap: 10, alignItems: "center", fontSize: 12, color: C.amberD, lineHeight: 1.45 },
           children: [
-            /* @__PURE__ */ jsx12(IconTile, { icon: "sparkles", tone: "amber", solid: true, size: 30 }),
-            /* @__PURE__ */ jsxs10("span", { children: [
+            /* @__PURE__ */ jsx13(IconTile, { icon: "sparkles", tone: "amber", solid: true, size: 30 }),
+            /* @__PURE__ */ jsxs11("span", { children: [
               "Nouveau dans ton vivier : ",
-              /* @__PURE__ */ jsx12("b", { children: cfg.nom(vivier.nouveau, leconChiffres) })
+              /* @__PURE__ */ jsx13("b", { children: cfg.nom(vivier.nouveau, leconChiffres) })
             ] })
           ]
         }
       ),
-      audioError && /* @__PURE__ */ jsx12(Card, { role: "alert", tone: "danger", soft: true, pad: "12px 14px", className: "gr-in", style: { fontSize: 12, color: C.dangerD, lineHeight: 1.5 }, children: "Les \xE9chantillons audio n'ont pas pu \xEAtre charg\xE9s. V\xE9rifie ta connexion, puis reviens sur cet \xE9cran." }),
-      !audioReady && !audioError && /* @__PURE__ */ jsx12(Card, { role: "status", "aria-live": "polite", tone: "amber", soft: true, pad: "12px 14px", className: "gr-in-fade", style: { fontSize: 12, color: C.amberD, lineHeight: 1.5 }, children: "Chargement des \xE9chantillons audio\u2026" }),
-      audioReady && question && /* @__PURE__ */ jsxs10(Fragment8, { children: [
-        /* @__PURE__ */ jsxs10("div", { className: "gr-in", style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "10px 0 4px" }, children: [
-          /* @__PURE__ */ jsxs10("div", { style: { position: "relative", display: "flex" }, children: [
-            !repondu && !isPlaying && /* @__PURE__ */ jsx12("span", { "aria-hidden": "true", className: "gr-pulse", style: {
+      audioError && /* @__PURE__ */ jsx13(Card, { role: "alert", tone: "danger", soft: true, pad: "12px 14px", className: "gr-in", style: { fontSize: 12, color: C.dangerD, lineHeight: 1.5 }, children: "Les \xE9chantillons audio n'ont pas pu \xEAtre charg\xE9s. V\xE9rifie ta connexion, puis reviens sur cet \xE9cran." }),
+      !audioReady && !audioError && /* @__PURE__ */ jsx13(Card, { role: "status", "aria-live": "polite", tone: "amber", soft: true, pad: "12px 14px", className: "gr-in-fade", style: { fontSize: 12, color: C.amberD, lineHeight: 1.5 }, children: "Chargement des \xE9chantillons audio\u2026" }),
+      audioReady && question && /* @__PURE__ */ jsxs11(Fragment9, { children: [
+        /* @__PURE__ */ jsxs11("div", { className: "gr-in", style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "10px 0 4px" }, children: [
+          /* @__PURE__ */ jsxs11("div", { style: { position: "relative", display: "flex" }, children: [
+            !repondu && !isPlaying && /* @__PURE__ */ jsx13("span", { "aria-hidden": "true", className: "gr-pulse", style: {
               position: "absolute",
               top: 0,
               left: 0,
@@ -29288,7 +29275,7 @@ function EarTraining({ onBack, dispatch, state }) {
               border: `3px solid ${C.teal}`,
               pointerEvents: "none"
             } }),
-            /* @__PURE__ */ jsx12(
+            /* @__PURE__ */ jsx13(
               "button",
               {
                 type: "button",
@@ -29309,13 +29296,13 @@ function EarTraining({ onBack, dispatch, state }) {
                   alignItems: "center",
                   justifyContent: "center"
                 },
-                children: /* @__PURE__ */ jsx12(Ti, { name: isPlaying ? "player-pause" : "player-play", size: 32, color: "currentColor" })
+                children: /* @__PURE__ */ jsx13(Ti, { name: isPlaying ? "player-pause" : "player-play", size: 32, color: "currentColor" })
               }
             )
           ] }),
-          /* @__PURE__ */ jsx12("div", { style: { fontSize: 14, fontWeight: 600, color: C.text, marginTop: 10, lineHeight: 1.45 }, children: question.consigne }),
-          /* @__PURE__ */ jsxs10("div", { style: { display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap", marginTop: 10 }, children: [
-            question.playReference && /* @__PURE__ */ jsxs10(
+          /* @__PURE__ */ jsx13("div", { style: { fontSize: 14, fontWeight: 600, color: C.text, marginTop: 10, lineHeight: 1.45 }, children: question.consigne }),
+          /* @__PURE__ */ jsxs11("div", { style: { display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap", marginTop: 10 }, children: [
+            question.playReference && /* @__PURE__ */ jsxs11(
               Button,
               {
                 variant: "soft",
@@ -29330,7 +29317,7 @@ function EarTraining({ onBack, dispatch, state }) {
                 ]
               }
             ),
-            question.playArpege && /* @__PURE__ */ jsx12(
+            question.playArpege && /* @__PURE__ */ jsx13(
               Button,
               {
                 variant: "soft",
@@ -29343,14 +29330,14 @@ function EarTraining({ onBack, dispatch, state }) {
               }
             )
           ] }),
-          !repondu && /* @__PURE__ */ jsx12("div", { style: { fontSize: T.micro, color: C.text3, marginTop: 8, fontStyle: "italic" }, children: "Tu peux r\xE9\xE9couter autant de fois que tu veux" })
+          !repondu && /* @__PURE__ */ jsx13("div", { style: { fontSize: T.micro, color: C.text3, marginTop: 8, fontStyle: "italic" }, children: "Tu peux r\xE9\xE9couter autant de fois que tu veux" })
         ] }),
-        mode === "dictation" ? /* @__PURE__ */ jsxs10(Fragment8, { children: [
-          /* @__PURE__ */ jsx12("div", { "aria-label": "Ta m\xE9lodie", style: { display: "flex", gap: 6, justifyContent: "center" }, children: question.degres.map((attendu, i) => {
+        mode === "dictation" ? /* @__PURE__ */ jsxs11(Fragment9, { children: [
+          /* @__PURE__ */ jsx13("div", { "aria-label": "Ta m\xE9lodie", style: { display: "flex", gap: 6, justifyContent: "center" }, children: question.degres.map((attendu, i) => {
             const d = saisie[i];
             const ok = repondu && d === attendu;
             const ko = repondu && d !== attendu;
-            return /* @__PURE__ */ jsxs10("div", { className: ok ? "gr-bump" : ko ? "gr-shake" : void 0, style: {
+            return /* @__PURE__ */ jsxs11("div", { className: ok ? "gr-bump" : ko ? "gr-shake" : void 0, style: {
               flex: "1 1 0",
               maxWidth: 76,
               minHeight: 56,
@@ -29365,11 +29352,11 @@ function EarTraining({ onBack, dispatch, state }) {
               background: ok ? C.greenL : ko ? C.dangerL : d == null ? C.surface : C.tealL,
               transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease"
             }, children: [
-              /* @__PURE__ */ jsx12("span", { style: { fontSize: 14, fontWeight: 800, color: ok ? C.greenD : ko ? C.dangerD : d == null ? C.text3 : C.tealD }, children: d != null ? question.touches[d].nom : "\xB7" }),
-              ko && /* @__PURE__ */ jsx12("span", { style: { fontSize: T.micro, color: C.dangerD }, children: question.touches[attendu].nom })
+              /* @__PURE__ */ jsx13("span", { style: { fontSize: 14, fontWeight: 800, color: ok ? C.greenD : ko ? C.dangerD : d == null ? C.text3 : C.tealD }, children: d != null ? question.touches[d].nom : "\xB7" }),
+              ko && /* @__PURE__ */ jsx13("span", { style: { fontSize: T.micro, color: C.dangerD }, children: question.touches[attendu].nom })
             ] }, i);
           }) }),
-          /* @__PURE__ */ jsx12("div", { role: "group", "aria-label": "Notes de la gamme", style: { display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }, children: question.touches.map((t) => /* @__PURE__ */ jsxs10(
+          /* @__PURE__ */ jsx13("div", { role: "group", "aria-label": "Notes de la gamme", style: { display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }, children: question.touches.map((t) => /* @__PURE__ */ jsxs11(
             "button",
             {
               type: "button",
@@ -29393,13 +29380,13 @@ function EarTraining({ onBack, dispatch, state }) {
                 padding: "4px 2px"
               },
               children: [
-                /* @__PURE__ */ jsx12("span", { style: { fontSize: 14, fontWeight: 800, color: C.text }, children: t.nom }),
-                /* @__PURE__ */ jsx12("span", { style: { fontSize: T.micro, color: C.text3 }, children: t.numero })
+                /* @__PURE__ */ jsx13("span", { style: { fontSize: 14, fontWeight: 800, color: C.text }, children: t.nom }),
+                /* @__PURE__ */ jsx13("span", { style: { fontSize: T.micro, color: C.text3 }, children: t.numero })
               ]
             },
             t.degre
           )) }),
-          !repondu && /* @__PURE__ */ jsx12(
+          !repondu && /* @__PURE__ */ jsx13(
             Button,
             {
               variant: "ghost",
@@ -29414,12 +29401,12 @@ function EarTraining({ onBack, dispatch, state }) {
           )
         ] }) : (
           /* Réponse : choix */
-          /* @__PURE__ */ jsx12("div", { style: { display: "grid", gridTemplateColumns: options.length > 4 ? "repeat(2, minmax(0, 1fr))" : "1fr", gap: 8 }, children: options.map((opt) => {
+          /* @__PURE__ */ jsx13("div", { style: { display: "grid", gridTemplateColumns: options.length > 4 ? "repeat(2, minmax(0, 1fr))" : "1fr", gap: 8 }, children: options.map((opt) => {
             const isAnswer = opt.key === question.answer;
             const isSelected = opt.key === selected;
             const etat = !repondu ? "idle" : isAnswer ? "correct" : isSelected ? "wrong" : "muted";
             const suffixe3 = !repondu ? "" : isAnswer ? ", bonne r\xE9ponse" : isSelected ? ", ta r\xE9ponse, incorrecte" : "";
-            return /* @__PURE__ */ jsx12(
+            return /* @__PURE__ */ jsx13(
               AnswerOption,
               {
                 etat,
@@ -29432,20 +29419,20 @@ function EarTraining({ onBack, dispatch, state }) {
             );
           }) })
         ),
-        repondu && /* @__PURE__ */ jsx12(
+        repondu && /* @__PURE__ */ jsx13(
           Feedback,
           {
             correct: !!juste,
             style: { marginTop: 4 },
-            title: /* @__PURE__ */ jsxs10("span", { style: { display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
+            title: /* @__PURE__ */ jsxs11("span", { style: { display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }, children: [
               mode === "dictation" ? juste ? "M\xE9lodie juste !" : `${nbJustes} note${nbJustes > 1 ? "s" : ""} juste${nbJustes > 1 ? "s" : ""} sur ${question.degres.length}.` : juste ? "Correct !" : `La bonne r\xE9ponse \xE9tait : ${bonneOption?.label}`,
-              juste && xpReelle > 0 && /* @__PURE__ */ jsxs10(Tag, { tone: "green", icon: "bolt", children: [
+              juste && xpReelle > 0 && /* @__PURE__ */ jsxs11(Tag, { tone: "green", icon: "bolt", children: [
                 "+",
                 xpReelle,
                 " XP"
               ] })
             ] }),
-            action: score.total < SESSION_LENGTH && /* @__PURE__ */ jsx12(Button, { size: "lg", full: true, iconRight: "arrow-right", onClick: nextQuestion, children: "Question suivante" }),
+            action: score.total < SESSION_LENGTH && /* @__PURE__ */ jsx13(Button, { size: "lg", full: true, iconRight: "arrow-right", onClick: nextQuestion, children: "Question suivante" }),
             children: explication
           }
         )
@@ -29459,7 +29446,7 @@ var JamSession_exports = {};
 __export(JamSession_exports, {
   JamSession: () => JamSession
 });
-import { useState as useState17, useMemo as useMemo8, useEffect as useEffect14, useEffectEvent as useEffectEvent3, useRef as useRef11, useCallback as useCallback5 } from "react";
+import { useState as useState18, useMemo as useMemo8, useEffect as useEffect14, useEffectEvent as useEffectEvent3, useRef as useRef11, useCallback as useCallback5 } from "react";
 init_tokens();
 init_ThemeContext();
 init_Ti();
@@ -30619,25 +30606,25 @@ var fmtDuree = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec) % 60)
 init_tokens();
 init_ThemeContext();
 init_Ti();
-import { Fragment as Fragment11, jsx as jsx16, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Fragment as Fragment12, jsx as jsx17, jsxs as jsxs15 } from "react/jsx-runtime";
 function SuiviSeance({ chrono, sessionComptee, couleur }) {
   const C = useC();
   const secondesJouees = useSecondesJouees(chrono);
   if (!(secondesJouees > 0 || sessionComptee)) return null;
-  return /* @__PURE__ */ jsx16("div", { role: "status", style: { display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", borderRadius: R.md, background: sessionComptee ? C.greenL : C.surface, border: `1px solid ${sessionComptee ? C.greenBorder : C.border}` }, children: sessionComptee ? /* @__PURE__ */ jsxs14(Fragment11, { children: [
-    /* @__PURE__ */ jsx16(Ti, { name: "check", size: 16, color: C.greenD }),
-    /* @__PURE__ */ jsxs14("div", { style: { fontSize: 12.5, color: C.greenD, fontFamily: FONTS.ui, lineHeight: 1.4 }, children: [
-      /* @__PURE__ */ jsx16("b", { children: "S\xE9ance compt\xE9e" }),
+  return /* @__PURE__ */ jsx17("div", { role: "status", style: { display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", borderRadius: R.md, background: sessionComptee ? C.greenL : C.surface, border: `1px solid ${sessionComptee ? C.greenBorder : C.border}` }, children: sessionComptee ? /* @__PURE__ */ jsxs15(Fragment12, { children: [
+    /* @__PURE__ */ jsx17(Ti, { name: "check", size: 16, color: C.greenD }),
+    /* @__PURE__ */ jsxs15("div", { style: { fontSize: 12.5, color: C.greenD, fontFamily: FONTS.ui, lineHeight: 1.4 }, children: [
+      /* @__PURE__ */ jsx17("b", { children: "S\xE9ance compt\xE9e" }),
       " dans ta s\xE9rie et tes objectifs",
       sessionComptee.xp > 0 ? ` \xB7 +${sessionComptee.xp} XP` : sessionComptee.xp === 0 ? " \xB7 XP de pratique du jour d\xE9j\xE0 au maximum" : ""
     ] })
-  ] }) : /* @__PURE__ */ jsxs14("div", { style: { flex: 1 }, children: [
-    /* @__PURE__ */ jsxs14("div", { style: { fontSize: 12, color: C.text2, fontFamily: FONTS.ui }, children: [
+  ] }) : /* @__PURE__ */ jsxs15("div", { style: { flex: 1 }, children: [
+    /* @__PURE__ */ jsxs15("div", { style: { fontSize: 12, color: C.text2, fontFamily: FONTS.ui }, children: [
       "Encore ",
-      /* @__PURE__ */ jsx16("b", { children: fmtDuree(SEUIL_SESSION - secondesJouees) }),
+      /* @__PURE__ */ jsx17("b", { children: fmtDuree(SEUIL_SESSION - secondesJouees) }),
       " de jeu pour que la s\xE9ance compte"
     ] }),
-    /* @__PURE__ */ jsx16("div", { "aria-hidden": "true", style: { height: 4, borderRadius: 2, background: C.border, marginTop: 6, overflow: "hidden" }, children: /* @__PURE__ */ jsx16("div", { style: { width: `${Math.min(100, secondesJouees / SEUIL_SESSION * 100)}%`, height: "100%", background: couleur, transition: "width 1s linear" } }) })
+    /* @__PURE__ */ jsx17("div", { "aria-hidden": "true", style: { height: 4, borderRadius: 2, background: C.border, marginTop: 6, overflow: "hidden" }, children: /* @__PURE__ */ jsx17("div", { style: { width: `${Math.min(100, secondesJouees / SEUIL_SESSION * 100)}%`, height: "100%", background: couleur, transition: "width 1s linear" } }) })
   ] }) });
 }
 
@@ -30645,8 +30632,8 @@ function SuiviSeance({ chrono, sessionComptee, couleur }) {
 init_tokens();
 init_ThemeContext();
 init_ui();
-import { useState as useState16, useEffect as useEffect13, useEffectEvent as useEffectEvent2, useRef as useRef10 } from "react";
-import { Fragment as Fragment12, jsx as jsx17, jsxs as jsxs15 } from "react/jsx-runtime";
+import { useState as useState17, useEffect as useEffect13, useEffectEvent as useEffectEvent2, useRef as useRef10 } from "react";
+import { Fragment as Fragment13, jsx as jsx18, jsxs as jsxs16 } from "react/jsx-runtime";
 var CONSTRAINTS = [
   { text: "Joue UNIQUEMENT des notes longues. Z\xE9ro double-croche.", level: "Facile" },
   { text: "Chaque phrase doit finir sur une note de l'accord.", level: "Facile" },
@@ -30677,10 +30664,10 @@ var niveauParDefaut = (niveauApp) => niveauApp >= 16 ? "Difficile" : niveauApp >
 var TON_NIVEAU2 = { "Facile": "green", "Moyen": "amber", "Difficile": "coral" };
 function CarteContrainte({ chrono, enLecture, contextId, niveauApp, dispatch }) {
   const C = useC();
-  const [niveauContrainte, setNiveauContrainte] = useState16(() => niveauParDefaut(niveauApp || 1));
-  const [constraint, setConstraint] = useState16(null);
-  const [resteContrainte, setResteContrainte] = useState16(DUREE_CONTRAINTE);
-  const [contraintesTenues, setContraintesTenues] = useState16(0);
+  const [niveauContrainte, setNiveauContrainte] = useState17(() => niveauParDefaut(niveauApp || 1));
+  const [constraint, setConstraint] = useState17(null);
+  const [resteContrainte, setResteContrainte] = useState17(DUREE_CONTRAINTE);
+  const [contraintesTenues, setContraintesTenues] = useState17(0);
   const tenue = constraint && resteContrainte === 0;
   const contrainteTenueRef = useRef10(null);
   const surSeconde = useEffectEvent2(() => {
@@ -30700,7 +30687,7 @@ function CarteContrainte({ chrono, enLecture, contextId, niveauApp, dispatch }) 
     setConstraint(pool[Math.floor(Math.random() * pool.length)]);
     setResteContrainte(DUREE_CONTRAINTE);
   };
-  return /* @__PURE__ */ jsxs15(
+  return /* @__PURE__ */ jsxs16(
     Card,
     {
       tone: constraint ? "amber" : void 0,
@@ -30709,15 +30696,15 @@ function CarteContrainte({ chrono, enLecture, contextId, niveauApp, dispatch }) 
       className: "gr-in-pop",
       style: { display: "flex", flexDirection: "column", gap: 10, transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease" },
       children: [
-        /* @__PURE__ */ jsxs15("div", { style: { display: "flex", alignItems: "center", gap: 8, minHeight: 24 }, children: [
-          /* @__PURE__ */ jsx17(Eyebrow, { tone: constraint ? "amber" : "neutral", style: { flex: 1 }, children: "Contrainte du moment" }),
-          contraintesTenues > 0 && /* @__PURE__ */ jsx17("span", { className: "gr-tada", style: { display: "inline-flex" }, children: /* @__PURE__ */ jsxs15(Tag, { tone: "green", icon: "check", children: [
+        /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "center", gap: 8, minHeight: 24 }, children: [
+          /* @__PURE__ */ jsx18(Eyebrow, { tone: constraint ? "amber" : "neutral", style: { flex: 1 }, children: "Contrainte du moment" }),
+          contraintesTenues > 0 && /* @__PURE__ */ jsx18("span", { className: "gr-tada", style: { display: "inline-flex" }, children: /* @__PURE__ */ jsxs16(Tag, { tone: "green", icon: "check", children: [
             contraintesTenues,
             " tenue",
             contraintesTenues > 1 ? "s" : ""
           ] }) }, contraintesTenues)
         ] }),
-        /* @__PURE__ */ jsx17(
+        /* @__PURE__ */ jsx18(
           Segmented,
           {
             label: "Difficult\xE9 des contraintes",
@@ -30730,25 +30717,25 @@ function CarteContrainte({ chrono, enLecture, contextId, niveauApp, dispatch }) 
             options: NIVEAUX_CONTRAINTE.map((n) => ({ value: n, label: n }))
           }
         ),
-        constraint ? /* @__PURE__ */ jsxs15(Fragment12, { children: [
-          /* @__PURE__ */ jsx17("div", { id: "contrainte-texte", "aria-live": "polite", style: { fontSize: T.body, color: C.amberD, lineHeight: 1.5, fontWeight: 700 }, children: /* @__PURE__ */ jsx17("span", { className: "gr-in-pop", style: { display: "block" }, children: constraint.text }, constraint.text) }),
-          /* @__PURE__ */ jsx17("div", { style: { display: "flex" }, children: /* @__PURE__ */ jsx17(Tag, { tone: TON_NIVEAU2[constraint.level], children: constraint.level }) }),
-          /* @__PURE__ */ jsxs15("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
-            tenue ? /* @__PURE__ */ jsxs15("div", { className: "gr-in-pop", style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, fontSize: T.small, fontWeight: 700, color: C.greenD }, children: [
-              /* @__PURE__ */ jsx17(IconTile, { icon: "check", tone: "green", solid: true, size: 30, style: { borderRadius: R.pill } }),
+        constraint ? /* @__PURE__ */ jsxs16(Fragment13, { children: [
+          /* @__PURE__ */ jsx18("div", { id: "contrainte-texte", "aria-live": "polite", style: { fontSize: T.body, color: C.amberD, lineHeight: 1.5, fontWeight: 700 }, children: /* @__PURE__ */ jsx18("span", { className: "gr-in-pop", style: { display: "block" }, children: constraint.text }, constraint.text) }),
+          /* @__PURE__ */ jsx18("div", { style: { display: "flex" }, children: /* @__PURE__ */ jsx18(Tag, { tone: TON_NIVEAU2[constraint.level], children: constraint.level }) }),
+          /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
+            tenue ? /* @__PURE__ */ jsxs16("div", { className: "gr-in-pop", style: { flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, fontSize: T.small, fontWeight: 700, color: C.greenD }, children: [
+              /* @__PURE__ */ jsx18(IconTile, { icon: "check", tone: "green", solid: true, size: 30, style: { borderRadius: R.pill } }),
               "Tenue 2 minutes, bravo."
-            ] }) : /* @__PURE__ */ jsxs15("div", { style: { flex: 1, minWidth: 0 }, children: [
-              /* @__PURE__ */ jsx17("div", { style: { fontSize: 12, color: C.amberD, lineHeight: 1.45 }, children: !enLecture ? "Lance le backing : le chrono tourne pendant que tu joues." : /* @__PURE__ */ jsxs15(Fragment12, { children: [
+            ] }) : /* @__PURE__ */ jsxs16("div", { style: { flex: 1, minWidth: 0 }, children: [
+              /* @__PURE__ */ jsx18("div", { style: { fontSize: 12, color: C.amberD, lineHeight: 1.45 }, children: !enLecture ? "Lance le backing : le chrono tourne pendant que tu joues." : /* @__PURE__ */ jsxs16(Fragment13, { children: [
                 "Tiens-la encore ",
-                /* @__PURE__ */ jsx17("b", { style: { fontVariantNumeric: "tabular-nums" }, children: fmtDuree(resteContrainte) })
+                /* @__PURE__ */ jsx18("b", { style: { fontVariantNumeric: "tabular-nums" }, children: fmtDuree(resteContrainte) })
               ] }) }),
-              /* @__PURE__ */ jsx17("div", { "aria-hidden": "true", style: { marginTop: 6 }, children: /* @__PURE__ */ jsx17(ProgressBar, { pct: (DUREE_CONTRAINTE - resteContrainte) / DUREE_CONTRAINTE * 100, color: C.amber, track: C.amberBorder, h: 8 }) })
+              /* @__PURE__ */ jsx18("div", { "aria-hidden": "true", style: { marginTop: 6 }, children: /* @__PURE__ */ jsx18(ProgressBar, { pct: (DUREE_CONTRAINTE - resteContrainte) / DUREE_CONTRAINTE * 100, color: C.amber, track: C.amberBorder, h: 8 }) })
             ] }),
-            tenue ? /* @__PURE__ */ jsx17(Button, { tone: "amber", iconRight: "arrow-right", onClick: () => randomConstraint(), children: "Suivante" }) : /* @__PURE__ */ jsx17(Button, { variant: "secondary", tone: "amber", onClick: () => randomConstraint(), children: "Changer" })
+            tenue ? /* @__PURE__ */ jsx18(Button, { tone: "amber", iconRight: "arrow-right", onClick: () => randomConstraint(), children: "Suivante" }) : /* @__PURE__ */ jsx18(Button, { variant: "secondary", tone: "amber", onClick: () => randomConstraint(), children: "Changer" })
           ] })
-        ] }) : /* @__PURE__ */ jsxs15("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
-          /* @__PURE__ */ jsx17("div", { style: { flex: 1, minWidth: 0, fontSize: T.small, color: C.text2, lineHeight: 1.45 }, children: "Une limite claire, tenue 2 minutes : c'est ce qui fait progresser en impro." }),
-          /* @__PURE__ */ jsx17(Button, { tone: "amber", onClick: () => randomConstraint(), children: "Tirer" })
+        ] }) : /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "center", gap: 10 }, children: [
+          /* @__PURE__ */ jsx18("div", { style: { flex: 1, minWidth: 0, fontSize: T.small, color: C.text2, lineHeight: 1.45 }, children: "Une limite claire, tenue 2 minutes : c'est ce qui fait progresser en impro." }),
+          /* @__PURE__ */ jsx18(Button, { tone: "amber", onClick: () => randomConstraint(), children: "Tirer" })
         ] })
       ]
     }
@@ -31893,7 +31880,7 @@ var AMBIANCE_DEFAUT = { decay: 1.8, wet: 0.12, delay: false, pianoDb: -25 };
 var ambiancePour = (style) => AMBIANCES[style] || AMBIANCE_DEFAUT;
 
 // src/screens/JamSession.jsx
-import { Fragment as Fragment13, jsx as jsx18, jsxs as jsxs16 } from "react/jsx-runtime";
+import { Fragment as Fragment14, jsx as jsx19, jsxs as jsxs17 } from "react/jsx-runtime";
 var PACKS = [blues_shuffle_default, funk_16_default, rock_8_default, jazz_swing_default, bossa_nova_default, ballade_pop_default];
 var cacheEchantillons = /* @__PURE__ */ new Map();
 function chargerEchantillons(cle2, urls, baseUrl, delaiMs) {
@@ -31958,18 +31945,18 @@ function creerKitBatterie(buffers, sortie, sortieCharleston) {
 }
 function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord, onSecondeJouee, onLecture }) {
   const C = useC();
-  const [playing, setPlaying] = useState17(false);
-  const [compte, setCompte] = useState17(null);
-  const [rampe, setRampe] = useState17(false);
-  const [energie, setEnergie] = useState17(3);
-  const [coupes, setCoupes] = useState17({ accords: false, basse: false, batterie: false });
-  const [reglagesOuverts, setReglagesOuverts] = useState17(false);
+  const [playing, setPlaying] = useState18(false);
+  const [compte, setCompte] = useState18(null);
+  const [rampe, setRampe] = useState18(false);
+  const [energie, setEnergie] = useState18(3);
+  const [coupes, setCoupes] = useState18({ accords: false, basse: false, batterie: false });
+  const [reglagesOuverts, setReglagesOuverts] = useState18(false);
   useWakeLock(playing);
-  const [beat, setBeat] = useState17(0);
-  const [currentChord, setCurrentChord] = useState17(0);
-  const [loading, setLoading] = useState17(false);
-  const [playError, setPlayError] = useState17(null);
-  const [interrompu, setInterrompu] = useState17(false);
+  const [beat, setBeat] = useState18(0);
+  const [currentChord, setCurrentChord] = useState18(0);
+  const [loading, setLoading] = useState18(false);
+  const [playError, setPlayError] = useState18(null);
+  const [interrompu, setInterrompu] = useState18(false);
   const samplerRef = useRef11(null);
   const bassRef = useRef11(null);
   const kickRef = useRef11(null);
@@ -32644,14 +32631,14 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
   const fondLecture = loading ? C.surface2 : playing ? context2.color : C.primaryBtn;
   const trancheLecture = loading ? C.surface2 : playing ? `color-mix(in srgb, ${context2.color} 72%, #000)` : C.primaryEdge;
   const bascule = "background-color var(--gr-dur-press) ease";
-  return /* @__PURE__ */ jsxs16(Card, { pad: "14px 14px 12px", style: {
+  return /* @__PURE__ */ jsxs17(Card, { pad: "14px 14px 12px", style: {
     border: `2px solid ${playing ? context2.color : C.border}`,
     transition: "border-color var(--gr-dur) ease"
   }, children: [
-    /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "center", gap: 14 }, children: [
-      /* @__PURE__ */ jsxs16("div", { style: { flex: 1, minWidth: 0 }, "aria-live": "polite", children: [
-        /* @__PURE__ */ jsx18(Eyebrow, { tone: "neutral", style: { color: C.text2 }, children: compte != null ? "Pr\xE9pare-toi" : playing ? "Maintenant" : "Premier accord" }),
-        /* @__PURE__ */ jsx18("div", { style: {
+    /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 14 }, children: [
+      /* @__PURE__ */ jsxs17("div", { style: { flex: 1, minWidth: 0 }, "aria-live": "polite", children: [
+        /* @__PURE__ */ jsx19(Eyebrow, { tone: "neutral", style: { color: C.text2 }, children: compte != null ? "Pr\xE9pare-toi" : playing ? "Maintenant" : "Premier accord" }),
+        /* @__PURE__ */ jsx19("div", { style: {
           fontSize: compte != null ? 46 : 40,
           fontWeight: 800,
           lineHeight: 1.05,
@@ -32663,13 +32650,13 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
           fontVariantNumeric: "tabular-nums",
           transition: "color var(--gr-dur-fast) ease"
         }, children: compte != null ? `${compte}\u2026` : nomAccord(root, accord, context2.scale) }),
-        /* @__PURE__ */ jsx18("div", { "aria-hidden": "true", style: { display: "flex", gap: 4, marginTop: 6, height: 8 }, children: Array.from({ length: accord.bars }, (_, b) => /* @__PURE__ */ jsx18("div", { style: { width: 20, height: 8, borderRadius: R.pill, background: b <= mesureDansAccord ? context2.color : C.border, transition: bascule } }, b)) }),
-        /* @__PURE__ */ jsxs16("div", { style: { fontSize: T.small, color: C.text2, marginTop: 7 }, children: [
+        /* @__PURE__ */ jsx19("div", { "aria-hidden": "true", style: { display: "flex", gap: 4, marginTop: 6, height: 8 }, children: Array.from({ length: accord.bars }, (_, b) => /* @__PURE__ */ jsx19("div", { style: { width: 20, height: 8, borderRadius: R.pill, background: b <= mesureDansAccord ? context2.color : C.border, transition: bascule } }, b)) }),
+        /* @__PURE__ */ jsxs17("div", { style: { fontSize: T.small, color: C.text2, marginTop: 7 }, children: [
           "Ensuite : ",
-          /* @__PURE__ */ jsx18("b", { style: { color: C.text }, children: nomAccord(root, suivant, context2.scale) })
+          /* @__PURE__ */ jsx19("b", { style: { color: C.text }, children: nomAccord(root, suivant, context2.scale) })
         ] })
       ] }),
-      /* @__PURE__ */ jsx18(
+      /* @__PURE__ */ jsx19(
         "button",
         {
           type: "button",
@@ -32691,11 +32678,11 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
             alignItems: "center",
             justifyContent: "center"
           },
-          children: loading ? /* @__PURE__ */ jsx18("span", { className: "gr-btn-spin", "aria-hidden": "true", style: { fontSize: 22 } }) : /* @__PURE__ */ jsx18(Ti, { name: playing ? "player-pause" : "player-play", size: 30, color: "currentColor" })
+          children: loading ? /* @__PURE__ */ jsx19("span", { className: "gr-btn-spin", "aria-hidden": "true", style: { fontSize: 22 } }) : /* @__PURE__ */ jsx19(Ti, { name: playing ? "player-pause" : "player-play", size: 30, color: "currentColor" })
         }
       )
     ] }),
-    playError && /* @__PURE__ */ jsxs16(
+    playError && /* @__PURE__ */ jsxs17(
       Card,
       {
         role: "alert",
@@ -32705,22 +32692,22 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
         className: "gr-in-pop",
         style: { display: "flex", alignItems: "center", gap: 8, marginTop: 10, borderRadius: R.md },
         children: [
-          /* @__PURE__ */ jsx18(Ti, { name: "alert-circle", size: 16, color: C.dangerD, style: { flexShrink: 0 } }),
-          /* @__PURE__ */ jsx18("span", { style: { fontSize: 12, color: C.dangerD, lineHeight: 1.4, flex: 1, minWidth: 0 }, children: playError }),
-          /* @__PURE__ */ jsx18(Button, { variant: "ghost", tone: "danger", size: "sm", onClick: startBacking, style: { flexShrink: 0, minHeight: 44 }, children: interrompu ? "Reprendre" : "R\xE9essayer" })
+          /* @__PURE__ */ jsx19(Ti, { name: "alert-circle", size: 16, color: C.dangerD, style: { flexShrink: 0 } }),
+          /* @__PURE__ */ jsx19("span", { style: { fontSize: 12, color: C.dangerD, lineHeight: 1.4, flex: 1, minWidth: 0 }, children: playError }),
+          /* @__PURE__ */ jsx19(Button, { variant: "ghost", tone: "danger", size: "sm", onClick: startBacking, style: { flexShrink: 0, minHeight: 44 }, children: interrompu ? "Reprendre" : "R\xE9essayer" })
         ]
       }
     ),
-    /* @__PURE__ */ jsx18("div", { style: { display: "flex", gap: 3, margin: "14px 0 10px" }, "aria-hidden": "true", children: Array.from({ length: totalBars }).map((_, i) => /* @__PURE__ */ jsx18("div", { style: {
+    /* @__PURE__ */ jsx19("div", { style: { display: "flex", gap: 3, margin: "14px 0 10px" }, "aria-hidden": "true", children: Array.from({ length: totalBars }).map((_, i) => /* @__PURE__ */ jsx19("div", { style: {
       flex: 1,
       height: 6,
       borderRadius: R.pill,
       background: enJeu && i === beat ? context2.color : enJeu && i < beat ? `color-mix(in srgb, ${context2.color} 30%, ${C.border})` : C.border,
       transition: bascule
     } }, i)) }),
-    /* @__PURE__ */ jsx18("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: progression.map((chord, i) => {
+    /* @__PURE__ */ jsx19("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" }, children: progression.map((chord, i) => {
       const isActive = enJeu && i === currentChord;
-      return /* @__PURE__ */ jsxs16("div", { style: {
+      return /* @__PURE__ */ jsxs17("div", { style: {
         padding: "5px 11px",
         borderRadius: R.pill,
         background: isActive ? context2.colorL : C.bg,
@@ -32732,23 +32719,23 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
         transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease, color var(--gr-dur-fast) ease, scale var(--gr-dur) var(--gr-ease-spring)"
       }, children: [
         nomAccord(root, chord, context2.scale),
-        /* @__PURE__ */ jsxs16("span", { style: { fontSize: T.micro, fontWeight: 600, color: isActive ? context2.colorD : C.text3, marginLeft: 4 }, children: [
+        /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.micro, fontWeight: 600, color: isActive ? context2.colorD : C.text3, marginLeft: 4 }, children: [
           "\xD7",
           chord.bars
         ] })
       ] }, i);
     }) }),
-    /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.border}` }, children: [
-      /* @__PURE__ */ jsxs16("div", { role: "group", "aria-label": "Tempo", style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-        /* @__PURE__ */ jsx18(IconButton, { icon: "minus", label: "Ralentir de 5", onClick: () => changerTempo(-5) }),
-        /* @__PURE__ */ jsxs16("div", { style: { minWidth: 52, textAlign: "center" }, children: [
-          /* @__PURE__ */ jsx18("div", { style: { fontSize: T.h3, fontWeight: 800, color: C.text, lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: bpm }),
-          /* @__PURE__ */ jsx18("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.text3, marginTop: 2 }, children: "BPM" })
+    /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.border}` }, children: [
+      /* @__PURE__ */ jsxs17("div", { role: "group", "aria-label": "Tempo", style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+        /* @__PURE__ */ jsx19(IconButton, { icon: "minus", label: "Ralentir de 5", onClick: () => changerTempo(-5) }),
+        /* @__PURE__ */ jsxs17("div", { style: { minWidth: 52, textAlign: "center" }, children: [
+          /* @__PURE__ */ jsx19("div", { style: { fontSize: T.h3, fontWeight: 800, color: C.text, lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: bpm }),
+          /* @__PURE__ */ jsx19("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.text3, marginTop: 2 }, children: "BPM" })
         ] }),
-        /* @__PURE__ */ jsx18(IconButton, { icon: "plus", label: "Acc\xE9l\xE9rer de 5", onClick: () => changerTempo(5) })
+        /* @__PURE__ */ jsx19(IconButton, { icon: "plus", label: "Acc\xE9l\xE9rer de 5", onClick: () => changerTempo(5) })
       ] }),
-      /* @__PURE__ */ jsx18("div", { style: { flex: 1 } }),
-      /* @__PURE__ */ jsxs16(
+      /* @__PURE__ */ jsx19("div", { style: { flex: 1 } }),
+      /* @__PURE__ */ jsxs17(
         Pastille,
         {
           C,
@@ -32758,12 +32745,12 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
           style: { flexDirection: "column", alignItems: "flex-start", gap: 0, padding: "4px 12px", fontSize: 12, lineHeight: 1.25, textAlign: "left", flexShrink: 1, whiteSpace: "normal" },
           children: [
             "Acc\xE9l\xE9ration",
-            /* @__PURE__ */ jsx18("span", { style: { fontSize: T.micro, fontWeight: 600, color: rampe ? context2.colorD : C.text3 }, children: "+5 toutes les 2 grilles" })
+            /* @__PURE__ */ jsx19("span", { style: { fontSize: T.micro, fontWeight: 600, color: rampe ? context2.colorD : C.text3 }, children: "+5 toutes les 2 grilles" })
           ]
         }
       )
     ] }),
-    /* @__PURE__ */ jsxs16("button", { type: "button", onClick: () => setReglagesOuverts((o) => !o), "aria-expanded": reglagesOuverts, className: "gr-squish gr-focus", style: {
+    /* @__PURE__ */ jsxs17("button", { type: "button", onClick: () => setReglagesOuverts((o) => !o), "aria-expanded": reglagesOuverts, className: "gr-squish gr-focus", style: {
       display: "flex",
       alignItems: "center",
       gap: 6,
@@ -32780,25 +32767,25 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
       color: C.text2,
       textAlign: "left"
     }, children: [
-      /* @__PURE__ */ jsx18("span", { "aria-hidden": "true", style: { display: "inline-flex", transform: reglagesOuverts ? "rotate(90deg)" : "none", transition: "transform var(--gr-dur-fast) var(--gr-ease-out)" }, children: /* @__PURE__ */ jsx18(Ti, { name: "chevron-right", size: 15, color: "currentColor" }) }),
+      /* @__PURE__ */ jsx19("span", { "aria-hidden": "true", style: { display: "inline-flex", transform: reglagesOuverts ? "rotate(90deg)" : "none", transition: "transform var(--gr-dur-fast) var(--gr-ease-out)" }, children: /* @__PURE__ */ jsx19(Ti, { name: "chevron-right", size: 15, color: "currentColor" }) }),
       "R\xE9gler le groupe",
-      /* @__PURE__ */ jsxs16("span", { style: { fontWeight: 500, color: C.text3 }, children: [
+      /* @__PURE__ */ jsxs17("span", { style: { fontWeight: 500, color: C.text3 }, children: [
         "\xB7 ",
         LIBELLE_ENERGIE[energie].toLowerCase(),
         Object.values(coupes).some(Boolean) ? ` \xB7 sans ${Object.entries(coupes).filter(([, v]) => v).map(([k]) => k).join(", ")}` : ""
       ] })
     ] }),
-    reglagesOuverts && /* @__PURE__ */ jsxs16("div", { className: "gr-in", style: { paddingTop: 4 }, children: [
-      /* @__PURE__ */ jsxs16("div", { role: "group", "aria-label": "Intensit\xE9 du groupe", style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-        /* @__PURE__ */ jsx18("span", { style: { fontSize: 12, fontWeight: 600, color: C.text2, width: 64 }, children: "Intensit\xE9" }),
-        /* @__PURE__ */ jsx18(IconButton, { icon: "minus", label: "Plus calme", disabled: energie === 1, onClick: () => changerEnergie(-1), style: { opacity: energie === 1 ? 0.4 : 1 } }),
-        /* @__PURE__ */ jsxs16("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center" }, children: [
-          /* @__PURE__ */ jsx18("div", { "aria-hidden": "true", style: { width: "100%", maxWidth: 120 }, children: /* @__PURE__ */ jsx18(Gauge, { value: energie, max: 5, color: context2.color }) }),
-          /* @__PURE__ */ jsx18("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.text2, marginTop: 4 }, children: LIBELLE_ENERGIE[energie] })
+    reglagesOuverts && /* @__PURE__ */ jsxs17("div", { className: "gr-in", style: { paddingTop: 4 }, children: [
+      /* @__PURE__ */ jsxs17("div", { role: "group", "aria-label": "Intensit\xE9 du groupe", style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+        /* @__PURE__ */ jsx19("span", { style: { fontSize: 12, fontWeight: 600, color: C.text2, width: 64 }, children: "Intensit\xE9" }),
+        /* @__PURE__ */ jsx19(IconButton, { icon: "minus", label: "Plus calme", disabled: energie === 1, onClick: () => changerEnergie(-1), style: { opacity: energie === 1 ? 0.4 : 1 } }),
+        /* @__PURE__ */ jsxs17("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center" }, children: [
+          /* @__PURE__ */ jsx19("div", { "aria-hidden": "true", style: { width: "100%", maxWidth: 120 }, children: /* @__PURE__ */ jsx19(Gauge, { value: energie, max: 5, color: context2.color }) }),
+          /* @__PURE__ */ jsx19("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.text2, marginTop: 4 }, children: LIBELLE_ENERGIE[energie] })
         ] }),
-        /* @__PURE__ */ jsx18(IconButton, { icon: "plus", label: "Plus intense", disabled: energie === 5, onClick: () => changerEnergie(1), style: { opacity: energie === 5 ? 0.4 : 1 } })
+        /* @__PURE__ */ jsx19(IconButton, { icon: "plus", label: "Plus intense", disabled: energie === 5, onClick: () => changerEnergie(1), style: { opacity: energie === 5 ? 0.4 : 1 } })
       ] }),
-      /* @__PURE__ */ jsx18("div", { role: "group", "aria-label": "Instruments", style: { display: "flex", gap: 6, marginTop: 10 }, children: [["accords", "Accords"], ["basse", "Basse"], ["batterie", "Batterie"]].map(([k, label]) => /* @__PURE__ */ jsx18(
+      /* @__PURE__ */ jsx19("div", { role: "group", "aria-label": "Instruments", style: { display: "flex", gap: 6, marginTop: 10 }, children: [["accords", "Accords"], ["basse", "Basse"], ["batterie", "Batterie"]].map(([k, label]) => /* @__PURE__ */ jsx19(
         Pastille,
         {
           C,
@@ -32810,13 +32797,13 @@ function BackingTrackPlayer({ context: context2, root, bpm, onBpmChange, onChord
         },
         k
       )) }),
-      /* @__PURE__ */ jsx18("div", { style: { fontSize: T.micro, color: C.text3, marginTop: 6 }, children: "Coupe la basse pour faire entendre l'harmonie toi-m\xEAme." })
+      /* @__PURE__ */ jsx19("div", { style: { fontSize: T.micro, color: C.text3, marginTop: 6 }, children: "Coupe la basse pour faire entendre l'harmonie toi-m\xEAme." })
     ] })
   ] });
 }
 function Pastille({ C, couleurs: couleurs2, actif = false, style, children, ...rest }) {
   const bord = actif ? couleurs2.color : C.border;
-  return /* @__PURE__ */ jsx18("button", { type: "button", "aria-pressed": actif, className: "gr-press gr-focus", style: {
+  return /* @__PURE__ */ jsx19("button", { type: "button", "aria-pressed": actif, className: "gr-press gr-focus", style: {
     ...relief(bord, 2),
     display: "inline-flex",
     alignItems: "center",
@@ -32838,9 +32825,9 @@ function Pastille({ C, couleurs: couleurs2, actif = false, style, children, ...r
   }, ...rest, children });
 }
 function ChoixPastilles({ C, ctx, titre, options, valeur, onChoix }) {
-  return /* @__PURE__ */ jsxs16("div", { role: "group", "aria-label": titre, style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 10 }, children: [
-    /* @__PURE__ */ jsx18(Eyebrow, { style: { color: ctx.colorD, minWidth: 62 }, children: titre }),
-    options.map((o) => /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsxs17("div", { role: "group", "aria-label": titre, style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: 10 }, children: [
+    /* @__PURE__ */ jsx19(Eyebrow, { style: { color: ctx.colorD, minWidth: 62 }, children: titre }),
+    options.map((o) => /* @__PURE__ */ jsx19(
       Pastille,
       {
         C,
@@ -32857,15 +32844,15 @@ function ChoixPastilles({ C, ctx, titre, options, valeur, onChoix }) {
 function JamSession({ onBack, dispatch, state }) {
   const C = useC();
   const CONTEXTS = useMemo8(() => makeContexts(C), [C]);
-  const [contextId, setContextId] = useState17("blues_minor");
-  const [root, setRoot] = useState17("A");
-  const [displayMode, setDisplayMode] = useState17("notes");
-  const [showRootPicker, setShowRootPicker] = useState17(false);
-  const [bpm, setBpm] = useState17(CONTEXTS[0].bpm);
-  const [accordIdx, setAccordIdx] = useState17(null);
-  const [enLecture, setEnLecture] = useState17(false);
-  const [chrono] = useState17(creerChrono);
-  const [sessionComptee, setSessionComptee] = useState17(null);
+  const [contextId, setContextId] = useState18("blues_minor");
+  const [root, setRoot] = useState18("A");
+  const [displayMode, setDisplayMode] = useState18("notes");
+  const [showRootPicker, setShowRootPicker] = useState18(false);
+  const [bpm, setBpm] = useState18(CONTEXTS[0].bpm);
+  const [accordIdx, setAccordIdx] = useState18(null);
+  const [enLecture, setEnLecture] = useState18(false);
+  const [chrono] = useState18(creerChrono);
+  const [sessionComptee, setSessionComptee] = useState18(null);
   const sessionCompteeRef = useRef11(false);
   const unSecondeDePlus = () => {
     chrono.tic();
@@ -32878,7 +32865,7 @@ function JamSession({ onBack, dispatch, state }) {
     dispatch({ type: "JAM_PROGRES", seance: true });
     dispatch({ type: "PRACTICE_DONE", minutes: Math.round(secondes2 / 60) });
   };
-  const [gainVu, setGainVu] = useState17(state?.lastGain);
+  const [gainVu, setGainVu] = useState18(state?.lastGain);
   if (state?.lastGain !== gainVu) {
     setGainVu(state?.lastGain);
     if (sessionComptee?.xp === null && state?.lastGain?.kind === "practice") {
@@ -32907,8 +32894,8 @@ function JamSession({ onBack, dispatch, state }) {
     setEnLecture(joue);
     if (!joue) enregistrerTemps();
   };
-  const [grilleId, setGrilleId] = useState17(null);
-  const [gammeChoisie, setGammeChoisie] = useState17(null);
+  const [grilleId, setGrilleId] = useState18(null);
+  const [gammeChoisie, setGammeChoisie] = useState18(null);
   const ctxBase = CONTEXTS.find((c) => c.id === contextId);
   const ctx = useMemo8(() => appliquerChoix(ctxBase, grilleId, gammeChoisie), [ctxBase, grilleId, gammeChoisie]);
   const packDuStyle = packPourStyle(getStyle(ctx.id), PACKS);
@@ -32936,10 +32923,10 @@ function JamSession({ onBack, dispatch, state }) {
     const idx = CHROMATIC4.indexOf(root);
     setRoot(CHROMATIC4[(idx + dir + 12) % 12]);
   };
-  const suivi = /* @__PURE__ */ jsx18(SuiviSeance, { chrono, sessionComptee, couleur: ctx.color });
-  return /* @__PURE__ */ jsxs16("div", { className: "gr-in-push", style: { display: "flex", flexDirection: "column", minHeight: "100vh", background: C.bg }, children: [
-    sessionComptee && /* @__PURE__ */ jsx18(Confetti, {}),
-    /* @__PURE__ */ jsx18(
+  const suivi = /* @__PURE__ */ jsx19(SuiviSeance, { chrono, sessionComptee, couleur: ctx.color });
+  return /* @__PURE__ */ jsxs17("div", { className: "gr-in-push", style: { display: "flex", flexDirection: "column", minHeight: "100vh", background: C.bg }, children: [
+    sessionComptee && /* @__PURE__ */ jsx19(Confetti, {}),
+    /* @__PURE__ */ jsx19(
       SubHeader,
       {
         compact: true,
@@ -32947,20 +32934,20 @@ function JamSession({ onBack, dispatch, state }) {
         onBack,
         backLabel: "Retour aux outils",
         title: "Jam Session",
-        subtitle: /* @__PURE__ */ jsxs16(Fragment13, { children: [
+        subtitle: /* @__PURE__ */ jsxs17(Fragment14, { children: [
           rootFr,
           " - ",
           ctx.label
         ] }),
-        right: /* @__PURE__ */ jsx18(Gropi, { pose: "rocker", size: 46, anim: "wiggle" }),
+        right: /* @__PURE__ */ jsx19(Gropi, { pose: "rocker", size: 46, anim: "wiggle" }),
         style: { position: "sticky", top: 0, zIndex: 10 }
       }
     ),
-    /* @__PURE__ */ jsxs16("div", { className: "gr-stagger", style: { padding: "14px 16px", display: "flex", flexDirection: "column", gap: 12, overflowY: "auto", paddingBottom: 32 }, children: [
-      /* @__PURE__ */ jsx18("div", { style: { overflowX: "auto", WebkitOverflowScrolling: "touch", margin: "0 -16px" }, children: /* @__PURE__ */ jsx18("div", { style: { display: "flex", gap: 8, padding: "2px 16px 4px", width: "max-content" }, children: CONTEXTS.map((c) => /* @__PURE__ */ jsx18(Pastille, { C, couleurs: c, actif: contextId === c.id, onClick: () => choisirContexte(c), children: c.label }, c.id)) }) }),
-      /* @__PURE__ */ jsxs16(Card, { pad: "12px 14px", style: { background: ctx.colorL, border: `2px solid ${ctx.colorB}` }, children: [
-        /* @__PURE__ */ jsx18("div", { style: { fontSize: T.small, fontWeight: 600, color: ctx.colorD, lineHeight: 1.5 }, children: ctx.desc }),
-        packDuStyle && /* @__PURE__ */ jsxs16("div", { style: { fontSize: 12, color: ctx.colorD, marginTop: 6, opacity: 0.85 }, children: [
+    /* @__PURE__ */ jsxs17("div", { className: "gr-stagger", style: { padding: "14px 16px", display: "flex", flexDirection: "column", gap: 12, overflowY: "auto", paddingBottom: 32 }, children: [
+      /* @__PURE__ */ jsx19("div", { style: { overflowX: "auto", WebkitOverflowScrolling: "touch", margin: "0 -16px" }, children: /* @__PURE__ */ jsx19("div", { style: { display: "flex", gap: 8, padding: "2px 16px 4px", width: "max-content" }, children: CONTEXTS.map((c) => /* @__PURE__ */ jsx19(Pastille, { C, couleurs: c, actif: contextId === c.id, onClick: () => choisirContexte(c), children: c.label }, c.id)) }) }),
+      /* @__PURE__ */ jsxs17(Card, { pad: "12px 14px", style: { background: ctx.colorL, border: `2px solid ${ctx.colorB}` }, children: [
+        /* @__PURE__ */ jsx19("div", { style: { fontSize: T.small, fontWeight: 600, color: ctx.colorD, lineHeight: 1.5 }, children: ctx.desc }),
+        packDuStyle && /* @__PURE__ */ jsxs17("div", { style: { fontSize: 12, color: ctx.colorD, marginTop: 6, opacity: 0.85 }, children: [
           feelLabel(packDuStyle),
           " \xB7 tempo conseill\xE9 ",
           packDuStyle.tempoRange[0],
@@ -32968,7 +32955,7 @@ function JamSession({ onBack, dispatch, state }) {
           packDuStyle.tempoRange[1],
           " BPM"
         ] }),
-        ctxBase.grilles?.length > 1 && /* @__PURE__ */ jsx18(
+        ctxBase.grilles?.length > 1 && /* @__PURE__ */ jsx19(
           ChoixPastilles,
           {
             C,
@@ -32979,7 +32966,7 @@ function JamSession({ onBack, dispatch, state }) {
             onChoix: (id) => choisirGrille(ctxBase.grilles.find((g) => g.id === id))
           }
         ),
-        ctxBase.gammes?.length > 1 && /* @__PURE__ */ jsx18(
+        ctxBase.gammes?.length > 1 && /* @__PURE__ */ jsx19(
           ChoixPastilles,
           {
             C,
@@ -32990,7 +32977,7 @@ function JamSession({ onBack, dispatch, state }) {
             onChoix: setGammeChoisie
           }
         ),
-        ctxBase.tonalites?.length > 0 && /* @__PURE__ */ jsx18(
+        ctxBase.tonalites?.length > 0 && /* @__PURE__ */ jsx19(
           ChoixPastilles,
           {
             C,
@@ -33002,12 +32989,12 @@ function JamSession({ onBack, dispatch, state }) {
           }
         )
       ] }),
-      /* @__PURE__ */ jsx18(BackingTrackPlayer, { context: ctx, root, bpm, onBpmChange: setBpm, onChord: setAccordIdx, onSecondeJouee: unSecondeDePlus, onLecture: surLecture }),
-      sessionComptee ? /* @__PURE__ */ jsx18("div", { children: /* @__PURE__ */ jsx18("div", { className: "gr-tada", children: suivi }) }) : suivi,
-      /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
-        /* @__PURE__ */ jsx18(Eyebrow, { tone: "neutral", style: { color: C.text2, width: 60 }, children: "Tonique" }),
-        /* @__PURE__ */ jsx18(IconButton, { icon: "chevron-left", label: "Un demi-ton plus bas", onClick: () => transposeSemitone(-1) }),
-        /* @__PURE__ */ jsxs16("button", { type: "button", onClick: () => setShowRootPicker(!showRootPicker), "aria-expanded": showRootPicker, "aria-label": `Tonique : ${rootFr}. Choisir une autre tonique`, className: "gr-press gr-focus", style: {
+      /* @__PURE__ */ jsx19(BackingTrackPlayer, { context: ctx, root, bpm, onBpmChange: setBpm, onChord: setAccordIdx, onSecondeJouee: unSecondeDePlus, onLecture: surLecture }),
+      sessionComptee ? /* @__PURE__ */ jsx19("div", { children: /* @__PURE__ */ jsx19("div", { className: "gr-tada", children: suivi }) }) : suivi,
+      /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 8 }, children: [
+        /* @__PURE__ */ jsx19(Eyebrow, { tone: "neutral", style: { color: C.text2, width: 60 }, children: "Tonique" }),
+        /* @__PURE__ */ jsx19(IconButton, { icon: "chevron-left", label: "Un demi-ton plus bas", onClick: () => transposeSemitone(-1) }),
+        /* @__PURE__ */ jsxs17("button", { type: "button", onClick: () => setShowRootPicker(!showRootPicker), "aria-expanded": showRootPicker, "aria-label": `Tonique : ${rootFr}. Choisir une autre tonique`, className: "gr-press gr-focus", style: {
           ...relief(ctx.color, 3),
           flex: 1,
           minWidth: 0,
@@ -33026,11 +33013,11 @@ function JamSession({ onBack, dispatch, state }) {
           color: ctx.colorD
         }, children: [
           rootFr,
-          /* @__PURE__ */ jsx18("span", { "aria-hidden": "true", style: { display: "inline-flex", transform: showRootPicker ? "rotate(180deg)" : "none", transition: "transform var(--gr-dur-fast) var(--gr-ease-out)" }, children: /* @__PURE__ */ jsx18(Ti, { name: "chevron-down", size: 16, color: "currentColor" }) })
+          /* @__PURE__ */ jsx19("span", { "aria-hidden": "true", style: { display: "inline-flex", transform: showRootPicker ? "rotate(180deg)" : "none", transition: "transform var(--gr-dur-fast) var(--gr-ease-out)" }, children: /* @__PURE__ */ jsx19(Ti, { name: "chevron-down", size: 16, color: "currentColor" }) })
         ] }),
-        /* @__PURE__ */ jsx18(IconButton, { icon: "chevron-right", label: "Un demi-ton plus haut", onClick: () => transposeSemitone(1) })
+        /* @__PURE__ */ jsx19(IconButton, { icon: "chevron-right", label: "Un demi-ton plus haut", onClick: () => transposeSemitone(1) })
       ] }),
-      showRootPicker && /* @__PURE__ */ jsx18(Card, { pad: 10, style: { display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }, children: ROOTS_FR.map((r) => /* @__PURE__ */ jsx18(
+      showRootPicker && /* @__PURE__ */ jsx19(Card, { pad: 10, style: { display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }, children: ROOTS_FR.map((r) => /* @__PURE__ */ jsx19(
         Pastille,
         {
           C,
@@ -33045,7 +33032,7 @@ function JamSession({ onBack, dispatch, state }) {
         },
         r.en
       )) }),
-      /* @__PURE__ */ jsx18(
+      /* @__PURE__ */ jsx19(
         Segmented,
         {
           label: "Affichage du manche",
@@ -33055,8 +33042,8 @@ function JamSession({ onBack, dispatch, state }) {
           options: [{ value: "notes", label: "Notes" }, { value: "intervals", label: "Intervalles" }, { value: "degrees", label: "Degr\xE9s" }]
         }
       ),
-      /* @__PURE__ */ jsxs16(Card, { pad: 0, style: { overflow: "hidden" }, children: [
-        /* @__PURE__ */ jsx18("div", { style: { padding: "8px 8px 4px", overflowX: "auto", WebkitOverflowScrolling: "touch" }, children: /* @__PURE__ */ jsx18(
+      /* @__PURE__ */ jsxs17(Card, { pad: 0, style: { overflow: "hidden" }, children: [
+        /* @__PURE__ */ jsx19("div", { style: { padding: "8px 8px 4px", overflowX: "auto", WebkitOverflowScrolling: "touch" }, children: /* @__PURE__ */ jsx19(
           Fretboard,
           {
             mode: "scale",
@@ -33068,15 +33055,15 @@ function JamSession({ onBack, dispatch, state }) {
             flashNotes: notesDeLAccord.length ? notesDeLAccord : null
           }
         ) }),
-        /* @__PURE__ */ jsx18("div", { style: { padding: "8px 12px 10px", borderTop: `1px solid ${C.border}`, minHeight: 44, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }, "aria-live": "polite", children: accordEnCours ? /* @__PURE__ */ jsxs16(Fragment13, { children: [
-          /* @__PURE__ */ jsxs16("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text3, marginRight: 2 }, children: [
+        /* @__PURE__ */ jsx19("div", { style: { padding: "8px 12px 10px", borderTop: `1px solid ${C.border}`, minHeight: 44, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }, "aria-live": "polite", children: accordEnCours ? /* @__PURE__ */ jsxs17(Fragment14, { children: [
+          /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.micro, fontWeight: 700, color: C.text3, marginRight: 2 }, children: [
             "Notes de ",
             nomAccord(root, accordEnCours, ctx.scale),
             " :"
           ] }),
           notesAccordAffichees.map(({ note: n, nom: nom2 }) => {
             const dedans = dansLaGamme(n);
-            return /* @__PURE__ */ jsxs16("span", { title: dedans ? "Dans ta gamme" : "Hors de ta gamme : c'est la note qui fait entendre le changement", style: {
+            return /* @__PURE__ */ jsxs17("span", { title: dedans ? "Dans ta gamme" : "Hors de ta gamme : c'est la note qui fait entendre le changement", style: {
               padding: "2px 8px",
               borderRadius: R.pill,
               fontSize: 12,
@@ -33089,28 +33076,28 @@ function JamSession({ onBack, dispatch, state }) {
               dedans ? "" : " *"
             ] }, n);
           }),
-          notesDeLAccord.some((n) => !dansLaGamme(n)) && /* @__PURE__ */ jsx18("span", { style: { fontSize: T.micro, color: C.text3, width: "100%" }, children: "* hors de ta gamme : c'est elle qui fait entendre le changement d'accord." })
-        ] }) : /* @__PURE__ */ jsx18("span", { style: { fontSize: 12, color: C.text3 }, children: "Lance le backing : les notes de chaque accord s'allumeront sur le manche." }) })
+          notesDeLAccord.some((n) => !dansLaGamme(n)) && /* @__PURE__ */ jsx19("span", { style: { fontSize: T.micro, color: C.text3, width: "100%" }, children: "* hors de ta gamme : c'est elle qui fait entendre le changement d'accord." })
+        ] }) : /* @__PURE__ */ jsx19("span", { style: { fontSize: 12, color: C.text3 }, children: "Lance le backing : les notes de chaque accord s'allumeront sur le manche." }) })
       ] }),
-      /* @__PURE__ */ jsxs16("div", { style: { display: "flex", gap: 10 }, children: [
-        /* @__PURE__ */ jsxs16(Card, { pad: "10px 12px", style: { flex: 1, minWidth: 0 }, children: [
-          /* @__PURE__ */ jsx18(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 6 }, children: "Gamme" }),
-          /* @__PURE__ */ jsx18("div", { style: { display: "flex", flexWrap: "wrap", gap: 4 }, children: activeNotes.map((note2, i) => /* @__PURE__ */ jsxs16("div", { style: { padding: "3px 8px", borderRadius: R.pill, background: i === 0 ? ctx.colorL : C.bg, border: `2px solid ${i === 0 ? ctx.color : C.border}`, fontSize: 12, fontWeight: i === 0 ? 800 : 600, color: i === 0 ? ctx.colorD : C.text2 }, children: [
+      /* @__PURE__ */ jsxs17("div", { style: { display: "flex", gap: 10 }, children: [
+        /* @__PURE__ */ jsxs17(Card, { pad: "10px 12px", style: { flex: 1, minWidth: 0 }, children: [
+          /* @__PURE__ */ jsx19(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 6 }, children: "Gamme" }),
+          /* @__PURE__ */ jsx19("div", { style: { display: "flex", flexWrap: "wrap", gap: 4 }, children: activeNotes.map((note2, i) => /* @__PURE__ */ jsxs17("div", { style: { padding: "3px 8px", borderRadius: R.pill, background: i === 0 ? ctx.colorL : C.bg, border: `2px solid ${i === 0 ? ctx.color : C.border}`, fontSize: 12, fontWeight: i === 0 ? 800 : 600, color: i === 0 ? ctx.colorD : C.text2 }, children: [
             nomsActifs[i] ?? note2,
             i === 0 ? " R" : ""
           ] }, note2)) })
         ] }),
-        /* @__PURE__ */ jsxs16(Card, { pad: "10px 12px", style: { flex: 1, minWidth: 0, background: ctx.colorL, border: `2px solid ${ctx.colorB}` }, children: [
-          /* @__PURE__ */ jsx18(Eyebrow, { style: { color: ctx.colorD, marginBottom: 6 }, children: "Cibles" }),
-          /* @__PURE__ */ jsx18("div", { style: { fontSize: 12, color: ctx.colorD, lineHeight: 1.5 }, children: ctx.targetDesc })
+        /* @__PURE__ */ jsxs17(Card, { pad: "10px 12px", style: { flex: 1, minWidth: 0, background: ctx.colorL, border: `2px solid ${ctx.colorB}` }, children: [
+          /* @__PURE__ */ jsx19(Eyebrow, { style: { color: ctx.colorD, marginBottom: 6 }, children: "Cibles" }),
+          /* @__PURE__ */ jsx19("div", { style: { fontSize: 12, color: ctx.colorD, lineHeight: 1.5 }, children: ctx.targetDesc })
         ] })
       ] }),
-      /* @__PURE__ */ jsx18(CarteContrainte, { chrono, enLecture, contextId, niveauApp: state?.level, dispatch }),
-      /* @__PURE__ */ jsxs16(Card, { pad: "12px 14px", children: [
-        /* @__PURE__ */ jsx18(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 8 }, children: "Rappels" }),
-        ["Silence = note. Utilise-le.", "Arrive sur une note de l'accord sur les temps forts.", "Une bonne phrase monte puis descend.", "Le sommet d'un solo se place vers les deux tiers, pas \xE0 la fin."].map((tip, i) => /* @__PURE__ */ jsxs16("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, marginBottom: i < 3 ? 6 : 0 }, children: [
-          /* @__PURE__ */ jsx18("div", { style: { width: 6, height: 6, borderRadius: R.pill, background: ctx.color, marginTop: 6, flexShrink: 0 } }),
-          /* @__PURE__ */ jsx18("div", { style: { fontSize: 12, color: C.text2, lineHeight: 1.5 }, children: tip })
+      /* @__PURE__ */ jsx19(CarteContrainte, { chrono, enLecture, contextId, niveauApp: state?.level, dispatch }),
+      /* @__PURE__ */ jsxs17(Card, { pad: "12px 14px", children: [
+        /* @__PURE__ */ jsx19(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 8 }, children: "Rappels" }),
+        ["Silence = note. Utilise-le.", "Arrive sur une note de l'accord sur les temps forts.", "Une bonne phrase monte puis descend.", "Le sommet d'un solo se place vers les deux tiers, pas \xE0 la fin."].map((tip, i) => /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "flex-start", gap: 8, marginBottom: i < 3 ? 6 : 0 }, children: [
+          /* @__PURE__ */ jsx19("div", { style: { width: 6, height: 6, borderRadius: R.pill, background: ctx.color, marginTop: 6, flexShrink: 0 } }),
+          /* @__PURE__ */ jsx19("div", { style: { fontSize: 12, color: C.text2, lineHeight: 1.5 }, children: tip })
         ] }, i))
       ] })
     ] })
@@ -33123,9 +33110,9 @@ __export(HomeScreen_exports, {
   HomeScreen: () => HomeScreen,
   default: () => HomeScreen_default
 });
-import { jsx as jsx19 } from "react/jsx-runtime";
+import { jsx as jsx20 } from "react/jsx-runtime";
 function HomeScreen(props) {
-  return /* @__PURE__ */ jsx19(CoursesScreen, { ...props, variant: "home" });
+  return /* @__PURE__ */ jsx20(CoursesScreen, { ...props, variant: "home" });
 }
 var HomeScreen_default = HomeScreen;
 
@@ -33139,7 +33126,7 @@ init_ThemeContext();
 init_hooks();
 init_Ti();
 init_ui();
-import { useMemo as useMemo9, useState as useState18 } from "react";
+import { useMemo as useMemo9, useState as useState19 } from "react";
 
 // src/store/badges.js
 init_tokens();
@@ -33276,7 +33263,7 @@ function anchoredCount(state, content) {
 // src/screens/ProgressScreen.jsx
 init_Gropi();
 init_gropiPoses();
-import { Fragment as Fragment14, jsx as jsx20, jsxs as jsxs17 } from "react/jsx-runtime";
+import { Fragment as Fragment15, jsx as jsx21, jsxs as jsxs18 } from "react/jsx-runtime";
 var PASTILLE_HERO = {
   display: "inline-flex",
   alignItems: "center",
@@ -33318,8 +33305,8 @@ function ProgressScreen({ state, content, onOpenSettings }) {
     });
     return map;
   }, []);
-  return /* @__PURE__ */ jsxs17("div", { children: [
-    /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsxs18("div", { children: [
+    /* @__PURE__ */ jsxs18(
       ScreenHero,
       {
         image: "/sunrise.jpg",
@@ -33327,24 +33314,24 @@ function ProgressScreen({ state, content, onOpenSettings }) {
         overlay: "rgba(120,50,10,.48)",
         position: "center 40%",
         title: "Progression",
-        right: /* @__PURE__ */ jsx20(Button, { size: "sm", variant: "secondary", icon: "settings", onClick: onOpenSettings, children: "R\xE9glages" }),
+        right: /* @__PURE__ */ jsx21(Button, { size: "sm", variant: "secondary", icon: "settings", onClick: onOpenSettings, children: "R\xE9glages" }),
         children: [
-          /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 7, marginTop: 14, color: "#fff" }, children: [
-            /* @__PURE__ */ jsx20(Ti, { name: grade.icon, size: 19, color: "currentColor" }),
-            /* @__PURE__ */ jsx20("span", { style: { fontSize: T.lead, fontWeight: 800, letterSpacing: "-.2px" }, children: grade.label })
+          /* @__PURE__ */ jsxs18("div", { style: { display: "flex", alignItems: "center", gap: 7, marginTop: 14, color: "#fff" }, children: [
+            /* @__PURE__ */ jsx21(Ti, { name: grade.icon, size: 19, color: "currentColor" }),
+            /* @__PURE__ */ jsx21("span", { style: { fontSize: T.lead, fontWeight: 800, letterSpacing: "-.2px" }, children: grade.label })
           ] }),
-          /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 10, flexWrap: "wrap" }, children: [
-            /* @__PURE__ */ jsxs17("div", { style: { ...PASTILLE_HERO, gap: 8, borderRadius: R.md, padding: "6px 14px" }, children: [
-              /* @__PURE__ */ jsx20("span", { style: { fontSize: T.h2, fontWeight: 800, letterSpacing: "-.5px", fontVariantNumeric: "tabular-nums" }, children: /* @__PURE__ */ jsx20(AnimatedNumber, { value: state.level }) }),
-              /* @__PURE__ */ jsx20("span", { style: { fontSize: T.small, fontWeight: 600, color: "rgba(255,255,255,.85)" }, children: "Niveau" })
+          /* @__PURE__ */ jsxs18("div", { style: { display: "flex", alignItems: "center", gap: 8, marginTop: 10, flexWrap: "wrap" }, children: [
+            /* @__PURE__ */ jsxs18("div", { style: { ...PASTILLE_HERO, gap: 8, borderRadius: R.md, padding: "6px 14px" }, children: [
+              /* @__PURE__ */ jsx21("span", { style: { fontSize: T.h2, fontWeight: 800, letterSpacing: "-.5px", fontVariantNumeric: "tabular-nums" }, children: /* @__PURE__ */ jsx21(AnimatedNumber, { value: state.level }) }),
+              /* @__PURE__ */ jsx21("span", { style: { fontSize: T.small, fontWeight: 600, color: "rgba(255,255,255,.85)" }, children: "Niveau" })
             ] }),
-            /* @__PURE__ */ jsxs17("div", { style: { ...PASTILLE_HERO, borderRadius: R.pill, padding: "7px 13px", fontSize: T.small, fontWeight: 700 }, children: [
-              /* @__PURE__ */ jsx20("span", { "aria-hidden": "true", className: "gr-flame", style: { display: "inline-flex" }, children: /* @__PURE__ */ jsx20(Ti, { name: "flame", size: 16, color: "currentColor" }) }),
-              /* @__PURE__ */ jsxs17("span", { children: [
-                /* @__PURE__ */ jsx20(AnimatedNumber, { value: state.streak }),
+            /* @__PURE__ */ jsxs18("div", { style: { ...PASTILLE_HERO, borderRadius: R.pill, padding: "7px 13px", fontSize: T.small, fontWeight: 700 }, children: [
+              /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", className: "gr-flame", style: { display: "inline-flex" }, children: /* @__PURE__ */ jsx21(Ti, { name: "flame", size: 16, color: "currentColor" }) }),
+              /* @__PURE__ */ jsxs18("span", { children: [
+                /* @__PURE__ */ jsx21(AnimatedNumber, { value: state.streak }),
                 " jours"
               ] }),
-              (state.streakFreezes || 0) > 0 && /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.micro, fontWeight: 700, opacity: 0.85 }, children: [
+              (state.streakFreezes || 0) > 0 && /* @__PURE__ */ jsxs18("span", { style: { fontSize: T.micro, fontWeight: 700, opacity: 0.85 }, children: [
                 "\xB7 ",
                 state.streakFreezes,
                 " gel",
@@ -33352,13 +33339,13 @@ function ProgressScreen({ state, content, onOpenSettings }) {
               ] })
             ] })
           ] }),
-          /* @__PURE__ */ jsxs17("div", { style: { marginTop: 14 }, children: [
-            /* @__PURE__ */ jsxs17("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginBottom: 6 }, children: [
-              /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.small, fontWeight: 700, color: "#fff", fontVariantNumeric: "tabular-nums" }, children: [
-                /* @__PURE__ */ jsx20(AnimatedNumber, { value: state.xp }),
+          /* @__PURE__ */ jsxs18("div", { style: { marginTop: 14 }, children: [
+            /* @__PURE__ */ jsxs18("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginBottom: 6 }, children: [
+              /* @__PURE__ */ jsxs18("span", { style: { fontSize: T.small, fontWeight: 700, color: "#fff", fontVariantNumeric: "tabular-nums" }, children: [
+                /* @__PURE__ */ jsx21(AnimatedNumber, { value: state.xp }),
                 " XP total"
               ] }),
-              /* @__PURE__ */ jsxs17("span", { style: { fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,.85)" }, children: [
+              /* @__PURE__ */ jsxs18("span", { style: { fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,.85)" }, children: [
                 "Niv. ",
                 state.level + 1,
                 " \u2192 ",
@@ -33366,7 +33353,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
                 " XP"
               ] })
             ] }),
-            /* @__PURE__ */ jsx20(
+            /* @__PURE__ */ jsx21(
               ProgressBar,
               {
                 pct: lvlPct,
@@ -33376,7 +33363,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
                 label: `Progression vers le niveau ${state.level + 1} : ${xpToNext} XP restants`
               }
             ),
-            /* @__PURE__ */ jsxs17("div", { style: { fontSize: T.micro, color: "rgba(255,255,255,.8)", marginTop: 5 }, children: [
+            /* @__PURE__ */ jsxs18("div", { style: { fontSize: T.micro, color: "rgba(255,255,255,.8)", marginTop: 5 }, children: [
               xpToNext,
               " XP pour le niveau ",
               state.level + 1
@@ -33385,13 +33372,13 @@ function ProgressScreen({ state, content, onOpenSettings }) {
         ]
       }
     ),
-    /* @__PURE__ */ jsxs17("div", { className: "gr-stagger", style: { padding: "16px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }, children: [
-      /* @__PURE__ */ jsxs17("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }, children: [
-        /* @__PURE__ */ jsx20(StatTile, { icon: "flame", tone: "amber", value: state.streak, suffix: "j", label: "S\xE9rie" }),
-        /* @__PURE__ */ jsx20(StatTile, { icon: "circle-check", tone: "green", value: Object.keys(state.completedExercises).length, label: "Exercices" }),
-        /* @__PURE__ */ jsx20(StatTile, { icon: "book-2", tone: "primary", value: Object.keys(state.completedLessons).length, label: "Le\xE7ons" })
+    /* @__PURE__ */ jsxs18("div", { className: "gr-stagger", style: { padding: "16px 16px 28px", display: "flex", flexDirection: "column", gap: 16 }, children: [
+      /* @__PURE__ */ jsxs18("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }, children: [
+        /* @__PURE__ */ jsx21(StatTile, { icon: "flame", tone: "amber", value: state.streak, suffix: "j", label: "S\xE9rie" }),
+        /* @__PURE__ */ jsx21(StatTile, { icon: "circle-check", tone: "green", value: Object.keys(state.completedExercises).length, label: "Exercices" }),
+        /* @__PURE__ */ jsx21(StatTile, { icon: "book-2", tone: "primary", value: Object.keys(state.completedLessons).length, label: "Le\xE7ons" })
       ] }),
-      /* @__PURE__ */ jsx20("div", { children: /* @__PURE__ */ jsx20(
+      /* @__PURE__ */ jsx21("div", { children: /* @__PURE__ */ jsx21(
         GropiTip,
         {
           pose: state.streak >= 3 ? POSE_ROLE.serie : state.streak === 0 ? POSE_ROLE.calme : POSE_ROLE.progression,
@@ -33400,21 +33387,21 @@ function ProgressScreen({ state, content, onOpenSettings }) {
           children: state.streak >= 7 ? `${state.streak} jours d'affil\xE9e. Tu tiens une vraie habitude, continue.` : state.streak >= 3 ? `S\xE9rie de ${state.streak} jours. La r\xE9gularit\xE9, c'est 80 % du chemin.` : state.streak === 0 ? "Ta s\xE9rie est retomb\xE9e \xE0 z\xE9ro. Une seule session suffit pour en relancer une." : "Chaque session compte. Reviens demain pour continuer ta progression."
         }
       ) }),
-      /* @__PURE__ */ jsxs17("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-        /* @__PURE__ */ jsx20(SectionTitle, { children: "Ma\xEEtrise" }),
-        /* @__PURE__ */ jsxs17(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-          /* @__PURE__ */ jsxs17("div", { children: [
-            /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "baseline", gap: 8 }, children: [
-              /* @__PURE__ */ jsx20("span", { style: { fontSize: T.h1, fontWeight: 800, color: C.text, letterSpacing: "-.5px", lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: /* @__PURE__ */ jsx20(AnimatedNumber, { value: maitrise.atteints }) }),
-              /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.small, color: C.text2, fontWeight: 600 }, children: [
+      /* @__PURE__ */ jsxs18("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+        /* @__PURE__ */ jsx21(SectionTitle, { children: "Ma\xEEtrise" }),
+        /* @__PURE__ */ jsxs18(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+          /* @__PURE__ */ jsxs18("div", { children: [
+            /* @__PURE__ */ jsxs18("div", { style: { display: "flex", alignItems: "baseline", gap: 8 }, children: [
+              /* @__PURE__ */ jsx21("span", { style: { fontSize: T.h1, fontWeight: 800, color: C.text, letterSpacing: "-.5px", lineHeight: 1, fontVariantNumeric: "tabular-nums" }, children: /* @__PURE__ */ jsx21(AnimatedNumber, { value: maitrise.atteints }) }),
+              /* @__PURE__ */ jsxs18("span", { style: { fontSize: T.small, color: C.text2, fontWeight: 600 }, children: [
                 "/ ",
                 maitrise.objectifs,
                 " objectifs"
               ] })
             ] }),
-            /* @__PURE__ */ jsx20("div", { style: { fontSize: 12, color: C.text2, marginTop: 4, lineHeight: 1.5 }, children: "Chaque le\xE7on vaut trois paliers : la voir, la comprendre, l'ancrer." })
+            /* @__PURE__ */ jsx21("div", { style: { fontSize: 12, color: C.text2, marginTop: 4, lineHeight: 1.5 }, children: "Chaque le\xE7on vaut trois paliers : la voir, la comprendre, l'ancrer." })
           ] }),
-          /* @__PURE__ */ jsx20(
+          /* @__PURE__ */ jsx21(
             ProgressBar,
             {
               pct: maitrise.objectifs ? Math.round(maitrise.atteints / maitrise.objectifs * 100) : 0,
@@ -33422,20 +33409,20 @@ function ProgressScreen({ state, content, onOpenSettings }) {
               label: "Ma\xEEtrise globale"
             }
           ),
-          /* @__PURE__ */ jsxs17("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }, children: [
-            /* @__PURE__ */ jsx20(StatTile, { tone: "neutral", value: maitrise.vues, label: MASTERY_LABELS[1] }),
-            /* @__PURE__ */ jsx20(StatTile, { tone: "blue", value: maitrise.comprises, label: MASTERY_LABELS[2] }),
-            /* @__PURE__ */ jsx20(StatTile, { tone: "green", value: maitrise.ancrees, label: MASTERY_LABELS[3] })
+          /* @__PURE__ */ jsxs18("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }, children: [
+            /* @__PURE__ */ jsx21(StatTile, { tone: "neutral", value: maitrise.vues, label: MASTERY_LABELS[1] }),
+            /* @__PURE__ */ jsx21(StatTile, { tone: "blue", value: maitrise.comprises, label: MASTERY_LABELS[2] }),
+            /* @__PURE__ */ jsx21(StatTile, { tone: "green", value: maitrise.ancrees, label: MASTERY_LABELS[3] })
           ] })
         ] }),
-        aAncrer.length > 0 && /* @__PURE__ */ jsxs17(Fragment14, { children: [
-          /* @__PURE__ */ jsx20(Eyebrow, { tone: "neutral", style: { color: C.text2, margin: "6px 4px 0" }, children: "Bient\xF4t ancr\xE9es" }),
-          /* @__PURE__ */ jsx20(ListGroup, { children: aAncrer.map(({ lesson, reste }) => /* @__PURE__ */ jsx20(
+        aAncrer.length > 0 && /* @__PURE__ */ jsxs18(Fragment15, { children: [
+          /* @__PURE__ */ jsx21(Eyebrow, { tone: "neutral", style: { color: C.text2, margin: "6px 4px 0" }, children: "Bient\xF4t ancr\xE9es" }),
+          /* @__PURE__ */ jsx21(ListGroup, { children: aAncrer.map(({ lesson, reste }) => /* @__PURE__ */ jsx21(
             ListRow,
             {
               title: lesson.title,
               style: { minHeight: 48 },
-              right: /* @__PURE__ */ jsxs17("span", { style: { fontSize: 12, color: C.text2, whiteSpace: "nowrap", fontWeight: 600 }, children: [
+              right: /* @__PURE__ */ jsxs18("span", { style: { fontSize: 12, color: C.text2, whiteSpace: "nowrap", fontWeight: 600 }, children: [
                 reste,
                 " question",
                 reste > 1 ? "s" : ""
@@ -33445,33 +33432,33 @@ function ProgressScreen({ state, content, onOpenSettings }) {
           )) })
         ] })
       ] }),
-      /* @__PURE__ */ jsxs17("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-        /* @__PURE__ */ jsx20(SectionTitle, { children: "Comp\xE9tences" }),
-        /* @__PURE__ */ jsx20("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8 }, children: skills.map((sk) => {
+      /* @__PURE__ */ jsxs18("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+        /* @__PURE__ */ jsx21(SectionTitle, { children: "Comp\xE9tences" }),
+        /* @__PURE__ */ jsx21("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8 }, children: skills.map((sk) => {
           const mod = MODULE[sk.id] || {};
           const k = toneOf(C, mod.color);
-          return /* @__PURE__ */ jsxs17(Card, { pad: "12px 14px", children: [
-            /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }, children: [
-              /* @__PURE__ */ jsx20(EmblemeModule, { id: sk.id, repli: /* @__PURE__ */ jsx20(IconTile, { icon: mod.icon || "music", tone: mod.color, size: 36 }) }),
-              /* @__PURE__ */ jsx20("span", { style: { fontSize: 14, fontWeight: 700, color: C.text, flex: 1, minWidth: 0 }, children: sk.label }),
-              /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.small, fontWeight: 800, color: sk.pct > 0 ? k.ink : C.text3, fontVariantNumeric: "tabular-nums" }, children: [
-                /* @__PURE__ */ jsx20(AnimatedNumber, { value: sk.pct }),
+          return /* @__PURE__ */ jsxs18(Card, { pad: "12px 14px", children: [
+            /* @__PURE__ */ jsxs18("div", { style: { display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }, children: [
+              /* @__PURE__ */ jsx21(Embleme, { id: `module_${sk.id}`, icon: mod.icon || "music", tone: mod.color, size: 36 }),
+              /* @__PURE__ */ jsx21("span", { style: { fontSize: 14, fontWeight: 700, color: C.text, flex: 1, minWidth: 0 }, children: sk.label }),
+              /* @__PURE__ */ jsxs18("span", { style: { fontSize: T.small, fontWeight: 800, color: sk.pct > 0 ? k.ink : C.text3, fontVariantNumeric: "tabular-nums" }, children: [
+                /* @__PURE__ */ jsx21(AnimatedNumber, { value: sk.pct }),
                 "%"
               ] })
             ] }),
-            /* @__PURE__ */ jsx20(ProgressBar, { pct: sk.pct, color: k.c, h: 8, label: `${sk.label} : ${sk.pct} %` })
+            /* @__PURE__ */ jsx21(ProgressBar, { pct: sk.pct, color: k.c, h: 8, label: `${sk.label} : ${sk.pct} %` })
           ] }, sk.label);
         }) })
       ] }),
-      /* @__PURE__ */ jsxs17("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-        /* @__PURE__ */ jsx20(SectionTitle, { right: /* @__PURE__ */ jsxs17(Fragment14, { children: [
-          /* @__PURE__ */ jsx20("b", { style: { color: C.text }, children: /* @__PURE__ */ jsx20(AnimatedNumber, { value: state.unlockedBadges.length }) }),
+      /* @__PURE__ */ jsxs18("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+        /* @__PURE__ */ jsx21(SectionTitle, { right: /* @__PURE__ */ jsxs18(Fragment15, { children: [
+          /* @__PURE__ */ jsx21("b", { style: { color: C.text }, children: /* @__PURE__ */ jsx21(AnimatedNumber, { value: state.unlockedBadges.length }) }),
           " / ",
           BADGES.length
         ] }), children: "Badges" }),
-        Object.entries(badgesByCategory).map(([cat, badges]) => /* @__PURE__ */ jsxs17("div", { children: [
-          /* @__PURE__ */ jsx20("h3", { style: { margin: "6px 4px 8px", fontSize: T.micro, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: C.text3 }, children: cat }),
-          /* @__PURE__ */ jsx20("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }, children: badges.map((b, i) => /* @__PURE__ */ jsx20(
+        Object.entries(badgesByCategory).map(([cat, badges]) => /* @__PURE__ */ jsxs18("div", { children: [
+          /* @__PURE__ */ jsx21("h3", { style: { margin: "6px 4px 8px", fontSize: T.micro, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".07em", color: C.text3 }, children: cat }),
+          /* @__PURE__ */ jsx21("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }, children: badges.map((b, i) => /* @__PURE__ */ jsx21(
             Badge,
             {
               C,
@@ -33488,30 +33475,10 @@ function ProgressScreen({ state, content, onOpenSettings }) {
     ] })
   ] });
 }
-function EmblemeModule({ id, repli }) {
-  const [ko, setKo] = useState18(false);
-  const src = ko ? null : stickerSrc(`module_${id}`);
-  if (!src) return repli;
-  return /* @__PURE__ */ jsx20(
-    "img",
-    {
-      src,
-      alt: "",
-      "aria-hidden": "true",
-      width: 40,
-      height: 40,
-      loading: "lazy",
-      decoding: "async",
-      draggable: false,
-      onError: () => setKo(true),
-      style: { width: 40, height: 40, margin: "-2px", flexShrink: 0, objectFit: "contain" }
-    }
-  );
-}
 function Badge({ C, b, ok, tint, rarity, rang }) {
-  const [imageKo, setImageKo] = useState18(false);
+  const [imageKo, setImageKo] = useState19(false);
   const src = imageKo ? null : stickerSrc(b.id);
-  return /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsxs18(
     "div",
     {
       role: "group",
@@ -33530,7 +33497,7 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
         opacity: ok ? 1 : 0.6
       },
       children: [
-        src ? /* @__PURE__ */ jsx20(
+        src ? /* @__PURE__ */ jsx21(
           "img",
           {
             src,
@@ -33555,7 +33522,7 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
               opacity: ok ? 1 : 0.55
             }
           }
-        ) : /* @__PURE__ */ jsx20("span", { "aria-hidden": "true", className: ok ? "gr-in-pop gr-delay" : void 0, style: {
+        ) : /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", className: ok ? "gr-in-pop gr-delay" : void 0, style: {
           "--d": Math.min(rang, 8) + 3,
           width: 42,
           height: 42,
@@ -33566,9 +33533,9 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
           justifyContent: "center",
           background: ok ? tint.icon : C.surface2,
           color: ok ? C.onPrimaryBtn : C.text3
-        }, children: /* @__PURE__ */ jsx20(Ti, { name: b.icon, size: 22, color: "currentColor" }) }),
-        /* @__PURE__ */ jsx20("div", { style: { fontSize: T.micro, fontWeight: 700, lineHeight: 1.25, color: ok ? tint.text : C.text2 }, children: b.label }),
-        /* @__PURE__ */ jsx20("span", { style: {
+        }, children: /* @__PURE__ */ jsx21(Ti, { name: b.icon, size: 22, color: "currentColor" }) }),
+        /* @__PURE__ */ jsx21("div", { style: { fontSize: T.micro, fontWeight: 700, lineHeight: 1.25, color: ok ? tint.text : C.text2 }, children: b.label }),
+        /* @__PURE__ */ jsx21("span", { style: {
           marginTop: "auto",
           fontSize: T.micro,
           fontWeight: 700,
@@ -33592,7 +33559,7 @@ __export(SettingsScreen_exports, {
 });
 init_tokens();
 init_Ti();
-import { useState as useState19 } from "react";
+import { useState as useState20 } from "react";
 init_ui();
 init_audioEngine();
 
@@ -33784,26 +33751,26 @@ function definirStatistiquesActivees(actif) {
 
 // src/screens/SettingsScreen.jsx
 init_ThemeContext();
-import { jsx as jsx21, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs19 } from "react/jsx-runtime";
 var THEMES = [
   { value: "auto", label: "Auto", icon: "device-desktop", desc: "Suit le syst\xE8me" },
   { value: "light", label: "Clair", icon: "sun", desc: "Toujours clair" },
   { value: "dark", label: "Sombre", icon: "moon", desc: "Toujours sombre" }
 ];
 function SettingsSection({ title, children }) {
-  return /* @__PURE__ */ jsxs18("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-    /* @__PURE__ */ jsx21(SectionTitle, { children: title }),
+  return /* @__PURE__ */ jsxs19("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+    /* @__PURE__ */ jsx22(SectionTitle, { children: title }),
     children
   ] });
 }
 function SettingsRow({ label, value }) {
   const C = useC();
-  return /* @__PURE__ */ jsx21(
+  return /* @__PURE__ */ jsx22(
     ListRow,
     {
       title: label,
       style: { minHeight: 48 },
-      right: /* @__PURE__ */ jsx21("span", { style: {
+      right: /* @__PURE__ */ jsx22("span", { style: {
         fontSize: T.small,
         fontWeight: 600,
         color: C.text2,
@@ -33817,11 +33784,11 @@ function SettingsRow({ label, value }) {
 }
 function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, onDeleteAccount }) {
   const C = useC();
-  const [importStatus, setImportStatus] = useState19(null);
-  const [confirmation, setConfirmation] = useState19(null);
-  const [saisie, setSaisie] = useState19("");
-  const [audioOffline, setAudioOffline] = useState19(null);
-  const [stats, setStats] = useState19(statistiquesActivees);
+  const [importStatus, setImportStatus] = useState20(null);
+  const [confirmation, setConfirmation] = useState20(null);
+  const [saisie, setSaisie] = useState20("");
+  const [audioOffline, setAudioOffline] = useState20(null);
+  const [stats, setStats] = useState20(statistiquesActivees);
   const refusNavigateur = signalNavigateurRefus();
   const basculerStats = () => {
     const actif = !stats;
@@ -33880,8 +33847,8 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
   };
   const theme = state.theme || "auto";
   const statsActives = stats && !refusNavigateur;
-  return /* @__PURE__ */ jsxs18("div", { className: "gr-in-push", children: [
-    /* @__PURE__ */ jsx21(
+  return /* @__PURE__ */ jsxs19("div", { className: "gr-in-push", children: [
+    /* @__PURE__ */ jsx22(
       ScreenHero,
       {
         image: "/atelier.jpg",
@@ -33889,13 +33856,13 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
         overlay: "rgba(20,18,16,.6)",
         position: "center 60%",
         title: "R\xE9glages",
-        right: /* @__PURE__ */ jsx21(IconButton, { icon: "x", label: "Fermer les r\xE9glages", onClick: onClose })
+        right: /* @__PURE__ */ jsx22(IconButton, { icon: "x", label: "Fermer les r\xE9glages", onClick: onClose })
       }
     ),
-    /* @__PURE__ */ jsxs18("div", { className: "gr-stagger", style: { padding: "16px 16px 0", display: "flex", flexDirection: "column", gap: 16 }, children: [
-      /* @__PURE__ */ jsx21(SettingsSection, { title: "Apparence", children: /* @__PURE__ */ jsxs18(Card, { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-        /* @__PURE__ */ jsx21("div", { style: { fontSize: 12, color: C.text2 }, children: "Th\xE8me de l'application" }),
-        /* @__PURE__ */ jsx21(
+    /* @__PURE__ */ jsxs19("div", { className: "gr-stagger", style: { padding: "16px 16px 0", display: "flex", flexDirection: "column", gap: 16 }, children: [
+      /* @__PURE__ */ jsx22(SettingsSection, { title: "Apparence", children: /* @__PURE__ */ jsxs19(Card, { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+        /* @__PURE__ */ jsx22("div", { style: { fontSize: 12, color: C.text2 }, children: "Th\xE8me de l'application" }),
+        /* @__PURE__ */ jsx22(
           Segmented,
           {
             label: "Th\xE8me de l'application",
@@ -33904,14 +33871,14 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
             onChange: (val) => dispatch({ type: "SET_THEME", theme: val })
           }
         ),
-        /* @__PURE__ */ jsx21("div", { style: { fontSize: T.micro, color: C.text2, lineHeight: 1.4 }, children: THEMES.find((o) => o.value === theme)?.desc })
+        /* @__PURE__ */ jsx22("div", { style: { fontSize: T.micro, color: C.text2, lineHeight: 1.4 }, children: THEMES.find((o) => o.value === theme)?.desc })
       ] }) }),
-      /* @__PURE__ */ jsxs18(SettingsSection, { title: "Compte", children: [
-        /* @__PURE__ */ jsx21(ListGroup, { children: /* @__PURE__ */ jsx21(SettingsRow, { label: "Email", value: user?.email || "\u2014" }) }),
-        /* @__PURE__ */ jsx21(Button, { variant: "secondary", full: true, icon: "logout", onClick: onSignOut, children: "Se d\xE9connecter" })
+      /* @__PURE__ */ jsxs19(SettingsSection, { title: "Compte", children: [
+        /* @__PURE__ */ jsx22(ListGroup, { children: /* @__PURE__ */ jsx22(SettingsRow, { label: "Email", value: user?.email || "\u2014" }) }),
+        /* @__PURE__ */ jsx22(Button, { variant: "secondary", full: true, icon: "logout", onClick: onSignOut, children: "Se d\xE9connecter" })
       ] }),
-      /* @__PURE__ */ jsx21(SettingsSection, { title: "Confidentialit\xE9", children: /* @__PURE__ */ jsxs18(Card, { pad: 0, style: { overflow: "hidden" }, children: [
-        /* @__PURE__ */ jsxs18(
+      /* @__PURE__ */ jsx22(SettingsSection, { title: "Confidentialit\xE9", children: /* @__PURE__ */ jsxs19(Card, { pad: 0, style: { overflow: "hidden" }, children: [
+        /* @__PURE__ */ jsxs19(
           "button",
           {
             type: "button",
@@ -33936,8 +33903,8 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
               fontFamily: "inherit"
             },
             children: [
-              /* @__PURE__ */ jsx21("span", { id: "reglage-stats-libelle", style: { flex: 1, fontSize: 14, fontWeight: 700, color: C.text }, children: "Statistiques d'utilisation" }),
-              /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", style: {
+              /* @__PURE__ */ jsx22("span", { id: "reglage-stats-libelle", style: { flex: 1, fontSize: 14, fontWeight: 700, color: C.text }, children: "Statistiques d'utilisation" }),
+              /* @__PURE__ */ jsx22("span", { "aria-hidden": "true", style: {
                 position: "relative",
                 boxSizing: "border-box",
                 width: 48,
@@ -33948,7 +33915,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
                 border: `2px solid ${statsActives ? C.primaryBtn : C.borderStrong}`,
                 opacity: refusNavigateur ? 0.5 : 1,
                 transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease"
-              }, children: /* @__PURE__ */ jsx21("span", { style: {
+              }, children: /* @__PURE__ */ jsx22("span", { style: {
                 position: "absolute",
                 top: 3,
                 left: statsActives ? 23 : 3,
@@ -33961,58 +33928,58 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
             ]
           }
         ),
-        /* @__PURE__ */ jsxs18("p", { id: "reglage-stats-aide", style: { margin: 0, padding: "0 16px 14px", fontSize: T.micro, color: C.text2, lineHeight: 1.5 }, children: [
+        /* @__PURE__ */ jsxs19("p", { id: "reglage-stats-aide", style: { margin: 0, padding: "0 16px 14px", fontSize: T.micro, color: C.text2, lineHeight: 1.5 }, children: [
           refusNavigateur ? "Ton navigateur envoie un signal \xAB Do Not Track \xBB ou GPC : aucune statistique n'est envoy\xE9e. " : "Mesure d'audience interne (\xE9crans vus, sessions termin\xE9es), sans tes r\xE9ponses ni publicit\xE9. ",
-          /* @__PURE__ */ jsx21("a", { href: "/confidentialite.html", style: { color: C.text2 }, children: "En savoir plus" })
+          /* @__PURE__ */ jsx22("a", { href: "/confidentialite.html", style: { color: C.text2 }, children: "En savoir plus" })
         ] })
       ] }) }),
-      /* @__PURE__ */ jsx21(SettingsSection, { title: "Contenu p\xE9dagogique", children: /* @__PURE__ */ jsxs18(ListGroup, { children: [
-        /* @__PURE__ */ jsx21(SettingsRow, { label: "Modules", value: content.courses.length }),
-        /* @__PURE__ */ jsx21(SettingsRow, { label: "Quiz", value: `${content.quiz.length} questions` }),
-        /* @__PURE__ */ jsx21(SettingsRow, { label: "Exercices", value: content.exercises.length })
+      /* @__PURE__ */ jsx22(SettingsSection, { title: "Contenu p\xE9dagogique", children: /* @__PURE__ */ jsxs19(ListGroup, { children: [
+        /* @__PURE__ */ jsx22(SettingsRow, { label: "Modules", value: content.courses.length }),
+        /* @__PURE__ */ jsx22(SettingsRow, { label: "Quiz", value: `${content.quiz.length} questions` }),
+        /* @__PURE__ */ jsx22(SettingsRow, { label: "Exercices", value: content.exercises.length })
       ] }) }),
-      /* @__PURE__ */ jsxs18(SettingsSection, { title: "Ma progression", children: [
-        /* @__PURE__ */ jsxs18(ListGroup, { children: [
-          /* @__PURE__ */ jsx21(SettingsRow, { label: "XP total", value: `${state.xp ?? 0} XP` }),
-          /* @__PURE__ */ jsx21(SettingsRow, { label: "Grade", value: gradeForLevel(state.level).label }),
-          /* @__PURE__ */ jsx21(SettingsRow, { label: "Niveau actuel", value: state.level }),
-          /* @__PURE__ */ jsx21(SettingsRow, { label: "Badges d\xE9bloqu\xE9s", value: `${state.unlockedBadges.length} / ${BADGES.length}` })
+      /* @__PURE__ */ jsxs19(SettingsSection, { title: "Ma progression", children: [
+        /* @__PURE__ */ jsxs19(ListGroup, { children: [
+          /* @__PURE__ */ jsx22(SettingsRow, { label: "XP total", value: `${state.xp ?? 0} XP` }),
+          /* @__PURE__ */ jsx22(SettingsRow, { label: "Grade", value: gradeForLevel(state.level).label }),
+          /* @__PURE__ */ jsx22(SettingsRow, { label: "Niveau actuel", value: state.level }),
+          /* @__PURE__ */ jsx22(SettingsRow, { label: "Badges d\xE9bloqu\xE9s", value: `${state.unlockedBadges.length} / ${BADGES.length}` })
         ] }),
-        /* @__PURE__ */ jsx21(Button, { variant: "secondary", full: true, icon: "download", onClick: exportProgress, children: "Exporter ma progression (JSON)" }),
-        /* @__PURE__ */ jsx21(Button, { variant: "secondary", tone: "danger", full: true, icon: "refresh", onClick: () => setConfirmation("resetProgress"), children: "R\xE9initialiser ma progression" })
+        /* @__PURE__ */ jsx22(Button, { variant: "secondary", full: true, icon: "download", onClick: exportProgress, children: "Exporter ma progression (JSON)" }),
+        /* @__PURE__ */ jsx22(Button, { variant: "secondary", tone: "danger", full: true, icon: "refresh", onClick: () => setConfirmation("resetProgress"), children: "R\xE9initialiser ma progression" })
       ] }),
-      /* @__PURE__ */ jsx21(SettingsSection, { title: "Audio", children: /* @__PURE__ */ jsxs18(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-        /* @__PURE__ */ jsx21("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "Les sons de guitare sont t\xE9l\xE9charg\xE9s \xE0 la premi\xE8re \xE9coute. Tu peux les enregistrer maintenant pour qu'ils fonctionnent sans connexion \u2014 compte quelques m\xE9gaoctets, \xE0 faire de pr\xE9f\xE9rence en Wi-Fi." }),
-        /* @__PURE__ */ jsx21(Button, { variant: "secondary", full: true, icon: "download", onClick: activerAudioOffline, children: "Rendre l'audio disponible hors-ligne" }),
-        audioOffline && /* @__PURE__ */ jsx21("p", { role: "status", className: "gr-in", style: {
+      /* @__PURE__ */ jsx22(SettingsSection, { title: "Audio", children: /* @__PURE__ */ jsxs19(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsx22("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "Les sons de guitare sont t\xE9l\xE9charg\xE9s \xE0 la premi\xE8re \xE9coute. Tu peux les enregistrer maintenant pour qu'ils fonctionnent sans connexion \u2014 compte quelques m\xE9gaoctets, \xE0 faire de pr\xE9f\xE9rence en Wi-Fi." }),
+        /* @__PURE__ */ jsx22(Button, { variant: "secondary", full: true, icon: "download", onClick: activerAudioOffline, children: "Rendre l'audio disponible hors-ligne" }),
+        audioOffline && /* @__PURE__ */ jsx22("p", { role: "status", className: "gr-in", style: {
           margin: 0,
           fontSize: T.micro,
           lineHeight: 1.5,
           color: audioOffline.ok ? C.greenD : C.dangerInk
         }, children: audioOffline.msg })
       ] }) }),
-      /* @__PURE__ */ jsx21(SettingsSection, { title: "Cr\xE9dits des sons", children: /* @__PURE__ */ jsxs18(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-        /* @__PURE__ */ jsx21("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "Les instruments du backing de la Jam sont de vrais instruments enregistr\xE9s, partag\xE9s librement par leurs auteurs." }),
-        /* @__PURE__ */ jsx21("ul", { style: { margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }, children: CREDITS_SONS.map((c) => /* @__PURE__ */ jsxs18("li", { style: { fontSize: T.micro, color: C.text2, lineHeight: 1.5 }, children: [
-          /* @__PURE__ */ jsx21("span", { style: { fontWeight: 700, color: C.text }, children: c.instrument }),
+      /* @__PURE__ */ jsx22(SettingsSection, { title: "Cr\xE9dits des sons", children: /* @__PURE__ */ jsxs19(Card, { style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsx22("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "Les instruments du backing de la Jam sont de vrais instruments enregistr\xE9s, partag\xE9s librement par leurs auteurs." }),
+        /* @__PURE__ */ jsx22("ul", { style: { margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }, children: CREDITS_SONS.map((c) => /* @__PURE__ */ jsxs19("li", { style: { fontSize: T.micro, color: C.text2, lineHeight: 1.5 }, children: [
+          /* @__PURE__ */ jsx22("span", { style: { fontWeight: 700, color: C.text }, children: c.instrument }),
           " \u2014 ",
-          /* @__PURE__ */ jsx21("a", { href: c.url, target: "_blank", rel: "noopener noreferrer", style: { color: C.text2 }, children: c.oeuvre }),
+          /* @__PURE__ */ jsx22("a", { href: c.url, target: "_blank", rel: "noopener noreferrer", style: { color: C.text2 }, children: c.oeuvre }),
           `, ${c.auteur}. Licence `,
-          /* @__PURE__ */ jsx21("a", { href: c.licenceUrl, target: "_blank", rel: "noopener noreferrer", style: { color: C.text2 }, children: c.licence }),
+          /* @__PURE__ */ jsx22("a", { href: c.licenceUrl, target: "_blank", rel: "noopener noreferrer", style: { color: C.text2 }, children: c.licence }),
           c.licence.startsWith("CC BY") ? ", \xE9chantillons convertis en MP3 et raccourcis." : "."
         ] }, c.instrument)) })
       ] }) }),
-      /* @__PURE__ */ jsxs18(Card, { style: { border: `2px solid ${C.danger}`, display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }, children: [
-        /* @__PURE__ */ jsx21(Eyebrow, { tone: "danger", style: { color: C.dangerInk }, children: "Zone irr\xE9versible" }),
-        /* @__PURE__ */ jsx21("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "La suppression de compte efface d\xE9finitivement ton email, ta progression et ton historique de nos serveurs. Aucune sauvegarde n'est conserv\xE9e. Pense \xE0 exporter ta progression avant, si tu veux en garder une copie." }),
-        /* @__PURE__ */ jsx21(Button, { tone: "danger", full: true, icon: "trash", onClick: () => setConfirmation("deleteAccount"), children: "Supprimer mon compte et mes donn\xE9es" })
+      /* @__PURE__ */ jsxs19(Card, { style: { border: `2px solid ${C.danger}`, display: "flex", flexDirection: "column", gap: 10, marginTop: 4 }, children: [
+        /* @__PURE__ */ jsx22(Eyebrow, { tone: "danger", style: { color: C.dangerInk }, children: "Zone irr\xE9versible" }),
+        /* @__PURE__ */ jsx22("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.6 }, children: "La suppression de compte efface d\xE9finitivement ton email, ta progression et ton historique de nos serveurs. Aucune sauvegarde n'est conserv\xE9e. Pense \xE0 exporter ta progression avant, si tu veux en garder une copie." }),
+        /* @__PURE__ */ jsx22(Button, { tone: "danger", full: true, icon: "trash", onClick: () => setConfirmation("deleteAccount"), children: "Supprimer mon compte et mes donn\xE9es" })
       ] }),
-      /* @__PURE__ */ jsxs18("div", { style: { display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }, children: [
-        /* @__PURE__ */ jsx21("a", { href: "/cgu.html", style: { fontSize: T.micro, color: C.text2 }, children: "Conditions d'utilisation" }),
-        /* @__PURE__ */ jsx21("a", { href: "/confidentialite.html", style: { fontSize: T.micro, color: C.text2 }, children: "Confidentialit\xE9" })
+      /* @__PURE__ */ jsxs19("div", { style: { display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }, children: [
+        /* @__PURE__ */ jsx22("a", { href: "/cgu.html", style: { fontSize: T.micro, color: C.text2 }, children: "Conditions d'utilisation" }),
+        /* @__PURE__ */ jsx22("a", { href: "/confidentialite.html", style: { fontSize: T.micro, color: C.text2 }, children: "Confidentialit\xE9" })
       ] })
     ] }),
-    /* @__PURE__ */ jsx21("div", { style: { padding: "12px 16px 28px" }, children: importStatus && /* @__PURE__ */ jsxs18("div", { className: "gr-in-pop", style: {
+    /* @__PURE__ */ jsx22("div", { style: { padding: "12px 16px 28px" }, children: importStatus && /* @__PURE__ */ jsxs19("div", { className: "gr-in-pop", style: {
       background: importStatus.ok ? C.greenL : C.dangerL,
       border: `2px solid ${importStatus.ok ? C.greenBorder : C.dangerBorder}`,
       borderRadius: R.md,
@@ -34021,10 +33988,10 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
       gap: 8,
       alignItems: "flex-start"
     }, role: "status", children: [
-      /* @__PURE__ */ jsx21(Ti, { name: importStatus.ok ? "check" : "alert-circle", size: 16, color: importStatus.ok ? C.greenD : C.dangerInk, style: { marginTop: 2 } }),
-      /* @__PURE__ */ jsx21("p", { style: { margin: 0, fontSize: T.small, color: importStatus.ok ? C.greenD : C.text, lineHeight: 1.5 }, children: importStatus.msg })
+      /* @__PURE__ */ jsx22(Ti, { name: importStatus.ok ? "check" : "alert-circle", size: 16, color: importStatus.ok ? C.greenD : C.dangerInk, style: { marginTop: 2 } }),
+      /* @__PURE__ */ jsx22("p", { style: { margin: 0, fontSize: T.small, color: importStatus.ok ? C.greenD : C.text, lineHeight: 1.5 }, children: importStatus.msg })
     ] }) }),
-    confirmation === "resetProgress" && /* @__PURE__ */ jsx21(
+    confirmation === "resetProgress" && /* @__PURE__ */ jsx22(
       ConfirmDialog,
       {
         danger: true,
@@ -34038,7 +34005,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
         onCancel: fermerConfirmation
       }
     ),
-    confirmation === "deleteAccount" && /* @__PURE__ */ jsx21(
+    confirmation === "deleteAccount" && /* @__PURE__ */ jsx22(
       ConfirmDialog,
       {
         danger: true,
@@ -34065,8 +34032,8 @@ init_ThemeContext();
 init_Ti();
 init_hooks();
 init_ui();
-import { useState as useState27, useRef as useRef18, useEffect as useEffect21, useCallback as useCallback11, lazy, Suspense } from "react";
-import { jsx as jsx29, jsxs as jsxs26 } from "react/jsx-runtime";
+import { useState as useState28, useRef as useRef18, useEffect as useEffect21, useCallback as useCallback11, lazy, Suspense } from "react";
+import { jsx as jsx30, jsxs as jsxs27 } from "react/jsx-runtime";
 var Metronome2 = lazy(() => Promise.resolve().then(() => (init_Metronome(), Metronome_exports)).then((m) => ({ default: m.Metronome })));
 var Tuner2 = lazy(() => Promise.resolve().then(() => (init_Tuner(), Tuner_exports)).then((m) => ({ default: m.Tuner })));
 var ChordPlayer2 = lazy(() => Promise.resolve().then(() => (init_ChordPlayer(), ChordPlayer_exports)).then((m) => ({ default: m.ChordPlayer })));
@@ -34101,7 +34068,7 @@ var comportementDefilement = () => window.matchMedia?.("(prefers-reduced-motion:
 function OngletOutil({ icon, actif = false, externe = false, children, ...rest }) {
   const C = useC();
   const bord = actif ? C.primary : C.border;
-  return /* @__PURE__ */ jsxs26(
+  return /* @__PURE__ */ jsxs27(
     "button",
     {
       type: "button",
@@ -34130,8 +34097,8 @@ function OngletOutil({ icon, actif = false, externe = false, children, ...rest }
       },
       ...rest,
       children: [
-        externe && /* @__PURE__ */ jsx29("span", { "aria-hidden": "true", style: { position: "absolute", top: 3, right: 6, fontSize: T.micro, color: C.text3 }, children: "\u2197" }),
-        /* @__PURE__ */ jsx29(Ti, { name: icon, size: 18, color: actif ? C.primary : C.text3 }),
+        externe && /* @__PURE__ */ jsx30("span", { "aria-hidden": "true", style: { position: "absolute", top: 3, right: 6, fontSize: T.micro, color: C.text3 }, children: "\u2197" }),
+        /* @__PURE__ */ jsx30(Ti, { name: icon, size: 18, color: actif ? C.primary : C.text3 }),
         children
       ]
     }
@@ -34139,7 +34106,7 @@ function OngletOutil({ icon, actif = false, externe = false, children, ...rest }
 }
 function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morceauInitial = null }) {
   const C = useC();
-  const [tab, setTabBrut] = useState27(() => {
+  const [tab, setTabBrut] = useState28(() => {
     if (OUTILS_INTERNES.has(outilInitial)) {
       try {
         localStorage.setItem("groply:outil-actif", outilInitial);
@@ -34154,7 +34121,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
     }
     return "metronome";
   });
-  const [morceauDemande, setMorceauDemande] = useState27(outilInitial === "morceaux" ? morceauInitial : null);
+  const [morceauDemande, setMorceauDemande] = useState28(outilInitial === "morceaux" ? morceauInitial : null);
   const setTab = (t) => {
     setTabBrut(t);
     setMorceauDemande(null);
@@ -34164,7 +34131,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
     }
   };
   const ongletsRef = useRef18(null);
-  const [finOnglets, setFinOnglets] = useState27(false);
+  const [finOnglets, setFinOnglets] = useState28(false);
   const majFinOnglets = useCallback11(() => {
     const el = ongletsRef.current;
     if (el) setFinOnglets(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
@@ -34188,8 +34155,8 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
     bouton?.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: comportementDefilement() });
   };
   const Outil = OUTIL_PAR_ID[tab];
-  return /* @__PURE__ */ jsxs26("div", { style: { paddingBottom: 30 }, children: [
-    /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsxs27("div", { style: { paddingBottom: 30 }, children: [
+    /* @__PURE__ */ jsx30(
       ScreenHero,
       {
         image: "/sunrise.jpg",
@@ -34198,8 +34165,8 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
         position: "center 40%",
         title: onBack ? void 0 : TITRE,
         subtitle: onBack ? void 0 : SOUS_TITRE,
-        children: onBack && /* @__PURE__ */ jsxs26("div", { style: { display: "flex", alignItems: "center", gap: 12 }, children: [
-          /* @__PURE__ */ jsx29(
+        children: onBack && /* @__PURE__ */ jsxs27("div", { style: { display: "flex", alignItems: "center", gap: 12 }, children: [
+          /* @__PURE__ */ jsx30(
             BackButton,
             {
               onClick: onBack,
@@ -34207,18 +34174,18 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
               tint: { bg: C.surface, border: C.primaryBorder, icon: C.primaryD }
             }
           ),
-          /* @__PURE__ */ jsxs26("div", { style: { flex: 1, minWidth: 0 }, children: [
-            /* @__PURE__ */ jsx29("h1", { style: { margin: 0, fontSize: T.h1, fontWeight: 800, color: "#fff", letterSpacing: "-.4px", lineHeight: 1.15 }, children: TITRE }),
-            /* @__PURE__ */ jsx29("div", { style: { fontSize: T.small, fontWeight: 500, color: "rgba(255,255,255,.88)", marginTop: 4, lineHeight: 1.45 }, children: SOUS_TITRE })
+          /* @__PURE__ */ jsxs27("div", { style: { flex: 1, minWidth: 0 }, children: [
+            /* @__PURE__ */ jsx30("h1", { style: { margin: 0, fontSize: T.h1, fontWeight: 800, color: "#fff", letterSpacing: "-.4px", lineHeight: 1.15 }, children: TITRE }),
+            /* @__PURE__ */ jsx30("div", { style: { fontSize: T.small, fontWeight: 500, color: "rgba(255,255,255,.88)", marginTop: 4, lineHeight: 1.45 }, children: SOUS_TITRE })
           ] })
         ] })
       }
     ),
-    /* @__PURE__ */ jsxs26("div", { className: "gr-in", style: { position: "relative" }, children: [
-      /* @__PURE__ */ jsx29("div", { ref: ongletsRef, onScroll: majFinOnglets, className: "gr-hscroll", style: { padding: "14px 16px 6px" }, children: /* @__PURE__ */ jsxs26("div", { style: { display: "flex", gap: 8, width: "max-content", alignItems: "stretch" }, children: [
-        /* @__PURE__ */ jsx29("div", { role: "tablist", "aria-label": "Outils", onKeyDown: onKeyDownOnglets, style: { display: "flex", gap: 8, alignItems: "stretch" }, children: ONGLETS_OUTILS.map((t) => {
+    /* @__PURE__ */ jsxs27("div", { className: "gr-in", style: { position: "relative" }, children: [
+      /* @__PURE__ */ jsx30("div", { ref: ongletsRef, onScroll: majFinOnglets, className: "gr-hscroll", style: { padding: "14px 16px 6px" }, children: /* @__PURE__ */ jsxs27("div", { style: { display: "flex", gap: 8, width: "max-content", alignItems: "stretch" }, children: [
+        /* @__PURE__ */ jsx30("div", { role: "tablist", "aria-label": "Outils", onKeyDown: onKeyDownOnglets, style: { display: "flex", gap: 8, alignItems: "stretch" }, children: ONGLETS_OUTILS.map((t) => {
           const actif = tab === t.id;
-          return /* @__PURE__ */ jsx29(
+          return /* @__PURE__ */ jsx30(
             OngletOutil,
             {
               role: "tab",
@@ -34234,8 +34201,8 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
             t.id
           );
         }) }),
-        /* @__PURE__ */ jsx29("div", { "aria-hidden": "true", style: { width: 2, borderRadius: R.pill, background: C.border, margin: "8px 0 11px" } }),
-        LIENS_EXTERNES.map((t) => /* @__PURE__ */ jsx29(
+        /* @__PURE__ */ jsx30("div", { "aria-hidden": "true", style: { width: 2, borderRadius: R.pill, background: C.border, margin: "8px 0 11px" } }),
+        LIENS_EXTERNES.map((t) => /* @__PURE__ */ jsx30(
           OngletOutil,
           {
             "aria-label": `${t.label} (ouvre une autre page)`,
@@ -34247,7 +34214,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
           t.id
         ))
       ] }) }),
-      !finOnglets && /* @__PURE__ */ jsx29("div", { "aria-hidden": "true", className: "gr-in-fade", style: {
+      !finOnglets && /* @__PURE__ */ jsx30("div", { "aria-hidden": "true", className: "gr-in-fade", style: {
         position: "absolute",
         top: 14,
         right: 0,
@@ -34259,9 +34226,9 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
         alignItems: "center",
         justifyContent: "flex-end",
         paddingRight: 6
-      }, children: /* @__PURE__ */ jsx29(Ti, { name: "chevron-right", size: 18, color: C.text2 }) })
+      }, children: /* @__PURE__ */ jsx30(Ti, { name: "chevron-right", size: 18, color: C.text2 }) })
     ] }),
-    /* @__PURE__ */ jsx29("div", { role: "tabpanel", id: ID_PANNEAU, "aria-labelledby": idOnglet(tab), style: { padding: "12px 16px 0" }, children: /* @__PURE__ */ jsx29("div", { className: "gr-in", children: /* @__PURE__ */ jsx29(Suspense, { fallback: /* @__PURE__ */ jsx29(LoadingScreen, { texte: "Chargement\u2026", hauteur: 240 }), children: tab === "morceaux" ? /* @__PURE__ */ jsx29(Morceaux2, { dispatch, morceauInitial: morceauDemande }) : Outil ? /* @__PURE__ */ jsx29(Outil, {}) : /* @__PURE__ */ jsx29(FretboardExplorer2, { embedded: true }) }) }, tab) })
+    /* @__PURE__ */ jsx30("div", { role: "tabpanel", id: ID_PANNEAU, "aria-labelledby": idOnglet(tab), style: { padding: "12px 16px 0" }, children: /* @__PURE__ */ jsx30("div", { className: "gr-in", children: /* @__PURE__ */ jsx30(Suspense, { fallback: /* @__PURE__ */ jsx30(LoadingScreen, { texte: "Chargement\u2026", hauteur: 240 }), children: tab === "morceaux" ? /* @__PURE__ */ jsx30(Morceaux2, { dispatch, morceauInitial: morceauDemande }) : Outil ? /* @__PURE__ */ jsx30(Outil, {}) : /* @__PURE__ */ jsx30(FretboardExplorer2, { embedded: true }) }) }, tab) })
   ] });
 }
 
@@ -34276,10 +34243,10 @@ __export(TrainingScreen_exports, {
 init_tokens();
 init_ThemeContext();
 init_Ti();
+import { useState as useState29, useMemo as useMemo14 } from "react";
 init_Gropi();
 init_ui();
 init_gropiPoses();
-import { useState as useState28, useMemo as useMemo14 } from "react";
 
 // src/store/seance.js
 init_catalogue();
@@ -34485,7 +34452,7 @@ function indexJour(dateStr) {
 }
 
 // src/screens/TrainingScreen.jsx
-import { Fragment as Fragment17, jsx as jsx30, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment18, jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
 var CLE_DUREE = "groply:duree-seance";
 var lireDuree = (defaut) => {
   try {
@@ -34502,12 +34469,12 @@ var ecrireDuree = (v) => {
   }
 };
 var DOMAINES = [
-  { id: "Premiers pas", couleur: "coral", icone: "sparkles", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { titre: "Accordeur", detail: "Dans la bo\xEEte \xE0 outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
-  { id: "Manche", couleur: "amber", icone: "map-2", modules: ["neck"], objectif: "manche", libre: { titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
-  { id: "Th\xE9orie", couleur: "green", icone: "stack-2", modules: ["scales", "harmony"], objectif: "theorie", libre: { titre: "Quiz par module", detail: "Toutes les questions de th\xE9orie, \xE0 ton rythme", quiz: true } },
-  { id: "Oreille", couleur: "teal", icone: "ear", modules: [], objectif: null, libre: { titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
-  { id: "Rythme", couleur: "blue", icone: "metronome", modules: ["rhythm"], objectif: null, libre: { titre: "M\xE9tronome", detail: "Dans la bo\xEEte \xE0 outils", ecran: "toolbox", outil: "metronome" } },
-  { id: "Impro", couleur: "pink", icone: "wand", modules: ["impro"], objectif: "impro", libre: { titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes \xE0 tenir", ecran: "jam" } }
+  { id: "Premiers pas", couleur: "coral", icone: "sparkles", embleme: "module_debut", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { titre: "Accordeur", detail: "Dans la bo\xEEte \xE0 outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
+  { id: "Manche", couleur: "amber", icone: "map-2", embleme: "module_neck", modules: ["neck"], objectif: "manche", libre: { titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
+  { id: "Th\xE9orie", couleur: "green", icone: "stack-2", embleme: "domaine_theorie", modules: ["scales", "harmony"], objectif: "theorie", libre: { titre: "Quiz par module", detail: "Toutes les questions de th\xE9orie, \xE0 ton rythme", quiz: true } },
+  { id: "Oreille", couleur: "teal", icone: "ear", embleme: "module_ear", modules: [], objectif: null, libre: { titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
+  { id: "Rythme", couleur: "blue", icone: "metronome", embleme: "module_rhythm", modules: ["rhythm"], objectif: null, libre: { titre: "M\xE9tronome", detail: "Dans la bo\xEEte \xE0 outils", ecran: "toolbox", outil: "metronome" } },
+  { id: "Impro", couleur: "pink", icone: "wand", embleme: "module_impro", modules: ["impro"], objectif: "impro", libre: { titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes \xE0 tenir", ecran: "jam" } }
 ];
 var exercicesDe = (d, content, state) => exercicesDesModules(content, state, d.modules);
 var exerciceFait = (state, e) => !!state.completedExercises?.[e.id];
@@ -34517,11 +34484,11 @@ var JOURS = ["L", "M", "M", "J", "V", "S", "D"];
 var NOMS_JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null }) {
   const C = useC();
-  const [domaineOuvert, setDomaineOuvert] = useState28(null);
-  const [exercicesOuverts, setExercicesOuverts] = useState28(vueInitiale === "exercices");
-  const [exerciceOuvert, setExerciceOuvert] = useState28(null);
-  const [quizOuvert, setQuizOuvert] = useState28(false);
-  const [duree, setDuree] = useState28(() => lireDuree(dureeParDefaut(state.onboarding?.timePerWeek)));
+  const [domaineOuvert, setDomaineOuvert] = useState29(null);
+  const [exercicesOuverts, setExercicesOuverts] = useState29(vueInitiale === "exercices");
+  const [exerciceOuvert, setExerciceOuvert] = useState29(null);
+  const [quizOuvert, setQuizOuvert] = useState29(false);
+  const [duree, setDuree] = useState29(() => lireDuree(dureeParDefaut(state.onboarding?.timePerWeek)));
   const objectif = state.onboarding?.goal || "global";
   const today = todayStr();
   const revisionDisponible = useMemo14(() => {
@@ -34547,11 +34514,11 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
     else if (e.id === "jouer") navigate("jam", { retour: "training" });
   };
   if (exerciceOuvert) {
-    return /* @__PURE__ */ jsx30(ExerciseDetail, { ex: exerciceOuvert, state, dispatch, content, onBack: () => setExerciceOuvert(null) });
+    return /* @__PURE__ */ jsx31(ExerciseDetail, { ex: exerciceOuvert, state, dispatch, content, onBack: () => setExerciceOuvert(null) });
   }
   const domainesVisibles = DOMAINES.filter((d) => !d.prelude || afficherPrelude);
   if (exercicesOuverts) {
-    return /* @__PURE__ */ jsx30(
+    return /* @__PURE__ */ jsx31(
       VueExercices,
       {
         C,
@@ -34565,7 +34532,7 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
   }
   if (domaineOuvert) {
     const d = DOMAINES.find((x) => x.id === domaineOuvert);
-    return /* @__PURE__ */ jsx30(
+    return /* @__PURE__ */ jsx31(
       VueDomaine,
       {
         C,
@@ -34586,8 +34553,8 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
     );
   }
   const domainesOrdonnes = [...domainesVisibles].sort((a, b) => (b.objectif === objectif) - (a.objectif === objectif));
-  return /* @__PURE__ */ jsxs27("div", { children: [
-    /* @__PURE__ */ jsx30(
+  return /* @__PURE__ */ jsxs28("div", { children: [
+    /* @__PURE__ */ jsx31(
       ScreenHero,
       {
         image: "/ocean.jpg",
@@ -34598,13 +34565,13 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
         subtitle: `${gMastery.comprises} compris \xB7 ${gMastery.ancrees} ancr\xE9${gMastery.ancrees > 1 ? "s" : ""} sur ${gMastery.total} le\xE7ons`
       }
     ),
-    /* @__PURE__ */ jsxs27("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 16 }, children: [
-      seance.vide ? /* @__PURE__ */ jsxs27(Card, { as: "section", tone: "primary", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-        /* @__PURE__ */ jsx30(Eyebrow, { children: "Ta s\xE9ance du jour" }),
-        /* @__PURE__ */ jsx30("h2", { style: { margin: 0, fontSize: T.h3, fontWeight: 800, color: C.text, letterSpacing: "-.3px" }, children: "Commence par une le\xE7on" }),
-        /* @__PURE__ */ jsx30("div", { style: { fontSize: T.small, color: C.text2, lineHeight: 1.5 }, children: "Ta s\xE9ance se composera d'elle-m\xEAme d\xE8s ta premi\xE8re le\xE7on : r\xE9vision de ce que tu as appris, puis du jeu." }),
-        /* @__PURE__ */ jsx30(Button, { size: "lg", full: true, iconRight: "arrow-right", onClick: () => navigate("home"), children: "Aller au Parcours" })
-      ] }) : /* @__PURE__ */ jsx30(
+    /* @__PURE__ */ jsxs28("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 16 }, children: [
+      seance.vide ? /* @__PURE__ */ jsxs28(Card, { as: "section", tone: "primary", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsx31(Eyebrow, { children: "Ta s\xE9ance du jour" }),
+        /* @__PURE__ */ jsx31("h2", { style: { margin: 0, fontSize: T.h3, fontWeight: 800, color: C.text, letterSpacing: "-.3px" }, children: "Commence par une le\xE7on" }),
+        /* @__PURE__ */ jsx31("div", { style: { fontSize: T.small, color: C.text2, lineHeight: 1.5 }, children: "Ta s\xE9ance se composera d'elle-m\xEAme d\xE8s ta premi\xE8re le\xE7on : r\xE9vision de ce que tu as appris, puis du jeu." }),
+        /* @__PURE__ */ jsx31(Button, { size: "lg", full: true, iconRight: "arrow-right", onClick: () => navigate("home"), children: "Aller au Parcours" })
+      ] }) : /* @__PURE__ */ jsx31(
         SeanceDuJour,
         {
           C,
@@ -34617,19 +34584,19 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
           onLancer: lancerEtape
         }
       ),
-      /* @__PURE__ */ jsx30(Semaine, { C, state, objectifJours: objectifJoursSemaine(state.onboarding?.timePerWeek) }),
-      uniteEnAttente && /* @__PURE__ */ jsxs27(Card, { as: "section", tone: "amber", soft: true, pad: "12px 14px", style: { display: "flex", alignItems: "center", gap: 12 }, children: [
-        /* @__PURE__ */ jsx30(IconTile, { icon: "clipboard-check", tone: "amber", solid: true }),
-        /* @__PURE__ */ jsxs27("div", { style: { flex: 1, minWidth: 0 }, children: [
-          /* @__PURE__ */ jsx30("div", { style: { fontSize: 14, fontWeight: 700, color: C.amberD }, children: "V\xE9rification pr\xEAte" }),
-          /* @__PURE__ */ jsxs27("div", { style: { fontSize: 12, color: C.amberD, lineHeight: 1.4 }, children: [
+      /* @__PURE__ */ jsx31(Semaine, { C, state, objectifJours: objectifJoursSemaine(state.onboarding?.timePerWeek) }),
+      uniteEnAttente && /* @__PURE__ */ jsxs28(Card, { as: "section", tone: "amber", soft: true, pad: "12px 14px", style: { display: "flex", alignItems: "center", gap: 12 }, children: [
+        /* @__PURE__ */ jsx31(IconTile, { icon: "clipboard-check", tone: "amber", solid: true }),
+        /* @__PURE__ */ jsxs28("div", { style: { flex: 1, minWidth: 0 }, children: [
+          /* @__PURE__ */ jsx31("div", { style: { fontSize: 14, fontWeight: 700, color: C.amberD }, children: "V\xE9rification pr\xEAte" }),
+          /* @__PURE__ */ jsxs28("div", { style: { fontSize: 12, color: C.amberD, lineHeight: 1.4 }, children: [
             uniteEnAttente.title,
             " : le\xE7ons finies, \xE0 valider"
           ] })
         ] }),
-        /* @__PURE__ */ jsx30(Button, { size: "sm", variant: "secondary", tone: "amber", onClick: () => navigate("home"), children: "Valider" })
+        /* @__PURE__ */ jsx31(Button, { size: "sm", variant: "secondary", tone: "amber", onClick: () => navigate("home"), children: "Valider" })
       ] }),
-      /* @__PURE__ */ jsx30(
+      /* @__PURE__ */ jsx31(
         ApercuExercices,
         {
           C,
@@ -34640,12 +34607,12 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
           onTout: () => setExercicesOuverts(true)
         }
       ),
-      /* @__PURE__ */ jsxs27("section", { "aria-labelledby": "titre-domaines", style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-        /* @__PURE__ */ jsxs27("div", { style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 10 }, children: [
-          /* @__PURE__ */ jsx30(SectionTitle, { id: "titre-domaines", children: "S'entra\xEEner sur\u2026" }),
-          /* @__PURE__ */ jsx30(Gropi, { pose: POSE_ROLE.choix, size: 44, anim: "bob", style: { marginRight: 4 } })
+      /* @__PURE__ */ jsxs28("section", { "aria-labelledby": "titre-domaines", style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+        /* @__PURE__ */ jsxs28("div", { style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 10 }, children: [
+          /* @__PURE__ */ jsx31(SectionTitle, { id: "titre-domaines", children: "S'entra\xEEner sur\u2026" }),
+          /* @__PURE__ */ jsx31(Gropi, { pose: POSE_ROLE.choix, size: 44, anim: "bob", style: { marginRight: 4 } })
         ] }),
-        /* @__PURE__ */ jsx30("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }, children: domainesOrdonnes.map((d) => /* @__PURE__ */ jsx30(CarteDomaine, { C, d, state, content, progression, onOuvrir: () => setDomaineOuvert(d.id) }, d.id)) })
+        /* @__PURE__ */ jsx31("div", { className: "gr-stagger", style: { display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }, children: domainesOrdonnes.map((d) => /* @__PURE__ */ jsx31(CarteDomaine, { C, d, state, content, progression, onOuvrir: () => setDomaineOuvert(d.id) }, d.id)) })
       ] })
     ] })
   ] });
@@ -34653,12 +34620,12 @@ function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null
 function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
   const { etapes, prochaine, terminee, totalMinutes } = seance;
   const commencee = etapes.some((e) => e.fait);
-  return /* @__PURE__ */ jsxs27(Card, { as: "section", tone: "primary", "aria-labelledby": "titre-seance", style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
-    /* @__PURE__ */ jsxs27("div", { children: [
-      /* @__PURE__ */ jsx30(Eyebrow, { children: "Ta s\xE9ance du jour" }),
-      /* @__PURE__ */ jsx30("h2", { id: "titre-seance", style: { margin: "4px 0 0", fontSize: T.h3, fontWeight: 800, color: C.text, letterSpacing: "-.3px" }, children: terminee ? "S\xE9ance termin\xE9e" : commencee ? "On continue ?" : "Compos\xE9e pour toi" })
+  return /* @__PURE__ */ jsxs28(Card, { as: "section", tone: "primary", "aria-labelledby": "titre-seance", style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
+    /* @__PURE__ */ jsxs28("div", { children: [
+      /* @__PURE__ */ jsx31(Eyebrow, { children: "Ta s\xE9ance du jour" }),
+      /* @__PURE__ */ jsx31("h2", { id: "titre-seance", style: { margin: "4px 0 0", fontSize: T.h3, fontWeight: 800, color: C.text, letterSpacing: "-.3px" }, children: terminee ? "S\xE9ance termin\xE9e" : commencee ? "On continue ?" : "Compos\xE9e pour toi" })
     ] }),
-    !terminee && /* @__PURE__ */ jsx30(
+    !terminee && /* @__PURE__ */ jsx31(
       Segmented,
       {
         label: "Dur\xE9e de la s\xE9ance",
@@ -34667,10 +34634,10 @@ function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
         options: DUREES.map((v) => ({ value: v, label: `${v} min` }))
       }
     ),
-    /* @__PURE__ */ jsx30("ol", { style: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }, children: etapes.map((e, i) => {
+    /* @__PURE__ */ jsx31("ol", { style: { listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 6 }, children: etapes.map((e, i) => {
       const estProchaine = prochaine?.id === e.id;
       const reste = e.id === "jouer" && !e.fait && e.secondesFaites > 0 ? ` \xB7 ${Math.floor(e.secondesFaites / 60)} min jou\xE9e${e.secondesFaites >= 120 ? "s" : ""} sur ${e.minutes}` : "";
-      return /* @__PURE__ */ jsx30("li", { children: /* @__PURE__ */ jsxs27(
+      return /* @__PURE__ */ jsx31("li", { children: /* @__PURE__ */ jsxs28(
         "button",
         {
           onClick: () => onLancer(e),
@@ -34690,7 +34657,7 @@ function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
             border: `2px solid ${estProchaine ? C.primaryBorder : "transparent"}`
           },
           children: [
-            /* @__PURE__ */ jsx30(
+            /* @__PURE__ */ jsx31(
               IconTile,
               {
                 icon: e.fait ? "check" : ICONE_ETAPE[e.id],
@@ -34700,25 +34667,25 @@ function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
                 style: e.fait ? void 0 : { color: C.primaryD }
               }
             ),
-            /* @__PURE__ */ jsxs27("div", { style: { flex: 1, minWidth: 0 }, children: [
-              /* @__PURE__ */ jsx30("div", { style: { fontSize: 14, fontWeight: 700, color: C.text, textDecorationLine: e.fait ? "line-through" : "none", textDecorationColor: C.text3 }, children: e.titre }),
-              /* @__PURE__ */ jsxs27("div", { style: { fontSize: 12, color: C.text2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: [
+            /* @__PURE__ */ jsxs28("div", { style: { flex: 1, minWidth: 0 }, children: [
+              /* @__PURE__ */ jsx31("div", { style: { fontSize: 14, fontWeight: 700, color: C.text, textDecorationLine: e.fait ? "line-through" : "none", textDecorationColor: C.text3 }, children: e.titre }),
+              /* @__PURE__ */ jsxs28("div", { style: { fontSize: 12, color: C.text2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: [
                 e.detail,
                 reste
               ] })
             ] }),
-            /* @__PURE__ */ jsx30("div", { style: { fontSize: 12, fontWeight: 700, color: C.text2, whiteSpace: "nowrap" }, children: e.aJour ? "\xE0 jour" : `${e.minutes} min` })
+            /* @__PURE__ */ jsx31("div", { style: { fontSize: 12, fontWeight: 700, color: C.text2, whiteSpace: "nowrap" }, children: e.aJour ? "\xE0 jour" : `${e.minutes} min` })
           ]
         }
       ) }, e.id);
     }) }),
-    terminee ? /* @__PURE__ */ jsxs27("div", { role: "status", className: "gr-in-pop", style: { display: "flex", alignItems: "center", gap: 10, background: C.greenL, border: `2px solid ${C.greenBorder}`, borderRadius: R.md, padding: "12px 14px", color: C.greenD, fontSize: T.small, lineHeight: 1.5 }, children: [
-      /* @__PURE__ */ jsx30(Gropi, { pose: POSE_ROLE.reussite, size: 44, anim: "cheer" }),
-      /* @__PURE__ */ jsxs27("div", { children: [
-        /* @__PURE__ */ jsx30("b", { children: "Bravo, c'est fait pour aujourd'hui." }),
+    terminee ? /* @__PURE__ */ jsxs28("div", { role: "status", className: "gr-in-pop", style: { display: "flex", alignItems: "center", gap: 10, background: C.greenL, border: `2px solid ${C.greenBorder}`, borderRadius: R.md, padding: "12px 14px", color: C.greenD, fontSize: T.small, lineHeight: 1.5 }, children: [
+      /* @__PURE__ */ jsx31(Gropi, { pose: POSE_ROLE.reussite, size: 44, anim: "cheer" }),
+      /* @__PURE__ */ jsxs28("div", { children: [
+        /* @__PURE__ */ jsx31("b", { children: "Bravo, c'est fait pour aujourd'hui." }),
         " Envie de continuer ? Choisis un domaine ci-dessous."
       ] })
-    ] }) : /* @__PURE__ */ jsx30(Button, { size: "lg", full: true, icon: "player-play", onClick: () => onLancer(prochaine), children: commencee ? `Continuer : ${prochaine.titre}` : `Commencer \xB7 ${totalMinutes} min` })
+    ] }) : /* @__PURE__ */ jsx31(Button, { size: "lg", full: true, icon: "player-play", onClick: () => onLancer(prochaine), children: commencee ? `Continuer : ${prochaine.titre}` : `Commencer \xB7 ${totalMinutes} min` })
   ] });
 }
 function Semaine({ C, state, objectifJours }) {
@@ -34726,11 +34693,11 @@ function Semaine({ C, state, objectifJours }) {
   const faits = new Set(jours.map(indexJour));
   const auj = indexJour(todayStr());
   const n = jours.length;
-  return /* @__PURE__ */ jsxs27(Card, { as: "section", "aria-labelledby": "titre-semaine", pad: "12px 14px", style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-    /* @__PURE__ */ jsxs27("div", { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }, children: [
-      /* @__PURE__ */ jsx30("h2", { id: "titre-semaine", style: { margin: 0, fontSize: T.body, fontWeight: 800, color: C.text }, children: "Cette semaine" }),
-      /* @__PURE__ */ jsxs27("div", { style: { fontSize: T.small, color: C.text2 }, children: [
-        /* @__PURE__ */ jsxs27("b", { style: { color: C.text }, children: [
+  return /* @__PURE__ */ jsxs28(Card, { as: "section", "aria-labelledby": "titre-semaine", pad: "12px 14px", style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+    /* @__PURE__ */ jsxs28("div", { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }, children: [
+      /* @__PURE__ */ jsx31("h2", { id: "titre-semaine", style: { margin: 0, fontSize: T.body, fontWeight: 800, color: C.text }, children: "Cette semaine" }),
+      /* @__PURE__ */ jsxs28("div", { style: { fontSize: T.small, color: C.text2 }, children: [
+        /* @__PURE__ */ jsxs28("b", { style: { color: C.text }, children: [
           n,
           " jour",
           n > 1 ? "s" : ""
@@ -34739,13 +34706,13 @@ function Semaine({ C, state, objectifJours }) {
         objectifJours
       ] })
     ] }),
-    /* @__PURE__ */ jsx30("ul", { "aria-label": `Jours de pratique : ${n} sur ${objectifJours} vis\xE9s`, style: { listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 6 }, children: JOURS.map((l, i) => /* @__PURE__ */ jsxs27(
+    /* @__PURE__ */ jsx31("ul", { "aria-label": `Jours de pratique : ${n} sur ${objectifJours} vis\xE9s`, style: { listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 6 }, children: JOURS.map((l, i) => /* @__PURE__ */ jsxs28(
       "li",
       {
         "aria-label": `${NOMS_JOURS[i]} : ${faits.has(i) ? "pratiqu\xE9" : i === auj ? "aujourd'hui" : "pas de pratique"}`,
         style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 4 },
         children: [
-          /* @__PURE__ */ jsx30("div", { className: faits.has(i) ? "gr-in-pop gr-delay" : void 0, style: {
+          /* @__PURE__ */ jsx31("div", { className: faits.has(i) ? "gr-in-pop gr-delay" : void 0, style: {
             "--d": i + 2,
             width: 32,
             height: 32,
@@ -34757,8 +34724,8 @@ function Semaine({ C, state, objectifJours }) {
             background: faits.has(i) ? C.green : i === auj ? C.surface : C.surface2,
             border: !faits.has(i) && i === auj ? `2.5px solid ${C.primary}` : "none",
             boxShadow: faits.has(i) ? `0 2px 0 color-mix(in srgb, ${C.green} 70%, #000)` : "none"
-          }, children: faits.has(i) && /* @__PURE__ */ jsx30(Ti, { name: "check", size: 15, color: C.onPrimaryBtn, stroke: 3 }) }),
-          /* @__PURE__ */ jsx30("div", { "aria-hidden": "true", style: { fontSize: T.micro, fontWeight: i === auj ? 800 : 600, color: i === auj ? C.primaryD : C.text2 }, children: l })
+          }, children: faits.has(i) && /* @__PURE__ */ jsx31(Ti, { name: "check", size: 15, color: C.onPrimaryBtn, stroke: 3 }) }),
+          /* @__PURE__ */ jsx31("div", { "aria-hidden": "true", style: { fontSize: T.micro, fontWeight: i === auj ? 800 : 600, color: i === auj ? C.primaryD : C.text2 }, children: l })
         ]
       },
       i
@@ -34782,7 +34749,7 @@ function CarteDomaine({ C, d, state, content, progression, onOuvrir }) {
   const exosFaits = dispo.filter((e) => exerciceFait(state, e)).length;
   const detailExos = dispo.length ? `${exosFaits}/${pluriel3(dispo.length, "exercice")} fait${exosFaits > 1 ? "s" : ""}` : verrouilles.length ? `${pluriel3(verrouilles.length, "exercice")} \xE0 d\xE9bloquer` : null;
   const detail = d.prelude ? `${leconsFaites}/${lecons.length} le\xE7on${lecons.length > 1 ? "s" : ""}` : d.id === "Impro" ? `Jam Session \xB7 ${state.jam?.seances || 0} s\xE9ance${(state.jam?.seances || 0) > 1 ? "s" : ""}` : miennes.length ? `${miennes.length} comp\xE9tence${miennes.length > 1 ? "s" : ""}` : "\xC0 d\xE9bloquer dans le parcours";
-  return /* @__PURE__ */ jsxs27(
+  return /* @__PURE__ */ jsxs28(
     Card,
     {
       onClick: onOuvrir,
@@ -34791,12 +34758,12 @@ function CarteDomaine({ C, d, state, content, progression, onOuvrir }) {
       "aria-label": `${d.id} : ${detail}${commencees.length ? `, niveau moyen ${niveau} sur 3` : ""}${detailExos ? `, ${detailExos}` : ""}`,
       style: { minHeight: 148, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 10 },
       children: [
-        /* @__PURE__ */ jsx30(IconTile, { icon: d.icone, tone: d.couleur, size: 40 }),
-        /* @__PURE__ */ jsx30("div", { style: { fontSize: T.body, fontWeight: 800, color: C.text }, children: d.id }),
-        d.id !== "Impro" && !d.prelude && /* @__PURE__ */ jsx30(Gauge, { value: niveau, color: k.c, style: { width: "100%" } }),
-        /* @__PURE__ */ jsx30("div", { style: { fontSize: 12, color: C.text2 }, children: detail }),
-        detailExos && /* @__PURE__ */ jsxs27("div", { "aria-hidden": "true", style: { display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: C.text2, marginTop: -4 }, children: [
-          /* @__PURE__ */ jsx30(Ti, { name: "guitar-pick", size: 13, color: k.c }),
+        /* @__PURE__ */ jsx31(Embleme, { id: d.embleme, icon: d.icone, tone: d.couleur, size: 40 }),
+        /* @__PURE__ */ jsx31("div", { style: { fontSize: T.body, fontWeight: 800, color: C.text }, children: d.id }),
+        d.id !== "Impro" && !d.prelude && /* @__PURE__ */ jsx31(Gauge, { value: niveau, color: k.c, style: { width: "100%" } }),
+        /* @__PURE__ */ jsx31("div", { style: { fontSize: 12, color: C.text2 }, children: detail }),
+        detailExos && /* @__PURE__ */ jsxs28("div", { "aria-hidden": "true", style: { display: "flex", alignItems: "center", gap: 5, fontSize: 12, fontWeight: 600, color: C.text2, marginTop: -4 }, children: [
+          /* @__PURE__ */ jsx31(Ti, { name: "guitar-pick", size: 13, color: k.c }),
           " ",
           detailExos
         ] })
@@ -34816,16 +34783,16 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
     if (d.libre.quiz) setQuizOuvert(true);
     else navigate(d.libre.ecran, d.libre.ecran === "toolbox" ? { outil: d.libre.outil, retour: "training" } : { retour: "training" });
   };
-  return /* @__PURE__ */ jsxs27("div", { className: "gr-in-push", children: [
-    /* @__PURE__ */ jsx30(
+  return /* @__PURE__ */ jsxs28("div", { className: "gr-in-push", children: [
+    /* @__PURE__ */ jsx31(
       SubHeader,
       {
         tone: d.couleur,
         onBack: onRetour,
         backLabel: "Retour \xE0 Pratique",
         title: d.id,
-        right: /* @__PURE__ */ jsx30(IconTile, { icon: d.icone, tone: d.couleur, size: 44, style: { background: C.surface } }),
-        children: peutReviser ? /* @__PURE__ */ jsx30(
+        right: /* @__PURE__ */ jsx31(Embleme, { id: d.embleme, icon: d.icone, tone: d.couleur, size: 44, style: { background: C.surface } }),
+        children: peutReviser ? /* @__PURE__ */ jsx31(
           Button,
           {
             size: "lg",
@@ -34835,30 +34802,30 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
             onClick: () => navigate("review", { domaine: d.id, cible: 10, retour: "training" }),
             children: d.prelude ? "R\xE9viser les premiers pas" : `S'entra\xEEner sur ${d.id === "Impro" ? "l'impro" : d.id === "Oreille" ? "l'oreille" : `le ${d.id.toLowerCase()}`}`
           }
-        ) : d.id !== "Impro" && /* @__PURE__ */ jsx30("div", { style: { fontSize: T.small, color: k.d, lineHeight: 1.5 }, children: d.prelude ? "Rien \xE0 r\xE9viser pour l'instant : les questions se d\xE9bloquent avec les le\xE7ons \xAB Premiers pas \xBB du parcours." : "Rien \xE0 r\xE9viser pour l'instant : les comp\xE9tences de ce domaine se d\xE9bloquent avec les le\xE7ons du parcours." })
+        ) : d.id !== "Impro" && /* @__PURE__ */ jsx31("div", { style: { fontSize: T.small, color: k.d, lineHeight: 1.5 }, children: d.prelude ? "Rien \xE0 r\xE9viser pour l'instant : les questions se d\xE9bloquent avec les le\xE7ons \xAB Premiers pas \xBB du parcours." : "Rien \xE0 r\xE9viser pour l'instant : les comp\xE9tences de ce domaine se d\xE9bloquent avec les le\xE7ons du parcours." })
       }
     ),
-    /* @__PURE__ */ jsx30("div", { className: "gr-stagger", style: { padding: 16, display: "flex", flexDirection: "column", gap: 16 }, children: quizOuvert ? /* @__PURE__ */ jsxs27("section", { children: [
-      /* @__PURE__ */ jsx30(Button, { variant: "ghost", size: "sm", icon: "arrow-left", onClick: () => setQuizOuvert(false), style: { padding: 0, marginBottom: 4 }, children: "Fermer les quiz" }),
-      /* @__PURE__ */ jsx30(QuizScreen, { state, dispatch, content, embedded: true })
-    ] }) : /* @__PURE__ */ jsxs27(Fragment17, { children: [
-      d.id === "Impro" ? /* @__PURE__ */ jsx30(Bloc, { titre: "Ta Jam Session", children: /* @__PURE__ */ jsx30(
+    /* @__PURE__ */ jsx31("div", { className: "gr-stagger", style: { padding: 16, display: "flex", flexDirection: "column", gap: 16 }, children: quizOuvert ? /* @__PURE__ */ jsxs28("section", { children: [
+      /* @__PURE__ */ jsx31(Button, { variant: "ghost", size: "sm", icon: "arrow-left", onClick: () => setQuizOuvert(false), style: { padding: 0, marginBottom: 4 }, children: "Fermer les quiz" }),
+      /* @__PURE__ */ jsx31(QuizScreen, { state, dispatch, content, embedded: true })
+    ] }) : /* @__PURE__ */ jsxs28(Fragment18, { children: [
+      d.id === "Impro" ? /* @__PURE__ */ jsx31(Bloc, { titre: "Ta Jam Session", children: /* @__PURE__ */ jsx31(
         ListRow,
         {
           title: `${state.jam?.seances || 0} s\xE9ance${(state.jam?.seances || 0) > 1 ? "s" : ""} compt\xE9e${(state.jam?.seances || 0) > 1 ? "s" : ""}`,
           detail: `${Math.floor((state.jam?.secondes || 0) / 60)} min de jeu \xB7 ${state.jam?.contraintes || 0} contrainte${(state.jam?.contraintes || 0) > 1 ? "s" : ""} tenue${(state.jam?.contraintes || 0) > 1 ? "s" : ""}`
         }
-      ) }) : d.prelude ? null : /* @__PURE__ */ jsxs27(Bloc, { titre: "Tes comp\xE9tences", children: [
-        debloquees.map((p) => /* @__PURE__ */ jsx30(
+      ) }) : d.prelude ? null : /* @__PURE__ */ jsxs28(Bloc, { titre: "Tes comp\xE9tences", children: [
+        debloquees.map((p) => /* @__PURE__ */ jsx31(
           ListRow,
           {
             title: p.titre.replace(/^[^:]+ : /, ""),
             detail: p.commencee ? `Niveau ${p.niveau} \xB7 ${p.libelle}` : "Nouvelle",
-            right: /* @__PURE__ */ jsx30(Gauge, { size: "sm", value: p.commencee ? p.niveau : 0, color: k.c })
+            right: /* @__PURE__ */ jsx31(Gauge, { size: "sm", value: p.commencee ? p.niveau : 0, color: k.c })
           },
           p.id
         )),
-        verrouillees.map((f) => /* @__PURE__ */ jsx30(
+        verrouillees.map((f) => /* @__PURE__ */ jsx31(
           ListRow,
           {
             title: f.titre.replace(/^[^:]+ : /, ""),
@@ -34867,9 +34834,9 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
           },
           f.id
         )),
-        !debloquees.length && !verrouillees.length && /* @__PURE__ */ jsx30(ListRow, { title: "Aucune comp\xE9tence dans ce domaine" })
+        !debloquees.length && !verrouillees.length && /* @__PURE__ */ jsx31(ListRow, { title: "Aucune comp\xE9tence dans ce domaine" })
       ] }),
-      (exercices.length > 0 || exosVerrouilles.length > 0) && /* @__PURE__ */ jsx30(
+      (exercices.length > 0 || exosVerrouilles.length > 0) && /* @__PURE__ */ jsx31(
         BlocExercices,
         {
           titre: "Exercices",
@@ -34880,22 +34847,25 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
           onExercice
         }
       ),
-      /* @__PURE__ */ jsx30(Bloc, { titre: "En libre", children: /* @__PURE__ */ jsx30(
+      /* @__PURE__ */ jsx31(Bloc, { titre: "En libre", children: /* @__PURE__ */ jsx31(
         ListRow,
         {
           title: d.libre.titre,
           detail: d.libre.detail,
           onClick: ouvrirLibre,
-          lead: /* @__PURE__ */ jsx30(IconTile, { icon: "player-play", tone: d.couleur, size: 36 })
+          lead: /* @__PURE__ */ jsx31(IconTile, { icon: "player-play", tone: d.couleur, size: 36 })
         }
       ) })
     ] }) })
   ] });
 }
-function Bloc({ titre, children }) {
-  return /* @__PURE__ */ jsxs27("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-    /* @__PURE__ */ jsx30(SectionTitle, { children: titre }),
-    /* @__PURE__ */ jsx30(ListGroup, { children })
+function Bloc({ titre, embleme, children }) {
+  return /* @__PURE__ */ jsxs28("section", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+    /* @__PURE__ */ jsx31(SectionTitle, { children: embleme ? /* @__PURE__ */ jsxs28("span", { style: { display: "inline-flex", alignItems: "center", gap: 8 }, children: [
+      /* @__PURE__ */ jsx31(Sticker, { id: embleme, size: 26, deborde: 2 }),
+      titre
+    ] }) : titre }),
+    /* @__PURE__ */ jsx31(ListGroup, { children })
   ] });
 }
 function ApercuExercices({ C, domaines, state, content, onExercice, onTout }) {
@@ -34905,13 +34875,13 @@ function ApercuExercices({ C, domaines, state, content, onExercice, onTout }) {
   const faits = dispo.filter((e) => exerciceFait(state, e)).length;
   const enCours = (e) => (state.exerciseProgress?.[e.id]?.length || 0) > 0;
   const suivants = dispo.filter((e) => !exerciceFait(state, e)).sort((a, b) => enCours(b) - enCours(a) || (a.lvl || 1) - (b.lvl || 1)).slice(0, 2);
-  return /* @__PURE__ */ jsxs27("section", { "aria-labelledby": "titre-exercices", style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-    /* @__PURE__ */ jsx30(
+  return /* @__PURE__ */ jsxs28("section", { "aria-labelledby": "titre-exercices", style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+    /* @__PURE__ */ jsx31(
       SectionTitle,
       {
         id: "titre-exercices",
-        right: dispo.length > 0 && /* @__PURE__ */ jsxs27(Fragment17, { children: [
-          /* @__PURE__ */ jsxs27("b", { style: { color: C.text }, children: [
+        right: dispo.length > 0 && /* @__PURE__ */ jsxs28(Fragment18, { children: [
+          /* @__PURE__ */ jsxs28("b", { style: { color: C.text }, children: [
             faits,
             "/",
             dispo.length
@@ -34922,16 +34892,16 @@ function ApercuExercices({ C, domaines, state, content, onExercice, onTout }) {
         children: "Exercices"
       }
     ),
-    /* @__PURE__ */ jsxs27(ListGroup, { children: [
-      dispo.length === 0 ? /* @__PURE__ */ jsx30(ListRow, { title: "Pas encore d'exercice", detail: nbVerrouilles ? `${pluriel3(nbVerrouilles, "exercice")} se d\xE9bloquent avec les le\xE7ons du parcours` : "Les exercices arrivent avec les le\xE7ons du parcours" }) : suivants.length === 0 ? /* @__PURE__ */ jsx30(
+    /* @__PURE__ */ jsxs28(ListGroup, { children: [
+      dispo.length === 0 ? /* @__PURE__ */ jsx31(ListRow, { title: "Pas encore d'exercice", detail: nbVerrouilles ? `${pluriel3(nbVerrouilles, "exercice")} se d\xE9bloquent avec les le\xE7ons du parcours` : "Les exercices arrivent avec les le\xE7ons du parcours" }) : suivants.length === 0 ? /* @__PURE__ */ jsx31(
         ListRow,
         {
           title: "Tout est fait !",
           detail: "Refais-les quand tu veux : la r\xE9p\xE9tition ancre le geste.",
-          lead: /* @__PURE__ */ jsx30(IconTile, { icon: "check", tone: "green", solid: true, size: 36 })
+          lead: /* @__PURE__ */ jsx31(IconTile, { icon: "check", tone: "green", solid: true, size: 36 })
         }
-      ) : suivants.map((e) => /* @__PURE__ */ jsx30(LigneExercice, { C, e, state, onClick: () => onExercice(e) }, e.id)),
-      dispo.length > 0 && /* @__PURE__ */ jsx30("li", { style: { borderTop: `1px solid ${C.surface2}` }, children: /* @__PURE__ */ jsxs27("button", { onClick: onTout, className: "gr-row gr-focus", style: {
+      ) : suivants.map((e) => /* @__PURE__ */ jsx31(LigneExercice, { C, e, state, onClick: () => onExercice(e) }, e.id)),
+      dispo.length > 0 && /* @__PURE__ */ jsx31("li", { style: { borderTop: `1px solid ${C.surface2}` }, children: /* @__PURE__ */ jsxs28("button", { onClick: onTout, className: "gr-row gr-focus", style: {
         width: "100%",
         minHeight: 48,
         display: "flex",
@@ -34948,7 +34918,7 @@ function ApercuExercices({ C, domaines, state, content, onExercice, onTout }) {
         "Voir tous les exercices (",
         dispo.length,
         ") ",
-        /* @__PURE__ */ jsx30(Ti, { name: "arrow-right", size: 16, color: C.primaryInk })
+        /* @__PURE__ */ jsx31(Ti, { name: "arrow-right", size: 16, color: C.primaryInk })
       ] }) })
     ] })
   ] });
@@ -34958,8 +34928,8 @@ function VueExercices({ domaines, state, content, onExercice, onRetour }) {
   const groupes = domaines.map((d) => ({ d, ...exercicesDe(d, content, state) })).filter((g) => g.dispo.length || g.verrouilles.length);
   const dispo = groupes.flatMap((g) => g.dispo);
   const faits = dispo.filter((e) => exerciceFait(state, e)).length;
-  return /* @__PURE__ */ jsxs27("div", { className: "gr-in-push", children: [
-    /* @__PURE__ */ jsx30(
+  return /* @__PURE__ */ jsxs28("div", { className: "gr-in-push", children: [
+    /* @__PURE__ */ jsx31(
       SubHeader,
       {
         onBack: onRetour,
@@ -34968,10 +34938,11 @@ function VueExercices({ domaines, state, content, onExercice, onRetour }) {
         subtitle: dispo.length ? `${faits} fait${faits > 1 ? "s" : ""} sur ${pluriel3(dispo.length, "exercice")} disponible${dispo.length > 1 ? "s" : ""}. Guitare en main, \xE9tape par \xE9tape.` : "Aucun exercice disponible pour l'instant : ils se d\xE9bloquent avec les le\xE7ons du parcours."
       }
     ),
-    /* @__PURE__ */ jsx30("div", { className: "gr-stagger", style: { padding: 16, display: "flex", flexDirection: "column", gap: 16 }, children: groupes.map(({ d, dispo: liste2, verrouilles }) => /* @__PURE__ */ jsx30(
+    /* @__PURE__ */ jsx31("div", { className: "gr-stagger", style: { padding: 16, display: "flex", flexDirection: "column", gap: 16 }, children: groupes.map(({ d, dispo: liste2, verrouilles }) => /* @__PURE__ */ jsx31(
       BlocExercices,
       {
         titre: d.id,
+        embleme: d.embleme,
         exercices: liste2,
         verrouilles,
         state,
@@ -34982,15 +34953,15 @@ function VueExercices({ domaines, state, content, onExercice, onRetour }) {
     )) })
   ] });
 }
-function BlocExercices({ titre, exercices, verrouilles, state, lecons, onExercice }) {
+function BlocExercices({ titre, embleme, exercices, verrouilles, state, lecons, onExercice }) {
   const C = useC();
   const faites = state.completedLessons || {};
   const faits = exercices.filter((e) => exerciceFait(state, e)).length;
   const prochain = verrouilles[0];
   const leconRequise = prochain && [...prochain.unlockedBy || [], prochain.courseLink].find((id) => id && !faites[id]);
-  return /* @__PURE__ */ jsxs27(Bloc, { titre: exercices.length ? `${titre} \xB7 ${faits}/${exercices.length}` : titre, children: [
-    exercices.map((e) => /* @__PURE__ */ jsx30(LigneExercice, { C, e, state, onClick: () => onExercice(e) }, e.id)),
-    prochain && /* @__PURE__ */ jsx30(
+  return /* @__PURE__ */ jsxs28(Bloc, { embleme, titre: exercices.length ? `${titre} \xB7 ${faits}/${exercices.length}` : titre, children: [
+    exercices.map((e) => /* @__PURE__ */ jsx31(LigneExercice, { C, e, state, onClick: () => onExercice(e) }, e.id)),
+    prochain && /* @__PURE__ */ jsx31(
       ListRow,
       {
         locked: true,
@@ -35005,7 +34976,7 @@ function LigneExercice({ C, e, state, onClick }) {
   const enCours = !fait && (state.exerciseProgress?.[e.id]?.length || 0) > 0;
   const statut = fait ? "fait" : enCours ? "en cours" : "\xE0 faire";
   const detail = [`${e.dur ?? "?"} min`, e.bpm ? `${e.bpm} BPM` : null, fait ? "Fait \xB7 \xE0 refaire quand tu veux" : enCours ? "En cours" : `+${e.xp} XP`].filter(Boolean).join(" \xB7 ");
-  return /* @__PURE__ */ jsx30(
+  return /* @__PURE__ */ jsx31(
     ListRow,
     {
       onClick,
@@ -35013,7 +34984,7 @@ function LigneExercice({ C, e, state, onClick }) {
       title: e.title,
       detail,
       detailColor: fait ? C.greenD : void 0,
-      lead: /* @__PURE__ */ jsx30(
+      lead: /* @__PURE__ */ jsx31(
         IconTile,
         {
           size: 36,
@@ -35035,7 +35006,7 @@ init_tokens();
 init_ThemeContext();
 init_ui();
 init_hooks();
-import { useState as useState29, useEffect as useEffect22, useRef as useRef19 } from "react";
+import { useState as useState30, useEffect as useEffect22, useRef as useRef19 } from "react";
 
 // src/store/challenges.js
 var KEYS = ["A", "B", "C", "D", "E", "F", "G"];
@@ -35069,13 +35040,13 @@ var DAILY_CHALLENGES = [
 ];
 
 // src/screens/PracticeScreen.jsx
-import { jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
 var ONGLETS = [{ value: "impro", label: "Impro" }, { value: "neck", label: "Manche" }, { value: "rhythm", label: "Rythme" }];
 function PracticeScreen({ dispatch }) {
   const C = useC();
-  const [tab, setTab] = useState29("impro");
-  const [current, setCurrent] = useState29(null);
-  const [pop, setPop] = useState29(false);
+  const [tab, setTab] = useState30("impro");
+  const [current, setCurrent] = useState30(null);
+  const [pop, setPop] = useState30(false);
   const timerRef = useRef19(null);
   useEffect22(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -35112,12 +35083,12 @@ function PracticeScreen({ dispatch }) {
       setCurrent(null);
     }, 1e3);
   };
-  return /* @__PURE__ */ jsxs28("div", { children: [
-    pop && /* @__PURE__ */ jsx31(XPPop, { amount: 50, onDone: () => {
+  return /* @__PURE__ */ jsxs29("div", { children: [
+    pop && /* @__PURE__ */ jsx32(XPPop, { amount: 50, onDone: () => {
     } }),
-    /* @__PURE__ */ jsx31(SubHeader, { title: "Practice libre", subtitle: "D\xE9fis g\xE9n\xE9r\xE9s \xE0 l'infini. Jamais 2 fois pareil." }),
-    /* @__PURE__ */ jsxs28("div", { style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 14 }, children: [
-      /* @__PURE__ */ jsx31(
+    /* @__PURE__ */ jsx32(SubHeader, { title: "Practice libre", subtitle: "D\xE9fis g\xE9n\xE9r\xE9s \xE0 l'infini. Jamais 2 fois pareil." }),
+    /* @__PURE__ */ jsxs29("div", { style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 14 }, children: [
+      /* @__PURE__ */ jsx32(
         Segmented,
         {
           label: "Type de d\xE9fi",
@@ -35129,7 +35100,7 @@ function PracticeScreen({ dispatch }) {
           }
         }
       ),
-      !current ? /* @__PURE__ */ jsxs28(
+      !current ? /* @__PURE__ */ jsxs29(
         Card,
         {
           tone: "coral",
@@ -35138,14 +35109,14 @@ function PracticeScreen({ dispatch }) {
           className: "gr-in",
           style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" },
           children: [
-            /* @__PURE__ */ jsx31(IconTile, { icon: "dice-5", tone: "coral", size: 56, style: { background: C.surface } }),
-            /* @__PURE__ */ jsx31("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.coralD, marginTop: 10, marginBottom: 6 }, children: "G\xE9n\xE8re ton d\xE9fi" }),
-            /* @__PURE__ */ jsxs28("div", { style: { fontSize: T.small, color: C.coralD, marginBottom: 14, lineHeight: 1.55 }, children: [
+            /* @__PURE__ */ jsx32(IconTile, { icon: "dice-5", tone: "coral", size: 56, style: { background: C.surface } }),
+            /* @__PURE__ */ jsx32("div", { style: { fontSize: T.lead, fontWeight: 800, color: C.coralD, marginTop: 10, marginBottom: 6 }, children: "G\xE9n\xE8re ton d\xE9fi" }),
+            /* @__PURE__ */ jsxs29("div", { style: { fontSize: T.small, color: C.coralD, marginBottom: 14, lineHeight: 1.55 }, children: [
               tab === "impro" && "Tonalit\xE9, mode, tempo et contrainte tir\xE9s au sort.",
               tab === "neck" && "Un d\xE9fi de visualisation du manche.",
               tab === "rhythm" && "Un d\xE9fi de m\xE9tronome \xE0 un tempo donn\xE9."
             ] }),
-            /* @__PURE__ */ jsx31(
+            /* @__PURE__ */ jsx32(
               Button,
               {
                 size: "lg",
@@ -35158,19 +35129,19 @@ function PracticeScreen({ dispatch }) {
             )
           ]
         }
-      ) : /* @__PURE__ */ jsxs28("div", { className: "gr-in-pop", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
-        /* @__PURE__ */ jsxs28(Card, { tone: "primary", soft: true, pad: 20, children: [
-          /* @__PURE__ */ jsx31(Eyebrow, { style: { marginBottom: 8 }, children: "D\xE9fi en cours" }),
-          /* @__PURE__ */ jsx31("div", { style: { fontSize: T.h2, fontWeight: 800, color: C.primaryD, marginBottom: 8, letterSpacing: "-.3px", lineHeight: 1.2 }, children: current.title }),
-          /* @__PURE__ */ jsx31("div", { style: { fontSize: 14, color: C.primaryD, lineHeight: 1.55 }, children: current.sub }),
-          /* @__PURE__ */ jsxs28("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.primaryD, marginTop: 12, opacity: 0.8 }, children: [
+      ) : /* @__PURE__ */ jsxs29("div", { className: "gr-in-pop", style: { display: "flex", flexDirection: "column", gap: 12 }, children: [
+        /* @__PURE__ */ jsxs29(Card, { tone: "primary", soft: true, pad: 20, children: [
+          /* @__PURE__ */ jsx32(Eyebrow, { style: { marginBottom: 8 }, children: "D\xE9fi en cours" }),
+          /* @__PURE__ */ jsx32("div", { style: { fontSize: T.h2, fontWeight: 800, color: C.primaryD, marginBottom: 8, letterSpacing: "-.3px", lineHeight: 1.2 }, children: current.title }),
+          /* @__PURE__ */ jsx32("div", { style: { fontSize: 14, color: C.primaryD, lineHeight: 1.55 }, children: current.sub }),
+          /* @__PURE__ */ jsxs29("div", { style: { fontSize: T.micro, fontWeight: 600, color: C.primaryD, marginTop: 12, opacity: 0.8 }, children: [
             "Dur\xE9e : ",
             current.time,
             " min"
           ] })
         ] }),
-        /* @__PURE__ */ jsx31(Button, { tone: "green", size: "lg", full: true, icon: "check", onClick: finish, children: "Termin\xE9 \xB7 +50 XP" }),
-        /* @__PURE__ */ jsx31(Button, { variant: "secondary", size: "lg", full: true, iconRight: "dice-5", onClick: () => setCurrent(null), children: "Autre d\xE9fi" })
+        /* @__PURE__ */ jsx32(Button, { tone: "green", size: "lg", full: true, icon: "check", onClick: finish, children: "Termin\xE9 \xB7 +50 XP" }),
+        /* @__PURE__ */ jsx32(Button, { variant: "secondary", size: "lg", full: true, iconRight: "dice-5", onClick: () => setCurrent(null), children: "Autre d\xE9fi" })
       ] })
     ] })
   ] });
@@ -35188,14 +35159,14 @@ init_Gropi();
 init_gropiPoses();
 init_ui();
 init_hooks();
-import { useState as useState30, useEffect as useEffect23, useRef as useRef20 } from "react";
-import { jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
+import { useState as useState31, useEffect as useEffect23, useRef as useRef20 } from "react";
+import { jsx as jsx33, jsxs as jsxs30 } from "react/jsx-runtime";
 function ChallengeScreen({ state, dispatch, navigate }) {
   const C = useC();
   const ch = DAILY_CHALLENGES[state.dailyChallengeIdx % DAILY_CHALLENGES.length];
   const done = state.dailyChallengeDone;
-  const [pop, setPop] = useState30(false);
-  const [fete, setFete] = useState30(false);
+  const [pop, setPop] = useState31(false);
+  const [fete, setFete] = useState31(false);
   const timerRef = useRef20(null);
   useEffect23(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -35210,24 +35181,24 @@ function ChallengeScreen({ state, dispatch, navigate }) {
   };
   const ton = done ? "green" : "amber";
   const encre = done ? C.greenD : C.amberD;
-  return /* @__PURE__ */ jsxs29("div", { children: [
-    pop && /* @__PURE__ */ jsx32(XPPop, { amount: 80, onDone: () => {
+  return /* @__PURE__ */ jsxs30("div", { children: [
+    pop && /* @__PURE__ */ jsx33(XPPop, { amount: 80, onDone: () => {
     } }),
-    fete && /* @__PURE__ */ jsx32(Confetti, {}),
-    /* @__PURE__ */ jsx32(SubHeader, { tone: ton, onBack: () => navigate("home"), title: "D\xE9fi du jour" }),
-    /* @__PURE__ */ jsxs29("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 14 }, children: [
-      /* @__PURE__ */ jsxs29(Card, { tone: ton, soft: true, pad: 20, children: [
-        /* @__PURE__ */ jsxs29("div", { style: { display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }, children: [
-          /* @__PURE__ */ jsx32(Ti, { name: done ? "trophy" : "bolt", size: 16, color: done ? C.green : C.amber }),
-          /* @__PURE__ */ jsx32(Eyebrow, { tone: ton, children: done ? "D\xE9fi compl\xE9t\xE9" : "Aujourd'hui" })
+    fete && /* @__PURE__ */ jsx33(Confetti, {}),
+    /* @__PURE__ */ jsx33(SubHeader, { tone: ton, onBack: () => navigate("home"), title: "D\xE9fi du jour" }),
+    /* @__PURE__ */ jsxs30("div", { className: "gr-stagger", style: { padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 14 }, children: [
+      /* @__PURE__ */ jsxs30(Card, { tone: ton, soft: true, pad: 20, children: [
+        /* @__PURE__ */ jsxs30("div", { style: { display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }, children: [
+          /* @__PURE__ */ jsx33(Ti, { name: done ? "trophy" : "bolt", size: 16, color: done ? C.green : C.amber }),
+          /* @__PURE__ */ jsx33(Eyebrow, { tone: ton, children: done ? "D\xE9fi compl\xE9t\xE9" : "Aujourd'hui" })
         ] }),
-        /* @__PURE__ */ jsx32("p", { style: { margin: "0 0 12px", fontSize: T.lead, fontWeight: 600, color: encre, lineHeight: 1.55 }, children: ch }),
-        /* @__PURE__ */ jsx32("div", { style: { fontSize: 12, fontWeight: 600, color: encre, opacity: 0.8 }, children: "R\xE9compense : +80 XP" })
+        /* @__PURE__ */ jsx33("p", { style: { margin: "0 0 12px", fontSize: T.lead, fontWeight: 600, color: encre, lineHeight: 1.55 }, children: ch }),
+        /* @__PURE__ */ jsx33("div", { style: { fontSize: 12, fontWeight: 600, color: encre, opacity: 0.8 }, children: "R\xE9compense : +80 XP" })
       ] }),
-      !done ? /* @__PURE__ */ jsx32(Button, { size: "lg", full: true, tone: "amber", iconRight: "check", onClick: finish, children: "D\xE9fi relev\xE9" }) : /* @__PURE__ */ jsxs29(Card, { tone: "green", soft: true, pad: 18, style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }, children: [
-        /* @__PURE__ */ jsx32(Gropi, { pose: POSE_ROLE.reussite, size: 96, anim: fete ? "cheer" : "bob" }),
-        /* @__PURE__ */ jsx32("div", { style: { fontWeight: 800, color: C.greenD, fontSize: T.lead, marginTop: 8 }, children: "D\xE9fi compl\xE9t\xE9 !" }),
-        /* @__PURE__ */ jsx32("div", { style: { fontSize: 12, color: C.greenD, marginTop: 4 }, children: "Reviens demain." })
+      !done ? /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, tone: "amber", iconRight: "check", onClick: finish, children: "D\xE9fi relev\xE9" }) : /* @__PURE__ */ jsxs30(Card, { tone: "green", soft: true, pad: 18, style: { display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }, children: [
+        /* @__PURE__ */ jsx33(Gropi, { pose: POSE_ROLE.reussite, size: 96, anim: fete ? "cheer" : "bob" }),
+        /* @__PURE__ */ jsx33("div", { style: { fontWeight: 800, color: C.greenD, fontSize: T.lead, marginTop: 8 }, children: "D\xE9fi compl\xE9t\xE9 !" }),
+        /* @__PURE__ */ jsx33("div", { style: { fontSize: 12, color: C.greenD, marginTop: 4 }, children: "Reviens demain." })
       ] })
     ] })
   ] });
@@ -35242,11 +35213,11 @@ init_tokens();
 init_ThemeContext();
 init_hooks();
 init_Ti();
+import { useState as useState32, useEffect as useEffect24, useMemo as useMemo15 } from "react";
 init_Gropi();
 init_gropiPoses();
 init_ui();
 init_Fretboard();
-import { useState as useState31, useEffect as useEffect24, useMemo as useMemo15 } from "react";
 
 // src/store/placementEngine.js
 var TESTABLE_MODULES = ["neck", "scales", "harmony", "rhythm", "impro"];
@@ -35331,11 +35302,11 @@ function weakestModule(skillLevels, testedModules = TESTABLE_MODULES) {
 }
 
 // src/onboarding/OnboardingScreen.jsx
-import { Fragment as Fragment18, jsx as jsx33, jsxs as jsxs30 } from "react/jsx-runtime";
+import { Fragment as Fragment19, jsx as jsx34, jsxs as jsxs31 } from "react/jsx-runtime";
 var GOAL_OPTIONS = [
-  { id: "impro", module: "impro", label: "Improviser librement", icon: "wand" },
-  { id: "theorie", module: "harmony", label: "Comprendre la th\xE9orie en profondeur", icon: "stack-2" },
-  { id: "manche", module: "neck", label: "Ma\xEEtriser le manche", icon: "map-2" },
+  { id: "impro", module: "impro", label: "Improviser librement", icon: "wand", embleme: "module_impro" },
+  { id: "theorie", module: "harmony", label: "Comprendre la th\xE9orie en profondeur", icon: "stack-2", embleme: "domaine_theorie" },
+  { id: "manche", module: "neck", label: "Ma\xEEtriser le manche", icon: "map-2", embleme: "module_neck" },
   { id: "global", module: null, label: "Un peu de tout, en \xE9quilibre", icon: "sparkles" }
 ];
 var EXPERIENCE_OPTIONS = [
@@ -35351,23 +35322,23 @@ var TIME_OPTIONS = [
 var ALL_PROFILE_MODULES = [.../* @__PURE__ */ new Set([...TESTABLE_MODULES, "impro"])];
 function OnboardingScreen({ content, onComplete, onEvent }) {
   const C = useC();
-  const [phase, setPhase] = useState31("welcome");
-  const [experience, setExperience] = useState31(null);
-  const [queue2, setQueue] = useState31(null);
-  const [qIdx, setQIdx] = useState31(0);
-  const [currentQ, setCurrentQ] = useState31(null);
-  const [selected, setSelected] = useState31(null);
-  const [answered, setAnswered] = useState31(false);
-  const [forceReveal, setForceReveal] = useState31(false);
-  const [usedIds] = useState31(() => /* @__PURE__ */ new Set());
+  const [phase, setPhase] = useState32("welcome");
+  const [experience, setExperience] = useState32(null);
+  const [queue2, setQueue] = useState32(null);
+  const [qIdx, setQIdx] = useState32(0);
+  const [currentQ, setCurrentQ] = useState32(null);
+  const [selected, setSelected] = useState32(null);
+  const [answered, setAnswered] = useState32(false);
+  const [forceReveal, setForceReveal] = useState32(false);
+  const [usedIds] = useState32(() => /* @__PURE__ */ new Set());
   const modulesTestes = useMemo15(() => availableModules(content?.quiz || []), [content]);
   const nbQuestions = useMemo15(() => placementQuestionCount(content?.quiz || []), [content]);
-  const [results, setResults] = useState31(() => Object.fromEntries(TESTABLE_MODULES.map((m) => [m, 0])));
-  const [skillLevels, setSkillLevels] = useState31({ neck: null, scales: null, harmony: null, rhythm: null, impro: null });
-  const [overallTier, setOverallTier] = useState31(null);
-  const [weakest, setWeakest] = useState31(null);
-  const [goal, setGoal] = useState31(null);
-  const [timePerWeek, setTimePerWeek] = useState31(null);
+  const [results, setResults] = useState32(() => Object.fromEntries(TESTABLE_MODULES.map((m) => [m, 0])));
+  const [skillLevels, setSkillLevels] = useState32({ neck: null, scales: null, harmony: null, rhythm: null, impro: null });
+  const [overallTier, setOverallTier] = useState32(null);
+  const [weakest, setWeakest] = useState32(null);
+  const [goal, setGoal] = useState32(null);
+  const [timePerWeek, setTimePerWeek] = useState32(null);
   const emit = (name, props) => {
     try {
       onEvent?.(name, props);
@@ -35497,7 +35468,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
   const centre = { flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: 16, minHeight: 0 };
   const titreEtape = { margin: 0, fontSize: T.h2, fontWeight: 800, color: C.text, letterSpacing: "-.3px", lineHeight: 1.25 };
   const titreHerite = { margin: 0, font: "inherit", letterSpacing: "inherit" };
-  return /* @__PURE__ */ jsxs30("div", { style: {
+  return /* @__PURE__ */ jsxs31("div", { style: {
     minHeight: "100dvh",
     display: "flex",
     flexDirection: "column",
@@ -35505,13 +35476,13 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
     fontFamily: FONTS.ui,
     padding: "calc(env(safe-area-inset-top, 0px) + 12px) 0 24px"
   }, children: [
-    phase !== "welcome" && /* @__PURE__ */ jsx33(SessionBar, { pct: progressPct, style: { padding: "0 20px 4px", maxWidth: 440, width: "100%", margin: "0 auto", boxSizing: "border-box" } }),
-    /* @__PURE__ */ jsxs30("div", { style: { flex: 1, display: "flex", flexDirection: "column", padding: "0 20px", maxWidth: 440, width: "100%", margin: "0 auto", boxSizing: "border-box" }, children: [
-      phase === "welcome" && /* @__PURE__ */ jsxs30("div", { className: "gr-in-push", style: { ...centre, gap: 18 }, children: [
-        /* @__PURE__ */ jsx33(Gropi, { pose: "wave", size: 132, anim: "wiggle" }),
-        /* @__PURE__ */ jsx33("h1", { style: { ...titreEtape, fontSize: T.h1 }, children: "Bienvenue sur Groply" }),
-        /* @__PURE__ */ jsx33("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.6, color: C.text2, maxWidth: 310 }, children: "Avant de commencer, dis-moi o\xF9 tu en es : ton Parcours s'adapte \xE0 ton vrai niveau, que tu n'aies jamais touch\xE9 une guitare ou que tu joues depuis des ann\xE9es. 2 minutes, promis." }),
-        /* @__PURE__ */ jsx33(
+    phase !== "welcome" && /* @__PURE__ */ jsx34(SessionBar, { pct: progressPct, style: { padding: "0 20px 4px", maxWidth: 440, width: "100%", margin: "0 auto", boxSizing: "border-box" } }),
+    /* @__PURE__ */ jsxs31("div", { style: { flex: 1, display: "flex", flexDirection: "column", padding: "0 20px", maxWidth: 440, width: "100%", margin: "0 auto", boxSizing: "border-box" }, children: [
+      phase === "welcome" && /* @__PURE__ */ jsxs31("div", { className: "gr-in-push", style: { ...centre, gap: 18 }, children: [
+        /* @__PURE__ */ jsx34(Gropi, { pose: "wave", size: 132, anim: "wiggle" }),
+        /* @__PURE__ */ jsx34("h1", { style: { ...titreEtape, fontSize: T.h1 }, children: "Bienvenue sur Groply" }),
+        /* @__PURE__ */ jsx34("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.6, color: C.text2, maxWidth: 310 }, children: "Avant de commencer, dis-moi o\xF9 tu en es : ton Parcours s'adapte \xE0 ton vrai niveau, que tu n'aies jamais touch\xE9 une guitare ou que tu joues depuis des ann\xE9es. 2 minutes, promis." }),
+        /* @__PURE__ */ jsx34(
           Button,
           {
             size: "lg",
@@ -35526,7 +35497,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           }
         )
       ] }),
-      phase === "experience" && /* @__PURE__ */ jsxs30(
+      phase === "experience" && /* @__PURE__ */ jsxs31(
         StepLayout,
         {
           pose: POSE_ROLE.choix,
@@ -35534,7 +35505,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           title: "Tu as d\xE9j\xE0 jou\xE9 de la guitare ?",
           subtitle: "Si tu d\xE9butes, pas de test : on commence ensemble par les tout premiers pas.",
           children: [
-            EXPERIENCE_OPTIONS.map((opt) => /* @__PURE__ */ jsx33(
+            EXPERIENCE_OPTIONS.map((opt) => /* @__PURE__ */ jsx34(
               OptionCard,
               {
                 selected: experience === opt.id,
@@ -35545,32 +35516,32 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
               },
               opt.id
             )),
-            /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, style: { marginTop: 8 }, disabled: !experience, onClick: chooseExperience, children: "Continuer" })
+            /* @__PURE__ */ jsx34(Button, { size: "lg", full: true, style: { marginTop: 8 }, disabled: !experience, onClick: chooseExperience, children: "Continuer" })
           ]
         }
       ),
-      phase === "debutant" && /* @__PURE__ */ jsx33("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }, children: /* @__PURE__ */ jsx33(
+      phase === "debutant" && /* @__PURE__ */ jsx34("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }, children: /* @__PURE__ */ jsx34(
         ResultScreen,
         {
           pose: "celebrate",
           anim: "cheer",
           style: { padding: "12px 0 0" },
-          title: /* @__PURE__ */ jsx33("h2", { style: titreHerite, children: "Bienvenue dans l'aventure !" }),
-          subtitle: /* @__PURE__ */ jsxs30(Fragment18, { children: [
+          title: /* @__PURE__ */ jsx34("h2", { style: titreHerite, children: "Bienvenue dans l'aventure !" }),
+          subtitle: /* @__PURE__ */ jsxs31(Fragment19, { children: [
             "Pas de test pour toi : ton Parcours commence par les ",
-            /* @__PURE__ */ jsx33("b", { style: { color: C.text }, children: "Premiers pas" }),
+            /* @__PURE__ */ jsx34("b", { style: { color: C.text }, children: "Premiers pas" }),
             ". Tenir ta guitare, l'accorder, tes premiers accords, tes premi\xE8res rythmiques et la lecture des tablatures, \xE0 ton rythme."
           ] }),
-          actions: /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, onClick: () => {
+          actions: /* @__PURE__ */ jsx34(Button, { size: "lg", full: true, onClick: () => {
             setPhase("goal");
             emit("onboarding_step_view", { step: "goal" });
           }, children: "Continuer" })
         }
       ) }),
-      phase === "testIntro" && /* @__PURE__ */ jsxs30("div", { className: "gr-in-push", style: centre, children: [
-        /* @__PURE__ */ jsx33(Gropi, { pose: "think", size: 112, anim: "bob" }),
-        /* @__PURE__ */ jsx33("h2", { style: titreEtape, children: "Le test de placement" }),
-        /* @__PURE__ */ jsxs30("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.6, color: C.text2, maxWidth: 310 }, children: [
+      phase === "testIntro" && /* @__PURE__ */ jsxs31("div", { className: "gr-in-push", style: centre, children: [
+        /* @__PURE__ */ jsx34(Gropi, { pose: "think", size: 112, anim: "bob" }),
+        /* @__PURE__ */ jsx34("h2", { style: titreEtape, children: "Le test de placement" }),
+        /* @__PURE__ */ jsxs31("p", { style: { margin: 0, fontSize: T.body, lineHeight: 1.6, color: C.text2, maxWidth: 310 }, children: [
           nbQuestions,
           " questions, ",
           modulesTestes.length,
@@ -35578,19 +35549,19 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           modulesTestes.map((m) => MODULE[m]?.label?.toLowerCase() || m).join(", "),
           "). \xC7a commence simple, puis \xE7a monte en difficult\xE9. C'est normal de s\xE9cher sur les derni\xE8res."
         ] }),
-        /* @__PURE__ */ jsx33("p", { style: { margin: 0, fontSize: T.small, lineHeight: 1.55, color: C.text3, maxWidth: 300 }, children: "Pas de retour en arri\xE8re possible une fois lanc\xE9. R\xE9ponds au mieux : c'est fait pour r\xE9v\xE9ler o\xF9 tu es, pas pour te juger. Si tu ne sais pas, dis-le, \xE7a compte aussi." }),
-        /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, icon: "player-play", style: { marginTop: 8 }, onClick: startTest, children: "Lancer le test" })
+        /* @__PURE__ */ jsx34("p", { style: { margin: 0, fontSize: T.small, lineHeight: 1.55, color: C.text3, maxWidth: 300 }, children: "Pas de retour en arri\xE8re possible une fois lanc\xE9. R\xE9ponds au mieux : c'est fait pour r\xE9v\xE9ler o\xF9 tu es, pas pour te juger. Si tu ne sais pas, dis-le, \xE7a compte aussi." }),
+        /* @__PURE__ */ jsx34(Button, { size: "lg", full: true, icon: "player-play", style: { marginTop: 8 }, onClick: startTest, children: "Lancer le test" })
       ] }),
-      phase === "testing" && currentQ && /* @__PURE__ */ jsx33("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", paddingTop: 20 }, children: /* @__PURE__ */ jsxs30("div", { style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
-        /* @__PURE__ */ jsx33(QuestionCard, { eyebrow: /* @__PURE__ */ jsxs30("span", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
-          /* @__PURE__ */ jsx33(Ti, { name: MODULE[currentQ.moduleId]?.icon || "music", size: 15, color: C[MODULE[currentQ.moduleId]?.color] || C.primary }),
+      phase === "testing" && currentQ && /* @__PURE__ */ jsx34("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", paddingTop: 20 }, children: /* @__PURE__ */ jsxs31("div", { style: { display: "flex", flexDirection: "column", gap: 14 }, children: [
+        /* @__PURE__ */ jsx34(QuestionCard, { eyebrow: /* @__PURE__ */ jsxs31("span", { style: { display: "flex", alignItems: "center", gap: 6 }, children: [
+          /* @__PURE__ */ jsx34(Ti, { name: MODULE[currentQ.moduleId]?.icon || "music", size: 15, color: C[MODULE[currentQ.moduleId]?.color] || C.primary }),
           MODULE[currentQ.moduleId]?.label || currentQ.moduleId,
           " \xB7 Question ",
           questionNumber,
           "/",
           nbQuestions
         ] }), children: currentQ.q }),
-        currentQ.type === "fretboard" ? /* @__PURE__ */ jsx33(
+        currentQ.type === "fretboard" ? /* @__PURE__ */ jsx34(
           FretboardQuizQuestion,
           {
             question: currentQ,
@@ -35598,7 +35569,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
             answered,
             forceReveal
           }
-        ) : /* @__PURE__ */ jsx33("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 6 }, children: currentQ.o.map((opt, i) => /* @__PURE__ */ jsx33(
+        ) : /* @__PURE__ */ jsx34("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 6 }, children: currentQ.o.map((opt, i) => /* @__PURE__ */ jsx34(
           AnswerOption,
           {
             marker: String.fromCharCode(65 + i),
@@ -35609,7 +35580,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           },
           i
         )) }),
-        !answered && /* @__PURE__ */ jsx33(
+        !answered && /* @__PURE__ */ jsx34(
           Button,
           {
             variant: "secondary",
@@ -35618,70 +35589,70 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
             children: "Je ne sais pas"
           }
         ),
-        answered && /* @__PURE__ */ jsxs30(Fragment18, { children: [
+        answered && /* @__PURE__ */ jsxs31(Fragment19, { children: [
           currentQ.type !== "fretboard" && (selected === null ? (
             // « Je ne sais pas » : encart neutre, ce n'est pas une faute.
-            /* @__PURE__ */ jsx33(NoteNeutre, { children: /* @__PURE__ */ jsxs30("span", { style: DEUX_LIGNES, children: [
+            /* @__PURE__ */ jsx34(NoteNeutre, { children: /* @__PURE__ */ jsxs31("span", { style: DEUX_LIGNES, children: [
               "Pas de souci, tu la reverras. ",
               currentQ.exp
             ] }) })
-          ) : /* @__PURE__ */ jsx33(Feedback, { correct: selected === currentQ.a, children: /* @__PURE__ */ jsx33("span", { style: DEUX_LIGNES, children: currentQ.exp }) })),
-          currentQ.type === "fretboard" && forceReveal && /* @__PURE__ */ jsx33(NoteNeutre, { children: "Pas de souci, tu la reverras. Les bonnes positions sont affich\xE9es sur le manche." }),
-          /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, iconRight: "arrow-right", onClick: continueTest, children: "Continuer" })
+          ) : /* @__PURE__ */ jsx34(Feedback, { correct: selected === currentQ.a, children: /* @__PURE__ */ jsx34("span", { style: DEUX_LIGNES, children: currentQ.exp }) })),
+          currentQ.type === "fretboard" && forceReveal && /* @__PURE__ */ jsx34(NoteNeutre, { children: "Pas de souci, tu la reverras. Les bonnes positions sont affich\xE9es sur le manche." }),
+          /* @__PURE__ */ jsx34(Button, { size: "lg", full: true, iconRight: "arrow-right", onClick: continueTest, children: "Continuer" })
         ] })
       ] }, qIdx) }),
       phase === "results" && overallTier && (() => {
         const totalCorrect = TESTABLE_MODULES.reduce((sum, m) => sum + (results[m] || 0), 0);
         const { grade, level } = startFromScore(totalCorrect, nbQuestions);
-        return /* @__PURE__ */ jsx33("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }, children: /* @__PURE__ */ jsxs30(
+        return /* @__PURE__ */ jsx34("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }, children: /* @__PURE__ */ jsxs31(
           ResultScreen,
           {
             confetti: true,
             pose: "celebrate",
             anim: "cheer",
             style: { padding: "12px 0 0" },
-            title: /* @__PURE__ */ jsxs30(Fragment18, { children: [
-              /* @__PURE__ */ jsx33(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 6 }, children: "Ton profil Groply" }),
-              /* @__PURE__ */ jsx33("h1", { style: titreHerite, children: grade.label })
+            title: /* @__PURE__ */ jsxs31(Fragment19, { children: [
+              /* @__PURE__ */ jsx34(Eyebrow, { tone: "neutral", style: { color: C.text2, marginBottom: 6 }, children: "Ton profil Groply" }),
+              /* @__PURE__ */ jsx34("h1", { style: titreHerite, children: grade.label })
             ] }),
-            subtitle: /* @__PURE__ */ jsxs30(Fragment18, { children: [
-              /* @__PURE__ */ jsx33("span", { style: { display: "block", marginBottom: 8 }, children: /* @__PURE__ */ jsxs30(Tag, { children: [
+            subtitle: /* @__PURE__ */ jsxs31(Fragment19, { children: [
+              /* @__PURE__ */ jsx34("span", { style: { display: "block", marginBottom: 8 }, children: /* @__PURE__ */ jsxs31(Tag, { children: [
                 "Niveau ",
                 level
               ] }) }),
               grade.blurb
             ] }),
-            actions: /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, onClick: () => {
+            actions: /* @__PURE__ */ jsx34(Button, { size: "lg", full: true, onClick: () => {
               setPhase("goal");
               emit("onboarding_step_view", { step: "goal" });
             }, children: "Continuer" }),
             children: [
-              /* @__PURE__ */ jsx33(ListGroup, { children: ALL_PROFILE_MODULES.map((m) => {
+              /* @__PURE__ */ jsx34(ListGroup, { children: ALL_PROFILE_MODULES.map((m) => {
                 const tier = skillLevels[m];
                 const value = TIER_VALUE[tier] || 0;
                 const th = MODULE[m] || {};
                 const isWeak = m === weakest;
-                return /* @__PURE__ */ jsx33(
+                return /* @__PURE__ */ jsx34(
                   ListRow,
                   {
                     title: th.label || m,
                     style: { minHeight: 52, textAlign: "left", background: isWeak ? C.primaryL : void 0 },
-                    lead: /* @__PURE__ */ jsx33(IconTile, { icon: th.icon || "music", tone: th.color || "neutral", size: 34 }),
-                    right: /* @__PURE__ */ jsx33(Gauge, { size: "sm", value, max: 4, tone: th.color || "primary" })
+                    lead: /* @__PURE__ */ jsx34(Embleme, { id: `module_${m}`, icon: th.icon || "music", tone: th.color || "neutral", size: 34 }),
+                    right: /* @__PURE__ */ jsx34(Gauge, { size: "sm", value, max: 4, tone: th.color || "primary" })
                   },
                   m
                 );
               }) }),
-              weakest && /* @__PURE__ */ jsxs30("p", { style: { margin: "12px auto 0", fontSize: T.small, color: C.text2, lineHeight: 1.5, maxWidth: 300, textAlign: "center" }, children: [
+              weakest && /* @__PURE__ */ jsxs31("p", { style: { margin: "12px auto 0", fontSize: T.small, color: C.text2, lineHeight: 1.5, maxWidth: 300, textAlign: "center" }, children: [
                 "Gropi a rep\xE9r\xE9 que ",
-                /* @__PURE__ */ jsx33("b", { style: { color: C.text }, children: MODULE[weakest]?.label }),
+                /* @__PURE__ */ jsx34("b", { style: { color: C.text }, children: MODULE[weakest]?.label }),
                 " m\xE9rite un coup de boost, on le met en priorit\xE9 dans ton Parcours."
               ] })
             ]
           }
         ) });
       })(),
-      phase === "goal" && /* @__PURE__ */ jsxs30(
+      phase === "goal" && /* @__PURE__ */ jsxs31(
         StepLayout,
         {
           pose: POSE_ROLE.choix,
@@ -35689,17 +35660,18 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           title: "Quel est ton objectif principal ?",
           subtitle: "Le Parcours en tiendra compte, en plus de ton profil, sans jamais sauter les autres domaines.",
           children: [
-            GOAL_OPTIONS.map((opt) => /* @__PURE__ */ jsx33(
+            GOAL_OPTIONS.map((opt) => /* @__PURE__ */ jsx34(
               OptionCard,
               {
                 selected: goal === opt.id,
                 onClick: () => setGoal(opt.id),
                 icon: opt.icon,
+                embleme: opt.embleme,
                 label: opt.label
               },
               opt.id
             )),
-            /* @__PURE__ */ jsx33(
+            /* @__PURE__ */ jsx34(
               Button,
               {
                 size: "lg",
@@ -35716,7 +35688,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           ]
         }
       ),
-      phase === "time" && /* @__PURE__ */ jsxs30(
+      phase === "time" && /* @__PURE__ */ jsxs31(
         StepLayout,
         {
           pose: POSE_ROLE.bonne,
@@ -35724,7 +35696,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
           title: "Combien de temps veux-tu y consacrer ?",
           subtitle: "\xC7a r\xE8gle tes objectifs hebdo, modifiable \xE0 tout moment dans les r\xE9glages.",
           children: [
-            TIME_OPTIONS.map((opt) => /* @__PURE__ */ jsx33(
+            TIME_OPTIONS.map((opt) => /* @__PURE__ */ jsx34(
               OptionCard,
               {
                 selected: timePerWeek === opt.id,
@@ -35734,7 +35706,7 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
               },
               opt.id
             )),
-            /* @__PURE__ */ jsx33(Button, { size: "lg", full: true, style: { marginTop: 8 }, disabled: !timePerWeek, onClick: finish, children: "C'est parti" })
+            /* @__PURE__ */ jsx34(Button, { size: "lg", full: true, style: { marginTop: 8 }, disabled: !timePerWeek, onClick: finish, children: "C'est parti" })
           ]
         }
       )
@@ -35744,25 +35716,25 @@ function OnboardingScreen({ content, onComplete, onEvent }) {
 var DEUX_LIGNES = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" };
 function NoteNeutre({ children }) {
   const C = useC();
-  return /* @__PURE__ */ jsx33(Card, { tone: "neutral", soft: true, pad: "12px 14px", className: "gr-in", role: "status", children: /* @__PURE__ */ jsx33("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.5 }, children }) });
+  return /* @__PURE__ */ jsx34(Card, { tone: "neutral", soft: true, pad: "12px 14px", className: "gr-in", role: "status", children: /* @__PURE__ */ jsx34("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.5 }, children }) });
 }
 function StepLayout({ eyebrow, title, subtitle, pose, children }) {
   const C = useC();
-  return /* @__PURE__ */ jsxs30("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", paddingTop: 24, gap: 14 }, children: [
-    /* @__PURE__ */ jsxs30("div", { style: { display: "flex", alignItems: "flex-end", gap: 12 }, children: [
-      /* @__PURE__ */ jsxs30("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }, children: [
-        /* @__PURE__ */ jsx33(Eyebrow, { children: eyebrow }),
-        /* @__PURE__ */ jsx33("h2", { style: { margin: 0, fontSize: T.h2, fontWeight: 800, color: C.text, letterSpacing: "-.3px", lineHeight: 1.25 }, children: title })
+  return /* @__PURE__ */ jsxs31("div", { className: "gr-in-push", style: { flex: 1, display: "flex", flexDirection: "column", paddingTop: 24, gap: 14 }, children: [
+    /* @__PURE__ */ jsxs31("div", { style: { display: "flex", alignItems: "flex-end", gap: 12 }, children: [
+      /* @__PURE__ */ jsxs31("div", { style: { flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 10 }, children: [
+        /* @__PURE__ */ jsx34(Eyebrow, { children: eyebrow }),
+        /* @__PURE__ */ jsx34("h2", { style: { margin: 0, fontSize: T.h2, fontWeight: 800, color: C.text, letterSpacing: "-.3px", lineHeight: 1.25 }, children: title })
       ] }),
-      pose && /* @__PURE__ */ jsx33(Gropi, { pose, size: 68, anim: "bob" })
+      pose && /* @__PURE__ */ jsx34(Gropi, { pose, size: 68, anim: "bob" })
     ] }),
-    subtitle && /* @__PURE__ */ jsx33("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.5 }, children: subtitle }),
-    /* @__PURE__ */ jsx33("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8, marginTop: 6 }, children })
+    subtitle && /* @__PURE__ */ jsx34("p", { style: { margin: 0, fontSize: T.small, color: C.text2, lineHeight: 1.5 }, children: subtitle }),
+    /* @__PURE__ */ jsx34("div", { className: "gr-stagger", style: { display: "flex", flexDirection: "column", gap: 8, marginTop: 6 }, children })
   ] });
 }
-function OptionCard({ selected, onClick, icon, label, sub }) {
+function OptionCard({ selected, onClick, icon, embleme, label, sub }) {
   const C = useC();
-  return /* @__PURE__ */ jsxs30(
+  return /* @__PURE__ */ jsxs31(
     Card,
     {
       onClick,
@@ -35773,12 +35745,12 @@ function OptionCard({ selected, onClick, icon, label, sub }) {
       pad: "12px 14px",
       style: { minHeight: 64, display: "flex", alignItems: "center", gap: 12 },
       children: [
-        icon && /* @__PURE__ */ jsx33(IconTile, { icon, tone: selected ? "primary" : "neutral", solid: selected, size: 38 }),
-        /* @__PURE__ */ jsxs30("div", { style: { flex: 1, minWidth: 0 }, children: [
-          /* @__PURE__ */ jsx33("div", { style: { fontSize: T.body, fontWeight: 700, color: selected ? C.primaryD : C.text, lineHeight: 1.35 }, children: label }),
-          sub && /* @__PURE__ */ jsx33("div", { style: { fontSize: 12, color: C.text2, marginTop: 2, lineHeight: 1.4 }, children: sub })
+        embleme ? /* @__PURE__ */ jsx34(Embleme, { id: embleme, icon, tone: selected ? "primary" : "neutral", size: 38 }) : icon && /* @__PURE__ */ jsx34(IconTile, { icon, tone: selected ? "primary" : "neutral", solid: selected, size: 38 }),
+        /* @__PURE__ */ jsxs31("div", { style: { flex: 1, minWidth: 0 }, children: [
+          /* @__PURE__ */ jsx34("div", { style: { fontSize: T.body, fontWeight: 700, color: selected ? C.primaryD : C.text, lineHeight: 1.35 }, children: label }),
+          sub && /* @__PURE__ */ jsx34("div", { style: { fontSize: 12, color: C.text2, marginTop: 2, lineHeight: 1.4 }, children: sub })
         ] }),
-        selected && /* @__PURE__ */ jsx33("span", { "aria-hidden": "true", className: "gr-in-pop", style: { display: "inline-flex" }, children: /* @__PURE__ */ jsx33(Ti, { name: "circle-check", size: 22, color: C.primary }) })
+        selected && /* @__PURE__ */ jsx34("span", { "aria-hidden": "true", className: "gr-in-pop", style: { display: "inline-flex" }, children: /* @__PURE__ */ jsx34(Ti, { name: "circle-check", size: 22, color: C.primary }) })
       ]
     }
   );

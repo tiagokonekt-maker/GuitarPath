@@ -37,6 +37,7 @@ export const ACCENT = {
   pink:    "magenta #C430A5",
   blue:    "bright blue #1E62C7",
   purple:  "violet #6B4FCC",
+  teal:    "deep teal #1A8276",
 };
 
 // Motif par badge (id de store/badges.js). Les paliers d'une même série
@@ -129,7 +130,9 @@ export function promptBadge(b) {
 
 // ── Parcours ───────────────────────────────────────────────────────────────
 // Un emblème par module, posé dans le disque en relief de chaque leçon : les
-// paliers mélangent les modules, l'emblème dit lequel on travaille. Plus le
+// paliers mélangent les modules, l'emblème dit lequel on travaille. Repris
+// partout où un module ou un domaine apparaît (Pratique, Quiz, Progression,
+// Exercices, Onboarding). Plus le
 // coffre de fin d'unité dans ses quatre états (le verrouillé garde son
 // cadenas). Ids `module_<courseId>` : voir CoursesScreen.jsx.
 export const PARCOURS = [
@@ -147,6 +150,11 @@ export const PARCOURS = [
     motif: "a small electric guitar with a burst of colorful music notes and swirls flying out of it" },
   { id: "module_annexes", label: "Annexes",      tint: "primary",
     motif: "an open little toolbox holding a guitar string winder, a coiled spare string and a small screwdriver" },
+  // Domaines de l'écran Pratique qui ne sont pas un module du parcours.
+  { id: "module_ear",     label: "Oreille (domaine Pratique)", tint: "teal",
+    motif: "a tuning fork ringing, with curved sound waves and a small music note radiating from its prongs" },
+  { id: "domaine_theorie", label: "Théorie (domaine Pratique : gammes + harmonie)", tint: "green",
+    motif: "an open music notebook showing a short staff with a rising scale of notes, a pencil resting across the page" },
   { id: "coffre_ferme",   label: "Coffre fermé (unité en cours)", tint: "amber",
     motif: "a closed wooden treasure chest with brass corners and a keyhole shaped like a guitar pick" },
   { id: "coffre_verif",   label: "Coffre, vérification à passer", tint: "primary",
@@ -174,5 +182,5 @@ const BADGES_GROUPES = [...BADGES].sort((a, b) => ORDRE_CAT.indexOf(a.cat) - ORD
 /** Tous les stickers, dans l'ordre d'affichage (doc, atelier). */
 export const STICKERS_AVEC_PROMPT = [
   ...BADGES_GROUPES.map(b => ({ id: b.id, cat: `Badges · ${b.cat}`, label: b.label, tint: b.tint, detail: `rareté ${b.rarity}`, prompt: promptBadge(b) })),
-  ...PARCOURS.map(p => ({ id: p.id, cat: p.id.startsWith("coffre") ? "Parcours · coffre d'unité" : "Parcours · modules", label: p.label, tint: p.tint, detail: "nœud du parcours", prompt: promptParcours(p) })),
+  ...PARCOURS.map(p => ({ id: p.id, cat: p.id.startsWith("coffre") ? "Parcours · coffre d'unité" : "Modules et domaines", label: p.label, tint: p.tint, detail: p.id.startsWith("coffre") ? "coffre du parcours" : "emblème de module ou de domaine", prompt: promptParcours(p) })),
 ];
