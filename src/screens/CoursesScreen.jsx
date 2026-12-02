@@ -447,7 +447,11 @@ function UnitHeader({ unit, th, teaser = false }) {
           voir la suite sans encombrer les unités lointaines. */}
       {teaser&&(
         <div style={{display:"flex",alignItems:"center",gap:8,maxWidth:280}}>
-          <Gropi pose={POSE_ROLE.verrouille} size={34} anim="bob"/>
+          {/* Sticker « Gropi mystère », cadré serré pour rester lisible en
+              petit ; l'ancienne pose (derrière un rideau) en repli. */}
+          <Sticker id="gropi_mystere" size={48} deborde={2} className="gropi-anim"
+            style={{ animation:"gropi-bob 2.8s ease-in-out infinite" }}
+            repli={<Gropi pose={POSE_ROLE.verrouille} size={34} anim="bob"/>}/>
           <span style={{fontSize:12,lineHeight:1.4,color:C.text2}}>
             {unit.total} leçon{unit.total>1?"s":""} t'attendent ici. Termine l'unité en cours pour lever le mystère.
           </span>

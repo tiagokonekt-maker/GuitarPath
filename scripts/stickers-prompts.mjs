@@ -163,6 +163,12 @@ export const PARCOURS = [
     motif: "a closed wooden treasure chest (brass corners, guitar-pick keyhole) with warm golden light leaking out of its lid seam and a few sparkles" },
   { id: "coffre_ouvert",  label: "Coffre ouvert", tint: "green",
     motif: "a wooden treasure chest with brass corners, wide open, overflowing with gold coins and a couple of guitar picks" },
+  // Teaser sous la première unité verrouillée (remplace mascotte-mystere,
+  // illisible en petit : le rideau y prenait la moitié de l'image).
+  { id: "gropi_mystere",  label: "Gropi mystère (unité verrouillée)", tint: "primary", cat: "Parcours · Gropi",
+    detail: "teaser d'unité verrouillée",
+    usage: "Usage: shown small (about 48 pixels) next to a short teaser text, so frame it tight: head, horns and one hand only, the question mark as big as the head.",
+    motif: "head-and-shoulders of the bull mascot peeking out from behind a big chunky rounded question mark, one hand gripping its edge, one eyebrow raised and a mischievous, inviting smile" },
 ];
 
 export function promptParcours(p) {
@@ -170,8 +176,41 @@ export function promptParcours(p) {
     STYLE,
     `Subject: ${p.motif}.`,
     `Main accent color: ${ACCENT[p.tint] || ACCENT.primary}, balanced with the mascot's warm browns and creams.`,
-    "Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.",
+    p.usage || "Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.",
   ].join("\n\n");
+}
+
+// ── Mascotte ─────────────────────────────────────────────────────────────────
+// Poses entières de Gropi (public/mascotte-<pose>.webp, voir design/Gropi.jsx),
+// pas des autocollants : pas de bordure blanche, Gropi en pied comme les 8
+// poses d'origine. Seules zen, choix et histoire sont à refaire : dessinées
+// après coup, elles portaient une veste orange et des cornes dorées, un autre
+// personnage à côté du costume mariachi noir.
+export const STYLE_MASCOTTE = [
+  "Full-body character illustration of the attached mascot, for a guitar-learning app.",
+  "Keep it exactly the same character as the attached image: a friendly brown bull with a darker brown hair tuft, big round dark eyes, a pink muzzle, cream horns, pink inner ears, brown hooves for hands and feet and a tail with a dark tuft;",
+  "same outfit: a short black mariachi jacket with gold embroidery, a white shirt, a red sash at the waist and black trousers.",
+  "Same drawing style: bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes.",
+  "Portrait 4:5 image, the whole character visible from horns to feet and centered, filling about 85% of the height, with nothing cropped.",
+  "Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no ground shadow, no white outline around the character.",
+  "Absolutely no text, letters, numbers, speech bubbles or logos.",
+  "It must still read at 44 pixels high: a clear silhouette and an obvious expression.",
+].join(" ");
+
+export const MASCOTTE = [
+  { id: "zen", role: "calme", label: "Gropi zen",
+    detail: "erreur, « recommencer sans stress », série à 0, pause",
+    motif: "standing relaxed, eyes gently closed and a soft peaceful smile, taking a slow deep breath with one hoof resting on his chest; his acoustic guitar hangs calmly on his back by its strap; two tiny soft breath swirls float near his muzzle" },
+  { id: "choix", role: "choix", label: "Gropi choix",
+    detail: "choisir un objectif, une gamme, un chemin (onboarding, Pratique)",
+    motif: "standing next to a small wooden signpost with two blank arrows pointing left and right, one hoof on his chin and his head slightly tilted, eyes looking up at the arrows with a curious, eager half-smile; acoustic guitar slung on his back" },
+  { id: "histoire", role: "anecdote", label: "Gropi histoire",
+    detail: "anecdote d'histoire de la musique",
+    motif: "a storyteller holding a big open old book with a leather cover in one arm, the other hoof raised with the index up as if saying \"did you know…\", eyebrows raised and an amused, knowing smile; three small music notes float up out of the open book; acoustic guitar slung on his back" },
+];
+
+export function promptMascotte(m) {
+  return [STYLE_MASCOTTE, `Pose: ${m.motif}.`].join("\n\n");
 }
 
 // Badges regroupés par catégorie (BADGES en a une, « Maîtrise », en deux
@@ -182,5 +221,9 @@ const BADGES_GROUPES = [...BADGES].sort((a, b) => ORDRE_CAT.indexOf(a.cat) - ORD
 /** Tous les stickers, dans l'ordre d'affichage (doc, atelier). */
 export const STICKERS_AVEC_PROMPT = [
   ...BADGES_GROUPES.map(b => ({ id: b.id, cat: `Badges · ${b.cat}`, label: b.label, tint: b.tint, detail: `rareté ${b.rarity}`, prompt: promptBadge(b) })),
-  ...PARCOURS.map(p => ({ id: p.id, cat: p.id.startsWith("coffre") ? "Parcours · coffre d'unité" : "Modules et domaines", label: p.label, tint: p.tint, detail: p.id.startsWith("coffre") ? "coffre du parcours" : "emblème de module ou de domaine", prompt: promptParcours(p) })),
+  ...PARCOURS.map(p => ({
+    id: p.id, label: p.label, tint: p.tint, prompt: promptParcours(p),
+    cat: p.cat || (p.id.startsWith("coffre") ? "Parcours · coffre d'unité" : "Modules et domaines"),
+    detail: p.detail || (p.id.startsWith("coffre") ? "coffre du parcours" : "emblème de module ou de domaine"),
+  })),
 ];

@@ -47,7 +47,7 @@ export const stickerSrc = (id) => (STICKERS.has(id) ? \`/stickers/\${id}.webp\` 
 }
 
 export async function listePrompts() {
-  const { STICKERS_AVEC_PROMPT, STYLE } = await import(pathToFileURL(join(ICI, "stickers-prompts.mjs")).href);
+  const { STICKERS_AVEC_PROMPT, STYLE, MASCOTTE, promptMascotte } = await import(pathToFileURL(join(ICI, "stickers-prompts.mjs")).href);
   const lignes = [
     "# Stickers Groply — prompts Gemini",
     "",
@@ -77,6 +77,15 @@ export async function listePrompts() {
   for (const s of STICKERS_AVEC_PROMPT) {
     if (s.cat !== cat) { cat = s.cat; lignes.push(`## ${cat}`, ""); }
     lignes.push(`### ${s.label} — \`${s.id}.png\``, "", `Teinte ${s.tint} · ${s.detail}`, "", "```text", s.prompt ?? "(motif manquant)", "```", "");
+  }
+  lignes.push(
+    "## Mascotte · poses à refaire",
+    "",
+    "Gropi en pied, pas en autocollant : pas de bordure blanche. Ces poses remplacent `public/mascotte-<pose>.webp` (dessinées après coup, elles n'avaient pas le costume mariachi noir des 8 autres). Joindre `public/mascotte-wave.webp` comme référence, enregistrer l'image sous `mascotte-<pose>.png` ; le détourage (fond gris retiré au ras du trait brun) se fait à part, l'atelier des stickers suppose une bordure blanche.",
+    "",
+  );
+  for (const m of MASCOTTE) {
+    lignes.push(`### ${m.label} — \`mascotte-${m.id}.png\``, "", `Rôle ${m.role} · ${m.detail}`, "", "```text", promptMascotte(m), "```", "");
   }
   return lignes.join("\n");
 }

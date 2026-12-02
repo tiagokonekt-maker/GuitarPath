@@ -2,7 +2,7 @@
 
 _Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._
 
-59 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
+60 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
 
 ## Mode d'emploi
 
@@ -873,4 +873,54 @@ Subject: a wooden treasure chest with brass corners, wide open, overflowing with
 Main accent color: fresh green #1A8C52, balanced with the mascot's warm browns and creams.
 
 Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.
+```
+
+## Parcours · Gropi
+
+### Gropi mystère (unité verrouillée) — `gropi_mystere.png`
+
+Teinte primary · teaser d'unité verrouillée
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: head-and-shoulders of the bull mascot peeking out from behind a big chunky rounded question mark, one hand gripping its edge, one eyebrow raised and a mischievous, inviting smile.
+
+Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 48 pixels) next to a short teaser text, so frame it tight: head, horns and one hand only, the question mark as big as the head.
+```
+
+## Mascotte · poses à refaire
+
+Gropi en pied, pas en autocollant : pas de bordure blanche. Ces poses remplacent `public/mascotte-<pose>.webp` (dessinées après coup, elles n'avaient pas le costume mariachi noir des 8 autres). Joindre `public/mascotte-wave.webp` comme référence, enregistrer l'image sous `mascotte-<pose>.png` ; le détourage (fond gris retiré au ras du trait brun) se fait à part, l'atelier des stickers suppose une bordure blanche.
+
+### Gropi zen — `mascotte-zen.png`
+
+Rôle calme · erreur, « recommencer sans stress », série à 0, pause
+
+```text
+Full-body character illustration of the attached mascot, for a guitar-learning app. Keep it exactly the same character as the attached image: a friendly brown bull with a darker brown hair tuft, big round dark eyes, a pink muzzle, cream horns, pink inner ears, brown hooves for hands and feet and a tail with a dark tuft; same outfit: a short black mariachi jacket with gold embroidery, a white shirt, a red sash at the waist and black trousers. Same drawing style: bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes. Portrait 4:5 image, the whole character visible from horns to feet and centered, filling about 85% of the height, with nothing cropped. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no ground shadow, no white outline around the character. Absolutely no text, letters, numbers, speech bubbles or logos. It must still read at 44 pixels high: a clear silhouette and an obvious expression.
+
+Pose: standing relaxed, eyes gently closed and a soft peaceful smile, taking a slow deep breath with one hoof resting on his chest; his acoustic guitar hangs calmly on his back by its strap; two tiny soft breath swirls float near his muzzle.
+```
+
+### Gropi choix — `mascotte-choix.png`
+
+Rôle choix · choisir un objectif, une gamme, un chemin (onboarding, Pratique)
+
+```text
+Full-body character illustration of the attached mascot, for a guitar-learning app. Keep it exactly the same character as the attached image: a friendly brown bull with a darker brown hair tuft, big round dark eyes, a pink muzzle, cream horns, pink inner ears, brown hooves for hands and feet and a tail with a dark tuft; same outfit: a short black mariachi jacket with gold embroidery, a white shirt, a red sash at the waist and black trousers. Same drawing style: bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes. Portrait 4:5 image, the whole character visible from horns to feet and centered, filling about 85% of the height, with nothing cropped. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no ground shadow, no white outline around the character. Absolutely no text, letters, numbers, speech bubbles or logos. It must still read at 44 pixels high: a clear silhouette and an obvious expression.
+
+Pose: standing next to a small wooden signpost with two blank arrows pointing left and right, one hoof on his chin and his head slightly tilted, eyes looking up at the arrows with a curious, eager half-smile; acoustic guitar slung on his back.
+```
+
+### Gropi histoire — `mascotte-histoire.png`
+
+Rôle anecdote · anecdote d'histoire de la musique
+
+```text
+Full-body character illustration of the attached mascot, for a guitar-learning app. Keep it exactly the same character as the attached image: a friendly brown bull with a darker brown hair tuft, big round dark eyes, a pink muzzle, cream horns, pink inner ears, brown hooves for hands and feet and a tail with a dark tuft; same outfit: a short black mariachi jacket with gold embroidery, a white shirt, a red sash at the waist and black trousers. Same drawing style: bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes. Portrait 4:5 image, the whole character visible from horns to feet and centered, filling about 85% of the height, with nothing cropped. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no ground shadow, no white outline around the character. Absolutely no text, letters, numbers, speech bubbles or logos. It must still read at 44 pixels high: a clear silhouette and an obvious expression.
+
+Pose: a storyteller holding a big open old book with a leather cover in one arm, the other hoof raised with the index up as if saying "did you know…", eyebrows raised and an amused, knowing smile; three small music notes float up out of the open book; acoustic guitar slung on his back.
 ```

@@ -13,13 +13,13 @@ import { IconTile } from "./ui.jsx";
  * peut donc déborder un peu sans paraître plus grand, et sans décaler la mise
  * en page. `children` n'est rendu qu'avec l'image (pastille, etc.).
  */
-export function Sticker({ id, size, repli = null, deborde = 0, style, children }) {
+export function Sticker({ id, size, repli = null, deborde = 0, className, style, children }) {
   const [ko, setKo] = useState(false);
   const src = ko ? null : stickerSrc(id);
   if (!src) return repli;
   const cote = size + deborde * 2;
   return <>
-    <img src={src} alt="" aria-hidden="true" width={cote} height={cote}
+    <img src={src} alt="" aria-hidden="true" width={cote} height={cote} className={className}
       loading="lazy" decoding="async" draggable={false} onError={() => setKo(true)}
       style={{ width: cote, height: cote, margin: -deborde, flexShrink: 0, objectFit: "contain", pointerEvents: "none", ...style }} />
     {children}

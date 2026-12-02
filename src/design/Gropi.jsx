@@ -45,10 +45,10 @@ const POSE_DIMS = {
   idea: [320, 452],
   pride: [320, 387],
   listen: [320, 391],
-  zen: [307, 420],
+  zen: [320, 453],
   mystere: [239, 420],
-  choix: [316, 420],
-  histoire: [320, 333],
+  choix: [320, 404],
+  histoire: [320, 395],
   plead: [320, 374],
 };
 

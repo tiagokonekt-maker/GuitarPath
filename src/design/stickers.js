@@ -30,6 +30,7 @@ export const STICKERS = new Set([
   "grade_gratteur_dimanche",
   "grade_seigneur_solo",
   "grade_star_legendaire",
+  "gropi_mystere",
   "jam_1",
   "jam_10",
   "jam_5h",
