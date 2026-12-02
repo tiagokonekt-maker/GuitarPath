@@ -16,7 +16,7 @@ import { buildUnits, debutFacultatif } from "../store/pathEngine.js";
 import { GropiTip } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import { stickerSrc } from "../design/stickers.js";
-import { Embleme } from "../design/Sticker.jsx";
+import { Embleme, Sticker } from "../design/Sticker.jsx";
 
 // Pastille translucide posée sur la photo du bandeau (statique, donc plate).
 const PASTILLE_HERO = {
@@ -75,7 +75,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
       >
         {/* Grade */}
         <div style={{ display:"flex", alignItems:"center", gap:7, marginTop:14, color:"#fff" }}>
-          <Ti name={grade.icon} size={19} color="currentColor" />
+          <Sticker id={`grade_${grade.id}`} size={30} deborde={2} repli={<Ti name={grade.icon} size={19} color="currentColor" />} />
           <span style={{ fontSize:T.lead, fontWeight:800, letterSpacing:"-.2px" }}>{grade.label}</span>
         </div>
 
@@ -89,7 +89,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
           </div>
           <div style={{ ...PASTILLE_HERO, borderRadius:R.pill, padding:"7px 13px", fontSize:T.small, fontWeight:700 }}>
             <span aria-hidden="true" className="gr-flame" style={{ display:"inline-flex" }}>
-              <Ti name="flame" size={16} color="currentColor" />
+              <Sticker id="streak_3" size={20} deborde={2} repli={<Ti name="flame" size={16} color="currentColor" />} />
             </span>
             <span><AnimatedNumber value={state.streak} /> jours</span>
             {(state.streakFreezes||0) > 0 && (
@@ -119,9 +119,9 @@ function ProgressScreen({ state, content, onOpenSettings }) {
       <div className="gr-stagger" style={{ padding:"16px 16px 28px", display:"flex", flexDirection:"column", gap:16 }}>
         {/* ── STATS ────────────────────────────────────────────────────────── */}
         <div className="gr-stagger" style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:8 }}>
-          <StatTile icon="flame" tone="amber" value={state.streak} suffix="j" label="Série" />
-          <StatTile icon="circle-check" tone="green" value={Object.keys(state.completedExercises).length} label="Exercices" />
-          <StatTile icon="book-2" tone="primary" value={Object.keys(state.completedLessons).length} label="Leçons" />
+          <StatTile icon="flame" sticker="streak_3" tone="amber" value={state.streak} suffix="j" label="Série" />
+          <StatTile icon="circle-check" sticker="etape_guitare" tone="green" value={Object.keys(state.completedExercises).length} label="Exercices" />
+          <StatTile icon="book-2" sticker="lessons_25" tone="primary" value={Object.keys(state.completedLessons).length} label="Leçons" />
         </div>
 
         {/* ── GROPI contextuel ─────────────────────────────────────────────── */}

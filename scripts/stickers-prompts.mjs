@@ -136,6 +136,8 @@ export function promptBadge(b) {
 // coffre de fin d'unité dans ses quatre états (le verrouillé garde son
 // cadenas). Ids `module_<courseId>` : voir CoursesScreen.jsx.
 const USAGE_ETAPE = "Usage: shown small (about 36 pixels) at the start of a list row, so keep the silhouette compact and roughly square.";
+const USAGE_PETIT = "Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.";
+const USAGE_ONGLET = "Usage: shown tiny (about 28 pixels) above a tab label, so keep one bold, compact, roughly square silhouette with very few details.";
 
 export const PARCOURS = [
   { id: "module_debut",   label: "Premiers pas", tint: "coral",
@@ -183,6 +185,55 @@ export const PARCOURS = [
   { id: "etape_jouer", label: "Étape Jouer (Jam Session)", tint: "pink", cat: "Pratique · séance du jour",
     detail: "étape de la séance du jour", usage: USAGE_ETAPE,
     motif: "a vintage stage microphone on a short stand, a soft spotlight cone behind it and a few colorful music notes bouncing around it, ready for a jam" },
+
+  // Outils (onglets de la boîte à outils, lignes « En libre » de Pratique).
+  // Accords, Manche, Jam et Ear Training reprennent module_harmony,
+  // module_neck, etape_jouer et module_ear : voir docs/audit-icones.md.
+  { id: "outil_metronome", label: "Outil Métronome", tint: "blue", cat: "Outils",
+    detail: "onglet de la boîte à outils", usage: USAGE_ONGLET,
+    motif: "a classic wooden pyramid metronome seen from the front, its pendulum caught mid-swing with two short motion arcs" },
+  { id: "outil_accordeur", label: "Outil Accordeur", tint: "green", cat: "Outils",
+    detail: "onglet de la boîte à outils", usage: USAGE_ONGLET,
+    motif: "a small clip-on guitar tuner clamped on the headstock of a guitar, its round screen showing a needle pointing straight up in the green zone" },
+  { id: "outil_tablature", label: "Outil Tablature", tint: "purple", cat: "Outils",
+    detail: "onglet de la boîte à outils", usage: USAGE_ONGLET,
+    motif: "a sheet of paper with six thin horizontal lines and a few small round dots placed on them like a guitar tab, a short pencil resting diagonally across it" },
+  { id: "outil_morceaux", label: "Outil Morceaux", tint: "pink", cat: "Outils",
+    detail: "onglet de la boîte à outils", usage: USAGE_ONGLET,
+    motif: "a pair of chunky over-ear headphones resting on a vinyl record sleeve with a music note on it" },
+
+  // Bandeau d'une unité-palier (mélange de modules) dans le parcours.
+  { id: "unite_palier", label: "Unité-palier", tint: "primary", cat: "Parcours · unité",
+    detail: "bandeau d'une unité-palier",
+    motif: "a short staircase whose steps are guitar frets, climbing to a small pennant flag at the top" },
+
+  // Modes de l'Ear Training.
+  { id: "oreille_intervalles", label: "Oreille · Intervalles", tint: "teal", cat: "Ear Training · modes",
+    detail: "mode d'Ear Training", usage: USAGE_PETIT,
+    motif: "two round music note heads, one higher than the other, joined by a curved double-headed arrow" },
+  { id: "oreille_qualite", label: "Oreille · Qualité d'accord", tint: "teal", cat: "Ear Training · modes",
+    detail: "mode d'Ear Training", usage: USAGE_PETIT,
+    motif: "two little stacks of three note heads side by side, the left stack with a tiny happy face and the right one with a tiny melancholic face" },
+  { id: "oreille_tonalite", label: "Oreille · Accord en tonalité", tint: "teal", cat: "Ear Training · modes",
+    detail: "mode d'Ear Training", usage: USAGE_PETIT,
+    motif: "a stack of three round note heads resting on a big golden old-fashioned key" },
+  { id: "oreille_suites", label: "Oreille · Suites d'accords", tint: "teal", cat: "Ear Training · modes",
+    detail: "mode d'Ear Training", usage: USAGE_PETIT,
+    motif: "three small rounded cards in a row, each with a stack of note heads, linked by two short curved arrows" },
+  { id: "oreille_dictee", label: "Oreille · Dictée mélodique", tint: "teal", cat: "Ear Training · modes",
+    detail: "mode d'Ear Training", usage: USAGE_PETIT,
+    motif: "a pencil writing a short wavy line of music notes on a small staff, a curved sound wave coming in from the side" },
+
+  // Types de morceau (Outils › Morceaux, « Joue-le maintenant » en leçon).
+  { id: "morceau_melodie", label: "Morceau · Mélodie", tint: "primary", cat: "Morceaux · types",
+    detail: "type de morceau", usage: USAGE_PETIT,
+    motif: "a flowing ribbon of four music notes rising and falling in a gentle wave" },
+  { id: "morceau_riff", label: "Morceau · Riff", tint: "coral", cat: "Morceaux · types",
+    detail: "type de morceau", usage: USAGE_PETIT,
+    motif: "a rock hand gesture (index and pinky raised) with a small lightning bolt beside it" },
+  { id: "morceau_accords", label: "Morceau · Accords", tint: "amber", cat: "Morceaux · types",
+    detail: "type de morceau", usage: USAGE_PETIT,
+    motif: "a hand strumming across the strings over the soundhole of an acoustic guitar, with curved motion lines" },
 ];
 
 export function promptParcours(p) {

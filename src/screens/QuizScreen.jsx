@@ -3,7 +3,7 @@ import { useState } from "react";
 import { MODULE, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
-import { Embleme } from "../design/Sticker.jsx";
+import { Embleme, Sticker } from "../design/Sticker.jsx";
 import {
   AnswerOption, Button, Card, EmptyState, Eyebrow, Feedback, IconTile,
   ProgressBar, QuestionCard, ResultScreen, ScreenHero, SessionBar,
@@ -147,7 +147,7 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
         {/* Quiz du jour : le fil directeur de l'écran. */}
         <Card onClick={() => launch("daily","Quiz du jour")} tone="primary" soft
           style={{ display: "flex", gap: 14, alignItems: "center" }}>
-          <IconTile icon="star" tone="primary" solid size={52} />
+          <Sticker id="first_quiz" size={52} deborde={4} repli={<IconTile icon="star" tone="primary" solid size={52} />} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <Eyebrow style={{ marginBottom: 3 }}>Recommandé · 7 questions</Eyebrow>
             <div style={{ fontSize: T.lead, fontWeight: 800, color: C.text, letterSpacing: "-.2px" }}>Quiz du jour</div>

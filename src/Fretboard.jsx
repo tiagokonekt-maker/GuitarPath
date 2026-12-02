@@ -25,6 +25,7 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { useC } from "./design/ThemeContext.jsx";
 import { R, T, TAP } from "./design/tokens.js";
 import { AnimatedNumber, Button, Card, Eyebrow, IconTile, Segmented, Tag } from "./design/ui.jsx";
+import { Sticker } from "./design/Sticker.jsx";
 // Grille cordes × cases partagée (rendu, clavier, survol, libellés aria) :
 // voir fretboard/FretGrid.jsx.
 import { FretGrid } from "./fretboard/FretGrid.jsx";
@@ -1016,7 +1017,7 @@ export function FretboardExercise({ ex, onComplete, dispatch }) {
       <Card tone="green" soft pad="24px 16px" className="gr-in-pop"
         style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
         <div className="gr-tada" style={{ marginBottom: 8 }}>
-          <IconTile icon="trophy" tone="green" solid size={52} />
+          <Sticker id="ex_10" size={56} deborde={4} repli={<IconTile icon="trophy" tone="green" solid size={52} />} />
         </div>
         <div style={{ fontSize: T.h3, fontWeight: 800, color: C.greenD }}>Exercice terminé !</div>
         <div style={{ fontSize: T.small, fontWeight: 700, color: C.greenD, marginTop: 4, fontVariantNumeric: "tabular-nums" }}>

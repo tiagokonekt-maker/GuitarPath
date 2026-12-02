@@ -10,6 +10,7 @@
 import { useState, useRef } from "react";
 import { useC } from "../design/ThemeContext.jsx";
 import { Gropi } from "../design/Gropi.jsx";
+import { Embleme } from "../design/Sticker.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import {
   AnswerOption, Button, Eyebrow, Feedback, IconTile, ListGroup, ListRow,
@@ -114,7 +115,7 @@ export function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
               <Eyebrow tone="neutral" style={{ color: C.text2 }}>À revoir en priorité</Eyebrow>
               <ListGroup>
                 {lessonsToReview.map(l => (
-                  <ListRow key={l.id} title={l.title} lead={<IconTile icon="book-2" tone="neutral" size={36} />} />
+                  <ListRow key={l.id} title={l.title} lead={<Embleme id={`module_${l.courseId}`} icon="book-2" tone="neutral" size={36} />} />
                 ))}
               </ListGroup>
             </div>

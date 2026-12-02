@@ -11,6 +11,7 @@
 import { T, TAP } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { Sticker } from "../design/Sticker.jsx";
 import { Card, Eyebrow, IconTile } from "../design/ui.jsx";
 import { morceauxDeLecon } from "../content/liens-morceaux.js";
 import { morceauParId } from "../morceaux/catalogue.js";
@@ -33,7 +34,8 @@ export function MorceauxLies({ lessonId, onJouer, style }) {
         <Card key={m.id} onClick={() => onJouer(m.id)} tone="primary" soft pad="10px 12px"
           aria-label={`Jouer « ${m.titre} » dans Outils, Morceaux · ${NIVEAUX[m.niveau] || ""}`}
           style={{ minHeight: TAP.comfy, display: "flex", alignItems: "center", gap: 12 }}>
-          <IconTile icon={ICONE_TYPE[m.type] || "music"} tone="primary" size={36} style={{ background: C.surface }} />
+          <Sticker id={`morceau_${m.type}`} size={36} deborde={3}
+            repli={<IconTile icon={ICONE_TYPE[m.type] || "music"} tone="primary" size={36} style={{ background: C.surface }} />} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontSize: T.body, fontWeight: 800, color: C.text, lineHeight: 1.3 }}>{m.titre}</span>
             <span style={{ display: "block", fontSize: T.small, color: C.text2, marginTop: 2 }}>

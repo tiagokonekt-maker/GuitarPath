@@ -2,7 +2,7 @@
 
 _Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._
 
-63 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
+76 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
 
 ## Mode d'emploi
 
@@ -933,6 +933,196 @@ Subject: a vintage stage microphone on a short stand, a soft spotlight cone behi
 Main accent color: magenta #C430A5, balanced with the mascot's warm browns and creams.
 
 Usage: shown small (about 36 pixels) at the start of a list row, so keep the silhouette compact and roughly square.
+```
+
+## Outils
+
+### Outil Métronome — `outil_metronome.png`
+
+Teinte blue · onglet de la boîte à outils
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a classic wooden pyramid metronome seen from the front, its pendulum caught mid-swing with two short motion arcs.
+
+Main accent color: bright blue #1E62C7, balanced with the mascot's warm browns and creams.
+
+Usage: shown tiny (about 28 pixels) above a tab label, so keep one bold, compact, roughly square silhouette with very few details.
+```
+
+### Outil Accordeur — `outil_accordeur.png`
+
+Teinte green · onglet de la boîte à outils
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a small clip-on guitar tuner clamped on the headstock of a guitar, its round screen showing a needle pointing straight up in the green zone.
+
+Main accent color: fresh green #1A8C52, balanced with the mascot's warm browns and creams.
+
+Usage: shown tiny (about 28 pixels) above a tab label, so keep one bold, compact, roughly square silhouette with very few details.
+```
+
+### Outil Tablature — `outil_tablature.png`
+
+Teinte purple · onglet de la boîte à outils
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a sheet of paper with six thin horizontal lines and a few small round dots placed on them like a guitar tab, a short pencil resting diagonally across it.
+
+Main accent color: violet #6B4FCC, balanced with the mascot's warm browns and creams.
+
+Usage: shown tiny (about 28 pixels) above a tab label, so keep one bold, compact, roughly square silhouette with very few details.
+```
+
+### Outil Morceaux — `outil_morceaux.png`
+
+Teinte pink · onglet de la boîte à outils
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a pair of chunky over-ear headphones resting on a vinyl record sleeve with a music note on it.
+
+Main accent color: magenta #C430A5, balanced with the mascot's warm browns and creams.
+
+Usage: shown tiny (about 28 pixels) above a tab label, so keep one bold, compact, roughly square silhouette with very few details.
+```
+
+## Parcours · unité
+
+### Unité-palier — `unite_palier.png`
+
+Teinte primary · bandeau d'une unité-palier
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a short staircase whose steps are guitar frets, climbing to a small pennant flag at the top.
+
+Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.
+```
+
+## Ear Training · modes
+
+### Oreille · Intervalles — `oreille_intervalles.png`
+
+Teinte teal · mode d'Ear Training
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: two round music note heads, one higher than the other, joined by a curved double-headed arrow.
+
+Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+### Oreille · Qualité d'accord — `oreille_qualite.png`
+
+Teinte teal · mode d'Ear Training
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: two little stacks of three note heads side by side, the left stack with a tiny happy face and the right one with a tiny melancholic face.
+
+Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+### Oreille · Accord en tonalité — `oreille_tonalite.png`
+
+Teinte teal · mode d'Ear Training
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a stack of three round note heads resting on a big golden old-fashioned key.
+
+Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+### Oreille · Suites d'accords — `oreille_suites.png`
+
+Teinte teal · mode d'Ear Training
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: three small rounded cards in a row, each with a stack of note heads, linked by two short curved arrows.
+
+Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+### Oreille · Dictée mélodique — `oreille_dictee.png`
+
+Teinte teal · mode d'Ear Training
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a pencil writing a short wavy line of music notes on a small staff, a curved sound wave coming in from the side.
+
+Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+## Morceaux · types
+
+### Morceau · Mélodie — `morceau_melodie.png`
+
+Teinte primary · type de morceau
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a flowing ribbon of four music notes rising and falling in a gentle wave.
+
+Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+### Morceau · Riff — `morceau_riff.png`
+
+Teinte coral · type de morceau
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a rock hand gesture (index and pinky raised) with a small lightning bolt beside it.
+
+Main accent color: raspberry #C4306A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
+```
+
+### Morceau · Accords — `morceau_accords.png`
+
+Teinte amber · type de morceau
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: a hand strumming across the strings over the soundhole of an acoustic guitar, with curved motion lines.
+
+Main accent color: honey amber #C97B1A, balanced with the mascot's warm browns and creams.
+
+Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
 ```
 
 ## Mascotte · poses à refaire

@@ -9,6 +9,7 @@ import { useState, useRef, useEffect, useCallback, lazy, Suspense } from "react"
 import { R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { Sticker } from "../design/Sticker.jsx";
 import { relief } from "../design/hooks.js";
 import { BackButton, LoadingScreen, ScreenHero } from "../design/ui.jsx";
 
@@ -21,19 +22,21 @@ const FretboardExplorer = lazy(() => import("./FretboardExplorer.jsx").then(m =>
 
 // Les vrais onglets : ils changent le contenu affiché sous la rangée.
 const ONGLETS_OUTILS = [
-  { id:"metronome", label:"Métronome",    icon:"clock" },
-  { id:"tuner",     label:"Accordeur",    icon:"microphone" },
-  { id:"chords",    label:"Accords",      icon:"music" },
-  { id:"neck",      label:"Manche",       icon:"guitar-pick" },
-  { id:"tablature", label:"Tablature",    icon:"notebook" },
-  { id:"morceaux",  label:"Morceaux",     icon:"headphones" },
+// `sticker` : illustration de l'onglet (icône en repli). Accords, Manche, Jam
+// et Ear Training reprennent l'emblème déjà vu ailleurs pour la même chose.
+  { id:"metronome", label:"Métronome",    icon:"clock",       sticker:"outil_metronome" },
+  { id:"tuner",     label:"Accordeur",    icon:"microphone",  sticker:"outil_accordeur" },
+  { id:"chords",    label:"Accords",      icon:"music",       sticker:"module_harmony" },
+  { id:"neck",      label:"Manche",       icon:"guitar-pick", sticker:"module_neck" },
+  { id:"tablature", label:"Tablature",    icon:"notebook",    sticker:"outil_tablature" },
+  { id:"morceaux",  label:"Morceaux",     icon:"headphones",  sticker:"outil_morceaux" },
 ];
 // Jam Session et Ear Training ouvrent une autre page : ce ne sont PAS des
 // onglets (un lecteur d'écran annoncerait « onglet 6 sur 7 » puis quitterait
 // l'écran). Ce sont des boutons ordinaires, placés hors du tablist.
 const LIENS_EXTERNES = [
-  { id:"jam",       label:"Jam Session",  icon:"music-plus" },
-  { id:"ear",       label:"Ear Training", icon:"ear" },
+  { id:"jam",       label:"Jam Session",  icon:"music-plus",  sticker:"etape_jouer" },
+  { id:"ear",       label:"Ear Training", icon:"ear",         sticker:"module_ear" },
 ];
 const OUTILS_INTERNES = new Set(ONGLETS_OUTILS.map(t => t.id));
 const idOnglet = (id) => `outil-onglet-${id}`;
@@ -60,7 +63,7 @@ const comportementDefilement = () =>
  * `externe` : l'entrée ouvre une autre page, une flèche ↗ le signale.
  * Les attributs (role, id, aria-*, tabIndex, onClick) passent au bouton.
  */
-function OngletOutil({ icon, actif = false, externe = false, children, ...rest }) {
+function OngletOutil({ icon, sticker, actif = false, externe = false, children, ...rest }) {
   const C = useC();
   const bord = actif ? C.primary : C.border;
   return (
@@ -79,7 +82,7 @@ function OngletOutil({ icon, actif = false, externe = false, children, ...rest }
       {...rest}
     >
       {externe && <span aria-hidden="true" style={{ position: "absolute", top: 3, right: 6, fontSize: T.micro, color: C.text3 }}>↗</span>}
-      <Ti name={icon} size={18} color={actif ? C.primary : C.text3} />
+      <Sticker id={sticker} size={28} deborde={2} repli={<Ti name={icon} size={18} color={actif ? C.primary : C.text3} />} />
       {children}
     </button>
   );
@@ -193,6 +196,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
                     tabIndex={actif ? 0 : -1}
                     onClick={() => setTab(t.id)}
                     icon={t.icon}
+                    sticker={t.sticker}
                     actif={actif}>
                     {t.label}
                   </OngletOutil>
@@ -208,6 +212,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
                 aria-label={`${t.label} (ouvre une autre page)`}
                 onClick={() => navigate(t.id)}
                 icon={t.icon}
+                sticker={t.sticker}
                 externe>
                 {t.label}
               </OngletOutil>

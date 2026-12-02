@@ -46,9 +46,9 @@ const GOAL_OPTIONS = [
 // en découle côté Parcours est `debutFacultatif` (store/pathEngine.js) :
 // débutant = test sauté (`skipped`) + niveau A1.
 const EXPERIENCE_OPTIONS = [
-  { id: "debutant", label: "Je débute complètement",       sub: "Jamais joué, ou presque",                    icon: "sparkles" },
-  { id: "quelques", label: "Je connais quelques accords",  sub: "Je gratte un peu, sans trop de théorie",    icon: "guitar-pick" },
-  { id: "confirme", label: "Je joue depuis un moment",     sub: "Je veux progresser à partir de mon niveau", icon: "music" },
+  { id: "debutant", label: "Je débute complètement",       sub: "Jamais joué, ou presque",                    icon: "sparkles",    embleme: "module_debut" },
+  { id: "quelques", label: "Je connais quelques accords",  sub: "Je gratte un peu, sans trop de théorie",    icon: "guitar-pick", embleme: "module_harmony" },
+  { id: "confirme", label: "Je joue depuis un moment",     sub: "Je veux progresser à partir de mon niveau", icon: "music",       embleme: "module_impro" },
 ];
 
 const TIME_OPTIONS = [
@@ -302,7 +302,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
             subtitle="Si tu débutes, pas de test : on commence ensemble par les tout premiers pas.">
             {EXPERIENCE_OPTIONS.map(opt => (
               <OptionCard key={opt.id} selected={experience === opt.id} onClick={() => setExperience(opt.id)}
-                icon={opt.icon} label={opt.label} sub={opt.sub} />
+                icon={opt.icon} embleme={opt.embleme} label={opt.label} sub={opt.sub} />
             ))}
             <Button size="lg" full style={{ marginTop: 8 }} disabled={!experience} onClick={chooseExperience}>
               Continuer
@@ -481,8 +481,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
           <StepLayout pose={POSE_ROLE.bonne} eyebrow="Dernière question" title="Combien de temps veux-tu y consacrer ?"
             subtitle="Ça règle tes objectifs hebdo, modifiable à tout moment dans les réglages.">
             {TIME_OPTIONS.map(opt => (
-              <OptionCard key={opt.id} selected={timePerWeek === opt.id} onClick={() => setTimePerWeek(opt.id)}
-                icon="clock" label={opt.label} />
+              <OptionCard key={opt.id} selected={timePerWeek === opt.id} onClick={() => setTimePerWeek(opt.id)} label={opt.label} />
             ))}
             <Button size="lg" full style={{ marginTop: 8 }} disabled={!timePerWeek} onClick={finish}>
               C'est parti

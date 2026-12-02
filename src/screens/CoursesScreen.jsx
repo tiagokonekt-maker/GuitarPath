@@ -386,11 +386,10 @@ function CurrentUnitBanner({ stats, MODULE_THEME }) {
 
   return (
     <Card tone={tone} pad="12px 14px" style={{display:"flex",alignItems:"center",gap:12,marginTop:14}}>
-      {/* Unité d'initiation : emblème de « Premiers pas ». Un palier mélange
-          les modules, il garde son icône d'escalier. */}
-      {u?.prelude
-        ? <Embleme id="module_debut" icon={th.icon} tone={tone} size={44}/>
-        : <IconTile icon={th ? th.icon : "trophy"} tone={tone} size={44}/>}
+      {/* Unité d'initiation : emblème de « Premiers pas » ; Annexes : le
+          sien ; un palier mélange les modules : son escalier de frettes. */}
+      <Embleme id={!u ? null : u.prelude ? "module_debut" : u.annexe ? "module_annexes" : "unite_palier"}
+        icon={th ? th.icon : "trophy"} tone={tone} size={44}/>
       <div style={{flex:1,minWidth:0}}>
         <Eyebrow tone={tone}>{u ? `Unité ${u.index+1} sur ${stats.units}` : "Parcours"}</Eyebrow>
         <div style={{fontSize:T.body,fontWeight:800,color:C.text,letterSpacing:"-.2px",marginTop:2}}>
@@ -510,7 +509,10 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
         <div style={{ display:"flex", gap:8 }}>
           <Card tone="primary" soft pad="9px 11px" style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8 }}>
             <span aria-hidden="true" className={state.streak>0 ? "gr-flame" : undefined} style={{ display:"flex" }}>
-              <Ti name="flame" size={20} color={state.streak>0?C.primary:C.text3}/>
+              {/* Flamme des badges de série ; éteinte (grise) à 0 jour. */}
+              <Sticker id="streak_3" size={28} deborde={2}
+                style={state.streak>0 ? undefined : { filter:"grayscale(1)", opacity:.55 }}
+                repli={<Ti name="flame" size={20} color={state.streak>0?C.primary:C.text3}/>}/>
             </span>
             <div style={{ minWidth:0 }}>
               <div style={{ fontSize:T.lead, fontWeight:800, color:C.text, lineHeight:1.1, fontVariantNumeric:"tabular-nums" }}>
@@ -522,7 +524,7 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
             </div>
           </Card>
           <Card tone="amber" soft pad="9px 11px" style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8 }}>
-            <Ti name="medal" size={20} color={C.amber}/>
+            <Sticker id={`grade_${grade.id}`} size={28} deborde={2} repli={<Ti name="medal" size={20} color={C.amber}/>}/>
             <div style={{ minWidth:0 }}>
               <div style={{ fontSize:T.small, fontWeight:800, color:C.text, lineHeight:1.25, overflowWrap:"anywhere" }}>{grade.label}</div>
               <div style={{ fontSize:T.micro, fontWeight:700, color:C.text2, textTransform:"uppercase", letterSpacing:".05em" }}>
@@ -536,9 +538,11 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
             pleine largeur. La presser ferme le popup ET navigue direct. */}
         <Button
           variant="soft" tone={defiFait ? "green" : "amber"} full
-          icon={defiFait ? "check" : "bolt"} iconRight={defiFait ? undefined : "arrow-right"}
+          icon={defiFait ? "check" : undefined} iconRight={defiFait ? undefined : "arrow-right"}
           onClick={allerAuDefi}
         >
+          {/* Calendrier-éclair des badges de défis du jour (éclair en repli). */}
+          {!defiFait && <Sticker id="daily_30" size={26} deborde={2} repli={<Ti name="bolt" size={18} color={C.amber}/>}/>}
           <span style={{ flex:1, textAlign:"left" }}>{defiFait ? "Défi du jour relevé" : "Défi du jour"}</span>
         </Button>
 
@@ -1051,7 +1055,7 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz, carteIn
         </div>
         {(lesson.quiz||[]).length>0&&(
           <Card tone="primary" soft pad="11px 14px" style={{marginBottom:14,display:"flex",gap:10,alignItems:"center"}}>
-            <Ti name="notebook" size={18} color={C.primary}/>
+            <Sticker id="first_quiz" size={26} deborde={2} repli={<Ti name="notebook" size={18} color={C.primary}/>}/>
             <p style={{margin:0,fontSize:T.small,color:C.primaryD,lineHeight:1.45}}>
               Cette leçon est associée à {(lesson.quiz||[]).length} question{(lesson.quiz||[]).length>1?"s":""} de quiz.
             </p>

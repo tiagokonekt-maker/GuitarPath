@@ -20,6 +20,8 @@ import { useC } from "./ThemeContext.jsx";
 import { toneOf, useCountUp, useReducedMotion, useEstMonte } from "./hooks.js";
 import Ti from "./Ti.jsx";
 import { Gropi } from "./Gropi.jsx";
+// Cycle voulu : Sticker.jsx prend IconTile ici ; tous deux ne servent qu'au rendu.
+import { Sticker } from "./Sticker.jsx";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
@@ -504,7 +506,7 @@ export function AnimatedNumber({ value, duration, format }) {
 }
 
 /** Tuile de statistique : icône, grand chiffre animé, libellé. */
-export function StatTile({ icon, tone = "primary", value, suffix, label, style }) {
+export function StatTile({ icon, sticker, tone = "primary", value, suffix, label, style }) {
   const C = useC();
   const k = toneOf(C, tone);
   const chiffre = typeof value === "number";
@@ -514,7 +516,11 @@ export function StatTile({ icon, tone = "primary", value, suffix, label, style }
       padding: "12px 10px", display: "flex", flexDirection: "column", alignItems: "center", gap: 2,
       minWidth: 0, ...style,
     }}>
-      {icon && <Ti name={icon} size={18} color={k.c} style={{ alignSelf: "flex-start" }} />}
+      {sticker
+        ? <span style={{ alignSelf: "flex-start", display: "inline-flex" }}>
+            <Sticker id={sticker} size={26} deborde={2} repli={icon && <Ti name={icon} size={18} color={k.c} />} />
+          </span>
+        : icon && <Ti name={icon} size={18} color={k.c} style={{ alignSelf: "flex-start" }} />}
       <div style={{ fontSize: T.h2, fontWeight: 800, color: k.d, lineHeight: 1.1, fontVariantNumeric: "tabular-nums" }}>
         {chiffre ? <AnimatedNumber value={value} /> : value}{suffix}
       </div>
@@ -554,7 +560,7 @@ export function XPPop({ amount, onDone }) {
 }
 
 /** Message temporaire en haut d'écran. `icon` et `tone` facultatifs. */
-export function Toast({ msg, onClose, duration = 3500, icon, tone = "primary" }) {
+export function Toast({ msg, onClose, duration = 3500, icon, sticker, tone = "primary" }) {
   const C = useC();
   const k = toneOf(C, tone);
   const fermer = useEffectEvent(() => onClose?.());
@@ -581,7 +587,7 @@ export function Toast({ msg, onClose, duration = 3500, icon, tone = "primary" })
         animation: "gr-slide-in var(--gr-dur-slow) var(--gr-ease-spring) backwards",
       }}
     >
-      {(icon || badge) && <IconTile icon={icon || "medal"} tone={badge ? "amber" : tone} size={34} style={{ border: `1.5px solid ${badge ? C.amberBorder : k.b}` }} />}
+      {(icon || badge) && <Sticker id={sticker} size={34} deborde={3} repli={<IconTile icon={icon || "medal"} tone={badge ? "amber" : tone} size={34} style={{ border: `1.5px solid ${badge ? C.amberBorder : k.b}` }} />} />}
       <div style={{ flex: 1, minWidth: 0 }}>{msg}</div>
     </div>
   );

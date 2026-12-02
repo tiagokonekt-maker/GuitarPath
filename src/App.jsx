@@ -663,7 +663,8 @@ function AppInner({ onThemeChange }) {
 
   return (
     <>
-      {toast && <Toast key={toast} msg={toast} onClose={() => setToast(null)} />}
+      {toast && <Toast key={toast} msg={toast} onClose={() => setToast(null)}
+        sticker={BADGES.find(b => toast === `Badge débloqué : ${b.label}`)?.id} />}
 
       <main
         className="gr-vscroll"

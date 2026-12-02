@@ -53,12 +53,12 @@ const ecrireDuree = (v) => { try { localStorage.setItem(CLE_DUREE, String(v)); }
 // `prelude` : domaine du module d'initiation — pas de compétences générées
 // ni de jauge de niveau, seulement ses leçons, exercices et questions.
 const DOMAINES = [
-  { id: "Premiers pas", couleur: "coral", icone: "sparkles", embleme: "module_debut", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { titre: "Accordeur", detail: "Dans la boîte à outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
-  { id: "Manche",  couleur: "amber",  icone: "map-2",     embleme: "module_neck",     modules: ["neck"],              objectif: "manche",  libre: { titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
-  { id: "Théorie", couleur: "green",  icone: "stack-2",   embleme: "domaine_theorie", modules: ["scales", "harmony"], objectif: "theorie", libre: { titre: "Quiz par module", detail: "Toutes les questions de théorie, à ton rythme", quiz: true } },
-  { id: "Oreille", couleur: "teal",   icone: "ear",       embleme: "module_ear",      modules: [],                    objectif: null,      libre: { titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
-  { id: "Rythme",  couleur: "blue",   icone: "metronome", embleme: "module_rhythm",   modules: ["rhythm"],            objectif: null,      libre: { titre: "Métronome", detail: "Dans la boîte à outils", ecran: "toolbox", outil: "metronome" } },
-  { id: "Impro",   couleur: "pink",   icone: "wand",      embleme: "module_impro",    modules: ["impro"],             objectif: "impro",   libre: { titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes à tenir", ecran: "jam" } },
+  { id: "Premiers pas", couleur: "coral", icone: "sparkles", embleme: "module_debut", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { sticker: "outil_accordeur", titre: "Accordeur", detail: "Dans la boîte à outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
+  { id: "Manche",  couleur: "amber",  icone: "map-2",     embleme: "module_neck",     modules: ["neck"],              objectif: "manche",  libre: { sticker: "module_neck", titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
+  { id: "Théorie", couleur: "green",  icone: "stack-2",   embleme: "domaine_theorie", modules: ["scales", "harmony"], objectif: "theorie", libre: { sticker: "first_quiz", titre: "Quiz par module", detail: "Toutes les questions de théorie, à ton rythme", quiz: true } },
+  { id: "Oreille", couleur: "teal",   icone: "ear",       embleme: "module_ear",      modules: [],                    objectif: null,      libre: { sticker: "module_ear", titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
+  { id: "Rythme",  couleur: "blue",   icone: "metronome", embleme: "module_rhythm",   modules: ["rhythm"],            objectif: null,      libre: { sticker: "outil_metronome", titre: "Métronome", detail: "Dans la boîte à outils", ecran: "toolbox", outil: "metronome" } },
+  { id: "Impro",   couleur: "pink",   icone: "wand",      embleme: "module_impro",    modules: ["impro"],             objectif: "impro",   libre: { sticker: "etape_jouer", titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes à tenir", ecran: "jam" } },
 ];
 /** Exercices d'un domaine : débloqués et verrouillés (règle partagée avec la séance). */
 const exercicesDe = (d, content, state) => exercicesDesModules(content, state, d.modules);
@@ -387,7 +387,7 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
 
           <Bloc titre="En libre">
             <ListRow title={d.libre.titre} detail={d.libre.detail} onClick={ouvrirLibre}
-              lead={<IconTile icon="player-play" tone={d.couleur} size={36} />} />
+              lead={<Sticker id={d.libre.sticker} size={36} deborde={3} repli={<IconTile icon="player-play" tone={d.couleur} size={36} />} />} />
           </Bloc>
         </>)}
       </div>

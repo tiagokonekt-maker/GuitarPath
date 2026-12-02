@@ -31,6 +31,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { Sticker } from "../design/Sticker.jsx";
 import { Gropi } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import {
@@ -47,11 +48,11 @@ import {
 } from "../store/oreille.js";
 
 const MODES = [
-  { key: "interval",      label: "Intervalles",       icon: "arrows-up-down" },
-  { key: "chord_quality", label: "Qualité d'accord",  icon: "music" },
-  { key: "chord_full",    label: "Accord en tonalité", icon: "music-plus" },
-  { key: "progression",   label: "Suites d'accords",  icon: "list-numbers" },
-  { key: "dictation",     label: "Dictée mélodique",  icon: "notebook" },
+  { key: "interval",      label: "Intervalles",       icon: "arrows-up-down", sticker: "oreille_intervalles" },
+  { key: "chord_quality", label: "Qualité d'accord",  icon: "music",          sticker: "oreille_qualite" },
+  { key: "chord_full",    label: "Accord en tonalité", icon: "music-plus",    sticker: "oreille_tonalite" },
+  { key: "progression",   label: "Suites d'accords",  icon: "list-numbers",   sticker: "oreille_suites" },
+  { key: "dictation",     label: "Dictée mélodique",  icon: "notebook",       sticker: "oreille_dictee" },
 ];
 
 const SENS = [
@@ -320,7 +321,8 @@ export function EarTraining({ onBack, dispatch, state }) {
                 <Card key={m.key} onClick={() => changeMode(m.key)} aria-pressed={actif}
                   tone="teal" soft={actif} selected={actif} pad="8px 10px"
                   style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 52, gridColumn: seule ? "1 / -1" : undefined }}>
-                  <IconTile icon={m.icon} tone={actif ? "teal" : "neutral"} solid={actif} size={32} />
+                  <Sticker id={m.sticker} size={32} deborde={3}
+                    repli={<IconTile icon={m.icon} tone={actif ? "teal" : "neutral"} solid={actif} size={32} />} />
                   <span style={{ flex: 1, minWidth: 0, fontSize: T.small, fontWeight: 700, lineHeight: 1.25, color: actif ? C.tealD : C.text }}>{m.label}</span>
                 </Card>
               );

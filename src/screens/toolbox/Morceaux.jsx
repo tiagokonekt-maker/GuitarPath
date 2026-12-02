@@ -13,6 +13,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useId } from "react"
 import { R, T, TAP } from "../../design/tokens.js";
 import { useC } from "../../design/ThemeContext.jsx";
 import { Ti } from "../../design/Ti.jsx";
+import { Sticker } from "../../design/Sticker.jsx";
 import {
   Button, Card, Chip, EmptyState, IconButton, IconTile, ProgressBar,
   SectionTitle, SubHeader, Tag,
@@ -108,7 +109,7 @@ function ListeMorceaux({ onOuvrir, dernierOuvert, C }) {
             <li key={m.id}>
               <Card onClick={() => onOuvrir(m.id)} id={`morceau-${m.id}`} pad="12px 14px"
                 style={{ minHeight: 64, display: "flex", alignItems: "center", gap: 12 }}>
-                <IconTile icon={iconeType(m.type)} size={40} />
+                <Sticker id={`morceau_${m.type}`} size={40} deborde={3} repli={<IconTile icon={iconeType(m.type)} size={40} />} />
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: "block", fontSize: T.body, fontWeight: 800, lineHeight: 1.25 }}>{m.titre}</span>
                   <span style={{ display: "block", fontSize: T.micro, color: C.text3, marginTop: 2 }}>{m.auteur}</span>

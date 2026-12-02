@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Button, Card, Eyebrow, IconTile, Segmented, SubHeader, XPPop } from "../design/ui.jsx";
+import { Sticker } from "../design/Sticker.jsx";
 import { vibrer } from "../design/hooks.js";
 import { KEYS, MODES, TEMPOS, CONSTRAINTS } from "../store/challenges.js";
 
@@ -63,7 +64,7 @@ function PracticeScreen({ dispatch }) {
         {!current ? (
           <Card tone="coral" soft pad={20} className="gr-in"
             style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-            <IconTile icon="dice-5" tone="coral" size={56} style={{ background: C.surface }} />
+            <Sticker id="practice_10" size={56} deborde={4} repli={<IconTile icon="dice-5" tone="coral" size={56} style={{ background: C.surface }} />} />
             <div style={{ fontSize: T.lead, fontWeight: 800, color: C.coralD, marginTop: 10, marginBottom: 6 }}>Génère ton défi</div>
             <div style={{ fontSize: T.small, color: C.coralD, marginBottom: 14, lineHeight: 1.55 }}>
               {tab === "impro" && "Tonalité, mode, tempo et contrainte tirés au sort."}
