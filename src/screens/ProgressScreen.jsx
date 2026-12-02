@@ -1,5 +1,5 @@
 // Groply — screens/ProgressScreen.jsx (onglet Progrès)
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { MODULE, R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { toneOf } from "../design/hooks.js";
@@ -15,6 +15,7 @@ import { gradeForLevel } from "../store/grades.js";
 import { buildUnits, debutFacultatif } from "../store/pathEngine.js";
 import { GropiTip } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
+import { stickerSrc } from "../design/stickers.js";
 
 // Pastille translucide posée sur la photo du bandeau (statique, donc plate).
 const PASTILLE_HERO = {
@@ -204,7 +205,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
               return (
                 <Card key={sk.label} pad="12px 14px">
                   <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                    <IconTile icon={mod.icon || "music"} tone={mod.color} size={36} />
+                    <EmblemeModule id={sk.id} repli={<IconTile icon={mod.icon || "music"} tone={mod.color} size={36} />} />
                     <span style={{ fontSize:14, fontWeight:700, color:C.text, flex:1, minWidth:0 }}>{sk.label}</span>
                     <span style={{ fontSize:T.small, fontWeight:800, color: sk.pct > 0 ? k.ink : C.text3, fontVariantNumeric:"tabular-nums" }}>
                       <AnimatedNumber value={sk.pct} />%
@@ -244,10 +245,33 @@ function ProgressScreen({ state, content, onOpenSettings }) {
 }
 
 /**
+ * Emblème illustré du module (public/stickers/module_<id>.webp, le même que
+ * sur les nœuds du parcours), ou `repli` (la tuile à icône) tant qu'il
+ * n'existe pas ou s'il ne charge pas.
+ */
+function EmblemeModule({ id, repli }) {
+  const [ko, setKo] = useState(false);
+  const src = ko ? null : stickerSrc(`module_${id}`);
+  if (!src) return repli;
+  return (
+    <img src={src} alt="" aria-hidden="true" width={40} height={40}
+      loading="lazy" decoding="async" draggable={false} onError={() => setKo(true)}
+      style={{ width:40, height:40, margin:"-2px", flexShrink:0, objectFit:"contain" }} />
+  );
+}
+
+/**
  * Tuile de badge. Débloqué : tuile teintée, médaillon plein qui arrive en
  * ressort. Verrouillé : à plat, en pointillés, atténué.
+ * Si le badge a son illustration (public/stickers/<id>.webp, listée dans
+ * design/stickers.js), l'autocollant remplace le médaillon : en couleur et
+ * posé sur sa tranche une fois débloqué, en gris tant qu'il est verrouillé.
+ * Une image qui ne charge pas (hors ligne, pas encore en cache) retombe sur
+ * le médaillon à icône.
  */
 function Badge({ C, b, ok, tint, rarity, rang }) {
+  const [imageKo, setImageKo] = useState(false);
+  const src = imageKo ? null : stickerSrc(b.id);
   return (
     <div role="group"
       aria-label={`${b.label}, rareté ${rarity.label}, ${ok ? "débloqué" : "verrouillé"}`}
@@ -258,6 +282,20 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
         border: ok ? `2px solid ${tint.border}` : `2px dashed ${C.border}`,
         opacity: ok ? 1 : 0.6,
       }}>
+      {src ? (
+        <img src={src} alt="" aria-hidden="true" width={56} height={56}
+          loading="lazy" decoding="async" draggable={false}
+          onError={() => setImageKo(true)}
+          className={ok ? "gr-in-pop gr-delay" : undefined}
+          style={{
+            "--d": Math.min(rang, 8) + 3,
+            width:56, height:56, flexShrink:0, objectFit:"contain",
+            // Débloqué : tranche sous l'autocollant, comme les surfaces
+            // pressables. Verrouillé : gris et plat.
+            filter: ok ? `drop-shadow(0 3px 0 ${tint.border})` : "grayscale(1) contrast(.85)",
+            opacity: ok ? 1 : 0.55,
+          }} />
+      ) : (
       <span aria-hidden="true" className={ok ? "gr-in-pop gr-delay" : undefined} style={{
         "--d": Math.min(rang, 8) + 3,
         width:42, height:42, flexShrink:0, borderRadius:R.pill,
@@ -267,6 +305,7 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
       }}>
         <Ti name={b.icon} size={22} color="currentColor" />
       </span>
+      )}
       <div style={{ fontSize:T.micro, fontWeight:700, lineHeight:1.25, color: ok ? tint.text : C.text2 }}>{b.label}</div>
       <span style={{
         marginTop:"auto", fontSize:T.micro, fontWeight:700, lineHeight:1.2,

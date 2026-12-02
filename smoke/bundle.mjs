@@ -18775,15 +18775,15 @@ var Metronome_exports = {};
 __export(Metronome_exports, {
   Metronome: () => Metronome
 });
-import { useState as useState19, useRef as useRef12, useEffect as useEffect15, useCallback as useCallback6 } from "react";
+import { useState as useState20, useRef as useRef12, useEffect as useEffect15, useCallback as useCallback6 } from "react";
 import { jsx as jsx22, jsxs as jsxs19 } from "react/jsx-runtime";
 function Metronome() {
   const C = useC();
-  const [bpm, setBpm] = useState19(90);
-  const [playing, setPlaying] = useState19(false);
-  const [beats, setBeats] = useState19(4);
-  const [current, setCurrent] = useState19(-1);
-  const [timbre, setTimbre] = useState19("bois");
+  const [bpm, setBpm] = useState20(90);
+  const [playing, setPlaying] = useState20(false);
+  const [beats, setBeats] = useState20(4);
+  const [current, setCurrent] = useState20(-1);
+  const [timbre, setTimbre] = useState20("bois");
   const TIMBRES = [
     { id: "bois", label: "Bois" },
     { id: "mecanique", label: "M\xE9canique" },
@@ -18925,7 +18925,7 @@ function Metronome() {
   const ECART_MAX_MS = 2e3;
   const TAPS_MAX = 8;
   const tapsRef = useRef12([]);
-  const [tapCount, setTapCount] = useState19(0);
+  const [tapCount, setTapCount] = useState20(0);
   const tapTempo = () => {
     const now2 = performance.now();
     const taps = tapsRef.current;
@@ -19225,7 +19225,7 @@ var Tuner_exports = {};
 __export(Tuner_exports, {
   Tuner: () => Tuner
 });
-import { useState as useState20, useRef as useRef13, useEffect as useEffect16, useCallback as useCallback7 } from "react";
+import { useState as useState21, useRef as useRef13, useEffect as useEffect16, useCallback as useCallback7 } from "react";
 import { jsx as jsx23, jsxs as jsxs20 } from "react/jsx-runtime";
 function noteToHz(name, oct) {
   const idx = NOTE_NAMES.indexOf(name);
@@ -19284,11 +19284,11 @@ function TuningPicker({ tuningId, setTuningId, compact = false }) {
 }
 function Tuner() {
   const C = useC();
-  const [active, setActive] = useState20(false);
-  const [freq, setFreq] = useState20(0);
-  const [note2, setNote] = useState20(null);
-  const [error, setError] = useState20(null);
-  const [tuningId, setTuningId] = useState20("standard");
+  const [active, setActive] = useState21(false);
+  const [freq, setFreq] = useState21(0);
+  const [note2, setNote] = useState21(null);
+  const [error, setError] = useState21(null);
+  const [tuningId, setTuningId] = useState21("standard");
   const tuning = TUNINGS.find((t) => t.id === tuningId) || TUNINGS[0];
   const targets = buildTargets(tuning);
   const ctxRef = useRef13(null);
@@ -19306,7 +19306,7 @@ function Tuner() {
   const hasSignalRef = useRef13(false);
   const generationRef = useRef13(0);
   const demarrageRef = useRef13(false);
-  const [demarrage, setDemarrage] = useState20(false);
+  const [demarrage, setDemarrage] = useState21(false);
   const stop = useCallback7(() => {
     generationRef.current += 1;
     demarrageRef.current = false;
@@ -19653,18 +19653,18 @@ var ChordPlayer_exports = {};
 __export(ChordPlayer_exports, {
   ChordPlayer: () => ChordPlayer
 });
-import { useState as useState21, useRef as useRef14, useEffect as useEffect17, useCallback as useCallback8 } from "react";
+import { useState as useState22, useRef as useRef14, useEffect as useEffect17, useCallback as useCallback8 } from "react";
 import { Fragment as Fragment15, jsx as jsx24, jsxs as jsxs21 } from "react/jsx-runtime";
 function ChordPlayer() {
   const C = useC();
-  const [root, setRoot] = useState21("C");
-  const [family, setFamily] = useState21("base");
-  const [quality, setQuality] = useState21("maj");
-  const [sequence, setSequence] = useState21([]);
-  const [playing, setPlaying] = useState21(false);
-  const [activeIdx, setActiveIdx] = useState21(-1);
-  const [speed, setSpeed] = useState21("normal");
-  const [suiteVidee, setSuiteVidee] = useState21(null);
+  const [root, setRoot] = useState22("C");
+  const [family, setFamily] = useState22("base");
+  const [quality, setQuality] = useState22("maj");
+  const [sequence, setSequence] = useState22([]);
+  const [playing, setPlaying] = useState22(false);
+  const [activeIdx, setActiveIdx] = useState22(-1);
+  const [speed, setSpeed] = useState22("normal");
+  const [suiteVidee, setSuiteVidee] = useState22(null);
   const timerViderRef = useRef14(null);
   useEffect17(() => () => clearTimeout(timerViderRef.current), []);
   const stop = useCallback8(() => {
@@ -20028,7 +20028,7 @@ var TabEditor_exports = {};
 __export(TabEditor_exports, {
   TabEditor: () => TabEditor
 });
-import { useState as useState22, useRef as useRef15, useEffect as useEffect18, useCallback as useCallback9, useMemo as useMemo10, useId } from "react";
+import { useState as useState23, useRef as useRef15, useEffect as useEffect18, useCallback as useCallback9, useMemo as useMemo10, useId } from "react";
 import { jsx as jsx25, jsxs as jsxs22 } from "react/jsx-runtime";
 function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, colLecture, C }) {
   const grilleRef = useRef15(null);
@@ -20209,19 +20209,19 @@ function initialiserEditeur() {
 }
 function TabEditor() {
   const C = useC();
-  const [edit, setEdit] = useState22(() => ({ grille: initialiserEditeur(), passe: [] }));
+  const [edit, setEdit] = useState23(() => ({ grille: initialiserEditeur(), passe: [] }));
   const grille = edit.grille;
-  const [res, setRes] = useState22(() => compatibleCroches(grille) ? 2 : 1);
-  const [selection, setSelection] = useState22({ corde: 3, col: 0 });
-  const [bpm, setBpm] = useState22(80);
-  const [boucle, setBoucle] = useState22(false);
-  const [jouant, setJouant] = useState22(false);
-  const [colLecture, setColLecture] = useState22(null);
-  const [menuOuvert, setMenuOuvert] = useState22(false);
-  const [importOuvert, setImportOuvert] = useState22(false);
-  const [texteImport, setTexteImport] = useState22("");
-  const [erreurImport, setErreurImport] = useState22(null);
-  const [message, setMessage] = useState22(null);
+  const [res, setRes] = useState23(() => compatibleCroches(grille) ? 2 : 1);
+  const [selection, setSelection] = useState23({ corde: 3, col: 0 });
+  const [bpm, setBpm] = useState23(80);
+  const [boucle, setBoucle] = useState23(false);
+  const [jouant, setJouant] = useState23(false);
+  const [colLecture, setColLecture] = useState23(null);
+  const [menuOuvert, setMenuOuvert] = useState23(false);
+  const [importOuvert, setImportOuvert] = useState23(false);
+  const [texteImport, setTexteImport] = useState23("");
+  const [erreurImport, setErreurImport] = useState23(null);
+  const [message, setMessage] = useState23(null);
   const enLectureRef = useRef15(false);
   const timerBoucleRef = useRef15(null);
   const boucleRef = useRef15(boucle);
@@ -20643,7 +20643,7 @@ __export(diagrams_exports, {
   TabBlock: () => TabBlock,
   renderDiagramBlock: () => renderDiagramBlock
 });
-import { useMemo as useMemo11, useState as useState23 } from "react";
+import { useMemo as useMemo11, useState as useState24 } from "react";
 import { Fragment as Fragment16, jsx as jsx26, jsxs as jsxs23 } from "react/jsx-runtime";
 function getNoteColors2(DC) {
   const sur = DC.onPrimaryBtn;
@@ -21060,7 +21060,7 @@ function CircleOfFifths({ data, caption }) {
     return { x: cx2 + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
   };
   const lecteur = useLecteurDiagramme();
-  const [focusClavier, setFocusClavier] = useState23(null);
+  const [focusClavier, setFocusClavier] = useState24(null);
   const ecouterTon = (nom2) => {
     const notes = accordDuCercle(nom2);
     if (notes) lecteur.basculer(`ton:${nom2}`, jouerSequence([{ t: 0, notes, duree: 2, velocite: 0.85, strum: "down", ecart: 0.03, step: nom2 }]));
@@ -22168,7 +22168,7 @@ var Morceaux_exports = {};
 __export(Morceaux_exports, {
   Morceaux: () => Morceaux
 });
-import { useState as useState24, useRef as useRef16, useEffect as useEffect19, useCallback as useCallback10, useMemo as useMemo12, useId as useId2 } from "react";
+import { useState as useState25, useRef as useRef16, useEffect as useEffect19, useCallback as useCallback10, useMemo as useMemo12, useId as useId2 } from "react";
 import { jsx as jsx27, jsxs as jsxs24 } from "react/jsx-runtime";
 function lireFiltres() {
   try {
@@ -22191,7 +22191,7 @@ function Etiquettes({ morceau, complet = false, style }) {
   ] });
 }
 function ListeMorceaux({ onOuvrir, dernierOuvert, C }) {
-  const [filtres, setFiltresBruts] = useState24(lireFiltres);
+  const [filtres, setFiltresBruts] = useState25(lireFiltres);
   const setFiltre = (cle2, valeur) => {
     const f = { ...filtres, [cle2]: valeur };
     setFiltresBruts(f);
@@ -22352,15 +22352,15 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
   const analyse = useMemo12(() => analyserMorceau(morceau), [morceau]);
   const derniere = analyse.nbMesures - 1;
   const idVitesse = useId2();
-  const [vitesse, setVitesse] = useState24(100);
-  const [debut, setDebut] = useState24(0);
-  const [fin, setFin] = useState24(derniere);
-  const [boucle, setBoucle] = useState24(false);
-  const [decompte, setDecompte] = useState24(true);
-  const [etat, setEtat] = useState24("arret");
+  const [vitesse, setVitesse] = useState25(100);
+  const [debut, setDebut] = useState25(0);
+  const [fin, setFin] = useState25(derniere);
+  const [boucle, setBoucle] = useState25(false);
+  const [decompte, setDecompte] = useState25(true);
+  const [etat, setEtat] = useState25("arret");
   const jouant = etat === "lecture";
-  const [colCourante, setColCourante] = useState24(null);
-  const [clic, setClic] = useState24(null);
+  const [colCourante, setColCourante] = useState25(null);
+  const [clic, setClic] = useState25(null);
   useTempsDeJeu(jouant, dispatch);
   const reglagesRef = useRef16({ vitesse, debut, fin, boucle, decompte });
   const majReglages = (champs) => {
@@ -22634,8 +22634,8 @@ function LecteurMorceau({ morceau, onRetour, C, dispatch }) {
 }
 function Morceaux({ morceauInitial = null, dispatch = null } = {}) {
   const C = useC();
-  const [ouvert, setOuvert] = useState24(() => morceauParId(morceauInitial) ? morceauInitial : null);
-  const [dernierOuvert, setDernierOuvert] = useState24(null);
+  const [ouvert, setOuvert] = useState25(() => morceauParId(morceauInitial) ? morceauInitial : null);
+  const [dernierOuvert, setDernierOuvert] = useState25(null);
   const morceau = ouvert ? morceauParId(ouvert) : null;
   const ouvrir = (id) => {
     setOuvert(id);
@@ -22675,19 +22675,19 @@ var FretboardExplorer_exports = {};
 __export(FretboardExplorer_exports, {
   FretboardExplorer: () => FretboardExplorer
 });
-import { useState as useState25, useMemo as useMemo13, useRef as useRef17, useEffect as useEffect20 } from "react";
+import { useState as useState26, useMemo as useMemo13, useRef as useRef17, useEffect as useEffect20 } from "react";
 import { jsx as jsx28, jsxs as jsxs25 } from "react/jsx-runtime";
 function FretboardExplorer({ onBack, embedded = false }) {
   const C = useC();
-  const [tab, setTab] = useState25("scale");
-  const [root, setRoot] = useState25("A");
-  const [scaleKey, setScaleKey] = useState25("pentatonic_minor");
-  const [chordKey, setChordKey] = useState25("min7");
-  const [displayMode, setDisplayMode] = useState25("notes");
-  const [showRootPicker, setShowRootPicker] = useState25(false);
-  const [isPlaying, setIsPlaying] = useState25(false);
-  const [flashNotes, setFlashNotes] = useState25(null);
-  const [arpeggio, setArpeggio] = useState25(true);
+  const [tab, setTab] = useState26("scale");
+  const [root, setRoot] = useState26("A");
+  const [scaleKey, setScaleKey] = useState26("pentatonic_minor");
+  const [chordKey, setChordKey] = useState26("min7");
+  const [displayMode, setDisplayMode] = useState26("notes");
+  const [showRootPicker, setShowRootPicker] = useState26(false);
+  const [isPlaying, setIsPlaying] = useState26(false);
+  const [flashNotes, setFlashNotes] = useState26(null);
+  const [arpeggio, setArpeggio] = useState26(true);
   const shapes = useMemo13(() => {
     if (tab !== "chord") return [];
     return getChordShapes(
@@ -23001,9 +23001,72 @@ __export(CoursesScreen_exports, {
 init_tokens();
 init_ThemeContext();
 init_Ti();
+import { useState as useState8, useMemo as useMemo4, useEffect as useEffect7, useRef as useRef5 } from "react";
+
+// src/design/stickers.js
+var STICKERS = /* @__PURE__ */ new Set([
+  "all_modules",
+  "anchor_1",
+  "anchor_10",
+  "anchor_30",
+  "coffre_ferme",
+  "coffre_ouvert",
+  "coffre_pret",
+  "coffre_verif",
+  "comp_10",
+  "comp_accords",
+  "comp_first",
+  "comp_manche",
+  "comp_oreille",
+  "daily_30",
+  "debut_done",
+  "ex_10",
+  "ex_25",
+  "ex_all",
+  "first_exercise",
+  "first_lesson",
+  "first_quiz",
+  "full_week",
+  "grade_bebe_rockeur",
+  "grade_campeur_feu_camp",
+  "grade_chevalier_riffs",
+  "grade_seigneur_solo",
+  "grade_star_legendaire",
+  "jam_1",
+  "jam_10",
+  "jam_5h",
+  "jam_c10",
+  "jam_c50",
+  "lessons_25",
+  "lessons_50",
+  "module_annexes",
+  "module_debut",
+  "module_harmony",
+  "module_impro",
+  "module_neck",
+  "module_rhythm",
+  "module_scales",
+  "practice_10",
+  "quiz_100",
+  "quiz_50",
+  "quiz_perfect",
+  "skill_harmony",
+  "skill_impro",
+  "skill_neck",
+  "skill_rhythm",
+  "skill_scales",
+  "streak_3",
+  "streak_30",
+  "streak_7",
+  "xp_2000",
+  "xp_500",
+  "xp_5000"
+]);
+var stickerSrc = (id) => STICKERS.has(id) ? `/stickers/${id}.webp` : null;
+
+// src/screens/CoursesScreen.jsx
 init_ui();
 init_hooks();
-import { useState as useState8, useMemo as useMemo4, useEffect as useEffect7, useRef as useRef5 } from "react";
 
 // src/store/moduleTheme.js
 init_tokens();
@@ -26145,23 +26208,59 @@ function AnneauMaitrise({ niveau, size, couleur, decalY = 0, C }) {
     }
   );
 }
+function StickerOu({ id, size, repli, children }) {
+  const [ko, setKo] = useState8(false);
+  const src = ko ? null : stickerSrc(id);
+  if (!src) return repli;
+  return /* @__PURE__ */ jsxs6(Fragment4, { children: [
+    /* @__PURE__ */ jsx8(
+      "img",
+      {
+        src,
+        alt: "",
+        "aria-hidden": "true",
+        width: size,
+        height: size,
+        loading: "lazy",
+        decoding: "async",
+        draggable: false,
+        onError: () => setKo(true),
+        style: { width: size, height: size, objectFit: "contain", pointerEvents: "none" }
+      }
+    ),
+    children
+  ] });
+}
 function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, layout }) {
   const C = useC();
   const k = toneOf(C, th.tone);
   const done = !!state.completedLessons[lesson.id];
   const { side, inset } = layout;
   const textSide = side;
+  const embleme = `module_${lesson.courseId}`;
   let fond, bord, tranche = null, icone;
   if (done) {
     fond = k.solid;
     bord = "transparent";
     tranche = k.edge;
-    icone = /* @__PURE__ */ jsx8(Ti, { name: "check", size: 24, color: C.onPrimaryBtn, stroke: 3 });
+    icone = /* @__PURE__ */ jsx8(StickerOu, { id: embleme, size: 40, repli: /* @__PURE__ */ jsx8(Ti, { name: "check", size: 24, color: C.onPrimaryBtn, stroke: 3 }), children: /* @__PURE__ */ jsx8("span", { "aria-hidden": "true", style: {
+      position: "absolute",
+      right: -5,
+      bottom: -3,
+      width: 22,
+      height: 22,
+      borderRadius: "50%",
+      background: C.surface,
+      border: `2px solid ${k.c}`,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center"
+    }, children: /* @__PURE__ */ jsx8(Ti, { name: "check", size: 13, color: k.c, stroke: 3 }) }) });
   } else if (isCurrent) {
     fond = k.solid;
     bord = "transparent";
     tranche = k.edge;
-    icone = /* @__PURE__ */ jsx8(Ti, { name: "player-play", size: 28, color: C.onPrimaryBtn });
+    icone = /* @__PURE__ */ jsx8(StickerOu, { id: embleme, size: 50, repli: /* @__PURE__ */ jsx8(Ti, { name: "player-play", size: 28, color: C.onPrimaryBtn }) });
   } else if (isLocked) {
     fond = C.surface2;
     bord = C.border;
@@ -26170,7 +26269,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
     fond = C.surface;
     bord = k.b;
     tranche = k.b;
-    icone = /* @__PURE__ */ jsx8(Ti, { name: "book-2", size: 22, color: k.c });
+    icone = /* @__PURE__ */ jsx8(StickerOu, { id: embleme, size: 40, repli: /* @__PURE__ */ jsx8(Ti, { name: "book-2", size: 22, color: k.c }) });
   }
   const sz = isCurrent ? 68 : 56;
   const prof = isCurrent ? 6 : 5;
@@ -26274,12 +26373,13 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
 function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
   const C = useC();
   const { bonusClaimable, bonusClaimed, needsCheck, check, done, total, unlocked } = unit;
-  let fond, bord, tranche = null, icon, iconColor, label, action = null;
+  let fond, bord, tranche = null, icon, iconColor, label, action = null, sticker = null;
   if (bonusClaimed) {
     fond = C.greenL;
     bord = C.green;
     icon = "check";
     iconColor = C.green;
+    sticker = "coffre_ouvert";
     label = `Coffre ouvert \xB7 +${UNIT_BONUS_XP} XP`;
   } else if (bonusClaimable) {
     fond = C.amber;
@@ -26287,6 +26387,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
     tranche = `color-mix(in srgb, ${C.amber} 72%, #000)`;
     icon = "trophy";
     iconColor = C.onPrimaryBtn;
+    sticker = "coffre_pret";
     label = `Ouvre ton coffre \xB7 +${UNIT_BONUS_XP} XP`;
     action = () => onClaim(unit);
   } else if (needsCheck) {
@@ -26295,6 +26396,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
     tranche = C.primaryEdge;
     icon = "clipboard-check";
     iconColor = C.onPrimaryBtn;
+    sticker = "coffre_verif";
     label = check?.attempts ? `Retenter la v\xE9rification (${check.score}%)` : "V\xE9rifier l'unit\xE9";
     action = () => onCheck(unit);
   } else if (unlocked) {
@@ -26302,6 +26404,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
     bord = C.border;
     icon = "trophy";
     iconColor = C.text3;
+    sticker = "coffre_ferme";
     label = `Coffre \xB7 ${done}/${total} le\xE7ons`;
   } else {
     fond = C.surface2;
@@ -26333,7 +26436,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
           justifyContent: "center",
           opacity: unlocked ? 1 : 0.55
         },
-        children: /* @__PURE__ */ jsx8(Ti, { name: icon, size: 30, color: iconColor })
+        children: sticker ? /* @__PURE__ */ jsx8(StickerOu, { id: sticker, size: 54, repli: /* @__PURE__ */ jsx8(Ti, { name: icon, size: 30, color: iconColor }) }) : /* @__PURE__ */ jsx8(Ti, { name: icon, size: 30, color: iconColor })
       }
     ) }),
     /* @__PURE__ */ jsx8("div", { style: {
@@ -33036,7 +33139,7 @@ init_ThemeContext();
 init_hooks();
 init_Ti();
 init_ui();
-import { useMemo as useMemo9 } from "react";
+import { useMemo as useMemo9, useState as useState18 } from "react";
 
 // src/store/badges.js
 init_tokens();
@@ -33349,7 +33452,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
           const k = toneOf(C, mod.color);
           return /* @__PURE__ */ jsxs17(Card, { pad: "12px 14px", children: [
             /* @__PURE__ */ jsxs17("div", { style: { display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }, children: [
-              /* @__PURE__ */ jsx20(IconTile, { icon: mod.icon || "music", tone: mod.color, size: 36 }),
+              /* @__PURE__ */ jsx20(EmblemeModule, { id: sk.id, repli: /* @__PURE__ */ jsx20(IconTile, { icon: mod.icon || "music", tone: mod.color, size: 36 }) }),
               /* @__PURE__ */ jsx20("span", { style: { fontSize: 14, fontWeight: 700, color: C.text, flex: 1, minWidth: 0 }, children: sk.label }),
               /* @__PURE__ */ jsxs17("span", { style: { fontSize: T.small, fontWeight: 800, color: sk.pct > 0 ? k.ink : C.text3, fontVariantNumeric: "tabular-nums" }, children: [
                 /* @__PURE__ */ jsx20(AnimatedNumber, { value: sk.pct }),
@@ -33385,7 +33488,29 @@ function ProgressScreen({ state, content, onOpenSettings }) {
     ] })
   ] });
 }
+function EmblemeModule({ id, repli }) {
+  const [ko, setKo] = useState18(false);
+  const src = ko ? null : stickerSrc(`module_${id}`);
+  if (!src) return repli;
+  return /* @__PURE__ */ jsx20(
+    "img",
+    {
+      src,
+      alt: "",
+      "aria-hidden": "true",
+      width: 40,
+      height: 40,
+      loading: "lazy",
+      decoding: "async",
+      draggable: false,
+      onError: () => setKo(true),
+      style: { width: 40, height: 40, margin: "-2px", flexShrink: 0, objectFit: "contain" }
+    }
+  );
+}
 function Badge({ C, b, ok, tint, rarity, rang }) {
+  const [imageKo, setImageKo] = useState18(false);
+  const src = imageKo ? null : stickerSrc(b.id);
   return /* @__PURE__ */ jsxs17(
     "div",
     {
@@ -33405,7 +33530,32 @@ function Badge({ C, b, ok, tint, rarity, rang }) {
         opacity: ok ? 1 : 0.6
       },
       children: [
-        /* @__PURE__ */ jsx20("span", { "aria-hidden": "true", className: ok ? "gr-in-pop gr-delay" : void 0, style: {
+        src ? /* @__PURE__ */ jsx20(
+          "img",
+          {
+            src,
+            alt: "",
+            "aria-hidden": "true",
+            width: 56,
+            height: 56,
+            loading: "lazy",
+            decoding: "async",
+            draggable: false,
+            onError: () => setImageKo(true),
+            className: ok ? "gr-in-pop gr-delay" : void 0,
+            style: {
+              "--d": Math.min(rang, 8) + 3,
+              width: 56,
+              height: 56,
+              flexShrink: 0,
+              objectFit: "contain",
+              // Débloqué : tranche sous l'autocollant, comme les surfaces
+              // pressables. Verrouillé : gris et plat.
+              filter: ok ? `drop-shadow(0 3px 0 ${tint.border})` : "grayscale(1) contrast(.85)",
+              opacity: ok ? 1 : 0.55
+            }
+          }
+        ) : /* @__PURE__ */ jsx20("span", { "aria-hidden": "true", className: ok ? "gr-in-pop gr-delay" : void 0, style: {
           "--d": Math.min(rang, 8) + 3,
           width: 42,
           height: 42,
@@ -33442,7 +33592,7 @@ __export(SettingsScreen_exports, {
 });
 init_tokens();
 init_Ti();
-import { useState as useState18 } from "react";
+import { useState as useState19 } from "react";
 init_ui();
 init_audioEngine();
 
@@ -33667,11 +33817,11 @@ function SettingsRow({ label, value }) {
 }
 function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, onDeleteAccount }) {
   const C = useC();
-  const [importStatus, setImportStatus] = useState18(null);
-  const [confirmation, setConfirmation] = useState18(null);
-  const [saisie, setSaisie] = useState18("");
-  const [audioOffline, setAudioOffline] = useState18(null);
-  const [stats, setStats] = useState18(statistiquesActivees);
+  const [importStatus, setImportStatus] = useState19(null);
+  const [confirmation, setConfirmation] = useState19(null);
+  const [saisie, setSaisie] = useState19("");
+  const [audioOffline, setAudioOffline] = useState19(null);
+  const [stats, setStats] = useState19(statistiquesActivees);
   const refusNavigateur = signalNavigateurRefus();
   const basculerStats = () => {
     const actif = !stats;
@@ -33915,7 +34065,7 @@ init_ThemeContext();
 init_Ti();
 init_hooks();
 init_ui();
-import { useState as useState26, useRef as useRef18, useEffect as useEffect21, useCallback as useCallback11, lazy, Suspense } from "react";
+import { useState as useState27, useRef as useRef18, useEffect as useEffect21, useCallback as useCallback11, lazy, Suspense } from "react";
 import { jsx as jsx29, jsxs as jsxs26 } from "react/jsx-runtime";
 var Metronome2 = lazy(() => Promise.resolve().then(() => (init_Metronome(), Metronome_exports)).then((m) => ({ default: m.Metronome })));
 var Tuner2 = lazy(() => Promise.resolve().then(() => (init_Tuner(), Tuner_exports)).then((m) => ({ default: m.Tuner })));
@@ -33989,7 +34139,7 @@ function OngletOutil({ icon, actif = false, externe = false, children, ...rest }
 }
 function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morceauInitial = null }) {
   const C = useC();
-  const [tab, setTabBrut] = useState26(() => {
+  const [tab, setTabBrut] = useState27(() => {
     if (OUTILS_INTERNES.has(outilInitial)) {
       try {
         localStorage.setItem("groply:outil-actif", outilInitial);
@@ -34004,7 +34154,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
     }
     return "metronome";
   });
-  const [morceauDemande, setMorceauDemande] = useState26(outilInitial === "morceaux" ? morceauInitial : null);
+  const [morceauDemande, setMorceauDemande] = useState27(outilInitial === "morceaux" ? morceauInitial : null);
   const setTab = (t) => {
     setTabBrut(t);
     setMorceauDemande(null);
@@ -34014,7 +34164,7 @@ function ToolboxScreen({ onBack, navigate, dispatch, outilInitial = null, morcea
     }
   };
   const ongletsRef = useRef18(null);
-  const [finOnglets, setFinOnglets] = useState26(false);
+  const [finOnglets, setFinOnglets] = useState27(false);
   const majFinOnglets = useCallback11(() => {
     const el = ongletsRef.current;
     if (el) setFinOnglets(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
@@ -34129,7 +34279,7 @@ init_Ti();
 init_Gropi();
 init_ui();
 init_gropiPoses();
-import { useState as useState27, useMemo as useMemo14 } from "react";
+import { useState as useState28, useMemo as useMemo14 } from "react";
 
 // src/store/seance.js
 init_catalogue();
@@ -34367,11 +34517,11 @@ var JOURS = ["L", "M", "M", "J", "V", "S", "D"];
 var NOMS_JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null }) {
   const C = useC();
-  const [domaineOuvert, setDomaineOuvert] = useState27(null);
-  const [exercicesOuverts, setExercicesOuverts] = useState27(vueInitiale === "exercices");
-  const [exerciceOuvert, setExerciceOuvert] = useState27(null);
-  const [quizOuvert, setQuizOuvert] = useState27(false);
-  const [duree, setDuree] = useState27(() => lireDuree(dureeParDefaut(state.onboarding?.timePerWeek)));
+  const [domaineOuvert, setDomaineOuvert] = useState28(null);
+  const [exercicesOuverts, setExercicesOuverts] = useState28(vueInitiale === "exercices");
+  const [exerciceOuvert, setExerciceOuvert] = useState28(null);
+  const [quizOuvert, setQuizOuvert] = useState28(false);
+  const [duree, setDuree] = useState28(() => lireDuree(dureeParDefaut(state.onboarding?.timePerWeek)));
   const objectif = state.onboarding?.goal || "global";
   const today = todayStr();
   const revisionDisponible = useMemo14(() => {
@@ -34885,7 +35035,7 @@ init_tokens();
 init_ThemeContext();
 init_ui();
 init_hooks();
-import { useState as useState28, useEffect as useEffect22, useRef as useRef19 } from "react";
+import { useState as useState29, useEffect as useEffect22, useRef as useRef19 } from "react";
 
 // src/store/challenges.js
 var KEYS = ["A", "B", "C", "D", "E", "F", "G"];
@@ -34923,9 +35073,9 @@ import { jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
 var ONGLETS = [{ value: "impro", label: "Impro" }, { value: "neck", label: "Manche" }, { value: "rhythm", label: "Rythme" }];
 function PracticeScreen({ dispatch }) {
   const C = useC();
-  const [tab, setTab] = useState28("impro");
-  const [current, setCurrent] = useState28(null);
-  const [pop, setPop] = useState28(false);
+  const [tab, setTab] = useState29("impro");
+  const [current, setCurrent] = useState29(null);
+  const [pop, setPop] = useState29(false);
   const timerRef = useRef19(null);
   useEffect22(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -35038,14 +35188,14 @@ init_Gropi();
 init_gropiPoses();
 init_ui();
 init_hooks();
-import { useState as useState29, useEffect as useEffect23, useRef as useRef20 } from "react";
+import { useState as useState30, useEffect as useEffect23, useRef as useRef20 } from "react";
 import { jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
 function ChallengeScreen({ state, dispatch, navigate }) {
   const C = useC();
   const ch = DAILY_CHALLENGES[state.dailyChallengeIdx % DAILY_CHALLENGES.length];
   const done = state.dailyChallengeDone;
-  const [pop, setPop] = useState29(false);
-  const [fete, setFete] = useState29(false);
+  const [pop, setPop] = useState30(false);
+  const [fete, setFete] = useState30(false);
   const timerRef = useRef20(null);
   useEffect23(() => () => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -35096,7 +35246,7 @@ init_Gropi();
 init_gropiPoses();
 init_ui();
 init_Fretboard();
-import { useState as useState30, useEffect as useEffect24, useMemo as useMemo15 } from "react";
+import { useState as useState31, useEffect as useEffect24, useMemo as useMemo15 } from "react";
 
 // src/store/placementEngine.js
 var TESTABLE_MODULES = ["neck", "scales", "harmony", "rhythm", "impro"];
@@ -35201,23 +35351,23 @@ var TIME_OPTIONS = [
 var ALL_PROFILE_MODULES = [.../* @__PURE__ */ new Set([...TESTABLE_MODULES, "impro"])];
 function OnboardingScreen({ content, onComplete, onEvent }) {
   const C = useC();
-  const [phase, setPhase] = useState30("welcome");
-  const [experience, setExperience] = useState30(null);
-  const [queue2, setQueue] = useState30(null);
-  const [qIdx, setQIdx] = useState30(0);
-  const [currentQ, setCurrentQ] = useState30(null);
-  const [selected, setSelected] = useState30(null);
-  const [answered, setAnswered] = useState30(false);
-  const [forceReveal, setForceReveal] = useState30(false);
-  const [usedIds] = useState30(() => /* @__PURE__ */ new Set());
+  const [phase, setPhase] = useState31("welcome");
+  const [experience, setExperience] = useState31(null);
+  const [queue2, setQueue] = useState31(null);
+  const [qIdx, setQIdx] = useState31(0);
+  const [currentQ, setCurrentQ] = useState31(null);
+  const [selected, setSelected] = useState31(null);
+  const [answered, setAnswered] = useState31(false);
+  const [forceReveal, setForceReveal] = useState31(false);
+  const [usedIds] = useState31(() => /* @__PURE__ */ new Set());
   const modulesTestes = useMemo15(() => availableModules(content?.quiz || []), [content]);
   const nbQuestions = useMemo15(() => placementQuestionCount(content?.quiz || []), [content]);
-  const [results, setResults] = useState30(() => Object.fromEntries(TESTABLE_MODULES.map((m) => [m, 0])));
-  const [skillLevels, setSkillLevels] = useState30({ neck: null, scales: null, harmony: null, rhythm: null, impro: null });
-  const [overallTier, setOverallTier] = useState30(null);
-  const [weakest, setWeakest] = useState30(null);
-  const [goal, setGoal] = useState30(null);
-  const [timePerWeek, setTimePerWeek] = useState30(null);
+  const [results, setResults] = useState31(() => Object.fromEntries(TESTABLE_MODULES.map((m) => [m, 0])));
+  const [skillLevels, setSkillLevels] = useState31({ neck: null, scales: null, harmony: null, rhythm: null, impro: null });
+  const [overallTier, setOverallTier] = useState31(null);
+  const [weakest, setWeakest] = useState31(null);
+  const [goal, setGoal] = useState31(null);
+  const [timePerWeek, setTimePerWeek] = useState31(null);
   const emit = (name, props) => {
     try {
       onEvent?.(name, props);

@@ -1,0 +1,178 @@
+// Groply — scripts/stickers-prompts.mjs
+// Prompts Gemini (en anglais) des illustrations « Stickers Gropi » : badges
+// et nœuds du parcours. Même trait que la mascotte, découpe d'autocollant à
+// bordure blanche. Un préambule commun + le motif propre à chaque image + la
+// couleur d'accent de sa teinte (+ la rareté pour un badge).
+//
+// Source unique : l'atelier local (banc/stickers.html) et docs/stickers-gemini.md
+// (régénéré par scripts/generer-stickers.mjs) s'en servent tous les deux.
+//
+// Fond : Gemini ne produit pas de vraie transparence (il dessine un damier),
+// on lui demande donc un gris uni ; l'atelier le retire en partant des bords
+// — la bordure blanche de l'autocollant sert de barrière nette.
+
+import { BADGES } from "../src/store/badges.js";
+
+export const STYLE = [
+  "Die-cut sticker illustration used as an icon in a guitar-learning app.",
+  "Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy.",
+  "One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette.",
+  "Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow.",
+  "Absolutely no text, letters, numbers or logos.",
+  "It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.",
+].join(" ");
+
+export const RARETE = {
+  commun: "Rarity: common — the subject alone, no extra effects.",
+  rare:   "Rarity: rare — add two small four-pointed sparkles tucked inside the sticker border.",
+  epique: "Rarity: epic — place a soft warm circular glow burst behind the subject, plus three small sparkles, all inside the sticker border.",
+  legend: "Rarity: legendary — render the main subject in polished gold with a radiant sunburst behind it and a few sparkles, all inside the sticker border.",
+};
+
+export const ACCENT = {
+  primary: "warm orange #E85D1A",
+  green:   "fresh green #1A8C52",
+  amber:   "honey amber #C97B1A",
+  coral:   "raspberry #C4306A",
+  pink:    "magenta #C430A5",
+  blue:    "bright blue #1E62C7",
+  purple:  "violet #6B4FCC",
+};
+
+// Motif par badge (id de store/badges.js). Les paliers d'une même série
+// montent en intensité plutôt qu'en chiffres, illisibles à 48 px.
+export const MOTIFS = {
+  // ── Premiers pas
+  first_lesson:   "a small pennant flag on a wooden pole planted in a round grassy mound; the flag carries a simple white eighth-note symbol",
+  first_exercise: "a single chunky guitar pick with a short motion swoosh, as if it just strummed its first chord",
+  first_quiz:     "a round thought bubble holding one big friendly question-mark symbol",
+  debut_done:     "a ribbon rosette award with a guitar pick at its center and two short ribbon tails",
+
+  // ── Streak
+  streak_3:  "a small cheerful flame",
+  streak_7:  "a lively two-tongued flame wrapped around a guitar pick",
+  streak_30: "the headstock and upper neck of a guitar engulfed in a big roaring flame",
+
+  // ── Expérience
+  xp_500:  "a plump five-pointed star with a tiny music note shine on it",
+  xp_2000: "a bold lightning bolt striking diagonally across a guitar pick",
+  xp_5000: "a trophy cup whose two handles are shaped like guitar headstocks",
+
+  // ── Maîtrise (exercices)
+  ex_10:  "a single guitar pick bearing a big white check mark",
+  ex_25:  "three guitar picks fanned out like playing cards, the front one bearing a check mark",
+  ex_all: "a round medal hanging from a short ribbon, the medal embossed with an electric guitar silhouette",
+
+  // ── Skill (modules)
+  skill_neck:    "a half-unrolled treasure map that shows a guitar fretboard, with a dotted path running along the frets to a bold X",
+  skill_scales:  "a short staircase of five steps with music notes hopping up them",
+  skill_harmony: "three round note heads stacked vertically like a snowman, each a different shade, forming a chord",
+  skill_rhythm:  "a classic wooden pyramid metronome with its pendulum caught mid-swing",
+  skill_impro:   "a magic wand whose tip is a guitar pick, trailing a swirl of tiny music notes",
+
+  // ── Quiz
+  quiz_perfect: "a sheet of paper with one big circled check mark and a small star sticker in its corner",
+  quiz_50:      "a cheerful cartoon brain wearing big over-ear headphones",
+  quiz_100:     "a royal crown whose points are shaped like guitar picks",
+
+  // ── Leçons
+  lessons_25: "a closed hardcover book with a music note on the cover and a ribbon bookmark sticking out",
+  lessons_50: "a stack of three hardcover books with a guitar pick standing on top like a bookmark",
+
+  // ── Pratique
+  practice_10: "a tumbling die; its top face shows a guitar pick instead of pips",
+  daily_30:    "a chunky tear-off desk calendar block with a lightning bolt on its front page (no numbers)",
+  all_modules: "a snowy mountain peak with a guitar-pick-shaped flag planted on its summit",
+
+  // ── Régularité
+  full_week: "a small wall calendar card showing a single row of seven filled round dots, with a check mark above them",
+
+  // ── Maîtrise (paliers d'ancrage)
+  anchor_1:  "a small ship anchor with a music note on its crown",
+  anchor_10: "a ship anchor wrapped with a coiled guitar string",
+  anchor_30: "a heavy ship anchor firmly sunk into a round rock, with a guitar string coiled around its shank",
+
+  // ── Compétences
+  comp_first:   "a signal-strength meter of three ascending rounded bars, all three lit up",
+  comp_10:      "a faceted gemstone with a music note glinting inside it",
+  comp_manche:  "a round compass whose needle is a guitar pick, lying over a short section of guitar fretboard",
+  comp_oreille: "a big cartoon bull ear (like the mascot's) with music notes and sound waves flowing into it",
+  comp_accords: "a builder's hard hat with a guitar pick emblem on the front",
+
+  // ── Jam Session
+  jam_1:   "a small vintage guitar combo amplifier with one music note popping out of its speaker",
+  jam_10:  "a guitar amplifier stack (head on a cabinet) blasting several music notes and sound waves",
+  jam_5h:  "an hourglass whose falling sand is made of tiny music notes",
+  jam_c10: "a round bullseye target with a guitar pick stuck dead center like a dart",
+  jam_c50: "a wrestling-style championship belt whose center plate is a guitar pick",
+
+  // ── Grades (la mascotte elle-même, en buste pour rester lisible)
+  grade_bebe_rockeur:      "head-and-shoulders portrait of the bull mascot as a baby: tiny horns, a pacifier, hugging a tiny toy guitar",
+  grade_gratteur_dimanche: "head-and-shoulders portrait of the bull mascot in a straw sun hat, relaxed smile, strumming an acoustic guitar",
+  grade_campeur_feu_camp:  "head-and-shoulders portrait of the bull mascot with an acoustic guitar, lit by a small campfire in the foreground",
+  grade_chevalier_riffs:   "head-and-shoulders portrait of the bull mascot wearing a knight's helmet with raised visor, holding an electric guitar upright like a sword",
+  grade_seigneur_solo:     "head-and-shoulders portrait of the bull mascot wearing a small crown and a cape, eyes closed, bending a note on an electric guitar",
+  grade_star_legendaire:   "head-and-shoulders portrait of the bull mascot wearing star-shaped sunglasses, playing a golden electric guitar",
+};
+
+/** Prompt complet, prêt à coller dans Gemini. */
+export function promptBadge(b) {
+  const motif = MOTIFS[b.id];
+  if (!motif) return null;
+  return [
+    STYLE,
+    `Subject: ${motif}.`,
+    `Main accent color: ${ACCENT[b.tint] || ACCENT.primary}, balanced with the mascot's warm browns and creams.`,
+    RARETE[b.rarity] || RARETE.commun,
+  ].join("\n\n");
+}
+
+// ── Parcours ───────────────────────────────────────────────────────────────
+// Un emblème par module, posé dans le disque en relief de chaque leçon : les
+// paliers mélangent les modules, l'emblème dit lequel on travaille. Plus le
+// coffre de fin d'unité dans ses quatre états (le verrouillé garde son
+// cadenas). Ids `module_<courseId>` : voir CoursesScreen.jsx.
+export const PARCOURS = [
+  { id: "module_debut",   label: "Premiers pas", tint: "coral",
+    motif: "a young two-leaf green sprout growing out of the round soundhole of a small acoustic guitar body" },
+  { id: "module_neck",    label: "Manche",       tint: "amber",
+    motif: "a short section of guitar neck seen from the front, with a bright map pin standing on one of its frets" },
+  { id: "module_scales",  label: "Gammes & modes", tint: "green",
+    motif: "five round music note heads rising in an arc like the steps of a rainbow" },
+  { id: "module_harmony", label: "Harmonie",     tint: "purple",
+    motif: "a small chord-diagram card (a grid of six strings and four frets) with three colored finger dots on it" },
+  { id: "module_rhythm",  label: "Rythme & phrasing", tint: "blue",
+    motif: "a snare drum with two crossed drumsticks resting on top" },
+  { id: "module_impro",   label: "Improvisation", tint: "pink",
+    motif: "a small electric guitar with a burst of colorful music notes and swirls flying out of it" },
+  { id: "module_annexes", label: "Annexes",      tint: "primary",
+    motif: "an open little toolbox holding a guitar string winder, a coiled spare string and a small screwdriver" },
+  { id: "coffre_ferme",   label: "Coffre fermé (unité en cours)", tint: "amber",
+    motif: "a closed wooden treasure chest with brass corners and a keyhole shaped like a guitar pick" },
+  { id: "coffre_verif",   label: "Coffre, vérification à passer", tint: "primary",
+    motif: "a closed wooden treasure chest (brass corners, guitar-pick keyhole) with a small clipboard checklist leaning against its front" },
+  { id: "coffre_pret",    label: "Coffre prêt à ouvrir", tint: "amber",
+    motif: "a closed wooden treasure chest (brass corners, guitar-pick keyhole) with warm golden light leaking out of its lid seam and a few sparkles" },
+  { id: "coffre_ouvert",  label: "Coffre ouvert", tint: "green",
+    motif: "a wooden treasure chest with brass corners, wide open, overflowing with gold coins and a couple of guitar picks" },
+];
+
+export function promptParcours(p) {
+  return [
+    STYLE,
+    `Subject: ${p.motif}.`,
+    `Main accent color: ${ACCENT[p.tint] || ACCENT.primary}, balanced with the mascot's warm browns and creams.`,
+    "Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.",
+  ].join("\n\n");
+}
+
+// Badges regroupés par catégorie (BADGES en a une, « Maîtrise », en deux
+// endroits), dans l'ordre de première apparition ; tri stable.
+const ORDRE_CAT = [...new Set(BADGES.map(b => b.cat))];
+const BADGES_GROUPES = [...BADGES].sort((a, b) => ORDRE_CAT.indexOf(a.cat) - ORDRE_CAT.indexOf(b.cat));
+
+/** Tous les stickers, dans l'ordre d'affichage (doc, atelier). */
+export const STICKERS_AVEC_PROMPT = [
+  ...BADGES_GROUPES.map(b => ({ id: b.id, cat: `Badges · ${b.cat}`, label: b.label, tint: b.tint, detail: `rareté ${b.rarity}`, prompt: promptBadge(b) })),
+  ...PARCOURS.map(p => ({ id: p.id, cat: p.id.startsWith("coffre") ? "Parcours · coffre d'unité" : "Parcours · modules", label: p.label, tint: p.tint, detail: "nœud du parcours", prompt: promptParcours(p) })),
+];

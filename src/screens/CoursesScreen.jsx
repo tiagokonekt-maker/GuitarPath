@@ -8,6 +8,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { stickerSrc } from "../design/stickers.js";
 import {
   AnimatedNumber, Button, Card, Confetti, Eyebrow, IconTile, Modal, ProgressBar,
   ScreenHero, SessionBar, Tag, XPPop,
@@ -188,6 +189,24 @@ function AnneauMaitrise({ niveau, size, couleur, decalY = 0, C }) {
 //   en cours    aplat, plus grand, halo qui pulse, flottement
 //   disponible  surface claire bordée de la teinte (unité ouverte, pas encore faite)
 //   verrouillé  à plat, atténué, cadenas : rien à presser
+/**
+ * Sticker illustré (public/stickers/, voir design/stickers.js), ou `repli`
+ * (l'icône d'avant) tant que l'image n'existe pas ou si elle ne charge pas.
+ * `children` n'est rendu qu'avec l'image (ex. la pastille « fait », que
+ * l'icône de repli porte déjà elle-même).
+ */
+function StickerOu({ id, size, repli, children }) {
+  const [ko, setKo] = useState(false);
+  const src = ko ? null : stickerSrc(id);
+  if (!src) return repli;
+  return <>
+    <img src={src} alt="" aria-hidden="true" width={size} height={size}
+      loading="lazy" decoding="async" draggable={false} onError={() => setKo(true)}
+      style={{ width:size, height:size, objectFit:"contain", pointerEvents:"none" }} />
+    {children}
+  </>;
+}
+
 function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, layout }) {
   const C = useC();
   const k = toneOf(C, th.tone);
@@ -197,11 +216,27 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
   // Gropi s'alignent donc naturellement, sans rabattement arbitraire.
   const textSide = side;
 
+  // Emblème du module de la leçon : les paliers mélangent les modules, le
+  // disque dit lequel on travaille. Une leçon verrouillée garde son cadenas.
+  const embleme = `module_${lesson.courseId}`;
   let fond, bord, tranche = null, icone;
-  if (done)          { fond = k.solid;    bord = "transparent"; tranche = k.edge; icone = <Ti name="check" size={24} color={C.onPrimaryBtn} stroke={3}/>; }
-  else if (isCurrent){ fond = k.solid;    bord = "transparent"; tranche = k.edge; icone = <Ti name="player-play" size={28} color={C.onPrimaryBtn}/>; }
+  if (done) {
+    fond = k.solid; bord = "transparent"; tranche = k.edge;
+    icone = (
+      <StickerOu id={embleme} size={40} repli={<Ti name="check" size={24} color={C.onPrimaryBtn} stroke={3}/>}>
+        <span aria-hidden="true" style={{
+          position:"absolute", right:-5, bottom:-3, width:22, height:22, borderRadius:"50%",
+          background:C.surface, border:`2px solid ${k.c}`,
+          display:"flex", alignItems:"center", justifyContent:"center",
+        }}>
+          <Ti name="check" size={13} color={k.c} stroke={3}/>
+        </span>
+      </StickerOu>
+    );
+  }
+  else if (isCurrent){ fond = k.solid;    bord = "transparent"; tranche = k.edge; icone = <StickerOu id={embleme} size={50} repli={<Ti name="player-play" size={28} color={C.onPrimaryBtn}/>}/>; }
   else if (isLocked) { fond = C.surface2; bord = C.border;                        icone = <Ti name="lock" size={18} color={C.text3}/>; }
-  else               { fond = C.surface;  bord = k.b;           tranche = k.b;    icone = <Ti name="book-2" size={22} color={k.c}/>; } // disponible dans l'unité ouverte
+  else               { fond = C.surface;  bord = k.b;           tranche = k.b;    icone = <StickerOu id={embleme} size={40} repli={<Ti name="book-2" size={22} color={k.c}/>}/>; } // disponible dans l'unité ouverte
 
   const sz = isCurrent ? 68 : 56;
   const prof = isCurrent ? 6 : 5;
@@ -307,22 +342,24 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
 
   // `action` : seuls le coffre à ouvrir et la vérification à passer se
   // pressent — eux seuls portent le relief (et flottent pour qu'on les voie).
-  let fond, bord, tranche = null, icon, iconColor, label, action = null;
+  // `sticker` : illustration du coffre dans cet état (public/stickers/),
+  // à la place de l'icône quand elle existe. Le coffre verrouillé n'en a pas.
+  let fond, bord, tranche = null, icon, iconColor, label, action = null, sticker = null;
   if (bonusClaimed) {
-    fond = C.greenL; bord = C.green; icon = "check"; iconColor = C.green;
+    fond = C.greenL; bord = C.green; icon = "check"; iconColor = C.green; sticker = "coffre_ouvert";
     label = `Coffre ouvert · +${UNIT_BONUS_XP} XP`;
   } else if (bonusClaimable) {
     fond = C.amber; bord = "transparent"; tranche = `color-mix(in srgb, ${C.amber} 72%, #000)`;
-    icon = "trophy"; iconColor = C.onPrimaryBtn;
+    icon = "trophy"; iconColor = C.onPrimaryBtn; sticker = "coffre_pret";
     label = `Ouvre ton coffre · +${UNIT_BONUS_XP} XP`;
     action = () => onClaim(unit);
   } else if (needsCheck) {
     fond = C.primaryBtn; bord = "transparent"; tranche = C.primaryEdge;
-    icon = "clipboard-check"; iconColor = C.onPrimaryBtn;
+    icon = "clipboard-check"; iconColor = C.onPrimaryBtn; sticker = "coffre_verif";
     label = check?.attempts ? `Retenter la vérification (${check.score}%)` : "Vérifier l'unité";
     action = () => onCheck(unit);
   } else if (unlocked) {
-    fond = C.surface; bord = C.border; icon = "trophy"; iconColor = C.text3;
+    fond = C.surface; bord = C.border; icon = "trophy"; iconColor = C.text3; sticker = "coffre_ferme";
     label = `Coffre · ${done}/${total} leçons`;
   } else {
     fond = C.surface2; bord = C.border; icon = "lock"; iconColor = C.text3;
@@ -346,7 +383,9 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
             display:"flex",alignItems:"center",justifyContent:"center",
             opacity:unlocked?1:.55,
           }}>
-          <Ti name={icon} size={30} color={iconColor}/>
+          {sticker
+            ? <StickerOu id={sticker} size={54} repli={<Ti name={icon} size={30} color={iconColor}/>}/>
+            : <Ti name={icon} size={30} color={iconColor}/>}
         </button>
       </div>
       <div style={{
