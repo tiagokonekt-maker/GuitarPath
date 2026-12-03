@@ -224,6 +224,13 @@ export const PARCOURS = [
     detail: "mode d'Ear Training", usage: USAGE_PETIT,
     motif: "a pencil writing a short wavy line of music notes on a small staff, a curved sound wave coming in from the side" },
 
+  // Identité : la tête de Gropi comme logo (à côté du nom, favicon). L'icône
+  // d'app, elle, a son propre prompt (ICONE_APP, plein cadre sans bordure).
+  { id: "logo_gropi", label: "Logo · tête de Gropi", tint: "primary", cat: "Identité",
+    detail: "logo à côté du nom Groply, favicon",
+    usage: "Usage: the app's logo, shown tiny (16 to 32 pixels) next to the name Groply and as a browser tab icon, so keep a bold, simple, roughly round silhouette with very few details.",
+    motif: "just the head of the bull mascot facing forward, a friendly confident smile, cream horns, brown hair tuft and big round eyes, nothing else" },
+
   // Types de morceau (Outils › Morceaux, « Joue-le maintenant » en leçon).
   { id: "morceau_melodie", label: "Morceau · Mélodie", tint: "primary", cat: "Morceaux · types",
     detail: "type de morceau", usage: USAGE_PETIT,
@@ -273,6 +280,17 @@ export const MASCOTTE = [
     detail: "anecdote d'histoire de la musique",
     motif: "a storyteller holding a big open old book with a leather cover in one arm, the other hoof raised with the index up as if saying \"did you know…\", eyebrows raised and an amused, knowing smile; three small music notes float up out of the open book; acoustic guitar slung on his back" },
 ];
+
+// Icône d'app (écran d'accueil du téléphone, partage de lien) : plein cadre,
+// carré, sans transparence ni bordure : iOS et Android découpent eux-mêmes
+// la forme (arrondi, cercle). Tout l'utile tient dans le cercle central.
+export const ICONE_APP = [
+  "App icon for a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes.",
+  "Subject: the head of the bull mascot only, facing forward, a friendly confident smile, cream horns, brown hair tuft, big round dark eyes and a pink muzzle. No body, no guitar, no props.",
+  "Square 1:1 image, full bleed: a flat solid warm orange background (#E85D1A) from edge to edge, no gradient, no texture, no rounded corners, no frame, no white sticker border, no drop shadow on the background.",
+  "Center the head and keep it inside the central circle of the canvas (the head with its horns about 62% of the width), with even orange space all around: phones crop the icon to a circle or a rounded square.",
+  "Absolutely no text, letters or logos. It must read clearly at 48 pixels: one bold silhouette, strong contrast between the brown head and the orange background.",
+].join(" ");
 
 export function promptMascotte(m) {
   return [STYLE_MASCOTTE, `Pose: ${m.motif}.`].join("\n\n");

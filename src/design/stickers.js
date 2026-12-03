@@ -41,6 +41,7 @@ export const STICKERS = new Set([
   "jam_c50",
   "lessons_25",
   "lessons_50",
+  "logo_gropi",
   "module_annexes",
   "module_debut",
   "module_ear",

@@ -2,7 +2,7 @@
 
 _Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._
 
-76 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
+77 images : les badges de l'écran Progression, les emblèmes de module et de domaine (Parcours, Pratique, Quiz, Exercices…), puis le coffre d'unité.
 
 ## Mode d'emploi
 
@@ -1081,6 +1081,22 @@ Main accent color: deep teal #1A8276, balanced with the mascot's warm browns and
 Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the silhouette compact and roughly square.
 ```
 
+## Identité
+
+### Logo · tête de Gropi — `logo_gropi.png`
+
+Teinte primary · logo à côté du nom Groply, favicon
+
+```text
+Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
+
+Subject: just the head of the bull mascot facing forward, a friendly confident smile, cream horns, brown hair tuft and big round eyes, nothing else.
+
+Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
+
+Usage: the app's logo, shown tiny (16 to 32 pixels) next to the name Groply and as a browser tab icon, so keep a bold, simple, roughly round silhouette with very few details.
+```
+
 ## Morceaux · types
 
 ### Morceau · Mélodie — `morceau_melodie.png`
@@ -1157,4 +1173,12 @@ Rôle anecdote · anecdote d'histoire de la musique
 Full-body character illustration of the attached mascot, for a guitar-learning app. Keep it exactly the same character as the attached image: a friendly brown bull with a darker brown hair tuft, big round dark eyes, a pink muzzle, cream horns, pink inner ears, brown hooves for hands and feet and a tail with a dark tuft; same outfit: a short black mariachi jacket with gold embroidery, a white shirt, a red sash at the waist and black trousers. Same drawing style: bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes. Portrait 4:5 image, the whole character visible from horns to feet and centered, filling about 85% of the height, with nothing cropped. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no ground shadow, no white outline around the character. Absolutely no text, letters, numbers, speech bubbles or logos. It must still read at 44 pixels high: a clear silhouette and an obvious expression.
 
 Pose: a storyteller holding a big open old book with a leather cover in one arm, the other hoof raised with the index up as if saying "did you know…", eyebrows raised and an amused, knowing smile; three small music notes float up out of the open book; acoustic guitar slung on his back.
+```
+
+## Icône d'app — `icone-app.png`
+
+Tête de Gropi plein cadre sur orange, sans bordure ni transparence : elle est ensuite déclinée en icon-192, icon-512, apple-touch-icon et icônes adaptables Android. Joindre `public/mascotte-wave.webp` comme référence. Le logo à côté du nom (et le favicon) est le sticker `logo_gropi`, section Identité.
+
+```text
+App icon for a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes. Subject: the head of the bull mascot only, facing forward, a friendly confident smile, cream horns, brown hair tuft, big round dark eyes and a pink muzzle. No body, no guitar, no props. Square 1:1 image, full bleed: a flat solid warm orange background (#E85D1A) from edge to edge, no gradient, no texture, no rounded corners, no frame, no white sticker border, no drop shadow on the background. Center the head and keep it inside the central circle of the canvas (the head with its horns about 62% of the width), with even orange space all around: phones crop the icon to a circle or a rounded square. Absolutely no text, letters or logos. It must read clearly at 48 pixels: one bold silhouette, strong contrast between the brown head and the orange background.
 ```

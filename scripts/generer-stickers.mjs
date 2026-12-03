@@ -47,7 +47,7 @@ export const stickerSrc = (id) => (STICKERS.has(id) ? \`/stickers/\${id}.webp\` 
 }
 
 export async function listePrompts() {
-  const { STICKERS_AVEC_PROMPT, STYLE, MASCOTTE, promptMascotte } = await import(pathToFileURL(join(ICI, "stickers-prompts.mjs")).href);
+  const { STICKERS_AVEC_PROMPT, STYLE, MASCOTTE, promptMascotte, ICONE_APP } = await import(pathToFileURL(join(ICI, "stickers-prompts.mjs")).href);
   const lignes = [
     "# Stickers Groply — prompts Gemini",
     "",
@@ -87,6 +87,13 @@ export async function listePrompts() {
   for (const m of MASCOTTE) {
     lignes.push(`### ${m.label} — \`mascotte-${m.id}.png\``, "", `Rôle ${m.role} · ${m.detail}`, "", "```text", promptMascotte(m), "```", "");
   }
+  lignes.push(
+    "## Icône d'app — `icone-app.png`",
+    "",
+    "Tête de Gropi plein cadre sur orange, sans bordure ni transparence : elle est ensuite déclinée en icon-192, icon-512, apple-touch-icon et icônes adaptables Android. Joindre `public/mascotte-wave.webp` comme référence. Le logo à côté du nom (et le favicon) est le sticker `logo_gropi`, section Identité.",
+    "",
+    "```text", ICONE_APP, "```", "",
+  );
   return lignes.join("\n");
 }
 

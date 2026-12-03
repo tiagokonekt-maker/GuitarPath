@@ -53,7 +53,7 @@
 //    remplacement de tout cache existant chez les utilisateurs qui ont
 //    encore une version antérieure installée.
 
-const VERSION     = 'v12';
+const VERSION     = 'v13';
 const APP_CACHE   = `groply-app-${VERSION}`;
 // v3 : purge les poses de Gropi et stickers d'avant (même nom de fichier,
 // nouveau dessin) restés en cache chez ceux qui avaient déjà l'app.
@@ -68,6 +68,7 @@ const PRECACHE = [
   '/manifest.json',
   '/logo.svg',
   '/icon-192.png',
+  '/favicon-48.png',
   '/apple-touch-icon.png',
   '/mascotte-think.webp',
   '/mascotte-wave.webp',

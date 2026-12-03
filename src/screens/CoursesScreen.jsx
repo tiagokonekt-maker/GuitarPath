@@ -496,7 +496,10 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
         subtitle={<span style={{ textTransform:"capitalize" }}>{dateStr}</span>}
         right={(
           <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0 }}>
-            <img src="/logo.svg" alt="" style={{ height:20, width:20 }}/>
+            {/* Tête de Gropi (sticker logo_gropi) ; en repli, le monogramme
+                passé en blanc : la photo est toujours assombrie. */}
+            <Sticker id="logo_gropi" size={26} deborde={2}
+              repli={<img src="/logo.svg" alt="" style={{ height:20, width:20, filter:"brightness(0) invert(1)" }}/>}/>
             <span style={{ fontSize:T.small, fontWeight:800, color:"#fff", letterSpacing:"-.1px" }}>Groply</span>
           </div>
         )}

@@ -4,9 +4,11 @@
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
  width="1254.000000pt" height="1254.000000pt" viewBox="0 0 1254.000000 1254.000000"
  preserveAspectRatio="xMidYMid meet">
+<!-- Brun de Gropi sur fond clair, crème sur fond sombre (favicon d'onglet). -->
+<style>g{fill:#3A2414}@media (prefers-color-scheme:dark){g{fill:#FFE8CF}}</style>
 
 <g transform="translate(0.000000,1254.000000) scale(0.100000,-0.100000)"
-fill="#000000" stroke="none">
+stroke="none">
 <path d="M5550 11909 c-385 -31 -781 -150 -1114 -336 -635 -354 -1096 -950
 -1271 -1643 -59 -236 -69 -324 -69 -625 0 -300 7 -363 60 -565 42 -158 91
 -286 190 -489 114 -235 128 -279 121 -381 -6 -90 -28 -144 -121 -305 -185
