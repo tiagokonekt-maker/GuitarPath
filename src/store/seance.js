@@ -1,4 +1,4 @@
-// Groply — store/seance.js
+// Tocaí — store/seance.js
 // La SÉANCE DU JOUR : composée automatiquement, en pur calcul (aucun effet,
 // aucune écriture). Elle enchaîne des activités qui existent déjà —
 // révision, exercice, Jam Session — et sait quelles étapes sont FAITES en

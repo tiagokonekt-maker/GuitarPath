@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — contenu pédagogique
+// Tocaí — contenu pédagogique
 // Point d'entrée unique : import { COURSES, QUIZ, EXERCISES } from "./content/index.js"
 //
 // Le contenu vit dans un fichier par leçon (cours/<module>/<id>.js), avec

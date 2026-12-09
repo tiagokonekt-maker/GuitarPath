@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — store/compte.js
+// Tocaí — store/compte.js
 // Isolation des données locales entre comptes, et interprétation des
 // réponses Supabase. Fonctions pures (le stockage est passé en paramètre)
 // pour pouvoir les tester sans navigateur.

@@ -1,4 +1,4 @@
-// Groply — test/exercices-acces.test.mjs
+// Tocaí — test/exercices-acces.test.mjs
 // Les exercices doivent être ATTEIGNABLES : l'onglet Pratique les liste par
 // domaine selon leur déblocage (store/seance.js → exerciceDebloque), règle
 // partagée avec la séance du jour. Un courseLink ou unlockedBy qui pointe vers

@@ -1,4 +1,4 @@
-// Groply — src/lecon/clic.js
+// Tocaí — src/lecon/clic.js
 // Clic de métronome des cartes « À toi de jouer ».
 //
 // audioEngine n'expose pas de métronome, et celui de la boîte à outils

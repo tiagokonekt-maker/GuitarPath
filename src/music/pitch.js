@@ -1,4 +1,4 @@
-// Groply — src/music/pitch.js
+// Tocaí — src/music/pitch.js
 // Détection de hauteur pour l'accordeur (NSDF normalisée, décimation par 2,
 // affinage à la résolution complète). Fonction pure, sans dépendance au DOM.
 

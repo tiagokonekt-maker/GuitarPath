@@ -1,4 +1,4 @@
-// Groply — fretboard/useLecteurDiagramme.js
+// Tocaí — fretboard/useLecteurDiagramme.js
 // État de lecture des diagrammes de leçon (bouton « écouter » :
 // fretboard/LecteurDiagramme.jsx).
 //

@@ -1,12 +1,12 @@
-// Groply — morceaux/titres/bluesLentMi.js
-// Blues lent en Mi — ligne de basse originale écrite pour Groply, sur la
+// Tocaí — morceaux/titres/bluesLentMi.js
+// Blues lent en Mi — ligne de basse originale écrite pour Tocaí, sur la
 // grille de blues de 12 mesures (forme traditionnelle, libre de droits).
 // Chaque mesure : fondamentale, tierce, quinte, sixte, septième, puis retour.
 // Écrit en croches régulières ; le swing se joue à l'oreille.
 export default {
   id: "blues-lent-mi",
   titre: "Blues lent en Mi (walking bass)",
-  auteur: "Riff original Groply",
+  auteur: "Riff original Tocaí",
   description: "Les 12 mesures du blues en Mi, avec une ligne de basse qui monte et redescend l'accord de septième. Lent, puis en shuffle.",
   niveau: "intermediaire",
   type: "riff",
@@ -14,7 +14,7 @@ export default {
   tonalite: "Mi (blues)",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Riff original Groply ; grille de blues de 12 mesures traditionnelle (domaine public).",
+  licence: "Riff original Tocaí ; grille de blues de 12 mesures traditionnelle (domaine public).",
   accords: ["E7", "A7", "B7"],
   grille: ["E7", "E7", "E7", "E7", "A7", "A7", "E7", "E7", "B7", "A7", "E7", "B7", "E7"],
   tab: `

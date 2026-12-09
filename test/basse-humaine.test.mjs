@@ -1,4 +1,4 @@
-// Groply — test/basse-humaine.test.mjs
+// Tocaí — test/basse-humaine.test.mjs
 // Jeu de la basse (src/jam/music/basseHumaine.js) et vocabulaire du shuffle
 // (src/music/walkingBass.js). Le défaut corrigé : une ligne pile sur la
 // grille, aux nuances figées, dont chaque note bavait sur les suivantes.

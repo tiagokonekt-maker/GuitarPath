@@ -1,4 +1,4 @@
-// Groply — morceaux/titres/furElise.js
+// Tocaí — morceaux/titres/furElise.js
 // Für Elise (WoO 59), thème — Ludwig van Beethoven, mort en 1827.
 // Licence : domaine public. Mélodie de la main droite seule, une octave plus
 // bas (convention guitare), en première position. L'original est en 3/8 :
@@ -15,7 +15,7 @@ export default {
   tonalite: "La mineur",
   mesure: "3/4",
   colsParMesure: 12,
-  licence: "Domaine public — Beethoven, mort en 1827. Tablature originale Groply (mélodie seule).",
+  licence: "Domaine public — Beethoven, mort en 1827. Tablature originale Tocaí (mélodie seule).",
   melodie: "Mi Ré# | Mi Ré# Mi Si Ré Do | La Do Mi La | Si Mi Sol# Si | Do Mi Mi Ré# | Mi Ré# Mi Si Ré Do | La Do Mi La | Si Mi Do Si | La",
   tab: `
 e|--------0---|0---0-------|------------|------------|

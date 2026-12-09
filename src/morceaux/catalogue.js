@@ -1,9 +1,9 @@
-// Groply — morceaux/catalogue.js
+// Tocaí — morceaux/catalogue.js
 // Catalogue du lecteur de morceaux (Outils › Morceaux).
 //
 // RÈGLE : uniquement des œuvres du DOMAINE PUBLIC (compositeur mort depuis
 // plus de 70 ans, airs traditionnels) ou des riffs / exercices ORIGINAUX
-// écrits pour Groply. Aucune tab, aucun arrangement, aucune parole protégés.
+// écrits pour Tocaí. Aucune tab, aucun arrangement, aucune parole protégés.
 // Chaque fichier de titres/ indique sa base de licence dans `licence`.
 //
 // Champs d'un morceau :

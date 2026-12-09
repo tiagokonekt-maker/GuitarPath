@@ -1,4 +1,4 @@
-// Groply — design/nav.js
+// Tocaí — design/nav.js
 // Onglets de la navigation principale.
 //
 // L'id "home" reste l'identifiant interne de route (navigate("home"),

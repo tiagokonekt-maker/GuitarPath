@@ -1,4 +1,4 @@
-// Groply — store/unitCheckSampler.js
+// Tocaí — store/unitCheckSampler.js
 //
 // Logique pure de composition de l'échantillon de vérification d'unité,
 // extraite de screens/UnitCheckScreen.jsx.

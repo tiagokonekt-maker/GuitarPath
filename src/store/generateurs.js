@@ -1,4 +1,4 @@
-// Groply — store/generateurs.js
+// Tocaí — store/generateurs.js
 // Questions GÉNÉRÉES : des variantes à l'infini, dans toutes les tonalités,
 // pour qu'on ne puisse plus apprendre la réponse par cœur — il faut avoir
 // compris. Logique pure (aucun React, aucun audio) : testée par node --test.

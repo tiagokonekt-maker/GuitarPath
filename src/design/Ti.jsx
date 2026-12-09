@@ -1,4 +1,4 @@
-// Groply — design/Ti.jsx
+// Tocaí — design/Ti.jsx
 // Composant icône, rendu en SVG inline.
 //
 // ── Ce qui change ─────────────────────────────────────────────────────────

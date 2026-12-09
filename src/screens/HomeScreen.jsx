@@ -1,4 +1,4 @@
-// Groply — screens/HomeScreen.jsx  v8 — Parcours-accueil
+// Tocaí — screens/HomeScreen.jsx  v8 — Parcours-accueil
 //
 // ── Ce qui change ─────────────────────────────────────────────────────────
 // L'accueil affichait niveau, XP, leçons, quiz, exercices, série — des

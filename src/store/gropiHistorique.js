@@ -1,6 +1,6 @@
-// Groply — store/gropiHistorique.js
+// Tocaí — store/gropiHistorique.js
 //
-// Historique des conseils de Gropi déjà montrés (state.gropiVus). Isolé de
+// Historique des conseils de Tourinho déjà montrés (state.gropiVus). Isolé de
 // gropiTips.js pour que state.js et reducer.js (bundle principal)
 // n'embarquent pas tout le catalogue de conseils.
 

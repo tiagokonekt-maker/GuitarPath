@@ -1,4 +1,4 @@
-// Groply — test/clavier.test.mjs
+// Tocaí — test/clavier.test.mjs
 // Accompagnement par style : Rhodes (blues, rock, funk) ou piano (jazz,
 // bossa, ballade), avec un vocabulaire et une disposition de claviériste.
 import { test } from "node:test";

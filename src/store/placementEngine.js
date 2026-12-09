@@ -1,4 +1,4 @@
-// Groply — store/placementEngine.js
+// Tocaí — store/placementEngine.js
 // Test de placement à l'inscription.
 //
 // ── Ce qui change (audit §7.2, §7.3, §7.4) ────────────────────────────────

@@ -1,4 +1,4 @@
-// Groply — design/useBadgeTints.js
+// Tocaí — design/useBadgeTints.js
 // Petit hook pour consommer les teintes de badges avec le THÈME COURANT.
 // Séparé de store/badges.js, qui doit rester du JS pur testable sans React.
 import { useMemo } from "react";

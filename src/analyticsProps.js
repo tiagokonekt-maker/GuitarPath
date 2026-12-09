@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — analyticsProps.js
+// Tocaí — analyticsProps.js
 // Minimisation des événements analytiques (RGPD art. 5.1.c) et préférence
 // d'opposition. Fonctions pures, sans dépendance à Supabase ni au DOM, pour
 // être testables sous Node (test/analytics-props.test.mjs) — analytics.js,

@@ -1,4 +1,4 @@
-// Groply — src/screens/toolbox/Tuner.jsx
+// Tocaí — src/screens/toolbox/Tuner.jsx
 // Accordeur de la boîte à outils (chargé à la demande par ToolboxScreen).
 import { useState, useRef, useEffect, useCallback } from "react";
 import { R, T } from "../../design/tokens.js";
@@ -306,7 +306,7 @@ export function Tuner() {
         <div key="repos" className="gr-in" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 12, padding: "8px 0 4px" }}>
           <Gropi pose="listen" size={120} anim="bob" />
           <p style={{ fontSize: T.small, color: C.text2, lineHeight: 1.55, maxWidth: 260, margin: 0 }}>
-            Joue une corde à vide, Gropi écoute et te dit si tu es juste.
+            Joue une corde à vide, Tó écoute et te dit si tu es juste.
           </p>
 
           {/* Sélecteur d'accordage */}

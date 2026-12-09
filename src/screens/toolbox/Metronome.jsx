@@ -1,4 +1,4 @@
-// Groply — src/screens/toolbox/Metronome.jsx
+// Tocaí — src/screens/toolbox/Metronome.jsx
 // Métronome de la boîte à outils (chargé à la demande par ToolboxScreen).
 import { useState, useRef, useEffect, useCallback } from "react";
 import * as Tone from "tone";

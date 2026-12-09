@@ -1,4 +1,4 @@
-// Groply — src/music/notes.js
+// Tocaí — src/music/notes.js
 // Les tableaux chromatiques « bruts » de l'application, définis UNE fois.
 //
 // Ce sont des noms de CLASSES DE HAUTEUR (0 = Do … 11 = Si), écrits en

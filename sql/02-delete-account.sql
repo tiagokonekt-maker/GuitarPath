@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- Groply — 02-delete-account.sql
+-- Tocaí — 02-delete-account.sql
 -- Droit à l'effacement (RGPD art. 17).
 --
 -- Le problème : supprimer un utilisateur de `auth.users` exige des droits que

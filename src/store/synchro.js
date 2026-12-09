@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — store/synchro.js
+// Tocaí — store/synchro.js
 // Sauvegarde cloud sans écrasement entre appareils. Logique pure : l'accès à
 // Supabase est passé en paramètre, pour pouvoir la tester sans réseau.
 //

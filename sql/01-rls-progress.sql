@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- Groply — 01-rls-progress.sql
+-- Tocaí — 01-rls-progress.sql
 -- À EXÉCUTER AVANT TOUTE MISE EN PRODUCTION (SQL Editor du dashboard Supabase)
 --
 -- Pourquoi c'est le point n°1 de l'audit : le client envoie `user_id` depuis le

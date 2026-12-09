@@ -1,4 +1,4 @@
-// Groply — test/engine.test.mjs
+// Tocaí — test/engine.test.mjs
 // Les couches 1 à 5 du moteur sont du JavaScript pur : on peut donc vérifier
 // que le moteur est musicalement correct SANS écouter une seule note.
 // C'est ce qui rend le projet maîtrisable.

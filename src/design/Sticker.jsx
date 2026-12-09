@@ -1,5 +1,5 @@
-// Groply — design/Sticker.jsx
-// Illustrations « Stickers Gropi » (public/stickers/, listées dans
+// Tocaí — design/Sticker.jsx
+// Illustrations « Stickers Tourinho » (public/stickers/, listées dans
 // design/stickers.js), avec repli sur l'icône d'avant tant que l'image
 // n'existe pas ou si elle ne charge pas (hors ligne, pas encore en cache).
 import { useState } from "react";

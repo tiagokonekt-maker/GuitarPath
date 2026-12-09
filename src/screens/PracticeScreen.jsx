@@ -1,4 +1,4 @@
-// Groply — screens/PracticeScreen.jsx
+// Tocaí — screens/PracticeScreen.jsx
 import { useState, useEffect, useRef } from "react";
 import { T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";

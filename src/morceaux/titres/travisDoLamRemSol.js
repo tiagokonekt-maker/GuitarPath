@@ -1,11 +1,11 @@
-// Groply — morceaux/titres/travisDoLamRemSol.js
-// Travis Do – Lam – Rém – Sol — exercice original écrit pour Groply.
+// Tocaí — morceaux/titres/travisDoLamRemSol.js
+// Travis Do – Lam – Rém – Sol — exercice original écrit pour Tocaí.
 // Pouce : basse de l'accord sur les temps 1 et 3, seconde basse sur 2 et 4 ;
 // doigts sur les « et ». Pincé (basse + corde 1) sur le premier temps.
 export default {
   id: "travis-do-lam-rem-sol",
   titre: "Travis Do – Lam – Rém – Sol",
-  auteur: "Exercice original Groply",
+  auteur: "Exercice original Tocaí",
   description: "Le pouce alterne deux basses sur chaque temps, les doigts répondent sur les « et » : le picking Travis sur une grille en Do.",
   niveau: "intermediaire",
   type: "accords",
@@ -13,7 +13,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   accords: ["C", "Am", "Dm", "G"],
   grille: ["C", "Am", "Dm", "G", "C", "Am", "Dm", "G", "C"],
   tab: `

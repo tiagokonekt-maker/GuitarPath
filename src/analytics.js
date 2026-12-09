@@ -1,4 +1,4 @@
-// Groply — analytics.js
+// Tocaí — analytics.js
 // Tracking d'événements produit, écrit dans Supabase (table analytics_events).
 // Aucune dépendance externe : pas de compte tiers à créer, tout reste dans
 // ta propre base. Un sink alternatif (PostHog, etc.) pourra être branché

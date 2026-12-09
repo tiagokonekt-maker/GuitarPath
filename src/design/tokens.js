@@ -1,4 +1,4 @@
-// Groply — design/tokens.js  v6 — dual theme, contrastes vérifiés
+// Tocaí — design/tokens.js  v6 — dual theme, contrastes vérifiés
 // ─────────────────────────────────────────────────────────────────────────────
 // Conventions :
 //   bg          fond de page

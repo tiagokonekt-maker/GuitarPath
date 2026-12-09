@@ -1,4 +1,4 @@
-// Groply — src/lecon/LeconCartes.jsx
+// Tocaí — src/lecon/LeconCartes.jsx
 // Une leçon en cartes : une carte par écran, guitare en main.
 //
 // Affichée par LessonView (screens/CoursesScreen.jsx) quand la leçon porte un
@@ -234,7 +234,7 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
                 </li>
               ))}
             </ul>
-            {lesson.gropiTip && <GropiCoach variant="tip" eyebrow="Le conseil de Gropi">{lesson.gropiTip}</GropiCoach>}
+            {lesson.gropiTip && <GropiCoach variant="tip" eyebrow="Le conseil de Tó">{lesson.gropiTip}</GropiCoach>}
             <MorceauxLies lessonId={lesson.id} onJouer={jouerMorceau} />
             {nbQuiz > 0 && (
               <p style={{ margin: 0, fontSize: T.small, color: C.text2, display: "flex", gap: 8, alignItems: "center" }}>

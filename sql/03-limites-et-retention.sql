@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- Groply — 03-limites-et-retention.sql
+-- Tocaí — 03-limites-et-retention.sql
 -- À exécuter APRÈS 01-rls-progress.sql et 02-delete-account.sql (SQL Editor
 -- du dashboard Supabase). Idempotent : peut être rejoué sans risque.
 --

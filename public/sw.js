@@ -1,4 +1,4 @@
-// Groply — Service Worker v10
+// Tocaí — Service Worker v10
 //
 // ── Ce qui change depuis la v9 : mise à jour AUTOMATIQUE ──────────────────
 // Jusqu'ici, une nouvelle version restait en attente ("waiting") tant que
@@ -53,9 +53,9 @@
 //    remplacement de tout cache existant chez les utilisateurs qui ont
 //    encore une version antérieure installée.
 
-const VERSION     = 'v13';
+const VERSION     = 'v14';
 const APP_CACHE   = `groply-app-${VERSION}`;
-// v3 : purge les poses de Gropi et stickers d'avant (même nom de fichier,
+// v3 : purge les poses de Tourinho et stickers d'avant (même nom de fichier,
 // nouveau dessin) restés en cache chez ceux qui avaient déjà l'app.
 const MEDIA_CACHE = 'groply-media-v3';
 const AUDIO_CACHE = 'groply-audio-v1';
@@ -103,7 +103,7 @@ self.addEventListener('activate', (e) => {
 });
 
 const echec = (type = 'ressource') =>
-  new Response(`Groply hors-ligne : ${type} indisponible.`, {
+  new Response(`Tocaí hors-ligne : ${type} indisponible.`, {
     status: 504,
     statusText: 'Gateway Timeout',
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

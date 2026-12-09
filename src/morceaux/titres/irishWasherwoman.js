@@ -1,8 +1,8 @@
-// Groply — morceaux/titres/irishWasherwoman.js
+// Tocaí — morceaux/titres/irishWasherwoman.js
 // The Irish Washerwoman — gigue traditionnelle irlandaise (imprimée dès
 // les années 1790). Licence : domaine public. Partie A seule, une octave
 // plus bas (convention guitare), en première position ; tablature originale
-// Groply. La 1re mesure ne contient que l'anacrouse (Ré, Do).
+// Tocaí. La 1re mesure ne contient que l'anacrouse (Ré, Do).
 export default {
   id: "irish-washerwoman",
   titre: "The Irish Washerwoman (gigue)",
@@ -14,7 +14,7 @@ export default {
   tonalite: "Sol majeur",
   mesure: "6/8",
   colsParMesure: 12,
-  licence: "Domaine public — gigue traditionnelle (imprimée dès la fin du XVIIIe siècle). Tablature originale Groply.",
+  licence: "Domaine public — gigue traditionnelle (imprimée dès la fin du XVIIIe siècle). Tablature originale Tocaí.",
   melodie: "Ré Do | Si Sol Sol Ré Sol Sol | Si Sol Si Ré Do Si | Do La La Mi La La | Do La Do Mi Ré Do | Si Sol Sol Ré Sol Sol | Si Sol Si Ré Do Si | Do Si Do La Ré Do | Si Sol Sol Sol",
   tab: `
 e|------------|------------|------------|------------|

@@ -1,4 +1,4 @@
-// Groply — stockageSur.js
+// Tocaí — stockageSur.js
 // Importé EN PREMIER par main.jsx, avant tout autre module.
 //
 // Safari refuse l'accès au stockage dans certains réglages (« Bloquer tous
@@ -53,6 +53,6 @@ if (typeof window !== "undefined") {
     } catch { /* propriété non redéfinissable : on ne peut rien de plus */ }
   }
   if (stockageRemplace.length) {
-    console.warn(`Groply — stockage du navigateur bloqué (${stockageRemplace.join(", ")}) : données gardées en mémoire pour cette session.`);
+    console.warn(`Tocaí — stockage du navigateur bloqué (${stockageRemplace.join(", ")}) : données gardées en mémoire pour cette session.`);
   }
 }

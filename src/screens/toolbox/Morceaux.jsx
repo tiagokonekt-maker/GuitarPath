@@ -1,4 +1,4 @@
-// Groply — src/screens/toolbox/Morceaux.jsx
+// Tocaí — src/screens/toolbox/Morceaux.jsx
 // Lecteur de morceaux de la boîte à outils (chargé à la demande par
 // ToolboxScreen) : une liste filtrable, puis pour chaque morceau sa tab,
 // ses accords, et une lecture avec vitesse réglable, passage A–B en boucle

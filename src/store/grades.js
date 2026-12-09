@@ -1,4 +1,4 @@
-// Groply — store/grades.js
+// Tocaí — store/grades.js
 // Grades de profil : titres affichés à la place de tout système de niveau
 // façon langues (A1-B2). Indexés sur le niveau réel (leveling.js), pas sur
 // une estimation séparée — un seul niveau de vérité, réutilisé par

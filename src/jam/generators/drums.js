@@ -1,4 +1,4 @@
-// Groply — jam/generators/drums.js
+// Tocaí — jam/generators/drums.js
 // Produit des ÉVÈNEMENTS MUSICAUX abstraits. Ne sait rien de l'audio :
 // c'est le renderer qui traduira en échantillons. Cette séparation rend
 // tout ce fichier testable en Node.

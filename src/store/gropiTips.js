@@ -1,4 +1,4 @@
-// Groply — store/gropiTips.js
+// Tocaí — store/gropiTips.js
 //
 // Choix du conseil de Gropi. Le contenu (≈ 130 entrées) vit dans
 // gropiCatalogue.js ; ici, seulement la logique, PURE et testable : la date
@@ -31,7 +31,7 @@ export { GROPI_VUS_MAX, ajouterVu, fusionnerVus } from "./gropiHistorique.js";
 
 export { GROPI_CATALOGUE };
 
-export const TIP_LABELS = { tip: "Conseil de Gropi", anecdote: "Anecdote musicale", progress: "Ta progression" };
+export const TIP_LABELS = { tip: "Conseil de Tó", anecdote: "Anecdote musicale", progress: "Ta progression" };
 
 const POIDS_TYPE = { tip: 0.5, anecdote: 0.35, progress: 0.15 };
 const BOOST_PERTINENCE = { 4: 4, 3: 3, 2: 2, 1: 0.6 };
@@ -88,7 +88,7 @@ function rendre(e, state, c) {
   };
 }
 
-const DEFAUT = { id: "defaut", type: "tip", text: "Gropi est là pour toi. Une leçon, une révision ou une Jam : tout compte.", pose: "idea", label: TIP_LABELS.tip };
+const DEFAUT = { id: "defaut", type: "tip", text: "Tó est là pour toi. Une leçon, une révision ou une Jam : tout compte.", pose: "idea", label: TIP_LABELS.tip };
 
 function tirerPondere(options, rng) {
   const total = options.reduce((a, o) => a + o.poids, 0);

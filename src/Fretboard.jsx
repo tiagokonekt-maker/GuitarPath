@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — Fretboard.jsx
+// Tocaí — Fretboard.jsx
 // Composant manche interactif, mobile-first.
 //
 // ── Cibles tactiles (audit §5.1) ──────────────────────────────────────────

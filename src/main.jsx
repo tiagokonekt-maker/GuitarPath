@@ -1,4 +1,4 @@
-// Groply — main.jsx
+// Tocaí — main.jsx
 // Racine React + filet de sécurité global.
 //
 // Le service worker n'est plus enregistré ici NI dans index.html : c'est
@@ -37,7 +37,7 @@ class ErrorBoundary extends React.Component {
     return { error };
   }
   componentDidCatch(error, info) {
-    console.error('Groply — erreur non interceptée :', error, info?.componentStack);
+    console.error('Tocaí — erreur non interceptée :', error, info?.componentStack);
   }
   render() {
     if (!this.state.error) return this.props.children;
@@ -66,7 +66,7 @@ class ErrorBoundary extends React.Component {
             borderRadius: 12, padding: '14px 24px', fontSize: 15, fontWeight: 700,
             cursor: 'pointer', fontFamily: 'inherit', minHeight: 48,
           }}>
-          Recharger Groply
+          Recharger Tocaí
         </button>
         <details style={{ marginTop: 10, fontSize: 12, color: '#6B645B', maxWidth: 320 }}>
           <summary style={{ cursor: 'pointer', padding: 8 }}>Détails techniques</summary>

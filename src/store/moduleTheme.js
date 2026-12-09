@@ -1,4 +1,4 @@
-// Groply — store/moduleTheme.js
+// Tocaí — store/moduleTheme.js
 // Thèmes visuels par module — getModuleTheme(C) pour le dark mode
 import { LIGHT } from "../design/tokens.js";
 

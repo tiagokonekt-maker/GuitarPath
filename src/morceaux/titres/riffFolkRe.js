@@ -1,10 +1,10 @@
-// Groply — morceaux/titres/riffFolkRe.js
-// Riff folk en Ré — riff original écrit pour Groply : arpèges sur
+// Tocaí — morceaux/titres/riffFolkRe.js
+// Riff folk en Ré — riff original écrit pour Tocaí : arpèges sur
 // Ré, Ré sus4, Sol et La, avec des hammer-ons (h).
 export default {
   id: "riff-folk-re",
   titre: "Riff folk en Ré",
-  auteur: "Riff original Groply",
+  auteur: "Riff original Tocaí",
   description: "Des arpèges ouverts égayés de hammer-ons, dans l'esprit folk.",
   niveau: "intermediaire",
   type: "riff",
@@ -12,7 +12,7 @@ export default {
   tonalite: "Ré majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   grille: ["D","D","G","A","D","D","G","D"],
   tab: `
 e|----------2-----|--------2h3-2---|------------3---|----------------|

@@ -1,11 +1,11 @@
-// Groply — morceaux/titres/skankReggae.js
-// Skank reggae Lam – Rém — exercice original écrit pour Groply.
+// Tocaí — morceaux/titres/skankReggae.js
+// Skank reggae Lam – Rém — exercice original écrit pour Tocaí.
 // Accords sur les cordes 3, 2 et 1 uniquement, joués sur les contretemps
 // (colonnes 2, 6, 10, 14 de chaque mesure), à étouffer aussitôt.
 export default {
   id: "skank-reggae",
   titre: "Skank reggae Lam – Rém",
-  auteur: "Exercice original Groply",
+  auteur: "Exercice original Tocaí",
   description: "Rien sur les temps, un accord bref sur chaque « et » : le skank reggae sur les trois cordes aiguës, deux mesures de Lam, deux de Rém.",
   niveau: "debutant",
   type: "accords",
@@ -13,7 +13,7 @@ export default {
   tonalite: "La mineur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   accords: ["Am", "Dm"],
   grille: ["Am", "Am", "Dm", "Dm", "Am", "Am", "Dm", "Dm"],
   tab: `

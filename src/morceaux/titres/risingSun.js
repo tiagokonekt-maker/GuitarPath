@@ -1,8 +1,8 @@
-// Groply — morceaux/titres/risingSun.js
+// Tocaí — morceaux/titres/risingSun.js
 // House of the Rising Sun — progression d'accords d'une ballade
 // traditionnelle américaine (XIXe siècle).
 // Licence : la mélodie et la grille traditionnelles sont du domaine public.
-// L'arpège (basse, Sol, Si, Mi, Si, Sol) est écrit pour Groply ; il ne
+// L'arpège (basse, Sol, Si, Mi, Si, Sol) est écrit pour Tocaí ; il ne
 // reprend aucun enregistrement ni arrangement protégé. Aucune parole.
 export default {
   id: "rising-sun",
@@ -15,7 +15,7 @@ export default {
   tonalite: "La mineur",
   mesure: "6/8",
   colsParMesure: 12,
-  licence: "Domaine public — grille traditionnelle. Arpège original Groply, sans paroles.",
+  licence: "Domaine public — grille traditionnelle. Arpège original Tocaí, sans paroles.",
   accords: ["Am","C","D","F","E"],
   grille: ["Am","C","D","F","Am","C","E","E","Am","C","D","F","Am","E","Am","E"],
   tab: `

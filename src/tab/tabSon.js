@@ -1,4 +1,4 @@
-// Groply — tab/tabSon.js
+// Tocaí — tab/tabSon.js
 // Planification du RENDU SONORE d'une tablature. Pur calcul, sans audio :
 // ce module décide quand chaque corde sonne, s'arrête, avec quelle force, et
 // comment sa hauteur évolue. audioEngine.playTab ne fait que traduire ce plan

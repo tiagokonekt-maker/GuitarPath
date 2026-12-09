@@ -1,8 +1,8 @@
-// Groply — morceaux/titres/londonderryAir.js
+// Tocaí — morceaux/titres/londonderryAir.js
 // Londonderry Air — air traditionnel irlandais, publié par George Petrie
 // (1855). Licence : domaine public. Mélodie seule, SANS paroles (les
 // paroles connues, plus récentes, ne sont pas reprises), une octave plus bas
-// (convention guitare) ; tablature originale Groply.
+// (convention guitare) ; tablature originale Tocaí.
 // La 1re mesure ne contient que l'anacrouse (Si, Do, Ré).
 export default {
   id: "londonderry-air",
@@ -15,7 +15,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — air traditionnel irlandais (publié par George Petrie en 1855). Tablature originale Groply, sans paroles.",
+  licence: "Domaine public — air traditionnel irlandais (publié par George Petrie en 1855). Tablature originale Tocaí, sans paroles.",
   melodie: "Si Do Ré | Mi Ré Mi La Sol Mi | Ré Do La Do Mi Fa | Sol La Sol Mi Do Mi | Ré Si Do Ré | Mi Ré Mi La Sol Mi | Ré Do La Si Do Ré | Mi Fa Mi Ré Do Ré | Do Sol La Si | Do Si Si La Sol La | Sol Mi Do Sol La Si | Do Si Si La Sol Mi | Ré Sol Sol Sol | Mi Ré Ré Do La Do | Sol Mi Do Si Do Ré | Mi La Sol Mi Ré Do La Si | Do",
   tab: `
 e|----------------|----------------|----------------|----------------|

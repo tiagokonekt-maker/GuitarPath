@@ -1,4 +1,4 @@
-// Groply — design/BadgeTrophee.jsx
+// Tocaí — design/BadgeTrophee.jsx
 // Un badge obtenu, montré comme un trophée : le sticker en grand qui tourne
 // lentement sur lui-même, et qu'on fait tourner du doigt (glisser). Recto
 // verso : le sticker des deux côtés (en miroir au dos), avec une tranche. Dessous, la raison

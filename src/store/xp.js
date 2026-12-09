@@ -1,4 +1,4 @@
-// Groply — store/xp.js
+// Tocaí — store/xp.js
 // Économie d'XP : décide COMBIEN d'XP une action rapporte réellement.
 //
 // ── Le problème corrigé (audit §7.1) ──────────────────────────────────────

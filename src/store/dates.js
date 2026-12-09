@@ -1,4 +1,4 @@
-// Groply — store/dates.js
+// Tocaí — store/dates.js
 // Source de vérité UNIQUE pour toutes les dates de l'app.
 //
 // ── Pourquoi ce fichier existe ────────────────────────────────────────────

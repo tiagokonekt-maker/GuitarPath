@@ -1,4 +1,4 @@
-// Groply — tab/tabGrid.js
+// Tocaí — tab/tabGrid.js
 // Modèle de l'éditeur de tablature « on touche la tab directement ».
 // Logique pure, sans React ni audio : testable avec node --test.
 //

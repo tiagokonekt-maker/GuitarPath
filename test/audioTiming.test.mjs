@@ -1,4 +1,4 @@
-// Groply — test/audioTiming.test.mjs
+// Tocaí — test/audioTiming.test.mjs
 // Durées et instants de lecture du moteur audio (src/audioEngine.js), sans
 // audio : Tone.js n'est chargé qu'à la première lecture, l'import reste
 // possible en Node.

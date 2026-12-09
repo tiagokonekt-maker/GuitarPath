@@ -1,4 +1,4 @@
-// Groply — design/ui.jsx
+// Tocaí — design/ui.jsx
 // Bibliothèque de composants : TOUT ce qui se répète d'un écran à l'autre vit
 // ici. Un écran n'écrit plus son propre bouton, sa propre carte ni sa propre
 // animation — il compose ces briques.
@@ -867,8 +867,8 @@ export function Feedback({ correct, title, children, action, style }) {
 }
 
 /**
- * Écran de fin d'activité : Gropi, titre, chiffres qui défilent, action.
- *   pose / anim   pose de Gropi et son animation ("cheer" pour une réussite)
+ * Écran de fin d'activité : Tourinho, titre, chiffres qui défilent, action.
+ *   pose / anim   pose de Tourinho et son animation ("cheer" pour une réussite)
  *   confetti      lance les confettis (réussite franche uniquement)
  *   stats         [{ value, label, tone, prefix? }] — trois au plus
  *   pct           barre de score facultative (0 à 100)
@@ -918,7 +918,7 @@ export function ResultScreen({
 
 // ═══ États ══════════════════════════════════════════════════════════════════
 
-/** État vide ou message d'ambiance : Gropi, un titre, une phrase, une action. */
+/** État vide ou message d'ambiance : Tourinho, un titre, une phrase, une action. */
 export function EmptyState({ pose = "think", title, children, action, style }) {
   const C = useC();
   return (
@@ -934,7 +934,7 @@ export function EmptyState({ pose = "think", title, children, action, style }) {
   );
 }
 
-/** Écran d'attente : Gropi qui flotte plutôt qu'un spinner anonyme. */
+/** Écran d'attente : Tourinho qui flotte plutôt qu'un spinner anonyme. */
 export function LoadingScreen({ texte, hauteur = "100dvh", pose = "zen" }) {
   const C = useC();
   return (

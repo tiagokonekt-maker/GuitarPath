@@ -1,4 +1,4 @@
-// Groply — jam/music/basseHumaine.js
+// Tocaí — jam/music/basseHumaine.js
 // Jeu de la basse : ce qu'un bassiste fait des notes que le générateur
 // choisit (src/music/walkingBass.js).
 //

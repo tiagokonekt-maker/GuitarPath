@@ -1,4 +1,4 @@
-// Groply — test/exercices-couverture.test.mjs
+// Tocaí — test/exercices-couverture.test.mjs
 // Chaque leçon du parcours (Premiers pas et paliers 1 à 9) a au moins un
 // exercice « guitare en main » qui lui est rattaché : `courseLink` = l'id de
 // la leçon, et `unlockedBy` (s'il est donné) la contient. Les leçons

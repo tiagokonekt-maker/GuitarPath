@@ -1,6 +1,6 @@
-// Groply — morceaux/titres/auClairDeLaLune.js
+// Tocaí — morceaux/titres/auClairDeLaLune.js
 // Au clair de la lune — chanson populaire française (XVIIIe siècle).
-// Licence : domaine public (traditionnel). Tablature écrite pour Groply ;
+// Licence : domaine public (traditionnel). Tablature écrite pour Tocaí ;
 // les paroles ne sont pas reproduites, seule la mélodie est jouée.
 export default {
   id: "au-clair-de-la-lune",
@@ -13,7 +13,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — chanson traditionnelle française. Tablature originale Groply.",
+  licence: "Domaine public — chanson traditionnelle française. Tablature originale Tocaí.",
   melodie: "Do Do Do Ré | Mi Ré | Do Mi Ré Ré | Do | Do Do Do Ré | Mi Ré | Do Mi Ré Ré | Do | Ré Ré Ré Ré | La La | Ré Do Si La | Sol | Do Do Do Ré | Mi Ré | Do Mi Ré Ré | Do",
   tab: `
 e|----------------|0---------------|----0-----------|----------------|

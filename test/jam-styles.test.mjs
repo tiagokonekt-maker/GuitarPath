@@ -1,4 +1,4 @@
-// Groply — test/jam-styles.test.mjs
+// Tocaí — test/jam-styles.test.mjs
 // Les quatre styles ajoutés à la Jam (rock, jazz swing, bossa nova, ballade
 // pop) : packs bien formés, swing uniquement là où il le faut, basse et
 // accompagnement tirés du pack (bassStyle / compStyle), grilles et

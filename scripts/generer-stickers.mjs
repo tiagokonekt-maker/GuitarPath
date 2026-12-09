@@ -49,7 +49,7 @@ export const stickerSrc = (id) => (STICKERS.has(id) ? \`/stickers/\${id}.webp\` 
 export async function listePrompts() {
   const { STICKERS_AVEC_PROMPT, STYLE, MASCOTTE, promptMascotte, ICONE_APP } = await import(pathToFileURL(join(ICI, "stickers-prompts.mjs")).href);
   const lignes = [
-    "# Stickers Groply — prompts Gemini",
+    "# Stickers Tocaí — prompts Gemini",
     "",
     "_Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._",
     "",
@@ -81,7 +81,7 @@ export async function listePrompts() {
   lignes.push(
     "## Mascotte · poses à refaire",
     "",
-    "Gropi en pied, pas en autocollant : pas de bordure blanche. Ces poses remplacent `public/mascotte-<pose>.webp` (dessinées après coup, elles n'avaient pas le costume mariachi noir des 8 autres). Joindre `public/mascotte-wave.webp` comme référence, enregistrer l'image sous `mascotte-<pose>.png` ; le détourage (fond gris retiré au ras du trait brun) se fait à part, l'atelier des stickers suppose une bordure blanche.",
+    "Tourinho en pied, pas en autocollant : pas de bordure blanche. Ces poses remplacent `public/mascotte-<pose>.webp` (dessinées après coup, elles n'avaient pas le costume mariachi noir des 8 autres). Joindre `public/mascotte-wave.webp` comme référence, enregistrer l'image sous `mascotte-<pose>.png` ; le détourage (fond gris retiré au ras du trait brun) se fait à part, l'atelier des stickers suppose une bordure blanche.",
     "",
   );
   for (const m of MASCOTTE) {
@@ -90,7 +90,7 @@ export async function listePrompts() {
   lignes.push(
     "## Icône d'app — `icone-app.png`",
     "",
-    "Tête de Gropi plein cadre sur orange, sans bordure ni transparence : elle est ensuite déclinée en icon-192, icon-512, apple-touch-icon et icônes adaptables Android. Joindre `public/mascotte-wave.webp` comme référence. Le logo à côté du nom (et le favicon) est le sticker `logo_gropi`, section Identité.",
+    "Tête de Tourinho plein cadre sur orange, sans bordure ni transparence : elle est ensuite déclinée en icon-192, icon-512, apple-touch-icon et icônes adaptables Android. Joindre `public/mascotte-wave.webp` comme référence. Le logo à côté du nom (et le favicon) est le sticker `logo_gropi`, section Identité.",
     "",
     "```text", ICONE_APP, "```", "",
   );

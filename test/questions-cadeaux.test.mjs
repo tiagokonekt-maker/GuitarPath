@@ -1,4 +1,4 @@
-// Groply — test/questions-cadeaux.test.mjs
+// Tocaí — test/questions-cadeaux.test.mjs
 // Une question ne doit pas donner sa réponse (src/content/README.md,
 // « Questions de quiz ») : ni doigté noté dans l'énoncé (« x02220 »), ni
 // réponse écrite sur la carte affichée juste avant. Contrôles de

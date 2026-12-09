@@ -1,7 +1,7 @@
-// Groply — morceaux/titres/laCucaracha.js
+// Tocaí — morceaux/titres/laCucaracha.js
 // La Cucaracha — chanson traditionnelle mexicaine (fin du XIXe siècle).
 // Licence : domaine public. Mélodie seule, sans paroles, transposée en Sol
-// et une octave plus bas (convention guitare) ; tablature originale Groply.
+// et une octave plus bas (convention guitare) ; tablature originale Tocaí.
 export default {
   id: "la-cucaracha",
   titre: "La Cucaracha",
@@ -13,7 +13,7 @@ export default {
   tonalite: "Sol majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — chanson traditionnelle mexicaine (XIXe siècle). Tablature originale Groply, sans paroles.",
+  licence: "Domaine public — chanson traditionnelle mexicaine (XIXe siècle). Tablature originale Tocaí, sans paroles.",
   melodie: "Ré Ré Sol Sol Si Si | Ré Si | Ré Mi Ré Do Si Ré | Do La | Ré Ré Fa# Fa# La La | Do La | Ré Mi Ré Do Si La | Sol Ré Ré Ré | Sol Si Ré Ré Ré | Sol Si | Sol Sol Sol Fa# Fa# Mi Mi | Ré Ré Ré Ré | Fa# La Ré Ré Ré | Fa# La | Ré Mi Ré Do Si La | Sol",
   tab: `
 e|----------------|----------------|------0---------|----------------|

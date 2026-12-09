@@ -1,10 +1,10 @@
-// Groply — morceaux/titres/balladePop.js
-// Ballade pop I–V–vi–IV — exercice original écrit pour Groply.
+// Tocaí — morceaux/titres/balladePop.js
+// Ballade pop I–V–vi–IV — exercice original écrit pour Tocaí.
 // Sol – Ré – Mim – Do, un accord par mesure, arpège basse-3-2-1-2-3-2-1.
 export default {
   id: "ballade-pop",
   titre: "Ballade pop I–V–vi–IV",
-  auteur: "Exercice original Groply",
+  auteur: "Exercice original Tocaí",
   description: "Sol – Ré – Mim – Do, la grille de mille chansons pop, en arpège de croches : basse, puis les trois cordes aiguës.",
   niveau: "debutant",
   type: "accords",
@@ -12,7 +12,7 @@ export default {
   tonalite: "Sol majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply (grille I–V–vi–IV, formule harmonique libre de droits).",
+  licence: "Œuvre originale Tocaí (grille I–V–vi–IV, formule harmonique libre de droits).",
   accords: ["G", "D", "Em", "C"],
   grille: ["G", "D", "Em", "C", "G", "D", "Em", "C", "G", "D", "Em", "C", "G", "D", "Em", "C", "G"],
   tab: `

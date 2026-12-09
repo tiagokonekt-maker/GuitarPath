@@ -1,10 +1,10 @@
-// Groply — morceaux/titres/premiersAccords.js
-// Premiers accords Sol – Mim – Do – Ré — exercice original écrit pour Groply.
+// Tocaí — morceaux/titres/premiersAccords.js
+// Premiers accords Sol – Mim – Do – Ré — exercice original écrit pour Tocaí.
 // Un grattage vers le bas sur chaque temps, un accord par mesure.
 export default {
   id: "premiers-accords",
   titre: "Premiers accords : Sol – Mim – Do – Ré",
-  auteur: "Exercice original Groply",
+  auteur: "Exercice original Tocaí",
   description: "Quatre accords ouverts, un grattage par temps : de quoi travailler les changements.",
   niveau: "debutant",
   type: "accords",
@@ -12,7 +12,7 @@ export default {
   tonalite: "Sol majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   accords: ["G","Em","C","D"],
   grille: ["G","Em","C","D","G","Em","C","D","G"],
   tab: `

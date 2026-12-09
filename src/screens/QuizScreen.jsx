@@ -1,4 +1,4 @@
-// Groply — screens/QuizScreen.jsx
+// Tocaí — screens/QuizScreen.jsx
 import { useState } from "react";
 import { MODULE, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
@@ -296,9 +296,9 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
     const anim      = (redeemed || isPerfect) ? "cheer" : "pop";
     const heading   = redeemed ? "Tu as enfin réussi !" : isPerfect ? "Parfait !" : isGood ? "Très bien !" : "Continue !";
     const subtitle  = redeemed
-      ? "Ces questions te résistaient, et tu les as enfin eues. Gropi est fier de toi."
+      ? "Ces questions te résistaient, et tu les as enfin eues. Tó est fier de toi."
       : isPerfect
-      ? "Toutes les réponses correctes. Gropi est fier de toi."
+      ? "Toutes les réponses correctes. Tó est fier de toi."
       : isGood
       ? "Bon travail ! Les questions ratées reviendront en révision."
       : "Pas de panique, les erreurs repassent dans la révision intelligente.";
@@ -387,7 +387,7 @@ function FeedbackBox({ ok, xp, exp, lesson, onNext, last }) {
           {exp}
           {lesson && <div style={{ fontSize: 12, fontWeight: 600, marginTop: 6 }}>Pour approfondir : <em>{lesson.title}</em></div>}
         </div>
-        {/* Gropi réagit sans ralentir : petite taille, aucune attente avant
+        {/* Tourinho réagit sans ralentir : petite taille, aucune attente avant
             « Suivant ». Content si c'est juste, pensif sinon — jamais moqueur. */}
         <Gropi key={ok ? "ok" : "ko"} pose={ok ? POSE_ROLE.bonne : POSE_ROLE.erreur} size={40} anim="pop" />
       </div>

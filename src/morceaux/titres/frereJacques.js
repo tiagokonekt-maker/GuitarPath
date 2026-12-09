@@ -1,6 +1,6 @@
-// Groply — morceaux/titres/frereJacques.js
+// Tocaí — morceaux/titres/frereJacques.js
 // Frère Jacques — canon traditionnel français (XVIIIe siècle).
-// Licence : domaine public (traditionnel). Tablature écrite pour Groply.
+// Licence : domaine public (traditionnel). Tablature écrite pour Tocaí.
 export default {
   id: "frere-jacques",
   titre: "Frère Jacques",
@@ -12,7 +12,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — canon traditionnel. Tablature originale Groply.",
+  licence: "Domaine public — canon traditionnel. Tablature originale Tocaí.",
   melodie: "Do Ré Mi Do | Do Ré Mi Do | Mi Fa Sol | Mi Fa Sol | Sol La Sol Fa Mi Do | Sol La Sol Fa Mi Do | Do Sol Do | Do Sol Do",
   tab: `
 e|--------0-------|--------0-------|0---1---3-------|0---1---3-------|

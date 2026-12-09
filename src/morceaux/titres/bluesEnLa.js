@@ -1,5 +1,5 @@
-// Groply — morceaux/titres/bluesEnLa.js
-// Blues en La — riff shuffle original écrit pour Groply, sur la grille
+// Tocaí — morceaux/titres/bluesEnLa.js
+// Blues en La — riff shuffle original écrit pour Tocaí, sur la grille
 // de blues de 12 mesures (forme traditionnelle, libre de droits).
 // Rythme : écrit en croches régulières, une note toutes les deux colonnes.
 // Une écriture « shuffle » (croche pointée + double) collait deux chiffres
@@ -8,7 +8,7 @@
 export default {
   id: "blues-en-la",
   titre: "Blues en La (shuffle)",
-  auteur: "Riff original Groply",
+  auteur: "Riff original Tocaí",
   description: "La grille de 12 mesures avec le riff « quinte – sixte » sur deux cordes, en croches. Joue-le ensuite en shuffle : longue-courte, longue-courte.",
   niveau: "intermediaire",
   type: "riff",
@@ -16,7 +16,7 @@ export default {
   tonalite: "La (blues)",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Riff original Groply ; grille de blues traditionnelle (domaine public).",
+  licence: "Riff original Tocaí ; grille de blues traditionnelle (domaine public).",
   grille: ["A","A","A","A","D","D","A","A","E","D","A","E"],
   tab: `
 e|----------------|----------------|----------------|----------------|

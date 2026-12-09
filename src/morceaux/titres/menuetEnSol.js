@@ -1,8 +1,8 @@
-// Groply — morceaux/titres/menuetEnSol.js
+// Tocaí — morceaux/titres/menuetEnSol.js
 // Menuet en Sol (BWV Anh. 114) — attribué à Christian Petzold, mort en 1733,
 // copié dans le Petit livre d'Anna Magdalena Bach (1725).
 // Licence : domaine public. Mélodie seule, écrite une octave plus bas
-// (convention guitare) en première position, tablature originale Groply.
+// (convention guitare) en première position, tablature originale Tocaí.
 export default {
   id: "menuet-en-sol",
   titre: "Menuet en Sol",
@@ -14,7 +14,7 @@ export default {
   tonalite: "Sol majeur",
   mesure: "3/4",
   colsParMesure: 12,
-  licence: "Domaine public — menuet du Notenbüchlein für Anna Magdalena Bach (1725), attribué à Petzold, mort en 1733. Tablature originale Groply.",
+  licence: "Domaine public — menuet du Notenbüchlein für Anna Magdalena Bach (1725), attribué à Petzold, mort en 1733. Tablature originale Tocaí.",
   melodie: "Ré Sol La Si Do | Ré Sol Sol | Mi Do Ré Mi Fa# | Sol Sol Sol | Do Ré Do Si La | Si Do Si La Sol | Fa# Sol La Si Sol | La | Ré Sol La Si Do | Ré Sol Sol | Mi Do Ré Mi Fa# | Sol Sol Sol | Do Ré Do Si La | Si Do Si La Sol | La Si La Sol Fa# | Sol",
   tab: `
 e|------------|------------|0-------0-2-|3-----------|

@@ -1,7 +1,7 @@
-// Groply — morceaux/titres/odeALaJoie.js
+// Tocaí — morceaux/titres/odeALaJoie.js
 // Ode à la joie — Ludwig van Beethoven, finale de la 9e symphonie (1824).
 // Licence : œuvre du domaine public (compositeur mort en 1827). Tablature
-// écrite pour Groply, en position ouverte, sur les cordes Mi aigu, Si et Sol.
+// écrite pour Tocaí, en position ouverte, sur les cordes Mi aigu, Si et Sol.
 export default {
   id: "ode-a-la-joie",
   titre: "Ode à la joie",
@@ -13,7 +13,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — Beethoven (1770-1827). Tablature originale Groply.",
+  licence: "Domaine public — Beethoven (1770-1827). Tablature originale Tocaí.",
   melodie: "Mi Mi Fa Sol | Sol Fa Mi Ré | Do Do Ré Mi | Mi Ré Ré | Mi Mi Fa Sol | Sol Fa Mi Ré | Do Do Ré Mi | Ré Do Do | Ré Ré Mi Do | Ré Mi Fa Mi Do | Ré Mi Fa Mi Ré | Do Ré Sol | Mi Mi Fa Sol | Sol Fa Mi Ré | Do Do Ré Mi | Ré Do Do",
   tab: `
 e|0---0---1---3---|3---1---0-------|------------0---|0---------------|

@@ -1,4 +1,4 @@
-// Groply — store/mastery.js
+// Tocaí — store/mastery.js
 // Paliers de maîtrise : remplacer « faite / pas faite » par une échelle.
 //
 // ── Le problème ───────────────────────────────────────────────────────────

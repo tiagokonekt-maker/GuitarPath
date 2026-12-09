@@ -1,4 +1,4 @@
-// Groply — design/NavBar.jsx
+// Tocaí — design/NavBar.jsx
 // Barre de navigation principale (onglets du bas).
 //
 // L'onglet actif est signalé par une pastille teintée qui GLISSE d'un onglet

@@ -1,4 +1,4 @@
-# Groply
+# Tocaí
 
 Application d'apprentissage de la guitare — manche, gammes, harmonie, rythme et improvisation — gamifiée (XP, niveaux, grades, badges, séries) et pensée mobile-first.
 
@@ -47,7 +47,7 @@ src/
   content/             le contenu pédagogique : un fichier par leçon (voir content/README.md)
   diagrams.jsx         rendu des diagrammes de leçon (gammes, accords, rythme...)
   Fretboard.jsx         manche interactif (quiz tactile, explorateur, exercices)
-  design/              design system (tokens, thème clair/sombre, icônes, mascotte Gropi)
+  design/              design system (tokens, thème clair/sombre, icônes, mascotte Tourinho)
   store/               logique métier pure (reducer, XP/niveaux, grades, badges, Parcours...)
   screens/             écrans de l'app
   supabase/             auth + synchronisation cloud

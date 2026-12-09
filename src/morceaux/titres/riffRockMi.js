@@ -1,10 +1,10 @@
-// Groply — morceaux/titres/riffRockMi.js
-// Riff rock en Mi — riff original écrit pour Groply, sur la gamme
+// Tocaí — morceaux/titres/riffRockMi.js
+// Riff rock en Mi — riff original écrit pour Tocaí, sur la gamme
 // pentatonique de Mi mineur (cordes graves, croches régulières).
 export default {
   id: "riff-rock-mi",
   titre: "Riff rock en Mi",
-  auteur: "Riff original Groply",
+  auteur: "Riff original Tocaí",
   description: "Des croches sur la corde grave, cases 0, 3 et 5 : le riff pour se lancer.",
   niveau: "debutant",
   type: "riff",
@@ -12,7 +12,7 @@ export default {
   tonalite: "Mi mineur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   tab: `
 e|----------------|----------------|----------------|----------------|
 B|----------------|----------------|----------------|----------------|

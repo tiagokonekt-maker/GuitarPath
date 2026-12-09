@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Groply — index.css
+   Tocaí — index.css
    Feuille de styles réelle. Le fichier précédent était le template Vite par
    défaut, jamais importé — et un piège : son `#root { width: 1126px;
    text-align: center; border-inline: 1px solid }` aurait cassé toute la mise
@@ -183,7 +183,7 @@ img, svg { max-width: 100%; }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    MOUVEMENT ET RELIEF
-   Tout ce qui bouge dans Groply est défini ici, nulle part ailleurs : une
+   Tout ce qui bouge dans Tocaí est défini ici, nulle part ailleurs : une
    seule échelle de durées, trois courbes, une liste de keyframes. Les écrans
    n'écrivent jamais de durée ni de courbe en dur ; ils posent une classe.
 

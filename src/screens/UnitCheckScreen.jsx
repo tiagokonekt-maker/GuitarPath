@@ -1,4 +1,4 @@
-// Groply — screens/UnitCheckScreen.jsx
+// Tocaí — screens/UnitCheckScreen.jsx
 // Vérification de fin d'unité : un mini-quiz pioché dans les questions déjà
 // associées aux leçons de l'unité (aucun contenu nouveau à créer, aucune
 // note dupliquée). Tentatives illimitées. Sous le seuil, on propose de
@@ -144,7 +144,7 @@ export function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
 
       {answered && (
         <>
-          {/* Réaction éclair de Gropi, sans bloquer « Continuer ». */}
+          {/* Réaction éclair de Tourinho, sans bloquer « Continuer ». */}
           <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
             <Gropi key={juste ? "ok" : "ko"} pose={juste ? POSE_ROLE.bonne : POSE_ROLE.erreur} size={48} anim="pop" />
             <Feedback correct={juste} title={juste ? "Correct" : "Pas tout à fait"} style={{ flex: 1, minWidth: 0 }}>

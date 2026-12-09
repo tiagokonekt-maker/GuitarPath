@@ -1,4 +1,4 @@
-// Groply — jam/music/walkingBass.js
+// Tocaí — jam/music/walkingBass.js
 // Générateur de ligne de basse.
 //
 // Le générateur précédent répétait le même arpège à chaque mesure

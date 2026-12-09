@@ -1,11 +1,11 @@
-// Groply — onboarding/OnboardingScreen.jsx
+// Tocaí — onboarding/OnboardingScreen.jsx
 // Onboarding avec test de placement adaptatif obligatoire (comme un vrai
 // test de niveau, façon langues — A1 à B2) + objectif + temps dispo.
 //
 // Le test réutilise les quiz existants (déjà tagués courseId + lvl 1-3),
 // aucune question n'est inventée. Aucune leçon n'est jamais cochée comme
 // acquise à la place de l'utilisateur : le résultat sert à RÉORDONNER le
-// Parcours et à adapter le ton de Gropi, jamais à sauter du contenu.
+// Parcours et à adapter le ton de Tourinho, jamais à sauter du contenu.
 //
 // Props :
 //   content              — { courses, quiz, exercises } — nécessaire pour piocher les questions
@@ -284,10 +284,10 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
           <div className="gr-in-push" style={{ ...centre, gap: 18 }}>
             <Gropi pose="wave" size={132} anim="wiggle" />
             <h1 style={{ ...titreEtape, fontSize: T.h1 }}>
-              Bienvenue sur Groply
+              Bienvenue sur Tocaí
             </h1>
             <p style={{ margin: 0, fontSize: T.body, lineHeight: 1.6, color: C.text2, maxWidth: 310 }}>
-              Avant de commencer, dis-moi où tu en es : ton Parcours s'adapte à ton vrai niveau, que tu n'aies jamais touché une guitare ou que tu joues depuis des années. 2 minutes, promis.
+              Moi, c'est Tourinho, Tó pour les intimes. Avant de commencer, dis-moi où tu en es : ton Parcours s'adapte à ton vrai niveau, que tu n'aies jamais touché une guitare ou que tu joues depuis des années. 2 minutes, promis.
             </p>
             <Button size="lg" full style={{ marginTop: 8 }}
               onClick={() => { emit("onboarding_started"); setPhase("experience"); emit("onboarding_step_view", { step: "experience" }); }}>
@@ -420,7 +420,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
               confetti pose="celebrate" anim="cheer" style={{ padding: "12px 0 0" }}
               title={(
                 <>
-                  <Eyebrow tone="neutral" style={{ color: C.text2, marginBottom: 6 }}>Ton profil Groply</Eyebrow>
+                  <Eyebrow tone="neutral" style={{ color: C.text2, marginBottom: 6 }}>Ton profil Tocaí</Eyebrow>
                   <h1 style={titreHerite}>{grade.label}</h1>
                 </>
               )}
@@ -453,7 +453,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
 
               {weakest && (
                 <p style={{ margin: "12px auto 0", fontSize: T.small, color: C.text2, lineHeight: 1.5, maxWidth: 300, textAlign: "center" }}>
-                  Gropi a repéré que <b style={{ color: C.text }}>{MODULE[weakest]?.label}</b> mérite un coup de boost, on le met en priorité dans ton Parcours.
+                  Tó a repéré que <b style={{ color: C.text }}>{MODULE[weakest]?.label}</b> mérite un coup de boost, on le met en priorité dans ton Parcours.
                 </p>
               )}
             </ResultScreen>
@@ -508,7 +508,7 @@ function NoteNeutre({ children }) {
   );
 }
 
-// `pose` : un Gropi à droite du titre — « choix » sur les questions où l'on
+// `pose` : un Tourinho à droite du titre — « choix » sur les questions où l'on
 // choisit son chemin.
 function StepLayout({ eyebrow, title, subtitle, pose, children }) {
   const C = useC();

@@ -1,5 +1,9 @@
-// Groply — src/design/Gropi.jsx  v3
+// Tocaí — src/design/Gropi.jsx  v3
 // Mascotte officielle (taureau mariachi) — système complet
+// La mascotte s'appelle Tourinho (« Tó » dans les bulles). « Gropi » reste
+// son nom de code : composants, fichiers et surtout champs enregistrés
+// (gropiTip du contenu, gropiVus, gropiJour, gropiHistorique de l'état) —
+// les renommer ferait perdre leur historique aux comptes existants.
 // ───────────────────────────────────────────────────────────────────────────
 // 11 poses :  happy · wave · celebrate · think · rocker · idea · pride · listen · zen · choix · histoire
 // Anims    :  bob (flottement) · pop (apparition) · wiggle (salut) · cheer (joie)
@@ -27,7 +31,7 @@ const POSE_SRC = {
   pride:     "/mascotte-pride.webp",
   listen:    "/mascotte-listen.webp",
   zen:       "/mascotte-zen.webp",
-  // L'ancien Gropi derrière son rideau (veste orange) n'existe plus : le
+  // L'ancien Tourinho derrière son rideau (veste orange) n'existe plus : le
   // teaser verrouillé a son sticker (gropi_mystere) ; alias de compat.
   mystere:   "/mascotte-choix.webp",
   choix:     "/mascotte-choix.webp",
@@ -110,7 +114,7 @@ function useTintColors(tint) {
 }
 
 // ── Bulle de conseil statique (compat : API inchangée) ────────────────────────
-export function GropiTip({ pose = "wave", tint = "primary", eyebrow = "Conseil de Gropi", onClose, children }) {
+export function GropiTip({ pose = "wave", tint = "primary", eyebrow = "Conseil de Tó", onClose, children }) {
   const C = useC();
   const { light, border, deep } = useTintColors(tint);
   return (
@@ -143,12 +147,12 @@ export function GropiTip({ pose = "wave", tint = "primary", eyebrow = "Conseil d
 // ── Coach inline dans les leçons (remplace les blocs tip / ref) ───────────────
 // variant: "tip" (astuce, ampoule)  ·  "ref" (écoute, listen)  ·  "note" (info)
 const COACH = {
-  tip:  { pose: "idea",   tint: "amber",   eyebrow: "Le conseil de Gropi" },
-  ref:  { pose: "listen", tint: "primary", eyebrow: "Gropi te fait écouter" },
-  note: { pose: "think",  tint: "green",   eyebrow: "Gropi précise" },
+  tip:  { pose: "idea",   tint: "amber",   eyebrow: "Le conseil de Tó" },
+  ref:  { pose: "listen", tint: "primary", eyebrow: "Tó te fait écouter" },
+  note: { pose: "think",  tint: "green",   eyebrow: "Tó précise" },
 };
 
-// mascotte={false} : bulle seule (quand une autre bulle de Gropi précède
+// mascotte={false} : bulle seule (quand une autre bulle de Tourinho précède
 // immédiatement, pour ne pas empiler deux mascottes).
 export function GropiCoach({ variant = "tip", eyebrow, mascotte = true, children }) {
   const C = useC();
@@ -179,7 +183,7 @@ export function GropiCoach({ variant = "tip", eyebrow, mascotte = true, children
 // ── Mascotte tappable + bulle (roadmap, points d'aide) ────────────────────────
 export function GropiBubble({
   pose = "wave", size = 74, tint = "primary",
-  eyebrow = "Gropi", side = "right", children, defaultOpen = false,
+  eyebrow = "Tó", side = "right", children, defaultOpen = false,
 }) {
   const C = useC();
   const [open, setOpen] = useState(defaultOpen);
@@ -189,7 +193,7 @@ export function GropiBubble({
     <div style={{ display: "flex", flexDirection: "column", alignItems: side === "right" ? "flex-start" : "flex-end" }}>
       <button
         onClick={() => setOpen(o => !o)}
-        aria-label="Parler à Gropi"
+        aria-label="Parler à Tó"
         aria-expanded={open}
         style={{ background: "none", border: 0, padding: 0, cursor: "pointer", lineHeight: 0 }}
       >

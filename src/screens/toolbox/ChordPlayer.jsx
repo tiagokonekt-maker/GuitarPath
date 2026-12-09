@@ -1,4 +1,4 @@
-// Groply — src/screens/toolbox/ChordPlayer.jsx
+// Tocaí — src/screens/toolbox/ChordPlayer.jsx
 // Lecteur d'accords de la boîte à outils (chargé à la demande par ToolboxScreen).
 import { useState, useRef, useEffect, useCallback } from "react";
 import { R, T } from "../../design/tokens.js";

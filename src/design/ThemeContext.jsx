@@ -1,4 +1,4 @@
-// Groply — ThemeContext.js
+// Tocaí — ThemeContext.js
 // Contexte de thème : auto (système) / light / dark
 // Usage dans un composant : const C = useC();
 import { createContext, useContext, useEffect, useState } from "react";

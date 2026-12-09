@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — fretboard/FretGrid.jsx
+// Tocaí — fretboard/FretGrid.jsx
 // Grille du manche (cordes × cases) partagée par <Fretboard />, le canvas du
 // quiz et le canvas d'exercice. Les trois ré-implémentaient chacun la même
 // grille (numéros, sillet, filets, cordes, repères) avec de petites

@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// Groply — App.jsx
+// Tocaí — App.jsx
 // Point d'entrée : auth, routing, chargement du contenu, synchronisation.
 //
 // ── Ce qui change ─────────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ function AppInner({ onThemeChange }) {
         setContent(loadContent({ courses: m.COURSES, quiz: m.QUIZ, exercises: m.EXERCISES }));
         prechargerCorpsAuRepos();
       })
-      .catch(err => { console.error("Groply — chargement du contenu :", err); setLoadError(err); });
+      .catch(err => { console.error("Tocaí — chargement du contenu :", err); setLoadError(err); });
   }, []);
   useEffect(() => { rechargerContenu(); }, [rechargerContenu]);
 
@@ -585,7 +585,7 @@ function AppInner({ onThemeChange }) {
   // ── Écrans de service ──────────────────────────────────────────────────
   if (loadError) return <EcranErreur C={C} message={loadError?.message || String(loadError)} />;
 
-  if (authLoading) return <LoadingScreen texte="Groply" />;
+  if (authLoading) return <LoadingScreen texte="Tocaí" />;
 
   if (!user || recovery) return (
     <AuthScreen
@@ -710,7 +710,7 @@ function EcranErreur({ C, message }) {
         Le contenu n'a pas pu se charger. Vérifie ta connexion et recharge l'app.
         Ta progression est en sécurité.
       </div>
-      <Button size="lg" icon="refresh" onClick={() => window.location.reload()} style={{ marginTop: 6 }}>Recharger Groply</Button>
+      <Button size="lg" icon="refresh" onClick={() => window.location.reload()} style={{ marginTop: 6 }}>Recharger Tocaí</Button>
       <details style={{ marginTop: 8, fontSize: 11, color: C.text3, maxWidth: 320 }}>
         <summary style={{ cursor: "pointer", padding: 8 }}>Détails techniques</summary>
         <pre style={{

@@ -1,4 +1,4 @@
-// Groply — src/lecon/cartes.js
+// Tocaí — src/lecon/cartes.js
 // Logique PURE des « leçons en cartes » (aucun JSX, aucun accès au DOM) :
 // validation du format, navigation, reprise, retour d'une question. Testée
 // sous Node (test/lecon-cartes.test.mjs) et utilisée par le vérificateur de

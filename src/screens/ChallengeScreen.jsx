@@ -1,4 +1,4 @@
-// Groply — screens/ChallengeScreen.jsx
+// Tocaí — screens/ChallengeScreen.jsx
 import { useState, useEffect, useRef } from "react";
 import { T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";

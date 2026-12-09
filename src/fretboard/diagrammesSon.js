@@ -1,4 +1,4 @@
-// Groply — fretboard/diagrammesSon.js
+// Tocaí — fretboard/diagrammesSon.js
 // Ce que JOUE chaque diagramme de leçon : fonctions PURES (aucun audio, aucun
 // React), testées dans test/diagrammes-son*.test.mjs sur tous les blocs réels
 // du contenu.

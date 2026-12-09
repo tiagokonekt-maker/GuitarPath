@@ -1,4 +1,4 @@
-// Groply — store/oreille.js
+// Tocaí — store/oreille.js
 // ENTRAÎNEMENT DE L'OREILLE : données et tirages, en logique PURE (aucun
 // React, aucun audio). Les hauteurs sont des numéros MIDI : ce qui sonne est
 // décrit exactement, et les tests (test/oreille.test.mjs) le vérifient.

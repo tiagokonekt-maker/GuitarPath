@@ -1,4 +1,4 @@
-// Groply — jam/arrangement/arranger.js
+// Tocaí — jam/arrangement/arranger.js
 // LA couche qui transforme un playback en partenaire de jeu.
 //
 // Deux responsabilités distinctes :

@@ -1,4 +1,4 @@
-// Groply — src/lecon/MorceauxLies.jsx
+// Tocaí — src/lecon/MorceauxLies.jsx
 // « Joue-le maintenant » : en fin de leçon, les morceaux d'Outils › Morceaux
 // qui mettent en pratique ce qu'elle vient d'enseigner (liens dans
 // src/content/liens-morceaux.js). Une carte par morceau : titre, niveau,

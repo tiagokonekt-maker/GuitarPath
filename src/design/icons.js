@@ -1,4 +1,4 @@
-// Groply — design/icons.js
+// Tocaí — design/icons.js
 // Tracés des icônes, extraits du paquet officiel @tabler/icons 3.20.0 (MIT,
 // © 2020-2024 Paweł Kuna) — uniquement celles que l'application utilise.
 //

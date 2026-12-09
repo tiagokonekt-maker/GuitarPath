@@ -1,4 +1,4 @@
-// Groply — tab/tabParser.js
+// Tocaí — tab/tabParser.js
 // Logique pure : aucune dépendance audio, aucun import React. Transforme un
 // texte de tablature ASCII (un ou plusieurs systèmes de 6 lignes, une par
 // corde) en une séquence d'évènements chronologiques exploitable par

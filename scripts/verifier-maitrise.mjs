@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Groply — scripts/verifier-maitrise.mjs
+// Tocaí — scripts/verifier-maitrise.mjs
 // Contrôle dédié aux paliers de maîtrise : combien d'objectifs le contenu
 // offre-t-il réellement, et quelles leçons restent plafonnées faute de
 // question rattachée. Autonome — ne dépend d'aucun autre script.

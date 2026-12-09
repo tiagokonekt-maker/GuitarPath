@@ -2,7 +2,7 @@
 
 But : remplacer les petites icônes au trait (Tabler) qui jouent le rôle de
 logo — une tuile, une carte, une pastille qui *représente* quelque chose —
-par des stickers Gropi : un existant quand il dit déjà la même chose
+par des stickers Tourinho : un existant quand il dit déjà la même chose
 (cohérence), sinon un nouveau généré sur Gemini.
 
 Restent des icônes au trait : les commandes d'interface (retour, chevrons,

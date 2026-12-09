@@ -1,9 +1,9 @@
-// Groply — store/gropiCatalogue.js
+// Tocaí — store/gropiCatalogue.js
 //
-// Le catalogue de la voix de Gropi : conseils pratiques, anecdotes et
+// Le catalogue de la voix de Tourinho : conseils pratiques, anecdotes et
 // rappels de progression. Les DONNÉES vivent ici ; la logique de choix
 // (pickTip) vit dans gropiTips.js. Mode d'emploi pour en ajouter : voir
-// src/content/README.md, section « Conseils de Gropi ».
+// src/content/README.md, section « Conseils de Tourinho ».
 //
 // Forme d'une entrée :
 //   id       identifiant STABLE (ne jamais renommer : il est mémorisé dans

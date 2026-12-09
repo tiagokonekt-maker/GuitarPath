@@ -1,4 +1,4 @@
-// Groply — store/reviewEngine.js
+// Tocaí — store/reviewEngine.js
 // Moteur de révision espacée.
 //
 // ── Ce qui change (audit §7.6) ────────────────────────────────────────────

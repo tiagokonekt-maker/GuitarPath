@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Groply — scripts/verifier-contenu.mjs
+// Tocaí — scripts/verifier-contenu.mjs
 // Contrôles d'intégrité du contenu pédagogique. À lancer après chaque import
 // de pack ou modification du contenu (src/content/).
 //
@@ -393,7 +393,7 @@ for (const c of COURSES) for (const l of c.lessons) blocsDe(l).forEach(({ b, i }
 });
 for (const q of QUIZ) controlerTexte(q.id, `${q.q} ${(q.o || []).join(" ")} ${q.exp || ""}`);
 for (const e of EXERCISES) if (Array.isArray(e.steps)) controlerTexte(e.id, e.steps.join(" "));
-// Les conseils de Gropi citent aussi des positions : même contrôle.
+// Les conseils de Tourinho citent aussi des positions : même contrôle.
 for (const c of COURSES) for (const l of c.lessons) if (l.gropiTip) controlerTexte(`${l.id}/gropiTip`, l.gropiTip);
 for (const t of GROPI_CATALOGUE) if (typeof t.text === "string") controlerTexte(`gropi:${t.id}`, t.text);
 
@@ -437,7 +437,7 @@ titre("Questions cadeaux");
   if (!erreurs.length) console.log("  aucun doigté dans les énoncés, aucune réponse lue sur la carte précédente");
 }
 
-// ── Conseils de Gropi ───────────────────────────────────────────────────
+// ── Conseils de Tourinho ───────────────────────────────────────────────────
 // Intégrité du catalogue (ids uniques, types connus, modules connus) : ça,
 // c'est bloquant. Une leçon sans gropiTip, en revanche, n'est qu'un rappel
 // (pas une anomalie) : le parcours retombe sur un message générique.

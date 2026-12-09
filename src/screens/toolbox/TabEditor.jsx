@@ -1,4 +1,4 @@
-// Groply — src/screens/toolbox/TabEditor.jsx
+// Tocaí — src/screens/toolbox/TabEditor.jsx
 // Éditeur de tablature de la boîte à outils (chargé à la demande par ToolboxScreen).
 import { useState, useRef, useEffect, useCallback, useMemo, useId } from "react";
 import { R, T } from "../../design/tokens.js";

@@ -1,6 +1,6 @@
-// Groply — design/gropiPoses.js
+// Tocaí — design/gropiPoses.js
 //
-// Quelle pose de Gropi pour quel rôle. Un seul endroit pour que la
+// Quelle pose de Tourinho pour quel rôle. Un seul endroit pour que la
 // mascotte garde le même « langage » d'un écran à l'autre : l'ampoule veut
 // toujours dire « conseil », le livre « anecdote », le point
 // d'interrogation « pas encore ouvert »… Fichier JS pur (pas de JSX) : il

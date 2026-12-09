@@ -1,4 +1,4 @@
-// Groply — test/lecon-cartes.test.mjs
+// Tocaí — test/lecon-cartes.test.mjs
 // Leçons en cartes (src/lecon/cartes.js) : validation du format, navigation,
 // reprise, retour des questions et passage en révision espacée — plus les
 // 15 leçons « Premiers pas » réelles, qui doivent respecter le format.

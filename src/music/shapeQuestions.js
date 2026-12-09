@@ -1,4 +1,4 @@
-// Groply — music/shapeQuestions.js
+// Tocaí — music/shapeQuestions.js
 // Génère des questions « montre-moi cette forme d'accord » depuis la
 // bibliothèque de formes validées (chordShapes.js).
 //

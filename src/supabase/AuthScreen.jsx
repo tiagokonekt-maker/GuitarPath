@@ -134,14 +134,14 @@ export function AuthScreen({
       background: C.bg, padding: '24px 16px',
       fontFamily: FONTS.ui,
     }}>
-      {/* Gropi salue, posé sur le bord de la carte. */}
+      {/* Tourinho salue, posé sur le bord de la carte. */}
       <Gropi pose="wave" anim="wiggle" size={104} style={{ marginBottom: -6, position: 'relative', zIndex: 1 }} />
 
       <Card className="gr-in-pop" pad="24px 20px" style={{ width: '100%', maxWidth: 380, boxSizing: 'border-box', borderRadius: R.xl }}>
         <div style={{
           fontFamily: BRAND_FONT, fontSize: 30, fontWeight: 800,
           color: C.primary, letterSpacing: '-.5px', textAlign: 'center', marginBottom: 4,
-        }}>Groply</div>
+        }}>Tocaí</div>
         <p style={{ textAlign: 'center', fontSize: T.small, color: C.text2, margin: '0 0 20px' }}>
           {titre || 'Progresser à la guitare, vraiment.'}
         </p>
@@ -258,7 +258,7 @@ export function AuthScreen({
         En créant un compte, tu acceptes les{' '}
         <a href="/cgu.html" style={{ color: C.primaryInk }}>conditions d'utilisation</a> et la{' '}
         <a href="/confidentialite.html" style={{ color: C.primaryInk }}>politique de confidentialité</a>.
-        <br />Groply conserve ton email et ta progression, rien d'autre.
+        <br />Tocaí conserve ton email et ta progression, rien d'autre.
       </p>
     </div>
   );

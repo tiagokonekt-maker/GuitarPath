@@ -1,7 +1,7 @@
-// Groply — morceaux/titres/amazingGrace.js
+// Tocaí — morceaux/titres/amazingGrace.js
 // Amazing Grace — air américain « New Britain » (Virginia Harmony, 1829).
 // Licence : domaine public. Mélodie seule, sans paroles, une octave plus
-// bas (convention guitare) ; tablature originale Groply. Le triolet de
+// bas (convention guitare) ; tablature originale Tocaí. Le triolet de
 // l'avant-dernière phrase est simplifié en croche + deux doubles-croches
 // (Sol pris corde 4 case 5 pour ne pas coller deux chiffres sur la corde 3).
 export default {
@@ -15,7 +15,7 @@ export default {
   tonalite: "Sol majeur",
   mesure: "3/4",
   colsParMesure: 12,
-  licence: "Domaine public — air « New Britain », publié en 1829. Tablature originale Groply, sans paroles.",
+  licence: "Domaine public — air « New Britain », publié en 1829. Tablature originale Tocaí, sans paroles.",
   melodie: "Ré | Sol Si Sol | Si La | Sol Mi | Ré Ré | Sol Si Sol | Si La Si | Ré | Si | Ré Si Sol | Si La | Sol Mi | Ré Ré | Sol Si La Sol | Si La | Sol",
   tab: `
 e|------------|------------|------------|------------|

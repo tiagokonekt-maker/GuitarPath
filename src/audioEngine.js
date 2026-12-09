@@ -1,4 +1,4 @@
-// Groply — src/audioEngine.js
+// Tocaí — src/audioEngine.js
 // Moteur audio Tone.js + samples FatBoy acoustic_guitar_steel
 // Noms de fichiers : Ab2.mp3, Bb3.mp3, Db4.mp3, Eb3.mp3, Gb3.mp3 (convention bemols)
 

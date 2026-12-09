@@ -1,11 +1,11 @@
-// Groply — Edge Function : suppression de compte (RGPD art. 17)
+// Tocaí — Edge Function : suppression de compte (RGPD art. 17)
 //
 // Emplacement : supabase/functions/delete-account/ (disposition par défaut
 // de la CLI Supabase). Déployer depuis la RACINE du dépôt avec :
 //
 //   supabase functions deploy delete-account --project-ref <ref>
 //   supabase secrets set GROPLY_HASH_SALT=<chaîne aléatoire longue> \
-//                        GROPLY_ORIGIN=https://groply.fr,https://<projet>.vercel.app
+//                        GROPLY_ORIGIN=https://tocai.fr,https://<projet>.vercel.app
 //
 // Variables d'environnement :
 //   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY

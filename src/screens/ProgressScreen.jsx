@@ -1,4 +1,4 @@
-// Groply — screens/ProgressScreen.jsx (onglet Progrès)
+// Tocaí — screens/ProgressScreen.jsx (onglet Progrès)
 import { useMemo, useState } from "react";
 import { MODULE, R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
@@ -132,7 +132,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
           <GropiTip
             pose={state.streak >= 3 ? POSE_ROLE.serie : state.streak === 0 ? POSE_ROLE.calme : POSE_ROLE.progression}
             tint={state.streak >= 7 ? "green" : state.streak === 0 ? "primary" : "primary"}
-            eyebrow="Gropi te parle"
+            eyebrow="Tó te parle"
           >
             {state.streak >= 7
               ? `${state.streak} jours d'affilée. Tu tiens une vraie habitude, continue.`

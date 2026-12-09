@@ -1,4 +1,4 @@
-// Groply -- screens/EarTraining.jsx
+// Tocaí -- screens/EarTraining.jsx
 // Entraînement de l'oreille : intervalles, qualité d'accord, accord en
 // tonalité, suites d'accords et dictée mélodique.
 //
@@ -270,7 +270,7 @@ export function EarTraining({ onBack, dispatch, state }) {
 
   const teinte = toneOf(C, "teal");
 
-  // Gropi écoute pendant la question ; après la réponse, il sourit si c'est
+  // Tourinho écoute pendant la question ; après la réponse, il sourit si c'est
   // juste, ou passe en mode zen si c'est raté : on respire, on réécoute, sans
   // pression.
   const derniere = repondu ? answers[answers.length - 1] : null;

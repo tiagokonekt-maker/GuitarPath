@@ -1,4 +1,4 @@
-// Groply — test/diagrammes-son.test.mjs
+// Tocaí — test/diagrammes-son.test.mjs
 // Ce que joue chaque diagramme de leçon (src/fretboard/diagrammesSon.js),
 // vérifié sur TOUS les blocs réels du contenu : chaque bloc se convertit sans
 // erreur, et les notes jouées sont bien celles que le diagramme montre.

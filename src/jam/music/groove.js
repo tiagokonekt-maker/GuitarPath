@@ -1,4 +1,4 @@
-// Groply — jam/music/groove.js
+// Tocaí — jam/music/groove.js
 // Grilles rythmiques, swing et humanisation. JavaScript pur, aucun audio :
 // tout ce fichier est testable en Node.
 

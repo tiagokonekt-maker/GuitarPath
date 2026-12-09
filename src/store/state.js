@@ -1,4 +1,4 @@
-// Groply — store/state.js
+// Tocaí — store/state.js
 // État initial, persistance localStorage, migration des anciennes clés,
 // merge multi-appareils et merge des packs de contenu.
 
@@ -46,7 +46,7 @@ export const defaultState = () => ({
   derniereRevision: "",
   sessionHistory: [],
   gropiTipDate: "",
-  // Conseils de Gropi : historique des ids montrés (le plus récent en fin,
+  // Conseils de Tourinho : historique des ids montrés (le plus récent en fin,
   // plafonné à GROPI_VUS_MAX) et conseil retenu pour la journée. Voir
   // store/gropiTips.js : pas de répétition avant d'avoir épuisé le pool,
   // même conseil toute la journée.
@@ -171,7 +171,7 @@ export const saveState = (s) => {
       localStorage.setItem(STATE_KEY, JSON.stringify(s));
       return true;
     } catch {
-      console.error("Groply — impossible de sauvegarder la progression :", e);
+      console.error("Tocaí — impossible de sauvegarder la progression :", e);
       return false;
     }
   }
@@ -350,7 +350,7 @@ export const mergeStates = (local, cloud) => {
   // Préférences : le local gagne (c'est l'appareil qu'on a en main)
   m.theme = L.theme || C.theme || "auto";
   m.gropiTipDate = maxStr(L.gropiTipDate, C.gropiTipDate);
-  // Conseils de Gropi : union de l'historique (l'ordre local fait foi), et
+  // Conseils de Tourinho : union de l'historique (l'ordre local fait foi), et
   // conseil du jour de l'appareil le plus récent — à date égale, le local.
   m.gropiVus = fusionnerVus(L.gropiVus, C.gropiVus);
   m.gropiJour = (C.gropiJour?.date || "") > (L.gropiJour?.date || "") ? { ...C.gropiJour } : { ...L.gropiJour };

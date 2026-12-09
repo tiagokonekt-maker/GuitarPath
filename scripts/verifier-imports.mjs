@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Groply — scripts/verifier-imports.mjs
+// Tocaí — scripts/verifier-imports.mjs
 //
 // Vérifie que chaque import nommé existe bien dans son module cible. C'est ce
 // contrôle qui aurait attrapé le build Vercel cassé

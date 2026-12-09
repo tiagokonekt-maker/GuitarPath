@@ -1,7 +1,7 @@
-// Groply — morceaux/titres/ahVousDiraiJe.js
+// Tocaí — morceaux/titres/ahVousDiraiJe.js
 // Ah ! vous dirai-je, maman — air populaire français (vers 1760), repris
 // par Mozart dans ses variations K. 265.
-// Licence : domaine public (traditionnel). Tablature écrite pour Groply.
+// Licence : domaine public (traditionnel). Tablature écrite pour Tocaí.
 export default {
   id: "ah-vous-dirai-je",
   titre: "Ah ! vous dirai-je, maman",
@@ -13,7 +13,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — air traditionnel. Tablature originale Groply.",
+  licence: "Domaine public — air traditionnel. Tablature originale Tocaí.",
   melodie: "Do Do Sol Sol | La La Sol | Fa Fa Mi Mi | Ré Ré Do | Sol Sol Fa Fa | Mi Mi Ré | Sol Sol Fa Fa | Mi Mi Ré | Do Do Sol Sol | La La Sol | Fa Fa Mi Mi | Ré Ré Do",
   tab: `
 e|--------3---3---|5---5---3-------|1---1---0---0---|----------------|

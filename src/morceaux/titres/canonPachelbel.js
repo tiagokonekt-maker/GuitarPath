@@ -1,7 +1,7 @@
-// Groply — morceaux/titres/canonPachelbel.js
+// Tocaí — morceaux/titres/canonPachelbel.js
 // Canon de Pachelbel — grille d'accords du Canon en Ré de Johann Pachelbel
 // (mort en 1706), transposée en Do : Do – Sol – Lam – Mim – Fa – Do – Fa – Sol.
-// Licence : domaine public. Arpège original Groply (aucun arrangement repris).
+// Licence : domaine public. Arpège original Tocaí (aucun arrangement repris).
 // Fa en petite forme (xx3211), sans grand barré.
 export default {
   id: "canon-pachelbel",
@@ -14,7 +14,7 @@ export default {
   tonalite: "Do majeur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Domaine public — Pachelbel, mort en 1706 (grille du Canon en Ré, transposée). Arpège original Groply.",
+  licence: "Domaine public — Pachelbel, mort en 1706 (grille du Canon en Ré, transposée). Arpège original Tocaí.",
   accords: ["C", "G", "Am", "Em", "F"],
   grille: ["C", "G", "Am", "Em", "F", "C", "F", "G", "C", "G", "Am", "Em", "F", "C", "F", "G", "C"],
   tab: `

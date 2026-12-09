@@ -1,4 +1,4 @@
-// Groply — fretboard/LecteurDiagramme.jsx
+// Tocaí — fretboard/LecteurDiagramme.jsx
 // Bouton « écouter / arrêter » des diagrammes de leçon et barre qui le place
 // en haut à droite du cadre. L'état de lecture vient de useLecteurDiagramme.js.
 import { useC } from "../design/ThemeContext.jsx";

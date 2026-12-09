@@ -1,4 +1,4 @@
-// Groply — design/hooks.js
+// Tocaí — design/hooks.js
 // Hooks et petites fonctions du design system (séparés de ui.jsx pour ne pas
 // mélanger composants et non-composants dans un même module).
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";

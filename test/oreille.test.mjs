@@ -1,4 +1,4 @@
-// Groply — test/oreille.test.mjs
+// Tocaí — test/oreille.test.mjs
 // Entraînement de l'oreille (src/store/oreille.js + audioEngine) : ce qui
 // sonne correspond à la réponse attendue, la dictée reste dans la gamme et
 // dans la tessiture, le vivier progresse comme annoncé, et l'orthographe des

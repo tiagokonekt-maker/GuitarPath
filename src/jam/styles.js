@@ -1,4 +1,4 @@
-// Groply — jam/styles.js
+// Tocaí — jam/styles.js
 // Ce que JamSession doit savoir d'un style, en JavaScript pur (testable en
 // Node) : quel pack le joue, quelle basse, quel accompagnement, quelle
 // ambiance. Les packs JSON sont importés par JamSession (Vite) ; ici on ne

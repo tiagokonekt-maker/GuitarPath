@@ -1,4 +1,4 @@
-# Stickers Groply — prompts Gemini
+# Stickers Tocaí — prompts Gemini
 
 _Généré par `scripts/generer-stickers.mjs` depuis `scripts/stickers-prompts.mjs` : modifier les prompts là-bas._
 
@@ -875,9 +875,9 @@ Main accent color: fresh green #1A8C52, balanced with the mascot's warm browns a
 Usage: shown small inside a round path button (about 40 pixels), so keep the overall silhouette compact and roughly round.
 ```
 
-## Parcours · Gropi
+## Parcours · Tourinho
 
-### Gropi mystère (unité verrouillée) — `gropi_mystere.png`
+### Tourinho mystère (unité verrouillée) — `gropi_mystere.png`
 
 Teinte primary · teaser d'unité verrouillée
 
@@ -1083,9 +1083,9 @@ Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the si
 
 ## Identité
 
-### Logo · tête de Gropi — `logo_gropi.png`
+### Logo · tête de Tourinho — `logo_gropi.png`
 
-Teinte primary · logo à côté du nom Groply, favicon
+Teinte primary · logo à côté du nom Tocaí, favicon
 
 ```text
 Die-cut sticker illustration used as an icon in a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes, slight tilt for energy. One single centered subject with a compact silhouette filling about 80% of the frame, wrapped in a thick, clean, uniform white sticker border (about 5% of the image width) that follows the outer silhouette. Square 1:1 image. Background: plain flat solid medium grey (#8A8A8A), perfectly uniform edge to edge — no gradient, no texture, no checkerboard, no scene, no floor, no drop shadow. Absolutely no text, letters, numbers or logos. It must read clearly as a 48-pixel icon: one bold recognizable shape, few details, strong value contrast.
@@ -1094,7 +1094,7 @@ Subject: just the head of the bull mascot facing forward, a friendly confident s
 
 Main accent color: warm orange #E85D1A, balanced with the mascot's warm browns and creams.
 
-Usage: the app's logo, shown tiny (16 to 32 pixels) next to the name Groply and as a browser tab icon, so keep a bold, simple, roughly round silhouette with very few details.
+Usage: the app's logo, shown tiny (16 to 32 pixels) next to the name Tocaí and as a browser tab icon, so keep a bold, simple, roughly round silhouette with very few details.
 ```
 
 ## Morceaux · types
@@ -1143,9 +1143,9 @@ Usage: shown small (about 32 to 40 pixels) in a list or a button, so keep the si
 
 ## Mascotte · poses à refaire
 
-Gropi en pied, pas en autocollant : pas de bordure blanche. Ces poses remplacent `public/mascotte-<pose>.webp` (dessinées après coup, elles n'avaient pas le costume mariachi noir des 8 autres). Joindre `public/mascotte-wave.webp` comme référence, enregistrer l'image sous `mascotte-<pose>.png` ; le détourage (fond gris retiré au ras du trait brun) se fait à part, l'atelier des stickers suppose une bordure blanche.
+Tourinho en pied, pas en autocollant : pas de bordure blanche. Ces poses remplacent `public/mascotte-<pose>.webp` (dessinées après coup, elles n'avaient pas le costume mariachi noir des 8 autres). Joindre `public/mascotte-wave.webp` comme référence, enregistrer l'image sous `mascotte-<pose>.png` ; le détourage (fond gris retiré au ras du trait brun) se fait à part, l'atelier des stickers suppose une bordure blanche.
 
-### Gropi zen — `mascotte-zen.png`
+### Tourinho zen — `mascotte-zen.png`
 
 Rôle calme · erreur, « recommencer sans stress », série à 0, pause
 
@@ -1155,7 +1155,7 @@ Full-body character illustration of the attached mascot, for a guitar-learning a
 Pose: standing relaxed, eyes gently closed and a soft peaceful smile, taking a slow deep breath with one hoof resting on his chest; his acoustic guitar hangs calmly on his back by its strap; two tiny soft breath swirls float near his muzzle.
 ```
 
-### Gropi choix — `mascotte-choix.png`
+### Tourinho choix — `mascotte-choix.png`
 
 Rôle choix · choisir un objectif, une gamme, un chemin (onboarding, Pratique)
 
@@ -1165,7 +1165,7 @@ Full-body character illustration of the attached mascot, for a guitar-learning a
 Pose: standing next to a small wooden signpost with two blank arrows pointing left and right, one hoof on his chin and his head slightly tilted, eyes looking up at the arrows with a curious, eager half-smile; acoustic guitar slung on his back.
 ```
 
-### Gropi histoire — `mascotte-histoire.png`
+### Tourinho histoire — `mascotte-histoire.png`
 
 Rôle anecdote · anecdote d'histoire de la musique
 
@@ -1177,7 +1177,7 @@ Pose: a storyteller holding a big open old book with a leather cover in one arm,
 
 ## Icône d'app — `icone-app.png`
 
-Tête de Gropi plein cadre sur orange, sans bordure ni transparence : elle est ensuite déclinée en icon-192, icon-512, apple-touch-icon et icônes adaptables Android. Joindre `public/mascotte-wave.webp` comme référence. Le logo à côté du nom (et le favicon) est le sticker `logo_gropi`, section Identité.
+Tête de Tourinho plein cadre sur orange, sans bordure ni transparence : elle est ensuite déclinée en icon-192, icon-512, apple-touch-icon et icônes adaptables Android. Joindre `public/mascotte-wave.webp` comme référence. Le logo à côté du nom (et le favicon) est le sticker `logo_gropi`, section Identité.
 
 ```text
 App icon for a guitar-learning app. Match the cartoon style of the attached mascot (a friendly brown bull): bold, even dark-brown outlines, flat warm colors with a single soft cel-shading tone and one small glossy highlight, chunky rounded playful shapes. Subject: the head of the bull mascot only, facing forward, a friendly confident smile, cream horns, brown hair tuft, big round dark eyes and a pink muzzle. No body, no guitar, no props. Square 1:1 image, full bleed: a flat solid warm orange background (#E85D1A) from edge to edge, no gradient, no texture, no rounded corners, no frame, no white sticker border, no drop shadow on the background. Center the head and keep it inside the central circle of the canvas (the head with its horns about 62% of the width), with even orange space all around: phones crop the icon to a circle or a rounded square. Absolutely no text, letters or logos. It must read clearly at 48 pixels: one bold silhouette, strong contrast between the brown head and the orange background.

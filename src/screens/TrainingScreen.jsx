@@ -1,4 +1,4 @@
-// Groply — screens/TrainingScreen.jsx (onglet Pratique)
+// Tocaí — screens/TrainingScreen.jsx (onglet Pratique)
 //
 // Organisé autour de ce que l'élève veut faire, plus selon nos types de
 // contenu (Révision / Théorie / Guitare en main) :
@@ -171,7 +171,7 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
           onExercice={setExerciceOuvert} onTout={() => setExercicesOuverts(true)} />
 
         <section aria-labelledby="titre-domaines" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {/* Gropi « choix » : c'est ici qu'on choisit son chemin du jour. */}
+          {/* Tourinho « choix » : c'est ici qu'on choisit son chemin du jour. */}
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 10 }}>
             <SectionTitle id="titre-domaines">S'entraîner sur…</SectionTitle>
             <Gropi pose={POSE_ROLE.choix} size={44} anim="bob" style={{ marginRight: 4 }} />

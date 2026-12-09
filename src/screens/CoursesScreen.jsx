@@ -1,4 +1,4 @@
-// Groply — screens/CoursesScreen.jsx  v7 — LE PARCOURS
+// Tocaí — screens/CoursesScreen.jsx  v7 — LE PARCOURS
 // L'onglet Cours devient un parcours unique et continu : les modules sont
 // découpés en unités de 3-4 leçons entrelacées en spirale (pathEngine.js).
 // Déverrouillage par groupe : toutes les leçons d'une unité ouverte sont
@@ -154,7 +154,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
   const done = !!state.completedLessons[lesson.id];
   const { side, inset } = layout;
   // Le côté est toujours franc (gauche ou droite) : la carte de titre et
-  // Gropi s'alignent donc naturellement, sans rabattement arbitraire.
+  // Tourinho s'alignent donc naturellement, sans rabattement arbitraire.
   const textSide = side;
 
   // Emblème du module de la leçon : les paliers mélangent les modules, le
@@ -247,7 +247,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
         </Card>
       )}
 
-      {/* Gropi compagnon — uniquement sur le nœud en cours. Le toucher
+      {/* Tourinho compagnon — uniquement sur le nœud en cours. Le toucher
           ouvre sa bulle (le conseil de la leçon) ; la carte et le nœud
           juste au-dessus donnent déjà accès à la leçon. */}
       {isCurrent && gropiTip && (
@@ -256,7 +256,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
             pose={lesson.gropiTip ? POSE_ROLE.conseil : POSE_ROLE.accueil}
             size={56}
             tint={th.tone}
-            eyebrow={lesson.gropiTip ? "Le conseil de Gropi" : `Gropi · ${lesson.title}`}
+            eyebrow={lesson.gropiTip ? "Le conseil de Tó" : `Tó · ${lesson.title}`}
             side={textSide}
           >
             {gropiTip}
@@ -446,7 +446,7 @@ function UnitHeader({ unit, th, teaser = false }) {
           voir la suite sans encombrer les unités lointaines. */}
       {teaser&&(
         <div style={{display:"flex",alignItems:"center",gap:8,maxWidth:280}}>
-          {/* Sticker « Gropi mystère », cadré serré pour rester lisible en
+          {/* Sticker « Tourinho mystère », cadré serré pour rester lisible en
               petit ; l'ancienne pose (derrière un rideau) en repli. */}
           <Sticker id="gropi_mystere" size={48} deborde={2} className="gropi-anim"
             style={{ animation:"gropi-bob 2.8s ease-in-out infinite" }}
@@ -475,7 +475,7 @@ function UnitHeader({ unit, th, teaser = false }) {
 //      dans le document à gérer, aucun cas de repli à prévoir.
 //
 // Une fois par jour (state.gropiTipDate), comme l'était déjà le conseil de
-// Gropi avant toutes ces itérations.
+// Tourinho avant toutes ces itérations.
 function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
   const C = useC();
   const dateStr = new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" });
@@ -496,11 +496,11 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
         subtitle={<span style={{ textTransform:"capitalize" }}>{dateStr}</span>}
         right={(
           <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0 }}>
-            {/* Tête de Gropi (sticker logo_gropi) ; en repli, le monogramme
+            {/* Tête de Tourinho (sticker logo_gropi) ; en repli, le monogramme
                 passé en blanc : la photo est toujours assombrie. */}
             <Sticker id="logo_gropi" size={26} deborde={2}
               repli={<img src="/logo.svg" alt="" style={{ height:20, width:20, filter:"brightness(0) invert(1)" }}/>}/>
-            <span style={{ fontSize:T.small, fontWeight:800, color:"#fff", letterSpacing:"-.1px" }}>Groply</span>
+            <span style={{ fontSize:T.small, fontWeight:800, color:"#fff", letterSpacing:"-.1px" }}>Tocaí</span>
           </div>
         )}
         style={{ padding:"20px 20px 18px", borderRadius:0 }}
@@ -577,7 +577,7 @@ function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
 //
 // `variant` distingue deux présentations d'un seul et même parcours :
 //   "courses" (par défaut)  l'en-tête photo existant, inchangé.
-//   "home"                  en-tête compact : conseil de Gropi, défi du
+//   "home"                  en-tête compact : conseil de Tourinho, défi du
 //                            jour, accès rapide, bannière d'unité — pensé
 //                            pour servir d'écran d'accueil, sans empiler une
 //                            seconde bannière photo par-dessus la première.
@@ -623,8 +623,8 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   const path  = useMemo(()=>buildPath(content, state), [content, state]);
   const stats = useMemo(()=>getPathStats(content, state), [content, state]);
 
-  // ── Conseil de Gropi (popup d'accueil) ───────────────────────────────────
-  // Contexte d'étude = la prochaine leçon de l'unité courante : Gropi parle
+  // ── Conseil de Tourinho (popup d'accueil) ───────────────────────────────────
+  // Contexte d'étude = la prochaine leçon de l'unité courante : Tourinho parle
   // de ce qu'on travaille. pickTip est pur ; c'est GROPI_TIP_VU qui le fige
   // pour la journée (state.gropiJour) et l'ajoute à l'historique — dispatché
   // seulement quand le popup est réellement affiché.
@@ -827,7 +827,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
                 const lay     = unitLayouts[unit.id][li];
                 const prevLay = li===0 ? null : unitLayouts[unit.id][li-1];
 
-                // Tip contextuel de Gropi sur le nœud en cours
+                // Tip contextuel de Tourinho sur le nœud en cours
                 let gropiTip = null;
                 if (isCurrent) {
                   if (lesson.gropiTip) {
@@ -969,7 +969,7 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz, carteIn
     if(!done) {
       setPop(true);
       setFete(true);
-      // Petite fioriture de guitare en même temps que Gropi apparaît.
+      // Petite fioriture de guitare en même temps que Tourinho apparaît.
       // playLessonComplete() ne déclenche PAS le chargement des samples : si
       // l'audio n'est pas déjà en mémoire, elle ne fait rien et renvoie false.
       // Télécharger plusieurs mégaoctets pour un jingle de 400 ms serait
@@ -1045,12 +1045,12 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz, carteIn
             );
             return <p key={i} style={{margin:0,fontSize:T.body,lineHeight:1.7,color:C.text}}>{b.text}</p>;
           })}
-          {/* Le conseil de Gropi propre à la leçon, en fin de lecture : un
+          {/* Le conseil de Tourinho propre à la leçon, en fin de lecture : un
               geste concret pour mettre en pratique ce qu'on vient de lire.
               Si le dernier bloc est déjà une bulle de Gropi, on ne remet
               pas une seconde mascotte juste en dessous. */}
           {lesson.gropiTip && (
-            <GropiCoach variant="tip" eyebrow="Le conseil de Gropi"
+            <GropiCoach variant="tip" eyebrow="Le conseil de Tó"
               mascotte={!["tip","ref"].includes(blocs[blocs.length-1]?.type)}>
               {lesson.gropiTip}
             </GropiCoach>

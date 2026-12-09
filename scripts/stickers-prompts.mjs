@@ -1,5 +1,5 @@
-// Groply — scripts/stickers-prompts.mjs
-// Prompts Gemini (en anglais) des illustrations « Stickers Gropi » : badges
+// Tocaí — scripts/stickers-prompts.mjs
+// Prompts Gemini (en anglais) des illustrations « Stickers Tourinho » : badges
 // et nœuds du parcours. Même trait que la mascotte, découpe d'autocollant à
 // bordure blanche. Un préambule commun + le motif propre à chaque image + la
 // couleur d'accent de sa teinte (+ la rareté pour un badge).
@@ -169,7 +169,7 @@ export const PARCOURS = [
     motif: "a wooden treasure chest with brass corners, wide open, overflowing with gold coins and a couple of guitar picks" },
   // Teaser sous la première unité verrouillée (remplace mascotte-mystere,
   // illisible en petit : le rideau y prenait la moitié de l'image).
-  { id: "gropi_mystere",  label: "Gropi mystère (unité verrouillée)", tint: "primary", cat: "Parcours · Gropi",
+  { id: "gropi_mystere",  label: "Tourinho mystère (unité verrouillée)", tint: "primary", cat: "Parcours · Tourinho",
     detail: "teaser d'unité verrouillée",
     usage: "Usage: shown small (about 48 pixels) next to a short teaser text, so frame it tight: head, horns and one hand only, the question mark as big as the head.",
     motif: "head-and-shoulders of the bull mascot peeking out from behind a big chunky rounded question mark, one hand gripping its edge, one eyebrow raised and a mischievous, inviting smile" },
@@ -224,11 +224,11 @@ export const PARCOURS = [
     detail: "mode d'Ear Training", usage: USAGE_PETIT,
     motif: "a pencil writing a short wavy line of music notes on a small staff, a curved sound wave coming in from the side" },
 
-  // Identité : la tête de Gropi comme logo (à côté du nom, favicon). L'icône
+  // Identité : la tête de Tourinho comme logo (à côté du nom, favicon). L'icône
   // d'app, elle, a son propre prompt (ICONE_APP, plein cadre sans bordure).
-  { id: "logo_gropi", label: "Logo · tête de Gropi", tint: "primary", cat: "Identité",
-    detail: "logo à côté du nom Groply, favicon",
-    usage: "Usage: the app's logo, shown tiny (16 to 32 pixels) next to the name Groply and as a browser tab icon, so keep a bold, simple, roughly round silhouette with very few details.",
+  { id: "logo_gropi", label: "Logo · tête de Tourinho", tint: "primary", cat: "Identité",
+    detail: "logo à côté du nom Tocaí, favicon",
+    usage: "Usage: the app's logo, shown tiny (16 to 32 pixels) next to the name Tocaí and as a browser tab icon, so keep a bold, simple, roughly round silhouette with very few details.",
     motif: "just the head of the bull mascot facing forward, a friendly confident smile, cream horns, brown hair tuft and big round eyes, nothing else" },
 
   // Types de morceau (Outils › Morceaux, « Joue-le maintenant » en leçon).
@@ -253,8 +253,8 @@ export function promptParcours(p) {
 }
 
 // ── Mascotte ─────────────────────────────────────────────────────────────────
-// Poses entières de Gropi (public/mascotte-<pose>.webp, voir design/Gropi.jsx),
-// pas des autocollants : pas de bordure blanche, Gropi en pied comme les 8
+// Poses entières de Tourinho (public/mascotte-<pose>.webp, voir design/Gropi.jsx),
+// pas des autocollants : pas de bordure blanche, Tourinho en pied comme les 8
 // poses d'origine. Seules zen, choix et histoire sont à refaire : dessinées
 // après coup, elles portaient une veste orange et des cornes dorées, un autre
 // personnage à côté du costume mariachi noir.
@@ -270,13 +270,13 @@ export const STYLE_MASCOTTE = [
 ].join(" ");
 
 export const MASCOTTE = [
-  { id: "zen", role: "calme", label: "Gropi zen",
+  { id: "zen", role: "calme", label: "Tourinho zen",
     detail: "erreur, « recommencer sans stress », série à 0, pause",
     motif: "standing relaxed, eyes gently closed and a soft peaceful smile, taking a slow deep breath with one hoof resting on his chest; his acoustic guitar hangs calmly on his back by its strap; two tiny soft breath swirls float near his muzzle" },
-  { id: "choix", role: "choix", label: "Gropi choix",
+  { id: "choix", role: "choix", label: "Tourinho choix",
     detail: "choisir un objectif, une gamme, un chemin (onboarding, Pratique)",
     motif: "standing next to a small wooden signpost with two blank arrows pointing left and right, one hoof on his chin and his head slightly tilted, eyes looking up at the arrows with a curious, eager half-smile; acoustic guitar slung on his back" },
-  { id: "histoire", role: "anecdote", label: "Gropi histoire",
+  { id: "histoire", role: "anecdote", label: "Tourinho histoire",
     detail: "anecdote d'histoire de la musique",
     motif: "a storyteller holding a big open old book with a leather cover in one arm, the other hoof raised with the index up as if saying \"did you know…\", eyebrows raised and an amused, knowing smile; three small music notes float up out of the open book; acoustic guitar slung on his back" },
 ];

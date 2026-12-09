@@ -1,4 +1,4 @@
-// Groply — store/leveling.js
+// Tocaí — store/leveling.js
 // Source de vérité UNIQUE pour la courbe d'XP et de niveaux.
 //
 // ── Recalibrage (audit §7.4) ──────────────────────────────────────────────

@@ -1,12 +1,12 @@
-// Groply — morceaux/titres/bossaPouceDoigts.js
-// Bossa nova Lam7 – Ré7 — exercice original écrit pour Groply.
+// Tocaí — morceaux/titres/bossaPouceDoigts.js
+// Bossa nova Lam7 – Ré7 — exercice original écrit pour Tocaí.
 // Pouce : La / Mi sur Lam7, Ré / La sur Ré7, un temps sur deux chacun.
 // Doigts : mesure impaire sur les colonnes 0, 6 et 12 (3 + 3 + 2 croches),
 // mesure paire sur les colonnes 4 et 10.
 export default {
   id: "bossa-pouce-doigts",
   titre: "Bossa nova Lam7 – Ré7",
-  auteur: "Exercice original Groply",
+  auteur: "Exercice original Tocaí",
   description: "Le pouce marque chaque temps, fondamentale puis quinte ; les doigts posent l'accord à contretemps, sur un rythme qui s'étale sur deux mesures.",
   niveau: "intermediaire",
   type: "riff",
@@ -14,7 +14,7 @@ export default {
   tonalite: "La mineur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   accords: ["Am7", "D7"],
   grille: ["Am7", "Am7", "D7", "D7", "Am7", "Am7", "D7", "D7", "Am7"],
   tab: `

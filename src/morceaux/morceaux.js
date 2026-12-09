@@ -1,4 +1,4 @@
-// Groply — morceaux/morceaux.js
+// Tocaí — morceaux/morceaux.js
 // Logique PURE du lecteur de morceaux (aucun import audio ni React) :
 // analyse de la tab d'un morceau, découpage A–B, vitesse, décompte. Tout
 // est testé dans test/morceaux.test.mjs ; Morceaux.jsx ne fait qu'appeler

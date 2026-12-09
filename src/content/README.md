@@ -197,9 +197,9 @@ dans `LECONS`).
 `tip`) ou exercice sur le manche (`type: "fretboard_exercise"`, `stages`).
 `courseLink` / `unlockedBy` désignent les leçons qui les débloquent.
 
-## Conseils de Gropi
+## Conseils de Tourinho
 
-Gropi (la mascotte) parle à deux endroits : le **conseil de la leçon**, écrit
+Tourinho (la mascotte) parle à deux endroits : le **conseil de la leçon**, écrit
 dans chaque leçon, et le **conseil du jour** du popup d'accueil, tiré d'un
 catalogue.
 
@@ -223,7 +223,7 @@ export default {
   recalculées par `scripts/verifier-contenu.mjs`, comme dans le reste du
   contenu.
 - Affiché avec la pose « idée » : en fin de leçon (bulle « Le conseil de
-  Gropi ») et dans la bulle de Gropi sur le nœud « En cours » du Parcours.
+  Tourinho ») et dans la bulle de Tourinho sur le nœud « En cours » du Parcours.
 - Une leçon sans `gropiTip` n'est pas une erreur : le vérificateur le
   signale en simple rappel, et le Parcours affiche un message générique.
 

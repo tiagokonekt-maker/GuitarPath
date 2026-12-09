@@ -1,4 +1,4 @@
-// Groply — src/music/orthographe.js
+// Tocaí — src/music/orthographe.js
 // ORTHOGRAPHE DES NOTES : écrire chaque note comme un musicien l'écrirait
 // dans sa tonalité — Sib en Fa majeur (et non La#), Mib-Solb-Sib pour Mib m,
 // Solb comme note bleue du blues en Do.

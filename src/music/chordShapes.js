@@ -1,4 +1,4 @@
-// Groply — music/chordShapes.js
+// Tocaí — music/chordShapes.js
 // Formes d'accords mobiles, système CAGED.
 //
 // Principe : un guitariste ne mémorise pas 12 × N accords, il mémorise

@@ -1,4 +1,4 @@
-// Groply — screens/ExercisesScreen.jsx
+// Tocaí — screens/ExercisesScreen.jsx
 import { useState, useEffect, useRef, useMemo } from "react";
 import { MODULE, R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
@@ -345,7 +345,7 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
             <ResultScreen
               confetti pose="celebrate" anim="cheer" gropiSize={130}
               title="Bien joué !"
-              subtitle="Gropi a tout entendu depuis ici. Continue comme ça. 🎸"
+              subtitle="Tó a tout entendu depuis ici. Continue comme ça. 🎸"
               actions={<Button size="lg" full tone="green" onClick={onBack}>Retour</Button>}
               style={{ padding: "20px 16px" }}
             >

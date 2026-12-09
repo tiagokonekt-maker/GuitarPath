@@ -1,5 +1,5 @@
-// Groply — morceaux/titres/chankFunk.js
-// Chank funk en Lam7 — riff original écrit pour Groply.
+// Tocaí — morceaux/titres/chankFunk.js
+// Chank funk en Lam7 — riff original écrit pour Tocaí.
 // Lam7 en barré case 5 sur les cordes 4 à 1 ; « x » = ghost note étouffée.
 // Deux accords ne sont jamais sur des colonnes voisines (sinon « 55 » serait
 // lu comme la case 55) : il y a toujours au moins un x entre deux.
@@ -7,7 +7,7 @@
 export default {
   id: "chank-funk",
   titre: "Chank funk en Lam7",
-  auteur: "Riff original Groply",
+  auteur: "Riff original Tocaí",
   description: "Seize doubles-croches par mesure, la main droite ne s'arrête jamais : quelques accords de Lam7 (case 5) au milieu des ghost notes étouffées (x).",
   niveau: "intermediaire",
   type: "riff",
@@ -15,7 +15,7 @@ export default {
   tonalite: "La mineur (dorien)",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   tab: `
 e|5xx5xx5xxx5xxx5-|xx5xxx5x5xx5xx5-|5xx5xx5xxx5xxx5-|xx5xxx5x5xx5xx5-|
 B|5xx5xx5xxx5xxx5-|xx5xxx5x5xx5xx5-|5xx5xx5xxx5xxx5-|xx5xxx5x5xx5xx5-|

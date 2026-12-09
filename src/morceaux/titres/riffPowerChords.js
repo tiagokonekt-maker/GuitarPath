@@ -1,11 +1,11 @@
-// Groply — morceaux/titres/riffPowerChords.js
-// Riff power chords — riff original écrit pour Groply.
+// Tocaí — morceaux/titres/riffPowerChords.js
+// Riff power chords — riff original écrit pour Tocaí.
 // Mi5 (0-2), Sol5 (3-5), La5 (5-7) sur les cordes 6 et 5 ; Ré5 (5-7) et
 // La5 à vide (0-2) sur les cordes 5 et 4.
 export default {
   id: "riff-power-chords",
   titre: "Riff power chords",
-  auteur: "Riff original Groply",
+  auteur: "Riff original Tocaí",
   description: "Mi5 en croches, puis Sol5, La5 et Ré5 : la même forme à deux doigts qui glisse sur le manche.",
   niveau: "debutant",
   type: "riff",
@@ -13,7 +13,7 @@ export default {
   tonalite: "Mi mineur",
   mesure: "4/4",
   colsParMesure: 16,
-  licence: "Œuvre originale Groply.",
+  licence: "Œuvre originale Tocaí.",
   tab: `
 e|----------------|----------------|----------------|----------------|
 B|----------------|----------------|----------------|----------------|

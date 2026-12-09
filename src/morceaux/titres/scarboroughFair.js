@@ -1,7 +1,7 @@
-// Groply — morceaux/titres/scarboroughFair.js
+// Tocaí — morceaux/titres/scarboroughFair.js
 // Scarborough Fair — air traditionnel anglais (ballade « The Elfin Knight »).
 // Licence : domaine public (traditionnel). Mélodie seule, sans paroles,
-// une octave plus bas (convention guitare) ; tablature originale Groply.
+// une octave plus bas (convention guitare) ; tablature originale Tocaí.
 // Les notes liées d'une mesure à l'autre sont tenues : mesure 14 = silence
 // apparent, le Do de la mesure 13 continue de sonner.
 export default {
@@ -15,7 +15,7 @@ export default {
   tonalite: "Ré dorien",
   mesure: "3/4",
   colsParMesure: 12,
-  licence: "Domaine public — air traditionnel anglais. Tablature originale Groply, sans paroles.",
+  licence: "Domaine public — air traditionnel anglais. Tablature originale Tocaí, sans paroles.",
   melodie: "Ré Ré | La La | Mi Fa Mi | Ré | La Do | Ré Do | La Si Sol | La | Ré | Ré Ré | Do La | La Sol Fa | Mi Do | Ré La | Sol Fa | Mi Ré Do | Ré",
   tab: `
 e|------------|------------|------------|------------|

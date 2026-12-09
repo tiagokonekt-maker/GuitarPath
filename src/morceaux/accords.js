@@ -1,4 +1,4 @@
-// Groply — morceaux/accords.js
+// Tocaí — morceaux/accords.js
 // Formes d'accords ouverts utilisées par les morceaux, au format attendu
 // par ChordDiagram (diagrams.jsx) : frets[0] = corde 6 (Mi grave) …
 // frets[5] = corde 1 (Mi aigu), -1 = corde non jouée, 0 = à vide.

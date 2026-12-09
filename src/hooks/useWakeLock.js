@@ -1,4 +1,4 @@
-// Groply — hooks/useWakeLock.js
+// Tocaí — hooks/useWakeLock.js
 //
 // ── Le problème ───────────────────────────────────────────────────────────
 // Par défaut, le téléphone éteint l'écran après un délai d'inactivité

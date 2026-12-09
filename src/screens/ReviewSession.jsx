@@ -1,4 +1,4 @@
-// Groply — screens/ReviewSession.jsx
+// Tocaí — screens/ReviewSession.jsx
 // Session de révision espacée — mélange QCM et manche interactif
 import { useState, useEffect } from "react";
 import { R, T } from "../design/tokens.js";
@@ -238,7 +238,7 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
   const etatDe = (i) => !answered ? "idle" : i === q.a ? "correct" : i === sel ? "wrong" : "muted";
   const monte = suiviFamille && suiviFamille.apres > suiviFamille.avant;
 
-  // Retour après la réponse : explication, Gropi qui réagit en un clin d'œil
+  // Retour après la réponse : explication, Tourinho qui réagit en un clin d'œil
   // (rien n'attend), puis le bouton pour avancer. `avant` : encart inséré
   // au-dessus du bouton (progression de la compétence).
   const retour = (explication, avant = null) => (

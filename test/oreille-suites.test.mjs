@@ -1,4 +1,4 @@
-// Groply — test/oreille-suites.test.mjs
+// Tocaí — test/oreille-suites.test.mjs
 // Suites d'accords et accord en tonalité : les NOMS d'accords d'abord, les
 // chiffres romains seulement après la leçon du chiffrage (harm-c5-02), puis
 // à dose croissante, jamais à 100 %. La correction donne les deux une fois

@@ -1,4 +1,4 @@
-// Groply — content/liens-morceaux.js
+// Tocaí — content/liens-morceaux.js
 // Leçons ↔ morceaux : quels morceaux d'Outils › Morceaux (src/morceaux/
 // catalogue.js) mettent en pratique ce qu'une leçon vient d'enseigner.
 //

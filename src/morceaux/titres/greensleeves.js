@@ -1,6 +1,6 @@
-// Groply — morceaux/titres/greensleeves.js
+// Tocaí — morceaux/titres/greensleeves.js
 // Greensleeves — air traditionnel anglais (fin du XVIe siècle).
-// Licence : domaine public (traditionnel). Tablature écrite pour Groply.
+// Licence : domaine public (traditionnel). Tablature écrite pour Tocaí.
 // La 1re mesure ne contient que l'anacrouse (La, sur le 3e temps).
 export default {
   id: "greensleeves",
@@ -13,7 +13,7 @@ export default {
   tonalite: "La mineur",
   mesure: "3/4",
   colsParMesure: 12,
-  licence: "Domaine public — air traditionnel anglais. Tablature originale Groply.",
+  licence: "Domaine public — air traditionnel anglais. Tablature originale Tocaí.",
   melodie: "La | Do Ré | Mi Fa Mi | Ré Si | Sol La Si | Do La | La Sol# La | Si Sol# | Mi La | Do Ré | Mi Fa Mi | Ré Si | Sol La Si | Do Si La | Sol# Fa# Sol# | La | La",
   tab: `
 e|------------|------------|0-----1-0---|------------|

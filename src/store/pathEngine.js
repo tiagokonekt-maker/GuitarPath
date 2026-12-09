@@ -1,4 +1,4 @@
-// Groply — store/pathEngine.js
+// Tocaí — store/pathEngine.js
 // Moteur du Parcours : découpe le contenu en unités, calcule le déblocage,
 // et applique la personnalisation issue du test de placement.
 //

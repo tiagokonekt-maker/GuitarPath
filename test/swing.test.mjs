@@ -1,4 +1,4 @@
-// Groply — test/swing.test.mjs
+// Tocaí — test/swing.test.mjs
 // Swing partagé batterie / basse / accompagnement (src/jam/music/groove.js).
 // Le défaut corrigé : avec un pack, le Transport est à swing 0 et seule la
 // batterie swinguait — les croches faibles de la basse et de l'accompagnement

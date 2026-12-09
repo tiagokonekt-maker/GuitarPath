@@ -1,4 +1,4 @@
-// Groply — store/reducer.js
+// Tocaí — store/reducer.js
 // Reducer principal — toutes les actions de l'app.
 //
 // Deux changements structurels par rapport à la version précédente :
@@ -287,7 +287,7 @@ function reducer(state, action) {
       break;
 
     case "GROPI_TIP_VU": {
-      // Un conseil de Gropi vient d'être montré : il devient le conseil du
+      // Un conseil de Tourinho vient d'être montré : il devient le conseil du
       // jour (stable jusqu'à demain ou « Un autre conseil ») et entre dans
       // l'historique, pour ne pas revenir avant d'avoir épuisé le pool.
       if (typeof action.id !== "string" || !action.id) break;

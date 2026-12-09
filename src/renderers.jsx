@@ -1,4 +1,4 @@
-// Groply — src/renderers.jsx
+// Tocaí — src/renderers.jsx
 // Contexte des composants de rendu lourds (diagrammes, manche interactif).
 //
 // Pourquoi un fichier à part plutôt que le contexte dans App.jsx : les écrans
