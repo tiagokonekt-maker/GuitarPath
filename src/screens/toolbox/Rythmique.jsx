@@ -119,6 +119,13 @@ export function Rythmique() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {/* ── Outil en cours de développement : les sons sont provisoires ── */}
+      <p role="note" style={{
+        margin: 0, padding: "8px 12px", borderRadius: R.md, fontSize: T.small, lineHeight: 1.5,
+        color: C.amberD, background: C.amberL, border: `1px solid ${C.amberBorder}`,
+      }}>
+        <strong>En cours de développement.</strong> Les sons de guitare sont provisoires : des enchaînements plus naturels arrivent.
+      </p>
       {/* ── Choix du motif : une rangée qui défile, groupée par famille ── */}
       <div ref={rangeeRef} role="radiogroup" aria-label="Rythmique" style={{
         display: "flex", gap: 6, alignItems: "center", overflowX: "auto",
