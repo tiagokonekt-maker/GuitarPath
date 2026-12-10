@@ -1,5 +1,5 @@
-// Groply — src/screens/ToolboxScreen.jsx
-// Boîte à outils : métronome, accordeur, lecteur d'accords, manche,
+// Tocaí — src/screens/ToolboxScreen.jsx
+// Boîte à outils : métronome, rythmiques de grattage, accordeur, lecteur d'accords, manche,
 // éditeur de tablature, lecteur de morceaux, et accès à Jam Session / Ear Training.
 //
 // Chaque outil vit dans son propre module (src/screens/toolbox/) et n'est
@@ -14,6 +14,7 @@ import { relief } from "../design/hooks.js";
 import { BackButton, LoadingScreen, ScreenHero } from "../design/ui.jsx";
 
 const Metronome   = lazy(() => import("./toolbox/Metronome.jsx").then(m => ({ default: m.Metronome })));
+const Rythmique   = lazy(() => import("./toolbox/Rythmique.jsx").then(m => ({ default: m.Rythmique })));
 const Tuner       = lazy(() => import("./toolbox/Tuner.jsx").then(m => ({ default: m.Tuner })));
 const ChordPlayer = lazy(() => import("./toolbox/ChordPlayer.jsx").then(m => ({ default: m.ChordPlayer })));
 const TabEditor   = lazy(() => import("./toolbox/TabEditor.jsx").then(m => ({ default: m.TabEditor })));
@@ -25,6 +26,7 @@ const ONGLETS_OUTILS = [
 // `sticker` : illustration de l'onglet (icône en repli). Accords, Manche, Jam
 // et Ear Training reprennent l'emblème déjà vu ailleurs pour la même chose.
   { id:"metronome", label:"Métronome",    icon:"clock",       sticker:"outil_metronome" },
+  { id:"rythmique", label:"Rythmique",    icon:"music",       sticker:"module_rhythm" },
   { id:"tuner",     label:"Accordeur",    icon:"microphone",  sticker:"outil_accordeur" },
   { id:"chords",    label:"Accords",      icon:"music",       sticker:"module_harmony" },
   { id:"neck",      label:"Manche",       icon:"guitar-pick", sticker:"module_neck" },
@@ -44,6 +46,7 @@ const ID_PANNEAU = "outil-panneau";
 
 const OUTIL_PAR_ID = {
   metronome: Metronome,
+  rythmique: Rythmique,
   tuner:     Tuner,
   chords:    ChordPlayer,
   tablature: TabEditor,

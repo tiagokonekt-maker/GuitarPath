@@ -1,4 +1,4 @@
-// Groply — screens/SettingsScreen.jsx
+// Tocaí — screens/SettingsScreen.jsx
 //
 // ── Ce qui change ─────────────────────────────────────────────────────────
 // §5.6 Les `window.confirm` sont remplacés par ConfirmDialog : dialogue
@@ -129,7 +129,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
   };
 
   const exportProgress = () => {
-    const payload = { exportedAt:new Date().toISOString(), app:"Groply", version:4, state };
+    const payload = { exportedAt:new Date().toISOString(), app:"Tocaí", version:4, state };
     const blob = new Blob([JSON.stringify(payload,null,2)], { type:"application/json" });
     const url  = URL.createObjectURL(blob);
     const a    = document.createElement("a");
@@ -264,7 +264,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
         <SettingsSection title="Crédits des sons">
           <Card style={{ display:"flex", flexDirection:"column", gap:12 }}>
             <p style={{ margin:0, fontSize:T.small, color:C.text2, lineHeight:1.6 }}>
-              Les instruments du backing de la Jam sont de vrais instruments
+              Les instruments de la Jam et de l'entraîneur de rythmiques sont de vrais instruments
               enregistrés, partagés librement par leurs auteurs.
             </p>
             <ul style={{ margin:0, padding:0, listStyle:"none", display:"flex", flexDirection:"column", gap:10 }}>
@@ -275,7 +275,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
                   <a href={c.url} target="_blank" rel="noopener noreferrer" style={{ color:C.text2 }}>{c.oeuvre}</a>
                   {`, ${c.auteur}. Licence `}
                   <a href={c.licenceUrl} target="_blank" rel="noopener noreferrer" style={{ color:C.text2 }}>{c.licence}</a>
-                  {c.licence.startsWith("CC BY") ? ", échantillons convertis en MP3 et raccourcis." : "."}
+                  {c.licence.startsWith("CC BY") ? `, ${c.modifications ?? "échantillons convertis en MP3 et raccourcis"}.` : "."}
                 </li>
               ))}
             </ul>

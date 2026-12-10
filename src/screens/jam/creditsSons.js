@@ -1,6 +1,7 @@
-// Groply — screens/jam/creditsSons.js
-// Crédits des échantillons du backing de la Jam, affichés dans les Réglages.
-// Les licences CC-BY (piano, Rhodes) EXIGENT ce crédit visible dans l'app ;
+// Tocaí — screens/jam/creditsSons.js
+// Crédits des échantillons de la Jam et de l'entraîneur de rythmiques,
+// affichés dans les Réglages.
+// Les licences CC-BY (piano, Rhodes, guitare de la Rythmique) EXIGENT ce crédit visible dans l'app ;
 // les sons CC0 n'en demandent pas, on les cite quand même.
 // Détail des fichiers : public/audio/hd/SOURCES.txt.
 
@@ -20,6 +21,42 @@ export const CREDITS_SONS = [
     licence: "CC BY 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
     url: "https://github.com/sfzinstruments/jlearman.jRhodes3d",
+  },
+  {
+    instrument: "Guitare folk (Rythmique)",
+    oeuvre: "GuitarSet",
+    auteur: "Q. Xi, R. Bittner, J. Pauwels, X. Ye, J. P. Bello (NYU MARL)",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    url: "https://zenodo.org/records/3371780",
+    modifications: "coups isolés découpés dans les enregistrements micro, réaccordés, certains transposés d’un ou deux demi-tons",
+  },
+  {
+    instrument: "Frappes et golpes (Rythmique)",
+    oeuvre: "Guitar percussion",
+    auteur: "CGEffex",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    url: "https://freesound.org/people/CGEffex/packs/7711/",
+    modifications: "aperçus MP3 de Freesound, coups isolés découpés",
+  },
+  {
+    instrument: "Golpe (Rythmique)",
+    oeuvre: "Tap.wav",
+    auteur: "digifishmusic",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    url: "https://freesound.org/people/digifishmusic/sounds/41990/",
+    modifications: "aperçu MP3 de Freesound, raccourci",
+  },
+  {
+    instrument: "Golpe (Rythmique)",
+    oeuvre: "Natural guitar percussion",
+    auteur: "ukkva",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    url: "https://freesound.org/people/ukkva/sounds/113621/",
+    modifications: "aperçus MP3 de Freesound",
   },
   {
     instrument: "Basse",
