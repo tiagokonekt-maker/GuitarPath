@@ -199,21 +199,16 @@ export function useProgress(userId) {
 
   /**
    * Suppression du compte et de toutes les données associées (RGPD art. 17).
-   * Passe par une Edge Function : la suppression d'un utilisateur `auth`
-   * exige la clé `service_role`, qui ne doit JAMAIS être présente côté
-   * client. Le SQL de la fonction est dans sql/02-delete-account.sql.
+   * Passe par la fonction SQL `delete_own_account` (sql/02-delete-account.sql) :
+   * elle ne peut supprimer QUE le compte de la session en cours, sans clé
+   * secrète. L'Edge Function appelée auparavant n'était pas déployée : la
+   * suppression échouait toujours (404).
    */
   const deleteAccount = useCallback(async () => {
     if (!userId) return { ok: false, error: 'Aucune session.' };
     try {
-      const { error } = await supabase.functions.invoke('delete-account', { body: {} });
-      if (error) {
-        // Le message générique de supabase-js (« Edge Function returned a
-        // non-2xx status code ») n'aide personne : on lit celui de la fonction.
-        let message = error.message;
-        try { message = (await error.context?.json())?.error || message; } catch { /* corps illisible */ }
-        return { ok: false, error: message };
-      }
+      const { error } = await supabase.rpc('delete_own_account');
+      if (error) return { ok: false, error: error.message };
       purgerSuppressionCompte(localStorage, userId);
       jetonRef.current = null;
       await supabase.auth.signOut();

@@ -45,7 +45,7 @@ function forcePwd(pwd) {
 
 export function AuthScreen({
   onSignIn, onSignUp, onResetPassword, onUpdatePassword, onResendConfirmation,
-  recovery = false, initialError = null,
+  recovery = false, initialError = null, initialInfo = null,
 }) {
   const C = useC();
   const [mode, setMode]         = useState(recovery ? 'newPassword' : 'login');
@@ -53,7 +53,7 @@ export function AuthScreen({
   const [password, setPassword] = useState('');
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState(initialError);
-  const [success, setSuccess]   = useState(null);
+  const [success, setSuccess]   = useState(initialInfo);
   const [showPwd, setShowPwd]   = useState(false);
 
   const isRecovery = recovery || mode === 'newPassword';

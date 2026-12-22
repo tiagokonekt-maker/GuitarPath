@@ -37,8 +37,9 @@ import { TABS, NAV_HEIGHT } from "./design/nav.js";
 import { Gropi } from "./design/Gropi.jsx";
 import { ThemeProvider, useC } from "./design/ThemeContext.jsx";
 import { loadState, saveState, loadContent, mergeStates, defaultState, STATE_KEY } from "./store/state.js";
-import { preparerStockagePour, purgerDonneesPersonnelles, delaiNouvelEssai } from "./store/compte.js";
+import { preparerStockagePour, purgerDonneesPersonnelles, garderNonSynchronise, delaiNouvelEssai } from "./store/compte.js";
 import { reducer } from "./store/reducer.js";
+import { serieActuelle } from "./store/serie.js";
 import { BADGES, computeNewBadges } from "./store/badges.js";
 import { buildReviewSession } from "./store/reviewEngine.js";
 import { questionsGenereesPour } from "./store/generateurs.js";
@@ -130,7 +131,7 @@ export default function App() {
 
 function AppInner({ onThemeChange }) {
   const {
-    user, loading: authLoading, recovery, linkError,
+    user, loading: authLoading, recovery, linkError, linkInfo,
     signIn, signUp, signOut, resetPassword, updatePassword, resendConfirmation,
   } = useAuth();
   const { loadProgress, saveProgress, flush, syncOfflineData, deleteAccount } = useProgress(user?.id);
@@ -232,16 +233,22 @@ function AppInner({ onThemeChange }) {
     setChargementEchoue(false);
     setEssaiChargement(0);
   }
+  // Vrai une fois la progression cloud lue pour le compte en cours : jusque-là,
+  // l'état local peut contenir du travail que le cloud n'a pas.
+  const cloudLuRef = useRef(false);
   const dernierUserRef = useRef(userId);
   useEffect(() => {
     const avant = dernierUserRef.current;
     dernierUserRef.current = userId;
+    const cloudLu = cloudLuRef.current;
+    cloudLuRef.current = false;
     if (userId) {
       if (!preparerStockagePour(userId, localStorage)) return;
     } else {
       // Au démarrage (personne n'était connecté), rien à purger : on ne
       // réagit qu'à la transition « connecté → déconnecté ».
       if (!avant) return;
+      if (!cloudLu) garderNonSynchronise(localStorage, avant, stateRef.current);
       purgerDonneesPersonnelles(localStorage);
     }
     analytics.reset();
@@ -276,10 +283,14 @@ function AppInner({ onThemeChange }) {
     if (!userId || progressLoaded) return;
     let annule = false;
     let minuteur = null;
+    // Sans réseau, la requête met jusqu'à 25 s à échouer. On passe plus tôt en
+    // mode local ; si elle aboutit ensuite, la fusion se fait normalement.
+    const attente = setTimeout(() => setChargementEchoue(true), navigator.onLine === false ? 0 : 6000);
     loadProgress()
       .then(cloud => {
         if (annule) return;
         if (cloud) fusionnerCloud(cloud);
+        cloudLuRef.current = true;
         setChargementEchoue(false);
         setProgressLoaded(true);
       })
@@ -288,7 +299,7 @@ function AppInner({ onThemeChange }) {
         setChargementEchoue(true);
         minuteur = setTimeout(() => setEssaiChargement(n => n + 1), delaiNouvelEssai(essaiChargement));
       });
-    return () => { annule = true; clearTimeout(minuteur); };
+    return () => { annule = true; clearTimeout(minuteur); clearTimeout(attente); };
   }, [userId, progressLoaded, loadProgress, essaiChargement, fusionnerCloud]);
 
   // Retour du réseau pendant un échec : nouvel essai immédiat.
@@ -594,6 +605,7 @@ function AppInner({ onThemeChange }) {
       onResendConfirmation={resendConfirmation}
       recovery={recovery}
       initialError={linkError}
+      initialInfo={linkInfo}
     />
   );
 
@@ -619,7 +631,11 @@ function AppInner({ onThemeChange }) {
   }
 
   // ── Rendu principal ────────────────────────────────────────────────────
-  const props = { state, dispatch, content, navigate };
+  // Les écrans reçoivent la série du JOUR : la valeur enregistrée ne change
+  // qu'à la séance suivante et restait affichée après des semaines d'absence.
+  const serie = serieActuelle(state);
+  const etatAffiche = serie === state.streak ? state : { ...state, streak: serie };
+  const props = { state: etatAffiche, dispatch, content, navigate };
   const rendreEcran = () => {
     if (showSettings) return (
       <SettingsScreen {...props}
@@ -640,7 +656,7 @@ function AppInner({ onThemeChange }) {
       case "quiz":      return <TrainingScreen {...props} />;
       // « exercises » ouvre directement la liste des exercices de Pratique.
       case "exercises": return <TrainingScreen key="exercices" {...props} vueInitiale="exercices" />;
-      case "progress":  return <ProgressScreen state={state} content={content} onOpenSettings={ouvrirReglages} />;
+      case "progress":  return <ProgressScreen state={etatAffiche} content={content} onOpenSettings={ouvrirReglages} />;
       case "ear":       return <EarTraining onBack={() => navigate(retourEcran || "toolbox")} dispatch={dispatch} state={state} />;
       case "explorer":  return <FretboardExplorer onBack={() => navigate("home")} />;
       case "jam":       return <JamSession onBack={() => navigate(retourEcran || "toolbox")} dispatch={dispatch} state={state} />;

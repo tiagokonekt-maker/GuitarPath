@@ -136,3 +136,21 @@ test("onboarding : `experience` survit à la synchro", () => {
   // Aucun des deux ne la connaît : null, pas undefined.
   assert.equal(mergeStates(base({ onboarding: ancien }), base({ onboarding: ancien })).onboarding.experience, null);
 });
+
+// ── Questions à revoir ───────────────────────────────────────────────────
+const essai = (attempts, lastAttempt) => ({ q1: { correct: true, attempts, lastAttempt } });
+
+test("une question réussie puis ratée reste à revoir après une synchro", () => {
+  const a = base({ quizResults: essai(2, "2026-12-20"), wrongQuiz: ["q1"] });
+  assert.deepEqual(mergeStates(a, a).wrongQuiz, ["q1"]);
+  const autre = base({ quizResults: essai(1, "2026-12-18") });
+  assert.deepEqual(mergeStates(a, autre).wrongQuiz, ["q1"]);
+  assert.deepEqual(mergeStates(autre, a).wrongQuiz, ["q1"]);
+});
+
+test("une question ratée puis réussie sur l'autre appareil n'est plus à revoir", () => {
+  const rate = base({ quizResults: essai(2, "2026-12-20"), wrongQuiz: ["q1"] });
+  const reussi = base({ quizResults: essai(3, "2026-12-21") });
+  assert.deepEqual(mergeStates(rate, reussi).wrongQuiz, []);
+  assert.deepEqual(mergeStates(reussi, rate).wrongQuiz, []);
+});

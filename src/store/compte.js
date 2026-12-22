@@ -68,6 +68,20 @@ export function purgerDonneesPersonnelles(storage) {
 }
 
 /**
+ * Avant la purge de déconnexion : si la progression n'a jamais pu être
+ * synchronisée depuis l'ouverture (travail hors-ligne), on la range dans le
+ * repli de CE compte, repris à sa prochaine connexion. Sinon, une session
+ * révoquée au retour du réseau effaçait tout le travail fait sans connexion.
+ * Rien n'est écrit si les données locales ne sont plus à ce compte (compte
+ * supprimé, appareil déjà passé à quelqu'un d'autre).
+ */
+export function garderNonSynchronise(storage, userId, etat) {
+  if (!userId || !etat || lire(storage, OWNER_KEY) !== userId) return false;
+  ecrire(storage, cleHorsLigne(userId), JSON.stringify(etat));
+  return true;
+}
+
+/**
  * Caches de contenu pédagogique (actuel et ancien nom). Pas des données
  * personnelles — d'où leur absence de la purge de déconnexion, qui évite de
  * retélécharger le contenu — mais effacés lors d'une suppression de compte,

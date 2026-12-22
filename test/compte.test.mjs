@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   interpreterChargementProgression, delaiNouvelEssai,
-  preparerStockagePour, purgerDonneesPersonnelles, cleHorsLigne,
+  preparerStockagePour, purgerDonneesPersonnelles, garderNonSynchronise, cleHorsLigne,
   estRejetDefinitif, evenementsDe, OWNER_KEY, ANALYTICS_QUEUE_KEY,
 } from "../src/store/compte.js";
 
@@ -112,4 +112,19 @@ test("la file analytics ne garde que les événements du compte courant", () => 
   assert.deepEqual(evenementsDe(file, "bob"), [{ user_id: "bob", event: "b" }]);
   assert.deepEqual(evenementsDe(file, null), []);
   assert.deepEqual(evenementsDe(undefined, "bob"), []);
+});
+
+// ── Travail jamais synchronisé ───────────────────────────────────────────
+test("le travail fait hors-ligne survit à une déconnexion forcée", () => {
+  const s = memoire({ [OWNER_KEY]: "alice", groply_state: '{"xp":50}' });
+  assert.equal(garderNonSynchronise(s, "alice", { xp: 50 }), true);
+  purgerDonneesPersonnelles(s);
+  assert.deepEqual(s.dump(), { [cleHorsLigne("alice")]: '{"xp":50}' });
+});
+
+test("rien n'est gardé après une suppression de compte ni pour un autre compte", () => {
+  const vide = memoire();
+  assert.equal(garderNonSynchronise(vide, "alice", { xp: 50 }), false);
+  assert.deepEqual(vide.dump(), {});
+  assert.equal(garderNonSynchronise(memoire({ [OWNER_KEY]: "bob" }), "alice", { xp: 50 }), false);
 });

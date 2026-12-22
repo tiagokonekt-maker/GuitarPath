@@ -31,7 +31,7 @@ import {
   Button, Card, ConfirmDialog, Eyebrow, IconButton, ListGroup, ListRow,
   ScreenHero, SectionTitle, Segmented,
 } from "../design/ui.jsx";
-import { listSampleUrls, SAMPLE_COUNT } from "../audioEngine.js";
+import { listerSonsHorsLigne } from "../sonsHorsLigne.js";
 import { CREDITS_SONS } from "./jam/creditsSons.js";
 import { statistiquesActivees, definirStatistiquesActivees, signalNavigateurRefus } from "../analytics.js";
 
@@ -110,12 +110,19 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
       setAudioOffline({ ok:false, msg:"Ton navigateur ne gère pas le mode hors-ligne." });
       return;
     }
-    navigator.serviceWorker.getRegistration().then(reg => {
+    navigator.serviceWorker.getRegistration().then(async reg => {
       if (!reg?.active) {
         setAudioOffline({ ok:false, msg:"Mode hors-ligne indisponible pour l'instant. Recharge l'app et réessaie." });
         return;
       }
-      setAudioOffline({ ok:true, msg:`Téléchargement des ${SAMPLE_COUNT} sons…` });
+      setAudioOffline({ ok:true, msg:"Préparation du téléchargement…" });
+      let urls;
+      try { urls = await listerSonsHorsLigne(); }
+      catch {
+        setAudioOffline({ ok:false, msg:"Téléchargement impossible. Vérifie ta connexion et réessaie." });
+        return;
+      }
+      setAudioOffline({ ok:true, msg:`Téléchargement des ${urls.length} sons…` });
       const auMessage = (e) => {
         if (e.data?.type !== "AUDIO_CACHED") return;
         navigator.serviceWorker.removeEventListener("message", auMessage);
@@ -124,7 +131,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
           : { ok:false, msg:`${e.data.count} sons sur ${e.data.total} enregistrés. Réessaie avec une meilleure connexion.` });
       };
       navigator.serviceWorker.addEventListener("message", auMessage);
-      reg.active.postMessage({ type:"PRECACHE_AUDIO", urls: listSampleUrls() });
+      reg.active.postMessage({ type:"PRECACHE_AUDIO", urls });
     });
   };
 
@@ -243,9 +250,9 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
         <SettingsSection title="Audio">
           <Card style={{ display:"flex", flexDirection:"column", gap:12 }}>
             <p style={{ margin:0, fontSize:T.small, color:C.text2, lineHeight:1.6 }}>
-              Les sons de guitare sont téléchargés à la première écoute. Tu peux
-              les enregistrer maintenant pour qu'ils fonctionnent sans connexion
-              — compte quelques mégaoctets, à faire de préférence en Wi-Fi.
+              Les sons sont téléchargés à la première écoute. Tu peux tous les
+              enregistrer maintenant (guitare, Jam Session, Rythmique) pour jouer
+              sans connexion : environ 17 Mo, à faire de préférence en Wi-Fi.
             </p>
             <Button variant="secondary" full icon="download" onClick={activerAudioOffline}>
               Rendre l'audio disponible hors-ligne

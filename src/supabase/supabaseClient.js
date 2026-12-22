@@ -37,18 +37,19 @@ export const sessionDepuisUrl = (() => {
   if (typeof window === 'undefined') return Promise.resolve(null);
   const url = new URL(window.location.href);
   const code = url.searchParams.get('code');
+  const lien = url.searchParams.get('lien');   // posé par signUp (useAuth.js)
   const erreurLien = url.searchParams.get('error_description') || url.searchParams.get('error');
   if (!code && !erreurLien) return Promise.resolve(null);
 
   // L'URL est nettoyée tout de suite : un rechargement ou un partage ne doit
   // pas rejouer un code déjà consommé.
-  for (const k of ['code', 'error', 'error_code', 'error_description']) url.searchParams.delete(k);
+  for (const k of ['code', 'lien', 'error', 'error_code', 'error_description']) url.searchParams.delete(k);
   try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch { /* noop */ }
 
-  if (!code) return Promise.resolve({ erreur: { message: erreurLien } });
+  if (!code) return Promise.resolve({ erreur: { message: erreurLien }, lien });
   return supabase.auth.exchangeCodeForSession(code)
-    .then(({ data, error }) => (error ? { erreur: error } : { redirectType: data?.redirectType ?? null }))
-    .catch(erreur => ({ erreur }));
+    .then(({ data, error }) => (error ? { erreur: error, lien } : { redirectType: data?.redirectType ?? null }))
+    .catch(erreur => ({ erreur, lien }));
 })();
 
 // ── Jeton d'accès mis en cache ────────────────────────────────────────────
@@ -60,5 +61,7 @@ supabase.auth.getSession().then(({ data }) => { cachedToken = data?.session?.acc
 supabase.auth.onAuthStateChange((_e, session) => { cachedToken = session?.access_token ?? null; });
 
 export const getCachedAccessToken = () => cachedToken;
+/** Clé sous laquelle supabase-js range la session sur l'appareil. */
+export const CLE_SESSION = supabase.auth.storageKey;
 export const SUPABASE_REST = SUPABASE_URL ? `${SUPABASE_URL}/rest/v1` : '';
 export const SUPABASE_KEY = SUPABASE_ANON_KEY;

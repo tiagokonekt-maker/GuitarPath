@@ -6,14 +6,10 @@
 -- le client n'a pas — et ne doit surtout pas avoir. La clé `service_role`
 -- contourne tout le RLS : elle ne doit JAMAIS se trouver dans le navigateur.
 --
--- Deux mises en œuvre possibles. La fonction SQL ci-dessous est la plus
--- simple ; l'Edge Function supabase/functions/delete-account/index.ts (à la
--- racine du dépôt, disposition par défaut de la CLI) est celle qu'appelle le
--- client via supabase.functions.invoke('delete-account'). Déploiement :
---   supabase functions deploy delete-account
--- avec les secrets GROPLY_HASH_SALT et GROPLY_ORIGIN (voir l'en-tête du
--- fichier). La table deletion_log ci-dessous doit exister AVANT le premier
--- appel : la fonction y écrit en premier et refuse de continuer sinon.
+-- Deux mises en œuvre possibles. Le client appelle la fonction SQL ci-dessous
+-- (supabase.rpc('delete_own_account')) : aucun secret, rien à déployer à part.
+-- L'Edge Function supabase/functions/delete-account/index.ts est une variante,
+-- ni déployée ni appelée aujourd'hui ; elle seule écrit dans deletion_log.
 -- ═══════════════════════════════════════════════════════════════════════════
 
 -- ── Option A : fonction SQL SECURITY DEFINER ──────────────────────────────
@@ -47,7 +43,7 @@ $$;
 revoke all on function public.delete_own_account() from public, anon;
 grant execute on function public.delete_own_account() to authenticated;
 
--- Appel depuis le client (alternative à l'Edge Function) :
+-- Appel depuis le client (src/supabase/useProgress.js) :
 --   await supabase.rpc('delete_own_account');
 
 

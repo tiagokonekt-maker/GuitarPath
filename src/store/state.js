@@ -5,6 +5,7 @@
 import { levelFromXp, sanitizeXp } from "./leveling.js";
 import { defaultDailyXp } from "./xp.js";
 import { fusionnerVus, GROPI_VUS_MAX } from "./gropiHistorique.js";
+import { fusionnerSeries } from "./serie.js";
 // Les dates vivent maintenant dans dates.js (heure LOCALE, pas UTC).
 // Réexportées ici pour ne casser aucun import existant.
 import { todayStr, weekStr, dayStr, daysAgoStr, daysBetween, normalizeWeek, compareWeeks } from "./dates.js";
@@ -202,9 +203,8 @@ export const mergeStates = (local, cloud) => {
   // Progression globale
   m.xp = sanitizeXp(maxNum(L.xp, C.xp));
   m.level = levelFromXp(m.xp);
-  m.streak = maxNum(L.streak, C.streak);
+  Object.assign(m, fusionnerSeries(L, C));   // streak, streakFreezes
   m.lastSessionDate = maxStr(L.lastSessionDate, C.lastSessionDate);
-  m.streakFreezes = maxNum(L.streakFreezes, C.streakFreezes);
 
   // Leçons : union, on conserve la date la plus ancienne (première complétion)
   m.completedLessons = { ...C.completedLessons, ...L.completedLessons };
@@ -234,8 +234,19 @@ export const mergeStates = (local, cloud) => {
           lastAttempt: maxStr(cr.lastAttempt, lr.lastAttempt) }
       : lr;
   }
-  m.wrongQuiz = [...new Set([...(L.wrongQuiz || []), ...(C.wrongQuiz || [])])]
-    .filter(id => !m.quizResults[id]?.correct);
+  // À revoir : `correct` reste acquis après une première réussite, il ne dit
+  // donc pas si la DERNIÈRE réponse était juste (s'y fier retirait, à chaque
+  // synchro, toute question réussie puis ratée). Quand un seul côté la garde,
+  // c'est celui qui y a répondu en dernier qui décide ; à égalité, on la garde.
+  const suivreAutre = (id, avec, sans) => {
+    const a = avec.quizResults?.[id], b = sans.quizResults?.[id];
+    const da = a?.lastAttempt || "", db = b?.lastAttempt || "";
+    return da !== db ? db > da : (b?.attempts || 0) > (a?.attempts || 0);
+  };
+  m.wrongQuiz = [...new Set([...L.wrongQuiz, ...C.wrongQuiz])].filter(id => {
+    const enL = L.wrongQuiz.includes(id), enC = C.wrongQuiz.includes(id);
+    return enL && enC ? true : enL ? !suivreAutre(id, L, C) : !suivreAutre(id, C, L);
+  });
 
   // Révision espacée : on garde l'entrée la plus RÉCENTE, puis la plus
   // travaillée. Garder d'abord la plus travaillée faisait perdre un échec

@@ -36,7 +36,7 @@ VITE_SUPABASE_ANON_KEY=...
 ## Notes de déploiement (Supabase)
 
 - SQL à exécuter dans l'ordre, dans le SQL Editor : `sql/01-rls-progress.sql`, `sql/02-delete-account.sql`, `sql/03-limites-et-retention.sql` (ce dernier exige l'extension pg_cron : Database → Extensions).
-- Edge Function de suppression de compte : `supabase/functions/delete-account/`. Depuis la racine du dépôt : `supabase secrets set GROPLY_HASH_SALT=... GROPLY_ORIGIN=https://...` puis `supabase functions deploy delete-account`. Détails dans `CHANGELOG-CORRECTIFS.md`.
+- Suppression de compte : l'app appelle la fonction SQL `delete_own_account()` créée par `sql/02-delete-account.sql`. L'Edge Function `supabase/functions/delete-account/` est une variante qui n'est ni déployée ni appelée.
 
 ## Structure
 
