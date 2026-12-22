@@ -6,17 +6,19 @@
 //      5, 15 ou 30 min, qui enchaîne des activités existantes. Chaque étape
 //      est faite quand la progression RÉELLE le dit : rien ne se coche à la
 //      main, et une séance commencée sur un appareil continue sur un autre.
-//   2. « Cette semaine » — les jours de pratique, face à l'objectif tiré du
+//   2. « Jouer librement » — Jam Session et Ear Training, sans détour par un
+//      domaine : ce sont les deux activités qu'on ouvre pour le plaisir.
+//   3. « Cette semaine » — les jours de pratique, face à l'objectif tiré du
 //      temps indiqué au test d'accueil (les objectifs hebdomadaires
 //      existaient dans les données, mais n'étaient affichés nulle part).
-//   3. La vérification d'unité, seulement quand elle est due.
-//   4. « S'entraîner sur… » — un domaine (Manche, Théorie, Oreille, Rythme,
+//   4. La vérification d'unité, seulement quand elle est due.
+//   5. « S'entraîner sur… » — un domaine (Manche, Théorie, Oreille, Rythme,
 //      Impro) qui réunit ses compétences, ses exercices et son outil libre :
 //      Ear Training rejoint l'Oreille, la Jam Session l'Impro. Le module
 //      d'initiation « Premiers pas » y a aussi sa carte (ses exercices et ses
 //      questions n'étaient accessibles nulle part ailleurs), mais seulement
 //      pour qui en a besoin : obligatoire pour lui, ou déjà entamé.
-//   5. « Exercices » — les exercices guitare en main débloqués par les leçons
+//   6. « Exercices » — les exercices guitare en main débloqués par les leçons
 //      faites (même règle que la séance : unlockedBy + courseLink), avec leur
 //      état (à faire, en cours, fait). Un aperçu ici, la liste complète par
 //      domaine en un geste ; chaque carte de domaine rappelle aussi son compte.
@@ -26,6 +28,7 @@ import { useState, useMemo } from "react";
 import { R, T } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
+import { SemaineJours } from "../design/Serie.jsx";
 import { Embleme, Sticker } from "../design/Sticker.jsx";
 import { Gropi } from "../design/Gropi.jsx";
 import {
@@ -42,7 +45,7 @@ import { buildPath, buildUnits, debutFacultatif, DEBUT_MODULE } from "../store/p
 import { todayStr, weekStr } from "../store/state.js";
 import { FAMILLES, domaineDe, progressionFamilles, itemsGeneres } from "../store/generateurs.js";
 import { getReviewStats } from "../store/reviewEngine.js";
-import { exercicesDesModules, DUREES, dureeParDefaut, objectifJoursSemaine, planSeance, joursDeLaSemaine, indexJour } from "../store/seance.js";
+import { exercicesDesModules, DUREES, dureeParDefaut, objectifJoursSemaine, planSeance, joursDeLaSemaine } from "../store/seance.js";
 
 const CLE_DUREE = "groply:duree-seance";
 const lireDuree = (defaut) => { try { const v = Number(localStorage.getItem(CLE_DUREE)); return DUREES.includes(v) ? v : defaut; } catch { return defaut; } };
@@ -68,8 +71,6 @@ const DECOR_PRATIQUE = { image: "/ocean.jpg", color: "#36b3d7", overlay: "rgba(0
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
 const ICONE_ETAPE = { revision: "refresh", guitare: "guitar-pick", jouer: "music" };
-const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
-const NOMS_JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
 export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale = null }) {
   const C = useC();
@@ -153,6 +154,8 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
           <SeanceDuJour C={C} seance={seance} duree={duree}
             onDuree={(v) => { setDuree(v); ecrireDuree(v); }} onLancer={lancerEtape} />
         )}
+
+        <JouerLibrement C={C} state={state} navigate={navigate} />
 
         <Semaine C={C} state={state} objectifJours={objectifJoursSemaine(state.onboarding?.timePerWeek)} />
 
@@ -248,12 +251,34 @@ function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
   );
 }
 
+// ── Jouer librement ────────────────────────────────────────────────────────
+function JouerLibrement({ C, state, navigate }) {
+  const seances = state.jam?.seances || 0;
+  const activites = [
+    { ecran: "jam", titre: "Jam Session", sticker: "etape_jouer", icone: "music-plus", ton: "pink",
+      detail: seances ? `${pluriel(seances, "séance")} · ${Math.floor((state.jam?.secondes || 0) / 60)} min` : "Un groupe joue avec toi" },
+    { ecran: "ear", titre: "Ear Training", sticker: "module_ear", icone: "ear", ton: "teal", detail: "Reconnais ce que tu entends" },
+  ];
+  return (
+    <section aria-labelledby="titre-jouer" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <SectionTitle id="titre-jouer">Jouer librement</SectionTitle>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+        {activites.map(a => (
+          <Card key={a.ecran} onClick={() => navigate(a.ecran, { retour: "training" })} tone={a.ton} pad={14}
+            style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
+            <Embleme id={a.sticker} icon={a.icone} tone={a.ton} size={44} />
+            <div style={{ fontSize: T.body, fontWeight: 800, color: C.text }}>{a.titre}</div>
+            <div style={{ fontSize: 12, color: C.text2, lineHeight: 1.4 }}>{a.detail}</div>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ── Cette semaine ──────────────────────────────────────────────────────────
 function Semaine({ C, state, objectifJours }) {
-  const jours = joursDeLaSemaine(state, weekStr());
-  const faits = new Set(jours.map(indexJour));
-  const auj = indexJour(todayStr());
-  const n = jours.length;
+  const n = joursDeLaSemaine(state, weekStr()).length;
   return (
     <Card as="section" aria-labelledby="titre-semaine" pad="12px 14px" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
@@ -262,23 +287,7 @@ function Semaine({ C, state, objectifJours }) {
           <b style={{ color: C.text }}>{n} jour{n > 1 ? "s" : ""}</b> de pratique sur {objectifJours}
         </div>
       </div>
-      <ul aria-label={`Jours de pratique : ${n} sur ${objectifJours} visés`} style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 6 }}>
-        {JOURS.map((l, i) => (
-          <li key={i} aria-label={`${NOMS_JOURS[i]} : ${faits.has(i) ? "pratiqué" : i === auj ? "aujourd'hui" : "pas de pratique"}`}
-            style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-            <div className={faits.has(i) ? "gr-in-pop gr-delay" : undefined} style={{
-              "--d": i + 2,
-              width: 32, height: 32, borderRadius: R.pill, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
-              background: faits.has(i) ? C.green : i === auj ? C.surface : C.surface2,
-              border: !faits.has(i) && i === auj ? `2.5px solid ${C.primary}` : "none",
-              boxShadow: faits.has(i) ? `0 2px 0 color-mix(in srgb, ${C.green} 70%, #000)` : "none",
-            }}>
-              {faits.has(i) && <Ti name="check" size={15} color={C.onPrimaryBtn} stroke={3} />}
-            </div>
-            <div aria-hidden="true" style={{ fontSize: T.micro, fontWeight: i === auj ? 800 : 600, color: i === auj ? C.primaryD : C.text2 }}>{l}</div>
-          </li>
-        ))}
-      </ul>
+      <SemaineJours state={state} flamme label={`Jours de pratique : ${n} sur ${objectifJours} visés`} />
     </Card>
   );
 }

@@ -18,7 +18,7 @@ const ENJAMBER = {
 };
 
 export default {
-  id: "impro-04b", level: 9,
+  id: "impro-04b", level: 8,
   title: "Jouer les changements : des phrases qui atterrissent",
   duration: 8,
   gropiTip: "Chante la cible avant de la jouer : sur la fin de Dm7, fredonne déjà le Si de G7. Si ta voix la trouve avant le changement, tes doigts sauront où aller.",
@@ -51,7 +51,7 @@ export default {
       "Sur un ii-V modal, une seule gamme, mais la tierce du V mise en avant.",
     ] },
   ],
-  quiz: ["q-impro-ciblage-lot4","q-impro-02","q-impro-07", "q-impro-02-app"],
+  quiz: ["q-impro-ciblage-lot4","q-impro-07", "q-impro-02-app"],
 };
 
 export const quiz = [

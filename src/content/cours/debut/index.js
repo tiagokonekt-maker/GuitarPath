@@ -3,8 +3,8 @@
 // ═══════════════════════════════════════════════════════════════════════
 // Module d'initiation pour les débutants complets : posture, accordage,
 // premiers accords, lecture de tablature. Il ne suit PAS le découpage par
-// paliers des autres modules : `prelude: true` le place en tête du parcours,
-// en unités propres (champ `unite` de chaque leçon, titres dans `unites`).
+// paliers des autres modules : `prelude: true` le place en tête du parcours
+// (ses unités et leur ordre : src/content/parcours.js, palier 0).
 // Pour quelqu'un qui joue déjà, ces unités sont facultatives : voir
 // `debutFacultatif` dans src/store/pathEngine.js.
 //
@@ -51,5 +51,4 @@ export default {
   colorL: "#E3F3F7",
   desc: "Posture, accordage, premiers accords, lire une tablature",
   prelude: true,
-  unites: ["Prendre en main", "Premiers accords", "Lire une tablature"],
 };

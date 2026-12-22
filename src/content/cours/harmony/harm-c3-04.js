@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "harm-c3-04", level: 8,
+  id: "harm-c3-04", level: 7,
   title: "Les voicings shell : économe et efficace",
   duration: 8,
   gropiTip: "Depuis le G7 shell (cases 3-2-3), monte le doigt de la corde 4 d'une case (Fa → Fa#) : Gmaj7. Recule plutôt celui de la corde 5 (Si → Sib) : Gm7. Un doigt, un nouveau type.",
@@ -55,7 +55,7 @@ export default {
       "Dm7, G7, Cmaj7 en shells : un ii-V-I jazz sans quitter la position.",
     ] },
   ],
-  quiz: ["q-harm-38", "q-harm-39", "q-harm-40", "q-harm-09", "q-harm-12"],
+  quiz: ["q-harm-38", "q-harm-39", "q-harm-40", "q-harm-12"],
 };
 
 export const quiz = [

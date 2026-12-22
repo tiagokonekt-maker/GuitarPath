@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "rhy-c1-02", level: 2,
+  id: "rhy-c1-02", level: 1,
   title: "La mesure à 4/4 : le temps de référence",
   duration: 7,
   gropiTip: "Quand tu grattes en 4/4, appuie un peu plus le coup du temps 1 que les trois autres. Ton oreille apprend à repérer le début de chaque mesure, et tu ne te perds plus dans la grille.",

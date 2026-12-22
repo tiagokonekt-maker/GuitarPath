@@ -4,7 +4,7 @@
 const PASSE_PARTOUT = { type: "strum_pattern", caption: "Bas, bas-haut, haut-bas-haut — la main ne s'arrête jamais", data: { pattern: ["B", "-", "B", "H", "-", "H", "B", "H"], beats: 4, style: "folk", bpm: 70 } };
 
 export default {
-  id: "debut-c2-05", level: 0, unite: 2,
+  id: "debut-c2-05", level: 0,
   title: "Tes premières rythmiques",
   duration: 7,
   gropiTip: "Exercice muet : pose la main gauche à plat sur les cordes, sans appuyer, et joue la rythmique passe-partout. Sans les notes, tu n'entends plus que le rythme : idéal pour vérifier ton balancier.",

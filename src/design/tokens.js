@@ -303,3 +303,10 @@ export const MODULE = {
   rhythm:  { icon: "metronome", color: "blue",   label: "Rythme"   },
   ear:     { icon: "ear",       color: "teal",   label: "Oreille"  },
 };
+
+/** Teinte d'une question ou d'une leçon : celle de son module. */
+export const teinteModule = (id) => MODULE[id]?.color || "primary";
+
+// Une couleur par palier (0 à 9) : on voit qu'on avance, et qu'on a changé de
+// monde. L'ordre suit le cercle des couleurs, du corail au corail.
+export const TEINTES_PALIER = ["coral", "primary", "amber", "green", "teal", "blue", "purple", "pink", "coral", "primary"];

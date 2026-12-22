@@ -13,8 +13,8 @@ import { levelProgress } from "../store/leveling.js";
 import { masteryStats, prochainesAAncrer, MASTERY_LABELS } from "../store/mastery.js";
 import { gradeForLevel } from "../store/grades.js";
 import { buildUnits, debutFacultatif } from "../store/pathEngine.js";
-import { GropiTip } from "../design/Gropi.jsx";
-import { POSE_ROLE } from "../design/gropiPoses.js";
+import { SerieCarte } from "../design/Serie.jsx";
+import { jouerSon } from "../design/sons.js";
 import { stickerSrc } from "../design/stickers.js";
 import { Embleme, Sticker } from "../design/Sticker.jsx";
 import { BadgeTrophee } from "../design/BadgeTrophee.jsx";
@@ -82,22 +82,13 @@ function ProgressScreen({ state, content, onOpenSettings }) {
           <span style={{ fontSize:T.lead, fontWeight:800, letterSpacing:"-.2px" }}>{grade.label}</span>
         </div>
 
-        {/* Niveau + série */}
+        {/* Niveau */}
         <div style={{ display:"flex", alignItems:"center", gap:8, marginTop:10, flexWrap:"wrap" }}>
           <div style={{ ...PASTILLE_HERO, gap:8, borderRadius:R.md, padding:"6px 14px" }}>
             <span style={{ fontSize:T.h2, fontWeight:800, letterSpacing:"-.5px", fontVariantNumeric:"tabular-nums" }}>
               <AnimatedNumber value={state.level} />
             </span>
             <span style={{ fontSize:T.small, fontWeight:600, color:"rgba(255,255,255,.85)" }}>Niveau</span>
-          </div>
-          <div style={{ ...PASTILLE_HERO, borderRadius:R.pill, padding:"7px 13px", fontSize:T.small, fontWeight:700 }}>
-            <span aria-hidden="true" className="gr-flame" style={{ display:"inline-flex" }}>
-              <Sticker id="streak_3" size={20} deborde={2} repli={<Ti name="flame" size={16} color="currentColor" />} />
-            </span>
-            <span><AnimatedNumber value={state.streak} /> jours</span>
-            {(state.streakFreezes||0) > 0 && (
-              <span style={{ fontSize:T.micro, fontWeight:700, opacity:.85 }}>· {state.streakFreezes} gel{state.streakFreezes>1?"s":""}</span>
-            )}
           </div>
         </div>
 
@@ -120,28 +111,12 @@ function ProgressScreen({ state, content, onOpenSettings }) {
       </ScreenHero>
 
       <div className="gr-stagger" style={{ padding:"16px 16px 28px", display:"flex", flexDirection:"column", gap:16 }}>
+        <SerieCarte state={state} />
+
         {/* ── STATS ────────────────────────────────────────────────────────── */}
-        <div className="gr-stagger" style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:8 }}>
-          <StatTile icon="flame" sticker="streak_3" tone="amber" value={state.streak} suffix="j" label="Série" />
+        <div className="gr-stagger" style={{ display:"grid", gridTemplateColumns:"repeat(2, minmax(0, 1fr))", gap:8 }}>
           <StatTile icon="circle-check" sticker="etape_guitare" tone="green" value={Object.keys(state.completedExercises).length} label="Exercices" />
           <StatTile icon="book-2" sticker="lessons_25" tone="primary" value={Object.keys(state.completedLessons).length} label="Leçons" />
-        </div>
-
-        {/* ── GROPI contextuel ─────────────────────────────────────────────── */}
-        <div>
-          <GropiTip
-            pose={state.streak >= 3 ? POSE_ROLE.serie : state.streak === 0 ? POSE_ROLE.calme : POSE_ROLE.progression}
-            tint={state.streak >= 7 ? "green" : state.streak === 0 ? "primary" : "primary"}
-            eyebrow="Tó te parle"
-          >
-            {state.streak >= 7
-              ? `${state.streak} jours d'affilée. Tu tiens une vraie habitude, continue.`
-              : state.streak >= 3
-              ? `Série de ${state.streak} jours. La régularité, c'est 80 % du chemin.`
-              : state.streak === 0
-              ? "Ta série est retombée à zéro. Une seule session suffit pour en relancer une."
-              : "Chaque session compte. Reviens demain pour continuer ta progression."}
-          </GropiTip>
         </div>
 
         {/* ── MAÎTRISE ─────────────────────────────────────────────────────
@@ -230,15 +205,16 @@ function ProgressScreen({ state, content, onOpenSettings }) {
 
           {Object.entries(badgesByCategory).map(([cat, badges]) => (
             <div key={cat}>
-              <h3 style={{ margin:"6px 4px 8px", fontSize:T.micro, fontWeight:700, textTransform:"uppercase", letterSpacing:".07em", color:C.text3 }}>
-                {cat}
+              <h3 style={{ display:"flex", justifyContent:"space-between", gap:8, margin:"6px 4px 8px", fontSize:T.micro, fontWeight:700, textTransform:"uppercase", letterSpacing:".07em", color:C.text3 }}>
+                <span>{cat}</span>
+                <span style={{ fontVariantNumeric:"tabular-nums" }}>{badges.filter(b => state.unlockedBadges.includes(b.id)).length}/{badges.length}</span>
               </h3>
               <div className="gr-stagger" style={{ display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gap:8 }}>
                 {badges.map((b, i) => (
                   <Badge key={b.id} C={C} b={b} rang={i}
                     ok={state.unlockedBadges.includes(b.id)}
                     tint={BADGE_TINTS[b.tint]} rarity={BADGE_RARITIES[b.rarity]}
-                    onOuvrir={(src) => setTrophee({ b, src })} />
+                    onOuvrir={(src) => { jouerSon("clic"); setTrophee({ b, src }); }} />
                 ))}
               </div>
             </div>
@@ -270,14 +246,16 @@ function Badge({ C, b, ok, tint, rarity, rang, onOuvrir }) {
   // Obtenu et illustré : un bouton qui ouvre la vue trophée.
   const ouvrable = ok && src && onOuvrir;
   const Racine = ouvrable ? "button" : "div";
+  const brille = ok && (b.rarity === "epique" || b.rarity === "legend");
   return (
     <Racine {...(ouvrable
-        ? { type: "button", onClick: () => onOuvrir(src), className: "gr-press gr-focus",
+        ? { type: "button", onClick: () => onOuvrir(src), className: `gr-press gr-focus${brille ? " gr-brille" : ""}`,
             "aria-label": `${b.label}, rareté ${rarity.label}, débloqué. Voir en grand` }
         : { role: "group", "aria-label": `${b.label}, rareté ${rarity.label}, ${ok ? "débloqué" : "verrouillé"}` })}
       style={{
         fontFamily:"inherit", cursor: ouvrable ? "pointer" : undefined,
         ...(ouvrable ? { "--edge": tint.border, "--depth": "3px" } : null),
+        "--retard": `${rang * 0.7}s`,
         display:"flex", flexDirection:"column", alignItems:"center", gap:6,
         minWidth:0, padding:"12px 6px 10px", textAlign:"center", borderRadius:R.md,
         background: ok ? tint.bg : "transparent",

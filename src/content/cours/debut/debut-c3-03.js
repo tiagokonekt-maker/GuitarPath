@@ -5,7 +5,7 @@
 // public (airs traditionnels, Beethoven) : notes seules, sans paroles.
 
 export default {
-  id: "debut-c3-03", level: 0, unite: 3,
+  id: "debut-c3-03", level: 0,
   title: "Premières mélodies en tablature",
   duration: 8,
   gropiTip: "Frère Jacques est un canon : enregistre-toi avec ton téléphone, puis rejoue l'air par-dessus en démarrant quand l'enregistrement attaque Mi Fa Sol. Deux voix, une seule guitare !",

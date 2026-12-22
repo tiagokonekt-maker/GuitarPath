@@ -5,15 +5,16 @@
 // accessibles ; l'unité suivante s'ouvre quand la précédente est complète.
 // Fin d'unité : un coffre de +40 XP à réclamer.
 import { useState, useMemo, useEffect, useRef } from "react";
-import { R, T } from "../design/tokens.js";
+import { R, T, TEINTES_PALIER } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
 import { Sticker, Embleme } from "../design/Sticker.jsx";
 import {
-  AnimatedNumber, Button, Card, Confetti, Eyebrow, IconTile, Modal, ProgressBar,
+  AnimatedNumber, Button, Card, Confetti, Etapes, Eyebrow, IconTile, Modal, ProgressBar,
   ScreenHero, SessionBar, Tag, XPPop,
 } from "../design/ui.jsx";
-import { relief, toneOf } from "../design/hooks.js";
+import { relief, toneOf, vibrer } from "../design/hooks.js";
+import { useOccupe } from "../design/calme.js";
 import { buildModuleTheme } from "../store/moduleTheme.js";
 import { buildPath, getPathStats, UNIT_BONUS_XP } from "../store/pathEngine.js";
 // todayStr en heure LOCALE (voir store/dates.js) — surtout ne pas
@@ -31,6 +32,7 @@ import { Gropi, GropiCoach, GropiBubble } from "../design/Gropi.jsx";
 // null. Un contexte React rend l'ordre de rendu sans importance.
 import { useRenderers } from "../renderers.jsx";
 import { playLessonComplete, playChestOpen } from "../audioEngine.js";
+import { jouerSon } from "../design/sons.js";
 import { useWakeLock } from "../hooks/useWakeLock.js";
 import { pickTip, contexteGropi } from "../store/gropiTips.js";
 import { getReviewStats } from "../store/reviewEngine.js";
@@ -60,13 +62,12 @@ let popupDejaAffiche = false;
 // ── Thème d'une unité ─────────────────────────────────────────────────────
 // Une unité d'initiation ne mélange pas les disciplines : elle prend le thème
 // de son module (« Premiers pas »). Une unité-palier, elle, les mélange :
-// thème neutre. Annexes (pathEngine `annexe`) : thème neutre, icône « livres ».
+// icône neutre, et la couleur de son palier (TEINTES_PALIER).
 // `tone` est la teinte du design system : c'est elle qui colore les nœuds,
 // leur tranche et les bandeaux de l'unité.
 function themeUnite(unit, MODULE_THEME) {
-  if (unit.annexe) return { ...MODULE_THEME.palier, icon: "ti-books", tone: "primary" };
   if (unit.prelude && MODULE_THEME.debut) return { ...MODULE_THEME.debut, tone: "coral" };
-  return { ...MODULE_THEME.palier, tone: "primary" };
+  return { ...MODULE_THEME.palier, tone: TEINTES_PALIER[unit.level] || "primary" };
 }
 
 // ── Tracé du chemin ───────────────────────────────────────────────────────────
@@ -148,7 +149,10 @@ function sideToX(side, inset) {
 // Quand l'emblème illustré du module existe (design/Sticker.jsx), il prend
 // la place de l'icône ; la pastille « fait » n'accompagne que l'image, l'icône
 // de repli portant déjà la coche.
-function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, layout }) {
+//
+// `eclot` : on vient de finir la leçon d'avant, le nœud apparaît au bout du
+// lien qui se trace.
+function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, layout, eclot = false }) {
   const C = useC();
   const k = toneOf(C, th.tone);
   const done = !!state.completedLessons[lesson.id];
@@ -187,7 +191,7 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
   const nouvelle = !done && !isCurrent && !isLocked;
 
   return (
-    <div style={{
+    <div className={eclot ? "gr-eclot" : "gr-defile"} style={{
       display:"flex", flexDirection:"column",
       alignItems: side==="left" ? "flex-start" : "flex-end",
       width:"100%",
@@ -209,11 +213,11 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
         <button
           onClick={()=>!isLocked&&onSelect(lesson)}
           disabled={isLocked}
-          className={isLocked ? undefined : `gr-press gr-focus${nouvelle ? " gr-in-pop" : ""}`}
+          className={isLocked ? undefined : `gr-press gr-focus${nouvelle ? " gr-in-pop" : " gr-bombe"}`}
           style={{
             ...(isLocked ? null : relief(tranche, prof)),
             width:sz, height:sz, borderRadius:"50%", padding:0,
-            background:fond, border:`2px solid ${bord}`,
+            backgroundColor:fond, border:`2px solid ${bord}`,
             display:"flex", alignItems:"center", justifyContent:"center",
             position:"relative",
             opacity:isLocked ? .6 : 1,
@@ -272,7 +276,8 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
 // États : verrouillé (gris) → en cours (x/y) → réclamable (rebond ambré) → ouvert.
 function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
   const C = useC();
-  const { bonusClaimable, bonusClaimed, needsCheck, check, done, total, unlocked } = unit;
+  const { bonusClaimable, bonusClaimed, needsCheck, check, done, total, unlocked, acquise } = unit;
+  const gain = unit.bonusXp ?? UNIT_BONUS_XP;
 
   // `action` : seuls le coffre à ouvrir et la vérification à passer se
   // pressent — eux seuls portent le relief (et flottent pour qu'on les voie).
@@ -281,11 +286,11 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
   let fond, bord, tranche = null, icon, iconColor, label, action = null, sticker = null;
   if (bonusClaimed) {
     fond = C.greenL; bord = C.green; icon = "check"; iconColor = C.green; sticker = "coffre_ouvert";
-    label = `Coffre ouvert · +${UNIT_BONUS_XP} XP`;
+    label = `Coffre ouvert · +${gain} XP`;
   } else if (bonusClaimable) {
     fond = C.amber; bord = "transparent"; tranche = `color-mix(in srgb, ${C.amber} 72%, #000)`;
     icon = "trophy"; iconColor = C.onPrimaryBtn; sticker = "coffre_pret";
-    label = `Ouvre ton coffre · +${UNIT_BONUS_XP} XP`;
+    label = `Ouvre ton coffre · +${gain} XP`;
     action = () => onClaim(unit);
   } else if (needsCheck) {
     fond = C.primaryBtn; bord = "transparent"; tranche = C.primaryEdge;
@@ -293,8 +298,10 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
     label = check?.attempts ? `Retenter la vérification (${check.score}%)` : "Vérifier l'unité";
     action = () => onCheck(unit);
   } else if (unlocked) {
-    fond = C.surface; bord = C.border; icon = "trophy"; iconColor = C.text3; sticker = "coffre_ferme";
-    label = `Coffre · ${done}/${total} leçons`;
+    // Validée sans les leçons (« Je connais déjà ») : la suite est ouverte,
+    // le coffre récompense toujours les leçons.
+    fond = C.surface; bord = acquise ? C.green : C.border; icon = "trophy"; iconColor = C.text3; sticker = "coffre_ferme";
+    label = `${acquise ? "Unité validée" : "Coffre"} · ${done}/${total} leçons`;
   } else {
     fond = C.surface2; bord = C.border; icon = "lock"; iconColor = C.text3;
     label = "Coffre verrouillé";
@@ -302,18 +309,19 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
 
   return (
     <div style={{display:"flex",flexDirection:"column",alignItems:"center",margin:"14px 0 8px"}}>
-      <div className={action ? "gr-bob" : undefined}>
+      <div className={action ? "gr-bob gr-lueur" : undefined} style={action ? { "--lueur": bonusClaimable ? C.amber : C.primary } : undefined}>
+        {justOpened && <Confetti count={26} origin={{ x:50, y:38 }}/>}
         <button
           onClick={()=>action?.()}
           disabled={!action}
           aria-label={label}
-          className={action ? "gr-press gr-focus" : justOpened ? "gr-tada" : undefined}
+          className={action ? "gr-press gr-focus gr-bombe" : justOpened ? "gr-tada" : undefined}
           style={{
             // Sans relief, la même marge réserve la place de la tranche : le
             // coffre ne saute pas d'un cran au moment où on l'ouvre.
             ...(action ? relief(tranche, 6) : { marginBottom:6 }),
             width:72,height:72,borderRadius:R.xl,padding:0,
-            background:fond, border:`2px solid ${bord}`,
+            position:"relative", backgroundColor:fond, border:`2px solid ${bord}`,
             display:"flex",alignItems:"center",justifyContent:"center",
             opacity:unlocked?1:.55,
           }}>
@@ -324,7 +332,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
       </div>
       <div style={{
         fontSize:T.micro,fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",
-        color:action?C.primaryD:C.text2,marginTop:8,textAlign:"center",
+        color:action?C.primaryD:C.text,marginTop:8,textAlign:"center",
       }}>
         {label}
       </div>
@@ -332,7 +340,7 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
   );
 }
 
-// ── Connecteur tiretillé ──────────────────────────────────────────────────────
+// ── Connecteur ──────────────────────────────────────────────────────
 // Relie deux nœuds quelconques, et non plus deux bords fixes.
 // L'ancienne version ne connaissait que deux tracés en dur (gauche→droite et
 // droite→gauche), ce qui imposait le zigzag régulier. Ici la courbe est
@@ -342,9 +350,12 @@ function UnitChest({ unit, onClaim, onCheck, justOpened = false }) {
 // `stroke` ne doit pas être une couleur codée en dur : "#E0D8CE" restait
 // clair sur le fond sombre du thème dark, d'où un chemin qui ressortait plus
 // que les nœuds eux-mêmes.
-function PathConnector({ from, to, done }) {
+//
+// Chemin parcouru : trait plein à la couleur du palier. À venir : pointillé.
+// `trace` : la leçon vient d'être finie, le trait plein se dessine.
+function PathConnector({ from, to, done, tone = "primary", trace = false }) {
   const C = useC();
-  const stroke = done ? C.green : C.border;
+  const plein = toneOf(C, tone).c;
 
   const x1 = sideToX(from.side, from.inset);
   const x2 = sideToX(to.side, to.inset);
@@ -365,14 +376,20 @@ function PathConnector({ from, to, done }) {
            style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
         <path
           d={d}
-          fill="none" stroke={stroke} strokeWidth="2.5"
-          strokeDasharray="6 8" strokeLinecap="round"
+          fill="none" stroke={C.borderStrong} strokeWidth="3" opacity={done && !trace ? 0 : .45}
+          strokeDasharray="1 9" strokeLinecap="round"
           // vectorEffect empêche le trait d'être étiré par le
           // preserveAspectRatio="none" : sans ça, l'épaisseur variait avec la
           // largeur de l'écran et le pointillé se déformait.
           vectorEffect="non-scaling-stroke"
         />
       </svg>
+      {done && (
+        <svg className={trace ? "gr-trace" : undefined} viewBox={`0 0 100 ${h}`} preserveAspectRatio="none"
+             style={{position:"absolute",inset:0,width:"100%",height:"100%",overflow:"visible"}}>
+          <path d={d} fill="none" stroke={plein} strokeWidth="6" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
+        </svg>
+      )}
     </div>
   );
 }
@@ -388,12 +405,12 @@ function CurrentUnitBanner({ stats, MODULE_THEME }) {
     <Card tone={tone} pad="12px 14px" style={{display:"flex",alignItems:"center",gap:12,marginTop:14}}>
       {/* Unité d'initiation : emblème de « Premiers pas » ; Annexes : le
           sien ; un palier mélange les modules : son escalier de frettes. */}
-      <Embleme id={!u ? null : u.prelude ? "module_debut" : u.annexe ? "module_annexes" : "unite_palier"}
+      <Embleme id={!u ? null : u.prelude ? "module_debut" : "unite_palier"}
         icon={th ? th.icon : "trophy"} tone={tone} size={44}/>
       <div style={{flex:1,minWidth:0}}>
-        <Eyebrow tone={tone}>{u ? `Unité ${u.index+1} sur ${stats.units}` : "Parcours"}</Eyebrow>
+        <Eyebrow tone={tone}>{u ? (u.palierTitre || `Unité ${u.index+1} sur ${stats.units}`) : "Parcours"}</Eyebrow>
         <div style={{fontSize:T.body,fontWeight:800,color:C.text,letterSpacing:"-.2px",marginTop:2}}>
-          {u ? `${u.title} · ${u.done}/${u.total} leçons` : "Parcours terminé ! 🎉"}
+          {u ? `${u.title} · ${u.done}/${u.total} leçons` : stats.pct===100 ? "Parcours terminé ! 🎉" : "Dernier palier franchi ! 🎉"}
         </div>
         <div style={{display:"flex",alignItems:"center",gap:10,marginTop:8}}>
           <ProgressBar pct={stats.pct} color={toneOf(C, tone).c} h={8} label="Progression du parcours" style={{flex:1}}/>
@@ -406,12 +423,23 @@ function CurrentUnitBanner({ stats, MODULE_THEME }) {
   );
 }
 
+// ── Ouverture d'un palier : son nom et ce qu'on saura faire au bout ──────────
+function PalierHeading({ titre, but, tone, premier = false }) {
+  const C = useC();
+  return (
+    <div className="gr-defile" style={{textAlign:"center",margin:premier?"20px 0 18px":"56px 0 -4px"}}>
+      <h2 style={{margin:0,fontSize:30,fontWeight:800,color:toneOf(C,tone).ink,letterSpacing:"-1px",lineHeight:1.1}}>{titre}</h2>
+      <div style={{fontSize:T.small,fontWeight:500,color:C.text,margin:"6px auto 0",lineHeight:1.45,maxWidth:300,textWrap:"balance"}}>{but}</div>
+    </div>
+  );
+}
+
 // ── En-tête d'unité (séparateur sur le parcours) ─────────────────────────────
 // Unité facultative (« Premiers pas » pour qui joue déjà, pathEngine
 // `optional`) : style adouci (fond neutre, bordure et filets en pointillés)
 // et pastille « Facultatif » sous l'en-tête — sous et non à côté, pour que
 // les titres longs tiennent sur une ligne à 375 px.
-function UnitHeader({ unit, th, teaser = false }) {
+function UnitHeader({ unit, th, teaser = false, onJeConnais }) {
   const C = useC();
   const k = toneOf(C, th.tone);
   const opt = !!unit.optional;
@@ -436,10 +464,26 @@ function UnitHeader({ unit, th, teaser = false }) {
         </Tag>
         <div style={filet}/>
       </div>
+      {/* Où on en est dans l'unité : un segment par leçon. */}
+      {unit.unlocked&&unit.done>0&&unit.done<unit.total&&(
+        <div style={{display:"flex",alignItems:"center",gap:8,width:"100%",maxWidth:220}}>
+          <Etapes nom="Leçon" numero={unit.done} etapes={unit.lessons.map((l,i)=>({ tone:th.tone, etat:i<unit.done?"faite":"reste" }))}/>
+          <span aria-hidden="true" style={{fontSize:T.micro,fontWeight:800,color:C.text,fontVariantNumeric:"tabular-nums"}}>{unit.done}/{unit.total}</span>
+        </div>
+      )}
       {opt&&(
         <Tag tone="neutral" style={{background:C.surface,color:C.text2}}>
-          {unit.annexe ? "Facultatif · à lire quand tu veux" : "Facultatif · tu peux passer à la suite"}
+          Facultatif · tu peux passer à la suite
         </Tag>
+      )}
+      {/* Paliers d'avant le point de départ : ouverts, jamais imposés. */}
+      {unit.headstart&&!unit.complete&&!unit.acquise&&(
+        <Tag tone="neutral" style={{background:C.surface,color:C.text2}}>Déjà ouvert · à reprendre si tu veux</Tag>
+      )}
+      {unit.testDirect&&(
+        <Button variant="secondary" size="sm" icon="clipboard-check" onClick={()=>onJeConnais(unit)}>
+          Je connais déjà
+        </Button>
       )}
       {/* Teaser de la PREMIÈRE unité verrouillée seulement (une seule
           mascotte « mystère » sur tout le chemin) : donne envie d'aller
@@ -451,7 +495,7 @@ function UnitHeader({ unit, th, teaser = false }) {
           <Sticker id="gropi_mystere" size={48} deborde={2} className="gropi-anim"
             style={{ animation:"gropi-bob 2.8s ease-in-out infinite" }}
             repli={<Gropi pose={POSE_ROLE.verrouille} size={34} anim="bob"/>}/>
-          <span style={{fontSize:12,lineHeight:1.4,color:C.text2}}>
+          <span style={{fontSize:12,lineHeight:1.4,color:C.text}}>
             {unit.total} leçon{unit.total>1?"s":""} t'attendent ici. Termine l'unité en cours pour lever le mystère.
           </span>
         </div>
@@ -591,9 +635,31 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   const MODULE_THEME = buildModuleTheme(C);
   const [activeLesson, setActiveLesson] = useState(null);
   const [checkingUnit, setCheckingUnit] = useState(null);
-  // Identifiant de l'unité dont on vient d'ouvrir le coffre (le temps de la
-  // pastille d'XP et du « tada » du coffre), sinon null.
+  // Leçon qu'on vient de terminer : au retour, son lien vers la suivante se trace.
+  const [vientDeFinir, setVientDeFinir] = useState(null);
+  const ouvrirLecon = (lesson) => {
+    jouerSon("clic"); vibrer(6);
+    setVientDeFinir(state.completedLessons[lesson.id] ? null : lesson.id);
+    positionAvant.current = window.scrollY;
+    setActiveLesson(lesson);
+  };
+  const ouvrirVerif = (unit) => { jouerSon("clic"); vibrer(6); setVientDeFinir(null); positionAvant.current = window.scrollY; setCheckingUnit(unit); };
+  // Le ciel (.gr-ciel) prend la couleur de l'unité au milieu de l'écran.
+  const cheminRef = useRef(null);
+  useEffect(() => {
+    const racine = cheminRef.current;
+    if (!racine || typeof IntersectionObserver !== "function") return undefined;
+    const vue = new IntersectionObserver((entrees) => {
+      const e = entrees.filter(x => x.isIntersecting).pop();
+      if (e) racine.style.setProperty("--ton", e.target.dataset.ton);
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    racine.querySelectorAll("[data-ton]").forEach(el => vue.observe(el));
+    return () => vue.disconnect();
+  }, [activeLesson, checkingUnit, content, C]);
+  // Unité dont on vient d'ouvrir le coffre et XP gagnée (le temps de la
+  // pastille, des confettis et du « tada » du coffre), sinon null.
   const [chestPop, setChestPop] = useState(null);
+  useOccupe(!!chestPop);   // un badge gagné avec le coffre attend qu'il soit ouvert
   const currentRef = useRef(null);
 
   // ── En-tête « accueil » uniquement : popup de bienvenue ─────────────────
@@ -612,6 +678,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   // ne pas re-scroller à chaque rendu, tout en re-scrollant bien quand la
   // cible change — c'est-à-dire au retour d'une leçon terminée.
   const scrolledTo = useRef(null);
+  const positionAvant = useRef(null);   // défilement du chemin au moment d'ouvrir une activité
 
   // state.unitChecks manquait ici : c'est lui qui porte le resultat du
   // controle de fin d'unite (passed: true/false). Sans cette dependance,
@@ -673,15 +740,15 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   // On renvoie donc une clé qui désigne soit une leçon, soit un coffre, et le
   // ref de cadrage est posé sur l'un ou l'autre.
   const focus = useMemo(()=>{
-    // 1. Une unité dont les leçons sont finies mais la vérification en
-    //    attente : c'est l'action la plus urgente.
-    const aVerifier = path.find(u => u.unlocked && u.needsCheck);
-    if (aVerifier) return { type:"chest", id:aVerifier.id, key:`chest:${aVerifier.id}` };
-
-    // 2. Un coffre gagné mais pas encore ouvert : on ne laisse pas une
-    //    récompense derrière soi.
+    // 1. Un coffre gagné mais pas encore ouvert : on sort d'une vérification
+    //    réussie, c'est LUI qu'on vient chercher, même si une autre unité
+    //    attend aussi la sienne.
     const aOuvrir = path.find(u => u.bonusClaimable);
     if (aOuvrir) return { type:"chest", id:aOuvrir.id, key:`chest:${aOuvrir.id}` };
+
+    // 2. Une unité dont les leçons sont finies mais la vérification en attente.
+    const aVerifier = path.find(u => u.unlocked && u.needsCheck);
+    if (aVerifier) return { type:"chest", id:aVerifier.id, key:`chest:${aVerifier.id}` };
 
     // 3. Sinon, la prochaine leçon à faire.
     const u = path.find(x => x.isCurrent);
@@ -704,7 +771,27 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   useEffect(()=>{
     if (activeLesson || checkingUnit) return;
     if (!focus) return;
-    if (scrolledTo.current === focus.key) return;
+    if (chestPop) return;   // on regarde d'abord le coffre s'ouvrir
+    // Leçon tout juste finie : si le trait qui se dessine n'est pas dans la
+    // cible (dernière leçon avant le coffre, ou vérification en attente plus
+    // haut), c'est lui qu'on montre.
+    const montrerTrait = () => {
+      const trait = cheminRef.current?.querySelector(".gr-trace");
+      if (!trait || currentRef.current?.contains(trait)) return false;
+      trait.scrollIntoView({ block: "center", behavior: "instant" });
+      return true;
+    };
+    if (scrolledTo.current === focus.key) {
+      // Leçon quittée en route ou simplement relue : on retrouve le chemin
+      // là où on l'avait laissé, pas en haut.
+      if (positionAvant.current !== null) window.scrollTo({ top: positionAvant.current, behavior: "instant" });
+      montrerTrait();
+      positionAvant.current = null;
+      return;
+    }
+    // Au retour d'une activité on saute droit à la cible (le chemin fait des
+    // milliers de pixels) : c'est le trait qui se dessine qui fait le lien.
+    const saute = scrolledTo.current === null || positionAvant.current !== null || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Court délai : le nœud doit être monté et mesuré avant qu'on cadre
     // dessus, sinon scrollIntoView vise une position qui va encore changer.
@@ -716,14 +803,15 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
       // haut de l'écran, quelle que soit sa distance au sommet : c'est ce
       // qui donne la sensation "j'arrive directement là où j'en suis"
       // plutôt que d'avoir à vérifier si un minuscule scroll a eu lieu.
-      currentRef.current?.scrollIntoView({
-        behavior: scrolledTo.current === null || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      if (!(positionAvant.current !== null && montrerTrait())) currentRef.current?.scrollIntoView({
+        behavior: saute ? "auto" : "smooth",
         block: "start",
       });
       scrolledTo.current = focus.key;
+      positionAvant.current = null;
     }, 140);
     return ()=>clearTimeout(t);
-  }, [activeLesson, checkingUnit, focus]);
+  }, [activeLesson, checkingUnit, focus, chestPop]);
 
   // Retaper sur l'onglet Parcours (`recentrage` incrémenté par App) : on
   // revient sur la progression actuelle, même cible que ci-dessus, d'où
@@ -749,15 +837,17 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   }, [recentrage]);
 
   const claimChest = (unit) => {
-    try { playChestOpen(); } catch { /* jamais bloquant */ }
+    let fanfare = false;
+    try { fanfare = playChestOpen(); } catch { /* jamais bloquant */ }
+    if (!fanfare) jouerSon("coffre");
     try { navigator.vibrate?.([15, 50, 25, 50, 35]); } catch { /* non supporté */ }
     // L'XP du coffre est proportionnelle à la taille de l'unité (unit.bonusXp),
     // et non plus une constante de 40 XP : 4 leçons et 15 leçons ne méritent
     // pas la même récompense.
     dispatch({ type:"CLAIM_UNIT_BONUS", unitId:unit.id, xp:unit.bonusXp ?? UNIT_BONUS_XP,
                title:`Coffre — ${unit.title}` });
-    setChestPop(unit.id);
-    setTimeout(()=>setChestPop(null), 1400);
+    setChestPop({ id: unit.id, xp: unit.bonusXp ?? UNIT_BONUS_XP });
+    setTimeout(()=>setChestPop(null), 2400);
   };
 
   if(activeLesson) return (
@@ -773,7 +863,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
 
   return (
     <div>
-      {chestPop!=null && <XPPop amount={UNIT_BONUS_XP} onDone={()=>{}}/>}
+      {chestPop!=null && <XPPop amount={chestPop.xp} onDone={()=>{}}/>}
       {/* Popup de bienvenue — voir WelcomeModal. Il n'a AUCUNE position dans
           le document : c'est une fenêtre par-dessus tout, qui se ferme sur
           le chemin déjà cadré à l'endroit où on en est (le cadrage
@@ -800,25 +890,24 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
       )}
 
       {/* ── Le parcours ── */}
-      <div style={{padding:"8px 20px 40px"}}>
-        {path.map(unit=>{
+      <div ref={cheminRef} className="gr-ecran gr-chemin" style={{padding:"8px 20px 40px"}}>
+        <div aria-hidden="true" className="gr-ciel"/>
+        {/* Les leçons facultatives (annexes) se lisent dans Outils › Guides. */}
+        {path.filter(u=>!u.annexe).map(unit=>{
           const th = themeUnite(unit, MODULE_THEME);
           // Leçon courante = première non complétée de l'unité courante
           const currentLessonId = unit.isCurrent
             ? (unit.lessons.find(l=>!state.completedLessons[l.id])?.id ?? null)
             : null;
 
+          // Première leçon d'une unité : on cadre sur l'en-tête, pour voir le
+          // palier, son but et « Je connais déjà » avant la leçon.
+          const cadreEntete = focus?.type==="lesson" && focus.id===unit.lessons[0].id;
+
           return (
-            <div key={unit.id}>
-              {unit.annexe&&(
-                <div style={{textAlign:"center",margin:"40px 0 -10px"}}>
-                  <div style={{fontSize:T.lead,fontWeight:800,color:C.text,letterSpacing:"-.2px"}}>Annexes</div>
-                  <div style={{fontSize:T.small,color:C.text2,marginTop:3,lineHeight:1.45}}>
-                    Des leçons pratiques hors parcours, ouvertes à tout moment. Elles ne bloquent rien.
-                  </div>
-                </div>
-              )}
-              <UnitHeader unit={unit} th={th} teaser={unit.id===premiereVerrouillee}/>
+            <div key={unit.id} data-ton={toneOf(C, th.tone).c} ref={cadreEntete ? currentRef : null} style={cadreEntete ? { scrollMarginTop: 16 } : undefined}>
+              {unit.ouvrePalier&&<PalierHeading {...unit.ouvrePalier} tone={th.tone} premier={unit.index===0}/>}
+              <UnitHeader unit={unit} th={th} teaser={unit.id===premiereVerrouillee} onJeConnais={ouvrirVerif}/>
 
               {unit.lessons.map((lesson,li)=>{
                 const isCurrent = lesson.id===currentLessonId;
@@ -842,18 +931,21 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
 
                 return (
                   <div key={lesson.id}
-                       ref={focus?.type==="lesson" && focus.id===lesson.id ? currentRef : null}
-                       style={focus?.type==="lesson" && focus.id===lesson.id ? { scrollMarginTop: 16 } : undefined}>
+                       ref={li>0 && focus?.type==="lesson" && focus.id===lesson.id ? currentRef : null}
+                       style={li>0 && focus?.type==="lesson" && focus.id===lesson.id ? { scrollMarginTop: 170 } : undefined}>
                     {li>0&&(
                       <PathConnector
                         from={prevLay} to={lay}
+                        tone={th.tone}
                         done={!!state.completedLessons[unit.lessons[li-1].id]}
+                        trace={vientDeFinir===unit.lessons[li-1].id}
                       />
                     )}
                     <PathNode
                       lesson={lesson} index={li}
                       state={state} th={th}
-                      onSelect={setActiveLesson}
+                      onSelect={ouvrirLecon}
+                      eclot={li>0 && vientDeFinir===unit.lessons[li-1].id && !!state.completedLessons[vientDeFinir]}
                       isCurrent={isCurrent}
                       isLocked={!unit.unlocked}
                       gropiTip={gropiTip}
@@ -864,20 +956,19 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
               })}
 
               {/* Connecteur → coffre. Le coffre est centré, donc l'arrivée
-                  est au milieu quelle que soit la position du dernier nœud.
-                  Les annexes n'ont ni vérification ni coffre. */}
-              {!unit.annexe&&<>
+                  est au milieu quelle que soit la position du dernier nœud. */}
               <PathConnector
                 from={unitLayouts[unit.id][unit.lessons.length-1]}
                 to={{ side:"center", inset:0 }}
-                done={unit.complete}
+                tone={th.tone}
+                done={unit.done>=unit.total}
+                trace={vientDeFinir===unit.lessons[unit.lessons.length-1].id}
               />
               <div ref={focus?.type==="chest" && focus.id===unit.id ? currentRef : null}
                    style={focus?.type==="chest" && focus.id===unit.id ? { scrollMarginTop: 16 } : undefined}>
-                <UnitChest unit={unit} th={th} onClaim={claimChest} onCheck={setCheckingUnit}
-                  justOpened={chestPop===unit.id}/>
+                <UnitChest unit={unit} th={th} onClaim={claimChest} onCheck={ouvrirVerif}
+                  justOpened={chestPop?.id===unit.id}/>
               </div>
-              </>}
             </div>
           );
         })}
@@ -975,7 +1066,10 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz, carteIn
       // Télécharger plusieurs mégaoctets pour un jingle de 400 ms serait
       // absurde, surtout en 4G — la récompense sonore est un bonus, pas un
       // prérequis.
-      try { playLessonComplete(); } catch { /* jamais bloquant */ }
+      // Sans guitare en mémoire, un petit arpège calculé prend le relais.
+      let fanfare = false;
+      try { fanfare = playLessonComplete(); } catch { /* jamais bloquant */ }
+      if (!fanfare) jouerSon("fin");
       // Vibration courte : sur mobile, l'écran est souvent hors du champ de
       // vision (guitare dans les mains), le retour haptique porte autant que
       // l'animation.
@@ -998,7 +1092,7 @@ function LessonView({ lesson: leconRecue, state, dispatch, onBack, quiz, carteIn
 
   if (lesson.cartes?.length) return (
     <div className="gr-in-push">
-      {pop&&<XPPop amount={30} onDone={()=>{}}/>}
+      {/* Pas de pastille d'XP ici : le bilan de la leçon les compte déjà. */}
       <LeconCartes key={lesson.id} lesson={lesson} state={state} dispatch={dispatch} onBack={onBack}
         quiz={quiz} carteInitiale={carteInitiale} done={done} onFinish={finish} onJouerMorceau={onJouerMorceau}/>
     </div>

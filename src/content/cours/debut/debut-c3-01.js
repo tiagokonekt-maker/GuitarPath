@@ -6,7 +6,7 @@
 // les lecteurs d'écran (TabBlock, src/diagrams.jsx).
 
 export default {
-  id: "debut-c3-01", level: 0, unite: 3,
+  id: "debut-c3-01", level: 0,
   title: "Lire une tablature",
   duration: 7,
   gropiTip: "Méfie-toi des nombres à deux chiffres : « 12 » sur une ligne veut dire case 12, pas case 1 puis case 2. Un nombre collé se lit toujours d'un bloc.",

@@ -4,7 +4,7 @@
 const EM = { type: "chord_diagram", caption: "Mi mineur (Em) — exemple de diagramme", data: { name: "Em", frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0], startFret: 1 } };
 
 export default {
-  id: "debut-c2-01", level: 0, unite: 2,
+  id: "debut-c2-01", level: 0,
   title: "Lire un diagramme d'accord",
   duration: 5,
   gropiTip: "Mini-défi : écris Mi mineur en chiffres sans regarder (022000), puis devine ce que donne 000000. Réponse : les six cordes à vide, Mi La Ré Sol Si Mi !",

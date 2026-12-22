@@ -4,7 +4,7 @@
 const QUESTION_REPONSE = { type: "tab", caption: "Question (La-Do-Mi, qui monte et reste en suspens), silence, puis réponse (Mi-Do-La, qui redescend se poser)", text: "Tab : question = La (corde 6 case 5), Do (corde 6 case 8), Mi (corde 5 case 7) ; un silence ; réponse = Mi (corde 5 case 7), Do (corde 6 case 8), La (corde 6 case 5).", data: { lines: ["e|----------------------|","B|----------------------|","G|----------------------|","D|----------------------|","A|-----7---------7------|","E|-5-8-------------8-5--|"] } };
 
 export default {
-  id: "impro-intro-02", level: 4,
+  id: "impro-intro-02", level: 3,
   title: "Question et réponse : ta première vraie phrase",
   duration: 7,
   gropiTip: "Chante ta question à voix basse avant de la jouer : si tu peux la fredonner, tu sauras lui répondre. Astuce : ta réponse peut reprendre le début de la question et changer seulement la fin.",

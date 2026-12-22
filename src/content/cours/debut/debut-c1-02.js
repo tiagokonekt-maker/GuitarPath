@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c1-02", level: 0, unite: 1,
+  id: "debut-c1-02", level: 0,
   title: "La main gauche : pouce, doigts, frettes",
   duration: 7,
   gropiTip: "Mini-exercice : joue la case 1 de la corde 1 avec chaque doigt tour à tour (1, 2, 3 puis 4), en cherchant à chaque fois la pression minimale qui donne une note nette.",

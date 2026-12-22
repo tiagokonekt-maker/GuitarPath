@@ -13,7 +13,7 @@ const SILENCE_ET_DU_2 = {
 };
 
 export default {
-  id: "rhy-c2-04", level: 4,
+  id: "rhy-c2-04", level: 3,
   title: "Les silences : la musique dans le vide",
   duration: 7,
   gropiTip: "Un silence se joue aussi précisément qu'une note : sur le pattern du cours, étouffe l'accord pile sur le « et » du 2, et relance pile sur le 3. Compte le silence à voix basse.",

@@ -6,7 +6,7 @@ const EN_DIESES = { type: "note_grid", caption: "Corde 5, de La à La : les 5 no
 const EN_BEMOLS = { type: "note_grid", caption: "Les mêmes cases écrites en bémols : La# = Sib, Do# = Réb, Ré# = Mib, Fa# = Solb, Sol# = Lab", data: {string: 5, stringName: "La", maxFret: 12, highlights: [{fret: 0, label: "La", color: "neutral"}, {fret: 1, label: "Sib", color: "primary"}, {fret: 2, label: "Si", color: "neutral"}, {fret: 3, label: "Do", color: "neutral"}, {fret: 4, label: "Réb", color: "primary"}, {fret: 5, label: "Ré", color: "neutral"}, {fret: 6, label: "Mib", color: "primary"}, {fret: 7, label: "Mi", color: "neutral"}, {fret: 8, label: "Fa", color: "neutral"}, {fret: 9, label: "Solb", color: "primary"}, {fret: 10, label: "Sol", color: "neutral"}, {fret: 11, label: "Lab", color: "primary"}, {fret: 12, label: "La", color: "neutral"}]} };
 
 export default {
-  id: "scales-c1-04", level: 3,
+  id: "scales-c1-04", level: 2,
   title: "Les enharmonies : pourquoi Do# = Réb ?",
   duration: 6,
   gropiTip: "Repère les 5 cases altérées de la corde 6 (2, 4, 6, 9, 11) et donne à chacune ses deux noms : Fa#/Sol♭, Sol#/La♭, La#/Si♭, Do#/Ré♭, Ré#/Mi♭.",

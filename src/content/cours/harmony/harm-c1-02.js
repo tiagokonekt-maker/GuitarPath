@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "harm-c1-02", level: 2,
+  id: "harm-c1-02", level: 3,
   title: "Consonance et dissonance",
   duration: 7,
   gropiTip: "Joue le triton Si-Fa : Si (corde 5 case 2) et Fa (corde 4 case 3). Glisse ensuite vers Do (corde 5 case 3) et Mi (corde 4 case 2). Deux doigts bougent d'une case, et toute la tension se pose.",
@@ -35,7 +35,7 @@ export default {
     }, bpm: 50 },
     { type: "question", quizId: "q-base-13" },
     { type: "idee", titre: "Tension, puis résolution", texte: [
-      "La musique tonale vit d'un cycle : tension, puis détente. Un accord tendu, comme le V7, appelle un accord stable, le I.",
+      "La musique tonale vit d'un cycle : tension, puis détente. Un accord tendu appelle un accord stable : après Sol, l'oreille attend Do.",
       "Sans dissonance, pas de tension ; sans tension, pas d'émotion. Le but n'est pas d'éviter la dissonance, mais de la mener quelque part.",
     ] },
     { type: "question", quizId: "q-harm-56" },
@@ -45,7 +45,7 @@ export default {
     ] },
     { type: "recap", points: [
       "Consonance = stabilité (octave, quinte), dissonance = tension (seconde, triton, septième).",
-      "La tension se résout vers un accord stable : V7 → I.",
+      "La tension se résout vers un accord stable, comme Sol vers Do.",
       "Ce qui sonne tendu dépend du style et de l'époque.",
     ] },
   ],
@@ -55,5 +55,5 @@ export default {
 export const quiz = [
   {id:"q-base-13",courseId:"harmony",lessonId:"harm-c1-02",lvl:1,q:"Deux notes qui sonnent tendues ensemble, sans stabilité, sont dites…",o:["Dissonantes","Consonantes","Enharmoniques","Chromatiques"],a:0,exp:"La dissonance crée la tension, la consonance la stabilité. Aucune n'est un défaut : c'est leur alternance qui donne vie à la musique.",xp:30},
   {id:"q-harm-55",courseId:"harmony",lessonId:"harm-c1-02",lvl:1,q:"Lequel de ces intervalles sonne le plus consonant ?",o:["L'octave","La seconde majeure","Le triton","La septième mineure"],a:0,exp:"L'octave (rapport 2:1) est la consonance absolue : les deux notes se fondent presque en une. Seconde, triton et septième produisent des battements, donc de la tension.",xp:30},
-  {id:"q-harm-56",courseId:"harmony",lessonId:"harm-c1-02",lvl:2,q:"Un accord tendu (V7) laisse place à un accord stable (I). Comment appelle-t-on ce mouvement ?",o:["Une résolution","Une modulation","Une syncope","Une inversion"],a:0,exp:"La tension créée par la dissonance se résout sur un accord consonant : c'est la résolution. Ce va-et-vient tension → détente est le moteur de la musique tonale.",xp:40},
+  {id:"q-harm-56",courseId:"harmony",lessonId:"harm-c1-02",lvl:2,q:"Un accord tendu laisse place à un accord stable. Comment appelle-t-on ce mouvement ?",o:["Une résolution","Une modulation","Une syncope","Une inversion"],a:0,exp:"La tension créée par la dissonance se résout sur un accord consonant : c'est la résolution. Ce va-et-vient tension → détente est le moteur de la musique tonale.",xp:40},
 ];

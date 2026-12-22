@@ -1,10 +1,14 @@
+// Depuis l'ordre écrit à la main (content/parcours.js), ces règles ne servent
+// plus qu'à relire la progression d'avant : elles se vérifient sur le contenu
+// d'alors, figé dans store/ancienParcours.js, avec le découpage automatique.
+// La reprise dans le nouveau parcours est testée dans parcours.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildPath, idUniteAvantScission } from "../src/store/pathEngine.js";
-import { COURSES, QUIZ, EXERCISES } from "../src/content/index.js";
+import { buildPathAutomatique as buildPath, idUniteAvantScission } from "../src/store/pathEngine.js";
+import { ANCIENS_COURS as COURSES } from "../src/store/ancienParcours.js";
 import { defaultState } from "../src/store/state.js";
 
-const content = { courses: COURSES, quiz: QUIZ, exercises: EXERCISES };
+const content = { courses: COURSES, quiz: [], exercises: [] };
 
 test("identifiant d'avant scission", () => {
   assert.equal(idUniteAvantScission("palier-2-1"), "palier-2");

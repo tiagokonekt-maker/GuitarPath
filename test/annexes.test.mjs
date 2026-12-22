@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildUnits, buildPath, getNextLesson, getPathStats, debutFacultatif, estModuleAnnexe,
-  UNITES_AJOUTEES, idUniteAvantScission, DATE_ENTRELACEMENT,
+  decouperAutomatiquement, UNITES_AJOUTEES, idUniteAvantScission, DATE_ENTRELACEMENT,
 } from "../src/store/pathEngine.js";
 import { availableModules, buildPlacementQueue, TESTABLE_MODULES } from "../src/store/placementEngine.js";
 import { validerCartes } from "../src/lecon/cartes.js";
@@ -95,8 +95,8 @@ test("identifiants, ordre et contenu des unités de palier inchangés par les an
     assert.equal(avec.filter(u => u.annexe).length, 1);
     // Ancien découpage (compatibilité) : idem.
     assert.deepEqual(
-      buildUnits(COURSES, state, { regroupementHistorique: true }).filter(u => !u.annexe).map(u => u.id),
-      buildUnits(sansAnnexes.courses, state, { regroupementHistorique: true }).map(u => u.id));
+      decouperAutomatiquement(COURSES, state, { regroupementHistorique: true }).filter(u => !u.annexe).map(u => u.id),
+      decouperAutomatiquement(sansAnnexes.courses, state, { regroupementHistorique: true }).map(u => u.id));
   }
 });
 
@@ -172,7 +172,7 @@ test("lire une annexe ne rend pas « Premiers pas » facultatif pour un débutan
   assert.equal(debutFacultatif(s, buildUnits(COURSES, s)), false);
   assert.equal(debutFacultatif(s), false, "même sans les unités (repli sur le préfixe)");
   const path = buildPath(content, s);
-  assert.equal(path.find(u => u.isCurrent)?.id, "debut-1");
+  assert.equal(path.find(u => u.isCurrent)?.id, "p0-premiers-sons");
 });
 
 test("le badge « 5 modules finis » n'exige pas les annexes", () => {

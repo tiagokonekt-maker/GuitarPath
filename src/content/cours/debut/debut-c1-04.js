@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c1-04", level: 0, unite: 1,
+  id: "debut-c1-04", level: 0,
   title: "S'échauffer et jouer détendu",
   duration: 6,
   gropiTip: "Variante : fais l'exercice à l'envers, cases 4-3-2-1, en remontant de la corde 1 à la corde 6. Garde l'auriculaire tout près des cordes au lieu de le laisser s'envoler.",

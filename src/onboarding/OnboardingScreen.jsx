@@ -4,8 +4,9 @@
 //
 // Le test réutilise les quiz existants (déjà tagués courseId + lvl 1-3),
 // aucune question n'est inventée. Aucune leçon n'est jamais cochée comme
-// acquise à la place de l'utilisateur : le résultat sert à RÉORDONNER le
-// Parcours et à adapter le ton de Tourinho, jamais à sauter du contenu.
+// acquise à la place de l'utilisateur : le résultat décide du palier où
+// commencer (placementEngine.palierDeDepart). Les paliers d'avant restent
+// ouverts, à reprendre quand on veut.
 //
 // Props :
 //   content              — { courses, quiz, exercises } — nécessaire pour piocher les questions
@@ -28,9 +29,10 @@ import { FretboardQuizQuestion } from "../Fretboard.jsx";
 import {
   TESTABLE_MODULES, startFromScore, TIER_VALUE,
   buildPlacementQueue, pickPlacementQuestion,
-  computeModuleTier, inferMissingTier, computeOverallTier, weakestModule,
+  palierDeDepart, computeModuleTier, inferMissingTier, computeOverallTier, weakestModule,
   availableModules, placementQuestionCount,
 } from "../store/placementEngine.js";
+import { PARCOURS } from "../content/parcours.js";
 
 const GOAL_OPTIONS = [
   { id: "impro",   module: "impro",   label: "Improviser librement",                icon: "wand",    embleme: "module_impro" },
@@ -90,6 +92,9 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
   const nbQuestions   = useMemo(() => placementQuestionCount(content?.quiz || []), [content]);
   const [results, setResults] = useState(() =>
     Object.fromEntries(TESTABLE_MODULES.map(m => [m, 0])));
+  // Mêmes réponses, par niveau de question : elles fixent le palier de départ.
+  const [bandes, setBandes] = useState({});
+  const [palierDepart, setPalierDepart] = useState(null);
   const [skillLevels, setSkillLevels] = useState({ neck: null, scales: null, harmony: null, rhythm: null, impro: null });
   const [overallTier, setOverallTier] = useState(null);
   const [weakest, setWeakest] = useState(null);
@@ -104,10 +109,10 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
   // ── Chargement d'une question depuis la file, à un index donné ───────
   function loadQuestion(idx, q) {
     const { moduleId, lvl } = q[idx];
-    // La toute première question (Manche, palier facile) préfère une
-    // question "manche interactif" — ouvrir le test sur quelque chose de
-    // concret plutôt qu'un QCM de vocabulaire théorique.
-    const preferFretboard = moduleId === "neck" && lvl === 1;
+    // La question Manche du niveau intermédiaire préfère le manche
+    // interactif : trouver des notes en dit plus long qu'un QCM. (Le niveau 1
+    // n'en a pas : ces exercices commencent au palier 4.)
+    const preferFretboard = moduleId === "neck" && lvl === 2;
     const picked = pickPlacementQuestion(quizBank, moduleId, lvl, usedIds, preferFretboard);
     if (picked) usedIds.add(picked.id);
     setCurrentQ(picked);
@@ -123,11 +128,17 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
     setQueue(q);
     setQIdx(0);
     setResults(Object.fromEntries(TESTABLE_MODULES.map(m => [m, 0])));
+    setBandes({});
     loadQuestion(0, q);
   }
 
   function recordAnswer(moduleId, correct) {
     setResults(prev => ({ ...prev, [moduleId]: prev[moduleId] + (correct ? 1 : 0) }));
+    const lvl = queue[qIdx].lvl;
+    setBandes(prev => ({ ...prev, [lvl]: {
+      bonnes: (prev[lvl]?.bonnes || 0) + (correct ? 1 : 0),
+      posees: (prev[lvl]?.posees || 0) + 1,
+    } }));
   }
 
   function choose(i) {
@@ -187,7 +198,9 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
     setSkillLevels(finalLevels);
     setOverallTier(overall);
     setWeakest(weak);
-    emit("placement_completed", { skillLevels: finalLevels, overallTier: overall, weakestModule: weak });
+    const depart = palierDeDepart(bandes);
+    setPalierDepart(depart);
+    emit("placement_completed", { skillLevels: finalLevels, overallTier: overall, weakestModule: weak, palierDepart: depart });
     vibrer([12, 40, 18]);
     setPhase("results");
   }
@@ -244,6 +257,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
       // que de repli pour les états sans `experience`.
       skipped: debutant,
       experience,
+      palierDepart: debutant ? 0 : palierDepart,
       completedAt: new Date().toISOString(),
     };
     emit("onboarding_completed", answers);
@@ -414,6 +428,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
         {phase === "results" && overallTier && (() => {
           const totalCorrect = TESTABLE_MODULES.reduce((sum, m) => sum + (results[m] || 0), 0);
           const { grade, level } = startFromScore(totalCorrect, nbQuestions);
+          const depart = PARCOURS.find(p => p.palier === palierDepart);
           return (
           <div className="gr-in-push" style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <ResultScreen
@@ -436,6 +451,14 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
                 </Button>
               )}
             >
+              {depart && (
+                <Card tone="primary" soft pad="12px 14px" style={{ marginBottom: 12, textAlign: "left" }}>
+                  <Eyebrow>Tu commences au {depart.titre.toLowerCase()}</Eyebrow>
+                  <p style={{ margin: "4px 0 0", fontSize: T.small, lineHeight: 1.5, color: C.text }}>
+                    {depart.but}{palierDepart > 1 && " Les paliers d'avant restent ouverts, si tu veux y revenir."}
+                  </p>
+                </Card>
+              )}
               <ListGroup>
                 {ALL_PROFILE_MODULES.map(m => {
                   const tier = skillLevels[m];
@@ -453,7 +476,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
 
               {weakest && (
                 <p style={{ margin: "12px auto 0", fontSize: T.small, color: C.text2, lineHeight: 1.5, maxWidth: 300, textAlign: "center" }}>
-                  Tó a repéré que <b style={{ color: C.text }}>{MODULE[weakest]?.label}</b> mérite un coup de boost, on le met en priorité dans ton Parcours.
+                  Tó a repéré que <b style={{ color: C.text }}>{MODULE[weakest]?.label}</b> mérite un coup de boost : prends ton temps sur ces leçons-là.
                 </p>
               )}
             </ResultScreen>
@@ -464,7 +487,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
         {/* ── Objectif ──────────────────────────────────────────────── */}
         {phase === "goal" && (
           <StepLayout pose={POSE_ROLE.choix} eyebrow="Presque fini" title="Quel est ton objectif principal ?"
-            subtitle="Le Parcours en tiendra compte, en plus de ton profil, sans jamais sauter les autres domaines.">
+            subtitle="Il oriente les exercices qu'on te propose. Le Parcours, lui, couvre tous les domaines.">
             {GOAL_OPTIONS.map(opt => (
               <OptionCard key={opt.id} selected={goal === opt.id} onClick={() => setGoal(opt.id)}
                 icon={opt.icon} embleme={opt.embleme} label={opt.label} />

@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import {
   buildPlacementQueue, availableModules, pickQuestion, startFromScore, computeModuleTier,
   computeOverallTier, weakestModule, dailyTargetFromTime, placementQuestionCount,
-  MAX_STARTING_LEVEL, TESTABLE_MODULES,
+  MAX_STARTING_LEVEL, TESTABLE_MODULES, niveauDeTest, palierDeDepart, pickPlacementQuestion,
 } from "../src/store/placementEngine.js";
 import { totalXpForLevel } from "../src/store/leveling.js";
+import { QUIZ } from "../src/content/index.js";
+import { PALIER_DE_LECON } from "../src/content/parcours.js";
 
 const banque = (modules, levels = [1, 2, 3]) =>
   modules.flatMap(m => levels.flatMap(lvl => [
@@ -82,4 +84,35 @@ test("pickQuestion ne ressort jamais une question déjà posée", () => {
 test("le temps déclaré dimensionne la session du jour", () => {
   assert.ok(dailyTargetFromTime("short") < dailyTargetFromTime("long"));
   assert.equal(dailyTargetFromTime(undefined), dailyTargetFromTime("medium"));
+});
+
+// ── Palier de départ ──────────────────────────────────────────────────────
+
+const bandes = (...bonnes) => Object.fromEntries(bonnes.map((b, i) => [i + 1, { bonnes: b, posees: 5 }]));
+
+test("palier de départ : 4 bonnes réponses sur 5 pour sauter une bande, dans l'ordre", () => {
+  assert.equal(palierDeDepart(bandes(0, 0, 0)), 1);
+  assert.equal(palierDeDepart(bandes(3, 5, 5)), 1, "une bande ratée arrête la montée");
+  assert.equal(palierDeDepart(bandes(4, 3, 5)), 3);
+  assert.equal(palierDeDepart(bandes(5, 4, 3)), 5);
+  assert.equal(palierDeDepart(bandes(4, 4, 4)), 7);
+  assert.equal(palierDeDepart({}), 1);
+  assert.equal(palierDeDepart(undefined), 1);
+});
+
+test("contenu réel : 5 modules, 15 questions, chacune dans les paliers que sa bande vérifie", () => {
+  const file = buildPlacementQueue(QUIZ);
+  assert.equal(file.length, 15);
+  for (let essai = 0; essai < 30; essai++) {
+    const vues = new Set();
+    for (const { moduleId, lvl } of file) {
+      const q = pickPlacementQuestion(QUIZ, moduleId, lvl, vues, moduleId === "neck" && lvl === 2);
+      assert.ok(q, `${moduleId}, bande ${lvl}`);
+      vues.add(q.id);
+      if (moduleId === "neck" && lvl === 2) assert.equal(q.type, "fretboard");
+      const palier = PALIER_DE_LECON.get(q.lessonId);
+      assert.ok(palier >= 2 * lvl - 1 && palier <= 2 * lvl, `${q.id} : palier ${palier}, bande ${lvl}`);
+    }
+  }
+  assert.equal(niveauDeTest({ lvl: 2 }), 2, "sans leçon : la difficulté");
 });

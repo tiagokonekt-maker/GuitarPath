@@ -14,12 +14,12 @@
 
 import { todayStr, weekStr, daysBetween, defaultState } from "./state.js";
 import { levelFromXp, sanitizeXp } from "./leveling.js";
+import { MAX_GELS } from "./serie.js";
 import { xpPreview, rollDaily, LESSON_XP, DAILY_PRACTICE_CAP } from "./xp.js";
 import { DAILY_CHALLENGES } from "./challenges.js";
 import { ajouterVu } from "./gropiHistorique.js";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
-const MAX_FREEZES = 2;
 const HISTORY_MAX = 10;
 
 /**
@@ -183,7 +183,7 @@ function reducer(state, action) {
 
       // +1 gel tous les 7 jours de série (max 2)
       if (s.streak > 0 && s.streak % 7 === 0) {
-        s.streakFreezes = Math.min(MAX_FREEZES, (s.streakFreezes || 0) + 1);
+        s.streakFreezes = Math.min(MAX_GELS, (s.streakFreezes || 0) + 1);
       }
       break;
     }
@@ -325,6 +325,8 @@ function reducer(state, action) {
         // "quelques", "confirme") : décide seule si « Premiers pas » est
         // facultatif (pathEngine.debutFacultatif).
         experience: action.experience || null,
+        // Palier où le test fait commencer (pathEngine) ; null : inconnu.
+        palierDepart: Number.isInteger(action.palierDepart) ? action.palierDepart : null,
         completedAt: action.completedAt || today,
       };
       break;

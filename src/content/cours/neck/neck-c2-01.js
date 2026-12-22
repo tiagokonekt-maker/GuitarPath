@@ -20,7 +20,7 @@ const CORDE_6 = {
 };
 
 export default {
-  id: "neck-c2-01", level: 3,
+  id: "neck-c2-01", level: 2,
   title: "Les notes de la corde de Mi grave (corde 6)",
   duration: 7,
   gropiTip: "Repère imparable : sur la corde 6, le point de la case 7 tombe sur Si, et la case juste après donne Do. « Point 7 = Si, case 8 = Do » : plus jamais de doute sur le Do grave.",

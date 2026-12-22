@@ -10,13 +10,19 @@
 // Un joueur qui avait validé le palier 8 sous les identifiants d'avant, et
 // qui avance au palier 9, ne doit rien perdre ; un joueur qui avait validé
 // le palier 9, le dernier, ne doit rien voir casser en fin de parcours.
+// Depuis l'ordre écrit à la main (content/parcours.js), ces règles ne servent
+// plus qu'à relire la progression d'avant : elles se vérifient sur le contenu
+// d'alors, figé dans store/ancienParcours.js, avec le découpage automatique.
+// La reprise dans le nouveau parcours est testée dans parcours.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildUnits, buildPath, getNextLesson, getPathStats, UNITES_AJOUTEES, DATE_ENTRELACEMENT } from "../src/store/pathEngine.js";
-import { COURSES, QUIZ, EXERCISES } from "../src/content/index.js";
+import { decouperAutomatiquement as buildUnits, buildPathAutomatique as buildPath, getNextLesson, getPathStats, UNITES_AJOUTEES, DATE_ENTRELACEMENT } from "../src/store/pathEngine.js";
+import { ANCIENS_COURS as COURSES } from "../src/store/ancienParcours.js";
+import { COURSES as CONTENU } from "../src/content/index.js";
 import { defaultState } from "../src/store/state.js";
 
-const content = { courses: COURSES, quiz: QUIZ, exercises: EXERCISES };
+const content = { courses: COURSES, quiz: [], exercises: [] };
+const actuel = { courses: CONTENU, quiz: [], exercises: [] };   // le parcours d'aujourd'hui
 
 // Découpages d'AVANT le lot 4, figés : c'est sous ces identifiants que la
 // progression a été enregistrée.
@@ -51,7 +57,7 @@ test("découpage du lot 4 : palier-8-4 apparaît, le palier 9 garde ses 3 unité
 });
 
 test("lot 4 : chaque moitié tient en 10 minutes, avec au moins 3 questions à elle", () => {
-  const lecons = new Map(COURSES.flatMap(c => c.lessons).map(l => [l.id, l]));
+  const lecons = new Map(CONTENU.flatMap(c => c.lessons).map(l => [l.id, l]));
   for (const id of ["impro-03", "impro-03b", "impro-04", "impro-04b", "impro-05", "impro-05b", "impro-06", "impro-06b", "scales-3nps-01"]) {
     const l = lecons.get(id);
     assert.ok(l?.cartes?.length, `${id} en cartes`);
@@ -192,11 +198,11 @@ for (const date of ["2026-09-01", DATE_ENTRELACEMENT, "2026-10-20"]) {
 
     // Les nouvelles leçons restent à faire : la prochaine leçon proposée en
     // est une, et aucune unité ne se croit terminée à tort.
-    const suite = getNextLesson(content, s);
+    const suite = getNextLesson(actuel, s);
     assert.ok(suite?.lesson, "une prochaine leçon est proposée");
     assert.ok([...NOUVELLES[8], ...NOUVELLES[9]].includes(suite.lesson.id), `prochaine leçon : ${suite.lesson.id}`);
     for (const id of ["palier-8-4", "palier-9-3"]) assert.equal(path.find(u => u.id === id).complete, false, `${id} pas terminée`);
-    const stats = getPathStats(content, s);
+    const stats = getPathStats(actuel, s);
     assert.equal(stats.totalLessons - stats.doneLessons, NOUVELLES[8].length + NOUVELLES[9].length);
   });
 }

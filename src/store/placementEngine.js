@@ -23,9 +23,15 @@
 //    Grade avancé, contenu de débutant : promesse non tenue.
 //    Maintenant : plafond au niveau 8 (~1 680 XP, ~13 % du contenu), et le
 //    résultat ouvre réellement des paliers via pathEngine (headstart).
+//
+// 4. LE TEST DÉCIDE DU PALIER DE DÉPART. Chaque niveau de question porte sur
+//    une BANDE DE PALIERS du parcours (1-2, 3-4, 5-6) et non plus sur la
+//    difficulté `lvl` de la question, qui ne dit pas où la notion est
+//    enseignée. Réussir une bande permet de commencer après elle.
 
 import { gradeForLevel } from "./grades.js";
 import { totalXpForLevel } from "./leveling.js";
+import { PALIER_DE_LECON, DEPARTS, bandeDePalier } from "../content/parcours.js";
 
 /** Modules candidats au test, dans l'ordre de passage. */
 export const TESTABLE_MODULES = ["neck", "scales", "harmony", "rhythm", "impro"];
@@ -55,9 +61,19 @@ function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
+/**
+ * Niveau de test d'une question : la bande de paliers de sa leçon, ou null
+ * si elle est trop loin pour décider d'un départ. Question sans leçon du
+ * parcours (pack importé) : sa difficulté.
+ */
+export function niveauDeTest(q) {
+  const palier = PALIER_DE_LECON.get(q?.lessonId);
+  return palier === undefined ? q?.lvl : bandeDePalier(palier);
+}
+
 const usableQuestions = (quizBank, moduleId, lvl) =>
   (quizBank || []).filter(q =>
-    q.courseId === moduleId && q.lvl === lvl && Array.isArray(q.o) && q.o.length >= 2
+    q.courseId === moduleId && niveauDeTest(q) === lvl && Array.isArray(q.o) && q.o.length >= 2
   );
 
 /**
@@ -102,13 +118,12 @@ export function pickQuestion(quizBank, moduleId, lvl, excludeIds) {
 
 /**
  * Comme pickQuestion, mais privilégie une question « manche interactif »
- * si demandé et disponible — pour ouvrir le test sur du concret plutôt que
- * sur un QCM de vocabulaire.
+ * si demandé et disponible — du concret plutôt qu'un QCM de vocabulaire.
  */
 export function pickPlacementQuestion(quizBank, moduleId, lvl, excludeIds, preferFretboard = false) {
   if (preferFretboard) {
     const fretPool = (quizBank || []).filter(q =>
-      q.courseId === moduleId && q.lvl === lvl && q.type === "fretboard" && !excludeIds.has(q.id)
+      q.courseId === moduleId && niveauDeTest(q) === lvl && q.type === "fretboard" && !excludeIds.has(q.id)
     );
     if (fretPool.length > 0) return { ...pickRandom(fretPool), moduleId };
   }
@@ -128,6 +143,24 @@ export function startFromScore(totalCorrect, totalQuestions) {
     Math.round(1 + ratio * (MAX_STARTING_LEVEL - 1))
   ));
   return { grade: gradeForLevel(level), startXp: totalXpForLevel(level), level, startLevel: level };
+}
+
+/** Part de bonnes réponses exigée sur une bande pour la sauter (4 sur 5). */
+export const SEUIL_BANDE = 0.8;
+
+/**
+ * Palier où commencer. Les bandes se franchissent dans l'ordre : on s'arrête
+ * à la première qui n'est pas maîtrisée, même si la suivante est réussie.
+ * @param bandes { [niveau 1-3]: { bonnes, posees } }
+ */
+export function palierDeDepart(bandes) {
+  let rang = 0;
+  for (const lvl of PLACEMENT_LEVELS) {
+    const b = bandes?.[lvl];
+    if (!b?.posees || b.bonnes / b.posees < SEUIL_BANDE) break;
+    rang += 1;
+  }
+  return DEPARTS[rang];
 }
 
 /** Niveau d'un module = nombre de bonnes réponses sur ses 3 questions. */

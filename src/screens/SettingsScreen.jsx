@@ -36,6 +36,7 @@ import { CREDITS_SONS } from "./jam/creditsSons.js";
 import { statistiquesActivees, definirStatistiquesActivees, signalNavigateurRefus } from "../analytics.js";
 
 import { useC } from "../design/ThemeContext.jsx";
+import { definirSonsActifs, jouerSon, useSonsActifs } from "../design/sons.js";
 
 const THEMES = [
   { value:"auto",  label:"Auto",   icon:"device-desktop", desc:"Suit le système" },
@@ -49,6 +50,51 @@ function SettingsSection({ title, children }) {
       <SectionTitle>{title}</SectionTitle>
       {children}
     </section>
+  );
+}
+
+/** Piste + curseur, purement décoratifs : l'état est porté par aria-checked. */
+function Interrupteur({ actif, inerte = false }) {
+  const C = useC();
+  return (
+    <span aria-hidden="true" style={{
+      position:"relative", boxSizing:"border-box", width:48, height:28, flexShrink:0, borderRadius:R.pill,
+      background: actif ? C.primaryBtn : C.surface,
+      border:`2px solid ${actif ? C.primaryBtn : C.borderStrong}`,
+      opacity: inerte ? .5 : 1,
+      transition:"background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease",
+    }}>
+      <span style={{
+        position:"absolute", top:3, left: actif ? 23 : 3,
+        width:18, height:18, borderRadius:"50%",
+        background: actif ? C.onPrimaryBtn : C.borderStrong,
+        transition:"left var(--gr-dur-fast) var(--gr-ease-out), background-color var(--gr-dur-fast) ease",
+      }}/>
+    </span>
+  );
+}
+
+/** Réglage « Sons de l'interface » : clics, réponses, récompenses. */
+function ReglageSons() {
+  const C = useC();
+  const actifs = useSonsActifs();
+  const basculer = () => { definirSonsActifs(!actifs); if (!actifs) jouerSon("juste"); };
+  return (
+    <Card pad={0} style={{ overflow:"hidden" }}>
+      <button type="button" role="switch" aria-checked={actifs}
+        aria-labelledby="reglage-sons-libelle" aria-describedby="reglage-sons-aide"
+        onClick={basculer} className="gr-row gr-focus"
+        style={{
+          width:"100%", minHeight:52, padding:"8px 16px", background:"none", border:"none",
+          display:"flex", alignItems:"center", gap:12, textAlign:"left", fontFamily:"inherit",
+        }}>
+        <span id="reglage-sons-libelle" style={{ flex:1, fontSize:14, fontWeight:700, color:C.text }}>Sons de l'interface</span>
+        <Interrupteur actif={actifs} />
+      </button>
+      <p id="reglage-sons-aide" style={{ margin:0, padding:"0 16px 14px", fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
+        Clics, réponses et récompenses. La guitare, le métronome et la Jam ne changent pas.
+      </p>
+    </Card>
   );
 }
 
@@ -196,21 +242,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
               <span id="reglage-stats-libelle" style={{ flex:1, fontSize:14, fontWeight:700, color:C.text }}>
                 Statistiques d'utilisation
               </span>
-              {/* Piste + curseur, purement décoratifs : l'état est porté par aria-checked. */}
-              <span aria-hidden="true" style={{
-                position:"relative", boxSizing:"border-box", width:48, height:28, flexShrink:0, borderRadius:R.pill,
-                background: statsActives ? C.primaryBtn : C.surface,
-                border:`2px solid ${statsActives ? C.primaryBtn : C.borderStrong}`,
-                opacity: refusNavigateur ? .5 : 1,
-                transition:"background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease",
-              }}>
-                <span style={{
-                  position:"absolute", top:3, left: statsActives ? 23 : 3,
-                  width:18, height:18, borderRadius:"50%",
-                  background: statsActives ? C.onPrimaryBtn : C.borderStrong,
-                  transition:"left var(--gr-dur-fast) var(--gr-ease-out), background-color var(--gr-dur-fast) ease",
-                }}/>
-              </span>
+              <Interrupteur actif={statsActives} inerte={refusNavigateur} />
             </button>
             <p id="reglage-stats-aide" style={{ margin:0, padding:"0 16px 14px", fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
               {refusNavigateur
@@ -248,6 +280,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
 
         {/* Audio hors-ligne */}
         <SettingsSection title="Audio">
+          <ReglageSons />
           <Card style={{ display:"flex", flexDirection:"column", gap:12 }}>
             <p style={{ margin:0, fontSize:T.small, color:C.text2, lineHeight:1.6 }}>
               Les sons sont téléchargés à la première écoute. Tu peux tous les

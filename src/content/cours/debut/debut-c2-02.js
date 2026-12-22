@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c2-02", level: 0, unite: 2,
+  id: "debut-c2-02", level: 0,
   title: "Tes deux premiers accords : Mi mineur et La mineur",
   duration: 7,
   gropiTip: "Ton La mineur grogne dans le grave ? C'est sûrement la corde 6 qui sonne. Démarre ton coup de médiator sur la corde 5, à vide : c'est le La qui donne son nom à l'accord.",

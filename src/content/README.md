@@ -5,6 +5,7 @@ Tout ce que l'élève lit, ses quiz et ses exercices. L'app n'importe que
 
 ```
 content/
+  parcours.js               L'ORDRE DU PARCOURS : paliers → unités → leçons
   index.js                  assemble tout (ordre des modules)
   cours/<module>/index.js   infos du module + ordre de ses leçons
   cours/<module>/<id>.js    une leçon + ses questions de quiz
@@ -15,10 +16,8 @@ Modules : `debut` (Premiers pas), `neck` (manche), `scales` (gammes),
 `harmony` (harmonie), `rhythm` (rythme), `impro` (improvisation).
 
 `debut` est un module d'initiation (`prelude: true` dans son index) : ses
-leçons ne sont pas rangées par palier mais en unités propres, placées avant
-le palier 1. Chaque leçon porte `unite: 1|2|3` (le numéro de son unité) et
-`level: 0` ; les titres des unités sont dans `unites` de l'index. Il n'entre
-pas dans le test de placement, et il est facultatif pour qui joue déjà
+leçons forment le palier 0 de `parcours.js`, avant le palier 1, et portent
+`level: 0`. Il n'entre pas dans le test de placement, et il est facultatif pour qui joue déjà
 (voir `debutFacultatif` dans `src/store/pathEngine.js`).
 
 ## Modifier une leçon
@@ -118,8 +117,8 @@ arrêté.
 
 1. Copier une leçon du même module, la renommer `<nouvel-id>.js` et changer
    son `id` (le nom du fichier doit être l'id).
-2. L'ajouter dans `cours/<module>/index.js` : une ligne `import`, puis sa
-   place dans la liste `LECONS` (l'ordre de la liste = l'ordre du parcours).
+2. L'ajouter dans `cours/<module>/index.js` (une ligne `import` et la liste
+   `LECONS`), puis dans une unité de `parcours.js`, à sa place dans le parcours.
 3. `npm test` : `scripts/verifier-contenu.mjs` signale un fichier oublié
    dans l'index, un id en double, une question qui pointe vers une leçon
    inexistante, une réponse hors des choix proposés, etc.
@@ -184,12 +183,16 @@ question (même id) quand la notion reste évaluée.
 
 ## Ordre des leçons et prérequis
 
-Le `level` (palier) fixe l'ordre entre paliers. **À l'intérieur d'un
-palier**, les leçons sont rangées par module (manche, gammes, harmonie,
-rythme, impro — ordre personnalisable par l'élève), puis dans l'ordre de
-`LECONS` de chaque index. Une leçon qui dépend d'une leçon d'un autre module
-doit donc être à un palier **supérieur** (ou, dans le même module, plus loin
-dans `LECONS`).
+Tout se décide dans `parcours.js` : dans quelle unité est une leçon, et à
+quelle place. Le champ `level` de la leçon répète le numéro de son palier.
+`test/parcours.test.mjs` refuse une leçon oubliée ou en double, un `level`
+faux, une unité de moins de 2 ou plus de 8 leçons, et une question citée avant
+la leçon qui l'explique. Quand une leçon s'appuie sur une autre, ajouter la
+paire à la table `PREREQUIS` de ce test.
+
+L'identifiant d'une unité est définitif : la progression des utilisateurs y
+est attachée. On peut renommer son titre, y ajouter une leçon ou insérer une
+unité au milieu : personne n'est bloqué ni renvoyé en arrière.
 
 ## Exercices
 

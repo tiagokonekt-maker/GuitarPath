@@ -26,7 +26,7 @@ test("formule : min(12, max(6, 2 × leçons))", () => {
 
 test("seuil : bonnes réponses requises cohérentes avec le pourcentage arrondi de l'écran", () => {
   assert.equal(UNIT_CHECK_PASS_PCT, 70);
-  assert.deepEqual([6, 8, 10, 12].map(bonnesReponsesRequises), [5, 6, 7, 9]);
+  assert.deepEqual([6, 8, 10, 12].map(n => bonnesReponsesRequises(n)), [5, 6, 7, 9]);
   for (let n = 1; n <= 15; n++) {
     const k = bonnesReponsesRequises(n);
     assert.ok(Math.round((k / n) * 100) >= UNIT_CHECK_PASS_PCT, `${k}/${n} valide`);

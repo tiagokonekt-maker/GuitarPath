@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "scales-c5-03", level: 8,
+  id: "scales-c5-03", level: 9,
   title: "Phrygien — l'âme andalouse",
   duration: 9,
   gropiTip: "Fais le test sur la corde 1 : joue Mi-Fa-Mi (cases 0-1-0), puis Mi-Fa#-Mi (cases 0-2-0). Le premier sonne andalou, le second bien plus neutre : un seul demi-ton change tout.",
@@ -45,7 +45,7 @@ export default {
     ] },
     { type: "idee", titre: "Le phrygien dominant", texte: [
       "Sur l'accord final, souvent Mi majeur, la tierce monte : Mi, Fa, Sol#, La, Si, Do, Ré. C'est le phrygien dominant, la couleur du flamenco, du klezmer et de bien des musiques du Moyen-Orient.",
-      "Il ne vient pas de la gamme majeure, mais de la mineure harmonique, au palier suivant.",
+      "Il ne vient pas de la gamme majeure, mais de la mineure harmonique, que tu verras dans cette unité.",
     ] },
     { type: "question", quizId: "q-scales-18" },
     { type: "a-toi", titre: "Fa qui retombe sur Mi",

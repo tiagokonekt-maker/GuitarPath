@@ -4,7 +4,7 @@
 const RE = { type: "chord_diagram", caption: "Ré majeur (D) — xx0232, cordes 4 à 1", data: { name: "D", frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2], startFret: 1 } };
 
 export default {
-  id: "debut-c2-03", level: 0, unite: 2,
+  id: "debut-c2-03", level: 0,
   title: "Trois accords majeurs : Do, Sol et Ré",
   duration: 8,
   gropiTip: "Dans Ré, ton majeur (corde 1, case 2) joue Fa#, la note qui rend l'accord majeur. Recule-le en case 1 : il joue Fa, et tu obtiens Ré mineur (xx0231).",

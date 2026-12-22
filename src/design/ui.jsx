@@ -13,9 +13,12 @@
 //
 // Accessibilité : toasts et gains d'XP portent role="status", la barre de
 // progression expose sa valeur, les dialogues se ferment à Échap.
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FONTS, R, T } from "./tokens.js";
+import { NAV_HEIGHT } from "./nav.js";
+import { useOccupe } from "./calme.js";
+import { defilerJusqua, remonterEnHaut } from "./mouvement.js";
 import { useC } from "./ThemeContext.jsx";
 import { toneOf, useCountUp, useReducedMotion, useEstMonte } from "./hooks.js";
 import Ti from "./Ti.jsx";
@@ -560,7 +563,7 @@ export function XPPop({ amount, onDone }) {
 }
 
 /** Message temporaire en haut d'écran. `icon` et `tone` facultatifs. */
-export function Toast({ msg, onClose, duration = 3500, icon, sticker, tone = "primary" }) {
+export function Toast({ msg, onClose, duration = 3500, icon, tone = "primary" }) {
   const C = useC();
   const k = toneOf(C, tone);
   const fermer = useEffectEvent(() => onClose?.());
@@ -568,7 +571,6 @@ export function Toast({ msg, onClose, duration = 3500, icon, sticker, tone = "pr
     const t = setTimeout(fermer, duration);
     return () => clearTimeout(t);
   }, [duration]);
-  const badge = /^Badge débloqué/.test(String(msg));
 
   return (
     <div
@@ -579,15 +581,15 @@ export function Toast({ msg, onClose, duration = 3500, icon, sticker, tone = "pr
         top: "calc(env(safe-area-inset-top, 0px) + 14px)",
         left: 12, right: 12, maxWidth: 380, margin: "0 auto",
         display: "flex", alignItems: "center", gap: 10,
-        background: C.surface, border: `2px solid ${badge ? C.amberBorder : C.border}`,
+        background: C.surface, border: `2px solid ${C.border}`,
         borderRadius: R.lg, padding: "10px 14px",
         fontSize: T.small, fontWeight: 600, color: C.text, fontFamily: FONTS.ui, lineHeight: 1.4,
-        zIndex: 300, boxShadow: `0 4px 0 ${badge ? C.amberBorder : C.border}, 0 12px 28px rgba(0,0,0,.14)`,
+        zIndex: 300, boxShadow: `0 4px 0 ${C.border}, 0 12px 28px rgba(0,0,0,.14)`,
         cursor: "pointer",
         animation: "gr-slide-in var(--gr-dur-slow) var(--gr-ease-spring) backwards",
       }}
     >
-      {(icon || badge) && <Sticker id={sticker} size={34} deborde={3} repli={<IconTile icon={icon || "medal"} tone={badge ? "amber" : tone} size={34} style={{ border: `1.5px solid ${badge ? C.amberBorder : k.b}` }} />} />}
+      {icon && <IconTile icon={icon} tone={tone} size={34} style={{ border: `1.5px solid ${k.b}` }} />}
       <div style={{ flex: 1, minWidth: 0 }}>{msg}</div>
     </div>
   );
@@ -657,6 +659,7 @@ export function Confetti({ count = 36, origin = { x: 50, y: 42 }, onDone }) {
 export function Modal({ label, onClose, position = "center", maxWidth = 360, pad = 22, zIndex = 500, panelStyle, children }) {
   const C = useC();
   const monte = useEstMonte();
+  useOccupe();
   const fermer = useEffectEvent(() => onClose?.());
   useEffect(() => {
     const auClavier = (e) => { if (e.key === "Escape") fermer(); };
@@ -744,22 +747,84 @@ export function ConfirmDialog({
 // même barre en haut, mêmes réponses, même retour, même écran de fin.
 
 /**
+ * Écran d'activité coloré : un voile à la teinte `tone` descend du haut et se
+ * fond d'une teinte à l'autre quand elle change (question, carte suivante).
+ *   ambiance  false : pas de voile (activité affichée au milieu d'un écran)
+ */
+export function EcranColore({ tone = "primary", ambiance = true, className, style, children, ...rest }) {
+  const C = useC();
+  useOccupe();   // les récompenses attendent la fin de l'activité
+  return (
+    <div className={cx("gr-ecran", className)} style={{ "--ton": toneOf(C, tone).c, ...style }} {...rest}>
+      {ambiance && <div aria-hidden="true" className="gr-ambiance" />}
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Progression en étapes : un segment par carte ou question, celui en cours
+ * s'allonge. `etapes` : [{ tone, etat: "faite" | "ici" | "reste" }].
+ */
+export function Etapes({ etapes, numero, nom = "Étape", style }) {
+  const C = useC();
+  return (
+    <div role="progressbar" aria-label="Progression" aria-valuemin={0} aria-valuemax={etapes.length} aria-valuenow={numero}
+      aria-valuetext={`${nom} ${numero} sur ${etapes.length}`} className="gr-etapes" style={style}>
+      {etapes.map((e, i) => <span key={i} data-etat={e.etat} style={{ "--etape": toneOf(C, e.tone).c }} />)}
+    </div>
+  );
+}
+
+/**
+ * Question posée sur la pile de celles qui restent.
+ *   cle       identité de la question : la carte suivante monte quand elle change
+ *   carteRef  voir useCarteVolante (design/mouvement.js)
+ *   reste     nombre de questions encore dessous
+ *   children  réponses et retour, dans la carte
+ */
+export function CarteQuestion({ cle, carteRef, tone = "primary", reste = 0, eyebrow, question, children }) {
+  const C = useC();
+  const k = toneOf(C, tone);
+  return (
+    <div className="gr-pile" data-reste={Math.min(2, reste)}>
+      <section key={cle} ref={carteRef} className="gr-carte gr-monte gr-stagger" style={{
+        display: "flex", flexDirection: "column", gap: 14, padding: "18px 16px 20px",
+        border: `2px solid ${k.b}`, background: `linear-gradient(${k.l}, ${C.surface} 150px)`,
+      }}>
+        {eyebrow && <div style={{ fontSize: 12, fontWeight: 700, color: k.d, lineHeight: 1.4 }}>{eyebrow}</div>}
+        <h2 style={{ margin: 0, fontSize: 21, fontWeight: 800, lineHeight: 1.28, letterSpacing: "-.4px", textWrap: "balance", color: C.text }}>{question}</h2>
+        {children}
+      </section>
+    </div>
+  );
+}
+
+/** Actions principales, collées au-dessus de la barre d'onglets : sous le pouce. */
+export function ActionsBas({ children }) {
+  return (
+    <div className="gr-actions" style={{ bottom: `calc(${NAV_HEIGHT}px + env(safe-area-inset-bottom, 0px))` }}>{children}</div>
+  );
+}
+
+/**
  * Barre de session : bouton quitter, progression épaisse, compteur.
  *   current / total  position (1-based) → compteur « 3/8 » et remplissage
  *   pct              remplissage imposé (sinon calculé : questions terminées)
  *   right            remplace le compteur (série, chrono…)
+ *   etapes           progression en segments (voir <Etapes>) au lieu de la barre
  */
-export function SessionBar({ onClose, closeLabel = "Quitter", current, total, pct, tone = "primary", right, style }) {
+export function SessionBar({ onClose, closeLabel = "Quitter", current, total, pct, tone = "primary", right, etapes, style }) {
   const C = useC();
   const k = toneOf(C, tone);
   const rempli = pct ?? (total ? ((current - 1) / total) * 100 : 0);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 12, ...style }}>
-      {onClose && <IconButton icon="x" label={closeLabel} variant="ghost" onClick={onClose} size={40} iconSize={20} />}
-      <ProgressBar pct={rempli} color={tone === "primary" ? C.green : k.c} h={14} style={{ flex: 1 }}
-        label={total ? `Question ${current} sur ${total}` : "Progression"} />
+      {onClose && <IconButton icon="x" label={closeLabel} variant="ghost" onClick={onClose} size={44} iconSize={22} style={etapes ? { marginLeft: -10, color: C.text } : undefined} />}
+      {etapes ? <Etapes etapes={etapes} numero={current} nom="Question" /> : <ProgressBar pct={rempli} color={tone === "primary" ? C.green : k.c} h={14} style={{ flex: 1 }}
+        label={total ? `Question ${current} sur ${total}` : "Progression"} />}
       {right ?? (total ? (
-        <span style={{ fontSize: T.small, fontWeight: 800, color: C.text2, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>
+        <span style={{ fontSize: T.small, fontWeight: 800, color: etapes ? C.text : C.text2, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>
           {current}/{total}
         </span>
       ) : null)}
@@ -805,7 +870,7 @@ export function AnswerOption({ etat = "idle", marker, locked = false, onClick, c
       type="button"
       onClick={locked ? undefined : onClick}
       aria-disabled={locked || undefined}
-      className={cx("gr-press", "gr-focus", locked && "is-locked", etat === "correct" && "gr-bump", etat === "wrong" && "gr-shake", className)}
+      className={cx("gr-press", "gr-focus", locked && "is-locked", etat === "correct" && "gr-bump gr-halo", etat === "wrong" && "gr-shake", className)}
       style={{
         "--edge": k.bord, "--depth": etat === "muted" ? "2px" : "4px",
         display: "flex", alignItems: "center", gap: 12, width: "100%", minHeight: 56,
@@ -829,7 +894,7 @@ export function AnswerOption({ etat = "idle", marker, locked = false, onClick, c
           color: resultat ? C.onPrimaryBtn : etat === "selected" ? k.fg : C.text2,
           fontSize: T.small, fontWeight: 800,
         }}>
-          {etat === "correct" ? <Ti name="check" size={16} color="currentColor" stroke={3} />
+          {etat === "correct" ? <span className="gr-check-draw" style={{ display: "flex" }}><Ti name="check" size={16} color="currentColor" stroke={3} /></span>
             : etat === "wrong" ? <Ti name="x" size={16} color="currentColor" stroke={3} />
             : marker}
         </span>
@@ -845,12 +910,18 @@ export function AnswerOption({ etat = "idle", marker, locked = false, onClick, c
  *   title     « Bien joué ! », « Pas tout à fait »
  *   children  explication
  *   action    bouton « Continuer »
+ *   remonter  à l'apparition, défile juste assez pour être lu en entier
+ *             au-dessus des actions du bas
  */
-export function Feedback({ correct, title, children, action, style }) {
+export function Feedback({ correct, title, children, action, remonter = false, style }) {
   const C = useC();
+  const ref = useRef(null);
+  const reduit = useReducedMotion();
+  const montrer = useEffectEvent(() => remonter ? defilerJusqua(ref.current, NAV_HEIGHT + 104, { doux: !reduit }) : undefined);
+  useEffect(() => montrer(), []);
   const k = toneOf(C, correct ? "green" : "danger");
   return (
-    <div role="status" aria-live="polite" className="gr-in-pop" style={{
+    <div ref={ref} role="status" aria-live="polite" className="gr-in-pop" style={{
       background: k.l, border: `2px solid ${k.b}`, borderRadius: R.lg, padding: 14,
       display: "flex", flexDirection: "column", gap: 10, ...style,
     }}>
@@ -869,7 +940,8 @@ export function Feedback({ correct, title, children, action, style }) {
 /**
  * Écran de fin d'activité : Tourinho, titre, chiffres qui défilent, action.
  *   pose / anim   pose de Tourinho et son animation ("cheer" pour une réussite)
- *   confetti      lance les confettis (réussite franche uniquement)
+ *   confetti      réussite franche uniquement : confettis, voile coloré et
+ *                 rayons qui tournent derrière Tourinho
  *   stats         [{ value, label, tone, prefix? }] — trois au plus
  *   pct           barre de score facultative (0 à 100)
  *   actions       boutons, empilés
@@ -879,16 +951,26 @@ export function ResultScreen({
   title, subtitle, stats = [], pct, pctTone = "primary", children, actions, style,
 }) {
   const C = useC();
+  // La dernière réponse a pu faire défiler : le bilan se lit depuis le haut.
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    remonterEnHaut(ref.current);
+  }, []);
   return (
-    <div style={{ padding: "28px 20px 32px", display: "flex", flexDirection: "column", alignItems: "center", ...style }}>
-      {confetti && <Confetti />}
+    <div ref={ref} className={confetti ? "gr-ecran" : undefined}
+      style={{ "--ton": C.primary, padding: "28px 20px 32px", display: "flex", flexDirection: "column", alignItems: "center", ...style }}>
+      {confetti && <>
+        <div aria-hidden="true" className="gr-ambiance gr-ambiance-fin" />
+        <div aria-hidden="true" className="gr-rayons" style={{ top: Math.round(28 + gropiSize * 0.55 - 210) }} />
+        <Confetti />
+      </>}
       <Gropi pose={pose} size={gropiSize} anim={anim} />
       <div className="gr-stagger" style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ fontSize: T.h1, fontWeight: 800, color: C.text, letterSpacing: "-.4px", marginTop: 8, textAlign: "center", lineHeight: 1.2 }}>
           {title}
         </div>
         {subtitle && (
-          <div style={{ fontSize: T.small, fontWeight: 500, color: C.text2, marginTop: 6, textAlign: "center", lineHeight: 1.55, maxWidth: 290 }}>
+          <div style={{ fontSize: T.small, fontWeight: 500, color: confetti ? C.text : C.text2, marginTop: 6, textAlign: "center", lineHeight: 1.55, maxWidth: 290 }}>
             {subtitle}
           </div>
         )}

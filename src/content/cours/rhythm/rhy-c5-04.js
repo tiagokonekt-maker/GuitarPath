@@ -32,7 +32,7 @@ const ANTICIPATION = {
 };
 
 export default {
-  id: "rhy-c5-04", level: 9,
+  id: "rhy-c5-04", level: 8,
   title: "Bossa nova : le pattern classique",
   duration: 9,
   gropiTip: "Écoute ton pouce : la basse doit tomber sur chaque temps comme une horloge, en alternant fondamentale et quinte. Sur Am7, c'est La (corde 5 à vide) puis Mi (corde 6 à vide).",

@@ -4,7 +4,7 @@
 const GAMME_DO = { type: "tab", caption: "La gamme de Do de l'exercice : joue-la pile sur le clic, puis derrière, puis devant", text: "Tab : Do (corde 5 case 3), Ré (corde 4 à vide), Mi (corde 4 case 2), Fa (corde 4 case 3), Sol (corde 3 à vide), La (corde 3 case 2), Si (corde 2 à vide), Do (corde 2 case 1).", data: { lines: ["e|------------------|","B|-------------0-1--|","G|---------0-2------|","D|---0-2-3----------|","A|-3----------------|","E|------------------|"] } };
 
 export default {
-  id: "rhy-c6-01", level: 9,
+  id: "rhy-c6-01", level: 8,
   title: "Jouer laid-back, on-top, in-the-pocket",
   duration: 8,
   gropiTip: "Enregistre une minute de noires sur un clic à 60 BPM, puis réécoute. Si le clic disparaît presque, c'est que tu es pile dessus : ta note le masque. S'il ressort, tu es devant ou derrière.",
@@ -40,7 +40,7 @@ export default {
       "Un feel est un choix tenu ; enregistre-toi pour l'entendre.",
     ] },
   ],
-  quiz: ["q-rhy-35","q-rhy-40","q-rhy-timing-lot4","q-rhy-07","q-rhy-09"],
+  quiz: ["q-rhy-35","q-rhy-40","q-rhy-timing-lot4","q-rhy-07"],
 };
 
 export const quiz = [

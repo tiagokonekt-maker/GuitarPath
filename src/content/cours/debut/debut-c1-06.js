@@ -17,7 +17,7 @@ const REPERES = {
 };
 
 export default {
-  id: "debut-c1-06", level: 0, unite: 1,
+  id: "debut-c1-06", level: 0,
   title: "Accorder à l'oreille : la méthode de la 5e case",
   duration: 8,
   gropiTip: "Le La de ta corde 5 à vide vibre à 110 Hz, deux octaves sous le La 440 du diapason. La corde 6 en case 5 donne exactement ce même La : c'est pour ça que la méthode marche.",

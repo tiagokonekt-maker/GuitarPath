@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "scales-c5-04", level: 8,
+  id: "scales-c5-04", level: 9,
   title: "Lydien — l'évasion onirique",
   duration: 8,
   gropiTip: "Trouve la #4 en une seconde : c'est un triton (6 cases) au-dessus de la fondamentale sur la même corde. Fa case 1 corde 6 → Si case 7 corde 6. Le diabolus in musica, en version féerique !",

@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c2-06", level: 0, unite: 2,
+  id: "debut-c2-06", level: 0,
   title: "Ta première progression : Sol, Ré, Mi mineur, Do",
   duration: 8,
   gropiTip: "Dans le module Harmonie, tu verras cette boucle notée I-V-vi-IV : ce sont les degrés des accords dans la tonalité. Le même code fonctionne dans toutes les tonalités.",

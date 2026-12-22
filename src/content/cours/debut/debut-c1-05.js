@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c1-05", level: 0, unite: 1,
+  id: "debut-c1-05", level: 0,
   title: "Les cordes et l'accordeur",
   duration: 7,
   gropiTip: "Avant de tourner une mécanique, suis la corde du doigt jusqu'à sa clé : tendre la mauvaise corde en croyant accorder l'autre, c'est l'erreur classique qui finit par la casser.",

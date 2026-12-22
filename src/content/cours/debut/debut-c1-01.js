@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c1-01", level: 0, unite: 1,
+  id: "debut-c1-01", level: 0,
   title: "Tenir ta guitare",
   duration: 6,
   gropiTip: "Fais le test de profil : prends-toi en photo avec ton téléphone en position assise. La guitare doit être presque verticale et la tête du manche à hauteur d'épaule, pas plus bas que la caisse.",

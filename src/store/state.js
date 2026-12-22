@@ -88,6 +88,9 @@ export const defaultState = () => ({
     // Réponse à « Tu as déjà joué de la guitare ? » — null si l'onboarding
     // a été fait avant l'arrivée de cette question.
     experience: null,
+    // Palier de départ établi par le test (0 = Premiers pas) — null si
+    // l'onboarding a été fait avant qu'il existe.
+    palierDepart: null,
     completedAt: "",
   },
 });
@@ -378,6 +381,9 @@ export const mergeStates = (local, cloud) => {
   // on reprend celle de l'autre appareil plutôt que de la perdre.
   if (!m.onboarding.experience) {
     m.onboarding.experience = L.onboarding?.experience || C.onboarding?.experience || null;
+  }
+  if (!Number.isInteger(m.onboarding.palierDepart)) {
+    m.onboarding.palierDepart = L.onboarding?.palierDepart ?? C.onboarding?.palierDepart ?? null;
   }
 
   return m;

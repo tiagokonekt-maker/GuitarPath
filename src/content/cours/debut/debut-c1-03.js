@@ -4,7 +4,7 @@
 const QUATRE_COUPS = { type: "strum_pattern", caption: "Ton premier geste : 4 coups vers le bas, un par temps", data: { pattern: ["B", "B", "B", "B"], beats: 4, style: "folk", bpm: 60 } };
 
 export default {
-  id: "debut-c1-03", level: 0, unite: 1,
+  id: "debut-c1-03", level: 0,
   title: "La main droite : médiator ou doigts",
   duration: 6,
   gropiTip: "Joue tes 4 coups vers le bas face à un miroir et regarde ton coude : il doit rester posé sur la caisse pendant que ton poignet fait le travail.",

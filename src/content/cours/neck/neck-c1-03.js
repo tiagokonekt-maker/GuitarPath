@@ -39,7 +39,7 @@ const CORDES_6_ET_5 = {
 };
 
 export default {
-  id: "neck-c1-03", level: 3,
+  id: "neck-c1-03", level: 2,
   title: "Les amers visuels du manche",
   duration: 6,
   gropiTip: "Bonne nouvelle : la corde 1 porte exactement les mêmes notes que la corde 6, deux octaves plus haut. Tes repères Sol (3), La (5), Si (7) et Mi (12) valent pour les deux cordes de Mi.",

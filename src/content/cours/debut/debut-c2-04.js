@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "debut-c2-04", level: 0, unite: 2,
+  id: "debut-c2-04", level: 0,
   title: "Changer d'accord sans s'arrêter",
   duration: 7,
   gropiTip: "Pendant que tu grattes un accord, dis déjà dans ta tête le nom du suivant : ton cerveau prépare le trajet des doigts avant même que ta main bouge.",

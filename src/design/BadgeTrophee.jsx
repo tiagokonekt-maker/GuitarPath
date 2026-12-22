@@ -10,21 +10,38 @@
 import { useEffect, useRef } from "react";
 import { R, T } from "./tokens.js";
 import { useC } from "./ThemeContext.jsx";
-import { useReducedMotion } from "./hooks.js";
-import { Button, Modal } from "./ui.jsx";
+import { useReducedMotion, vibrer } from "./hooks.js";
+import { jouerSon } from "./sons.js";
+import { Ti } from "./Ti.jsx";
+import { Button, Confetti, Modal } from "./ui.jsx";
+import { playBadgeUnlocked } from "../audioEngine.js";
 
 const TAILLE = 220;
 const VITESSE = 38;          // °/s en rotation libre
+const ELAN = 900;            // badge tout juste gagné : il arrive en tournoyant
 const FROTTEMENT = 2.2;      // retour progressif à la vitesse libre après un lancer
 const EPAISSEUR = 5;         // demi-épaisseur de l'autocollant, en px
 const TRANCHE = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
 
-export function BadgeTrophee({ b, src, tint, rarity, raison, onClose }) {
+/**
+ *   fete    le badge vient d'être gagné : rayons, confettis, son
+ *   rang    « 1 sur 3 » quand plusieurs badges se suivent
+ *   autres  nombre de badges gagnés en même temps et pas montrés
+ */
+export function BadgeTrophee({ b, src, tint, rarity, raison, fete = false, rang = null, autres = 0, onClose }) {
   const C = useC();
   const reduit = useReducedMotion();
   const objet = useRef(null);
   const reflets = useRef([]);
-  const etat = useRef({ ry: -25, rx: 0, v: reduit ? 0 : VITESSE, glisse: null });
+  const etat = useRef({ ry: -25, rx: 0, v: reduit ? 0 : fete ? ELAN : VITESSE, glisse: null });
+
+  useEffect(() => {
+    if (!fete) return;
+    let fanfare = false;
+    try { fanfare = playBadgeUnlocked(); } catch { /* jamais bloquant */ }
+    if (!fanfare) jouerSon("badge");
+    vibrer([12, 40, 18]);
+  }, [fete]);
 
   useEffect(() => {
     let raf = 0, avant = performance.now();
@@ -81,9 +98,11 @@ export function BadgeTrophee({ b, src, tint, rarity, raison, onClose }) {
   return (
     <Modal label={`Badge ${b.label}`} onClose={onClose} maxWidth={340}
       panelStyle={{ background: `linear-gradient(180deg, ${tint.bg}, ${C.surface} 70%)`, overflow: "hidden" }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 6 }}>
+      {fete && <Confetti count={brillant ? 44 : 28} origin={{ x: 50, y: 36 }} />}
+      <div className="gr-scene" style={{ "--ton": tint.icon, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 6 }}>
+        {fete && <div aria-hidden="true" className="gr-rayons" style={{ top: (TAILLE + 40) / 2 - 210 }} />}
         {/* Scène : on glisse n'importe où dessus pour faire tourner. */}
-        <div
+        <div className={fete ? "gr-tada" : undefined}
           onPointerDown={appui} onPointerMove={deplace} onPointerUp={lache} onPointerCancel={lache}
           aria-hidden="true"
           style={{ width: "100%", height: TAILLE + 40, display: "flex", alignItems: "center", justifyContent: "center",
@@ -93,13 +112,18 @@ export function BadgeTrophee({ b, src, tint, rarity, raison, onClose }) {
             {/* Tranche : la silhouette répétée sur l'épaisseur. De profil, on
                 voit le bord de l'autocollant ; sans elle, il devient un
                 trait et la rotation ne se lit pas. */}
-            {TRANCHE.map(z => (
+            {!src && (
+              <div style={{ position: "absolute", inset: 24, borderRadius: R.pill, background: tint.icon, color: C.onPrimaryBtn, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Ti name={b.icon} size={84} />
+              </div>
+            )}
+            {src && TRANCHE.map(z => (
               <div key={z} style={{ ...masque, position: "absolute", inset: 0, background: z === 0 ? "#CFC5B6" : "#E2D9CB",
                 transform: `translateZ(${z}px)` }} />
             ))}
             {/* Recto, puis verso : le même sticker vu de dos, donc en miroir
                 et un peu plus mat. C'est ce qui fait sentir le tour complet. */}
-            {[0, 1].map(i => (
+            {src && [0, 1].map(i => (
               <div key={i} style={{ ...face, transform: i ? `rotateY(180deg) translateZ(${EPAISSEUR}px)` : `translateZ(${EPAISSEUR}px)` }}>
                 <div style={{ position: "absolute", inset: 0, transform: i ? "scaleX(-1)" : undefined }}>
                   <img src={src} alt="" draggable={false} width={TAILLE} height={TAILLE}
@@ -114,15 +138,18 @@ export function BadgeTrophee({ b, src, tint, rarity, raison, onClose }) {
         </div>
 
         <div style={{ fontSize: T.micro, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: C.text2 }}>
-          {b.cat}
+          {fete ? `Nouveau badge${rang ? ` · ${rang}` : ""}` : b.cat}
         </div>
         <h2 style={{ margin: 0, fontSize: T.h2, fontWeight: 800, color: tint.text, lineHeight: 1.15 }}>{b.label}</h2>
         <span style={{ fontSize: T.micro, fontWeight: 700, padding: "2px 8px", borderRadius: R.xs,
           letterSpacing: ".04em", textTransform: "uppercase", background: rarity.bg, color: rarity.fg }}>
           {rarity.label}
         </span>
-        {raison && <p style={{ margin: "6px 0 0", fontSize: T.small, color: C.text2, lineHeight: 1.45 }}>{raison}</p>}
-        <Button full variant="secondary" onClick={onClose} style={{ marginTop: 10 }}>Fermer</Button>
+        {raison && <p style={{ margin: "6px 0 0", fontSize: T.small, color: fete ? C.text : C.text2, lineHeight: 1.45 }}>{raison}</p>}
+        {autres > 0 && <p style={{ margin: 0, fontSize: T.small, fontWeight: 700, color: C.text }}>
+          {autres > 1 ? `${autres} autres badges t'attendent` : "Un autre badge t'attend"} dans Progrès.
+        </p>}
+        <Button full size={fete ? "lg" : undefined} variant={fete ? undefined : "secondary"} onClick={onClose} style={{ marginTop: 10 }}>{fete ? "Continuer" : "Fermer"}</Button>
       </div>
     </Modal>
   );

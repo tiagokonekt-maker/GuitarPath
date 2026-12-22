@@ -38,11 +38,11 @@ export const PROPS_AUTORISEES = {
   // Onboarding & placement (émis par OnboardingScreen)
   onboarding_step_view:        ["step"],
   onboarding_step_back:        ["step"],
-  onboarding_completed:        ["goal", "preferredModule", "timePerWeek", "overallTier", "weakestModule", "startLevel", "skipped", "experience"],
-  complete_onboarding:         ["goal", "preferredModule", "timePerWeek", "overallTier", "weakestModule", "startLevel", "skipped", "experience"],
+  onboarding_completed:        ["goal", "preferredModule", "timePerWeek", "overallTier", "weakestModule", "startLevel", "skipped", "experience", "palierDepart"],
+  complete_onboarding:         ["goal", "preferredModule", "timePerWeek", "overallTier", "weakestModule", "startLevel", "skipped", "experience", "palierDepart"],
   placement_question_answered: ["module", "questionId", "correct", "fretboard", "dontKnow"],
   placement_module_result:     ["module", "tier", "correctCount"],
-  placement_completed:         ["overallTier", "weakestModule"],
+  placement_completed:         ["overallTier", "weakestModule", "palierDepart"],
   // Contenu (actions du reducer, après ACTION_EVENT_MAP)
   lesson_completed:            ["id"],
   exercise_completed:          ["id", "xp"],

@@ -65,12 +65,16 @@ function shuffle(arr) {
  * fonction ne fait que répartir ce qui lui est déjà remis, déjà filtré.
  *
  * @param dejaVues  identifiants posés à la tentative précédente
+ * @param direct    « Je connais déjà » : les leçons n'ont pas été faites.
+ *                  Seules comptent les questions de l'unité, prises à tour
+ *                  de rôle dans chaque leçon, pour qu'aucune n'échappe au
+ *                  contrôle.
  */
 // Exportée pour être testée directement (test/unitCheck.test.mjs) — les
 // garanties qu'elle porte (jamais de contenu non étudié en rappel, rappel
 // plafonné à un nombre fixe) sont trop importantes pour ne vivre que dans
 // un script de vérification jetable.
-export function buildSample(unit, content, completedLessons, dejaVues = []) {
+export function buildSample(unit, content, completedLessons, dejaVues = [], { direct = false } = {}) {
   const pool = getUnitQuizPool(unit, content.quiz, completedLessons, content.courses);
   const parId = new Map(content.quiz.map(q => [q.id, q]));
 
@@ -101,6 +105,21 @@ export function buildSample(unit, content, completedLessons, dejaVues = []) {
     ...shuffle(liste.filter(q => !ecarte.has(q.id))),
     ...shuffle(liste.filter(q =>  ecarte.has(q.id))),
   ];
+
+  if (direct) {
+    const files = unit.lessons.map(l => {
+      const cites = new Set(l.quiz || []);
+      return parPriorite(core.filter(q => q.lessonId === l.id || cites.has(q.id)));
+    });
+    const prises = new Map();
+    for (let tour = 0; prises.size < taille && files.some(f => f.length > 0); tour++) {
+      for (const f of files) {
+        while (f.length > 0 && prises.has(f[0].id)) f.shift();
+        if (f.length > 0 && prises.size < taille) prises.set(f[0].id, f.shift());
+      }
+    }
+    return shuffle([...prises.values()]);
+  }
 
   const filesCore   = parPriorite(core);
   const filesExtra  = parPriorite(extra);

@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "harm-c6-02", level: 7,
+  id: "harm-c6-02", level: 5,
   title: "I-V-vi-IV : la progression pop",
   duration: 7,
   gropiTip: "Joue la boucle en Sol (Sol-Ré-Mim-Do) avec un capodaste en case 2 : mêmes doigtés, mais tu sonnes en La (La-Mi-Fa#m-Ré). Le réflexe idéal pour s'adapter à la voix d'un chanteur.",

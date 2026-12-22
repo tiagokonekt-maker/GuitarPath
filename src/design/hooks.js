@@ -1,8 +1,9 @@
 // Tocaí — design/hooks.js
 // Hooks et petites fonctions du design system (séparés de ui.jsx pour ne pas
 // mélanger composants et non-composants dans un même module).
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useC } from "./ThemeContext.jsx";
+import { jouerSon } from "./sons.js";
 
 // ── Teintes ──────────────────────────────────────────────────────────────────
 // Une « teinte » est une famille de la palette : primary, amber, green,
@@ -97,6 +98,34 @@ const sansAbonnement = () => () => {};
 export function useEstMonte() {
   return useSyncExternalStore(sansAbonnement, () => true, () => false);
 }
+
+/**
+ * Retour sonore et haptique d'une réponse. Renvoie [serie, repondre] :
+ * `serie` = bonnes réponses d'affilée, `repondre(correct)` à appeler dans le
+ * geste. Le son monte d'un cran à chaque réussite enchaînée.
+ */
+export function useReponses() {
+  const [serie, setSerie] = useState(0);
+  const compte = useRef(0);
+  const repondre = useCallback((correct) => {
+    compte.current = correct ? compte.current + 1 : 0;
+    jouerSon(correct ? "juste" : "faux", { serie: compte.current });
+    vibrer(correct ? 12 : [10, 40, 10]);
+    setSerie(compte.current);
+  }, []);
+  return [serie, repondre];
+}
+
+/**
+ * Étapes d'une série de questions pour <Etapes> : verte si juste, rouge si
+ * ratée, à la teinte de la question pour celle en cours.
+ * `resultatDe(i)` : true, false, ou undefined si pas répondue.
+ */
+export const etapesReponses = (n, idx, resultatDe, tone) => Array.from({ length: n }, (_, i) => {
+  const r = resultatDe(i);
+  const etat = i === idx ? "ici" : r !== undefined ? "faite" : "reste";
+  return { etat, tone: r === undefined ? tone : r ? "green" : "danger" };
+});
 
 /** Retour haptique discret (Android) ; sans effet ailleurs. */
 export function vibrer(motif = 8) {

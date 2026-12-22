@@ -36,9 +36,9 @@ const toutFait = (units) => {
 
 test("le module debut est le premier module et ses unités ouvrent le parcours", () => {
   assert.equal(COURSES[0].id, "debut");
-  assert.deepEqual(unitesDebut.map(u => u.id), ["debut-1", "debut-2", "debut-3"]);
-  assert.deepEqual(unites.slice(0, 3).map(u => u.id), ["debut-1", "debut-2", "debut-3"]);
-  assert.equal(premierPalier.id, "palier-1");
+  assert.deepEqual(unitesDebut.map(u => u.id), ["p0-premiers-sons", "p0-premiere-chanson", "p0-lire-une-tab"]);
+  assert.deepEqual(unites.slice(0, 3).map(u => u.id), ["p0-premiers-sons", "p0-premiere-chanson", "p0-lire-une-tab"]);
+  assert.equal(premierPalier.id, "p1-sous-tes-doigts");
   // Aucune leçon de debut ne se glisse dans un palier, et rien n'est perdu.
   const idsDebut = new Set(debut.lessons.map(l => l.id));
   assert.equal(unitesDebut.flatMap(u => u.lessons).length, debut.lessons.length);
@@ -48,11 +48,11 @@ test("le module debut est le premier module et ses unités ouvrent le parcours",
 
 test("nouveau débutant (onboarding pas encore fait) : le parcours commence par debut", () => {
   const path = buildPath(content, defaultState());
-  assert.equal(path[0].id, "debut-1");
+  assert.equal(path[0].id, "p0-premiers-sons");
   assert.equal(path[0].isCurrent, true);
   assert.equal(path[0].optional, false);
   assert.equal(path[1].unlocked, false);
-  assert.equal(path.find(u => u.id === "palier-1").unlocked, false);
+  assert.equal(path.find(u => u.id === "p1-sous-tes-doigts").unlocked, false);
   assert.equal(getNextLesson(content, defaultState()).lesson.id, debut.lessons[0].id);
 });
 
@@ -61,13 +61,13 @@ test("débutant déclaré à l'onboarding : debut obligatoire, palier 1 verrouil
   assert.equal(debutFacultatif(etat, unites), false);
   const path = buildPath(content, etat);
   assert.equal(path[0].isCurrent, true);
-  assert.equal(path.find(u => u.id === "palier-1").unlocked, false);
-  assert.equal(getNextLesson(content, etat).unit.id, "debut-1");
+  assert.equal(path.find(u => u.id === "p1-sous-tes-doigts").unlocked, false);
+  assert.equal(getNextLesson(content, etat).unit.id, "p0-premiers-sons");
 
   // Debut terminé (leçons + vérifications) : le palier 1 s'ouvre et devient courant.
   const fini = debutantDeclare(toutFait(unitesDebut));
   const apres = buildPath(content, fini);
-  const p1 = apres.find(u => u.id === "palier-1");
+  const p1 = apres.find(u => u.id === "p1-sous-tes-doigts");
   assert.equal(p1.unlocked, true);
   assert.equal(p1.isCurrent, true);
   assert.ok(apres.filter(u => u.prelude).every(u => u.complete && !u.optional));
@@ -82,20 +82,20 @@ test("joueur qui a passé le test (même A1) : debut facultatif, ouvert, jamais 
     assert.ok(prelude.every(u => u.unlocked && u.optional && !u.isCurrent), tier);
     // Signalé par `optional` (pastille à l'écran), pas par le titre.
     assert.ok(prelude.every(u => !u.title.includes("facultatif")), tier);
-    const p1 = path.find(u => u.id === "palier-1");
+    const p1 = path.find(u => u.id === "p1-sous-tes-doigts");
     assert.equal(p1.unlocked, true, tier);
-    assert.notEqual(getNextLesson(content, etat).unit.id.startsWith("debut"), true, tier);
+    assert.notEqual(getNextLesson(content, etat).unit.prelude, true, tier);
   }
   // A1 : on commence au palier 1.
-  assert.equal(buildPath(content, joueurTeste("A1")).find(u => u.isCurrent).id, "palier-1");
+  assert.equal(buildPath(content, joueurTeste("A1")).find(u => u.isCurrent).id, "p1-sous-tes-doigts");
 });
 
-test("le headstart du placement compte les paliers, pas les unités debut", () => {
-  const path = buildPath(content, joueurTeste("B2"));
-  const paliers = path.filter(u => !u.prelude);
-  assert.ok(paliers.slice(0, 3).every(u => u.headstart && u.unlocked));
-  assert.equal(paliers[3].headstart, false);
-  assert.equal(path.find(u => u.isCurrent).id, paliers[3].id);
+test("le placement ouvre les paliers d'avant, sans les marquer faits ni compter les unités debut", () => {
+  const path = buildPath(content, avecOnboarding({ overallTier: "B2", palierDepart: 7 }));
+  const avant = path.filter(u => !u.prelude && u.level < 7);
+  assert.ok(avant.length > 0 && avant.every(u => u.headstart && u.unlocked && !u.complete && !u.isCurrent));
+  assert.ok(path.filter(u => u.prelude).every(u => !u.headstart));
+  assert.equal(path.find(u => u.isCurrent).level, 7);
 });
 
 test("utilisateur existant avec progression : jamais renvoyé ni bloqué par debut", () => {
@@ -118,7 +118,7 @@ test("ancien compte migré (skipped sans niveau) ou progression sans onboarding 
   // n'est pas bloqué : une progression existante prime toujours.
   const etat = debutantDeclare({ completedLessons: { [leconPalier]: "2026-01-01" } });
   assert.equal(debutFacultatif(etat, unites), true);
-  const p1 = buildPath(content, etat).find(u => u.id === "palier-1");
+  const p1 = buildPath(content, etat).find(u => u.id === "p1-sous-tes-doigts");
   assert.equal(p1.unlocked, true);
   assert.equal(p1.isCurrent, true);
 });
@@ -126,7 +126,7 @@ test("ancien compte migré (skipped sans niveau) ou progression sans onboarding 
 test("un joueur confirmé qui ouvre une leçon de debut n'est pas ramené dessus", () => {
   const etat = joueurTeste("B1", { completedLessons: { [debut.lessons[0].id]: "2026-10-01" } });
   const path = buildPath(content, etat);
-  assert.equal(path.find(u => u.id === "debut-1").isCurrent, false);
+  assert.equal(path.find(u => u.id === "p0-premiers-sons").isCurrent, false);
   assert.ok(!path.find(u => u.isCurrent).prelude);
   assert.ok(!getNextLesson(content, etat).unit.prelude);
 });

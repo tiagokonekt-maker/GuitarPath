@@ -4,7 +4,7 @@
 const DM7 = { type: "chord_diagram", caption: "Vamp dorienne en Ré (1/2) — Dm7, xx0211", data: {name: "Dm7", frets: [-1,-1,0,2,1,1], fingers: [0,0,0,2,1,1], startFret: 1} };
 
 export default {
-  id: "harm-c6-04", level: 8,
+  id: "harm-c6-04", level: 9,
   title: "Les progressions modales",
   duration: 9,
   gropiTip: "Sur une vamp Lam7-Ré7 (La dorien), insiste sur le Fa# : c'est la note qui distingue le dorien du La mineur naturel. Sans elle, ton impro perd la couleur dorienne.",

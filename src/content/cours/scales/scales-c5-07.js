@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "scales-c5-07", level: 8,
+  id: "scales-c5-07", level: 9,
   title: "Locrien — le mode interdit",
   duration: 7,
   gropiTip: "Pour l'entendre sans te perdre : joue l'accord Bm7♭5 (Si-Ré-Fa-La), puis promène-toi dans les notes de Do majeur en partant de Si. Tu sentiras vite que le Fa empêche de se poser.",

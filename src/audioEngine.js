@@ -101,6 +101,7 @@ import {
   toniquesPour, libelleNomsSuite, nomTonique, correctionSuite,
 } from "./store/oreille.js";
 import { planifierTab } from "./tab/tabSon.js";
+import { sonsActifs } from "./design/sons.js";
 
 // ─────────────────────────────────────────────────────────────────────────
 // SAMPLES — noms exacts des fichiers dans public/audio/guitar/
@@ -1365,7 +1366,7 @@ export function stopProgression() {
 
 /** Joue une suite de notes très rapprochées, en fondu d'intensité. */
 function fioriture(notes, { gap = 0.055, duration = "8n", from = 0.62, to = 0.30 } = {}) {
-  if (!isLoaded || !sampler || !Tone) return false;
+  if (!isLoaded || !sampler || !Tone || !sonsActifs()) return false;
   const now = Tone.now() + 0.01;
   notes.forEach((note, i) => {
     // L'intensité décroît le long de la montée : le geste s'allège, comme

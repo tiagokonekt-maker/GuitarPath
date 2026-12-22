@@ -19,7 +19,7 @@ const SOMMET = {
 };
 
 export default {
-  id: "impro-05b", level: 9,
+  id: "impro-05b", level: 8,
   title: "Construire un solo : le sommet",
   duration: 8,
   gropiTip: "Garde ta meilleure idée pour le climax : choisis un lick qui t'enthousiasme et interdis-toi de le jouer avant le dernier tiers du solo. Sa première apparition n'en aura que plus d'impact.",

@@ -58,7 +58,25 @@
 //    après le palier 9, toujours ouverte, jamais bloquante : voir
 //    `estModuleAnnexe`.
 
+//
+// 9. ORDRE ÉCRIT À LA MAIN (décembre 2026). Les points 1, 4 et 6 décrivent
+//    le découpage AUTOMATIQUE (taille, modules faibles en tête,
+//    entrelacement). Il mélangeait les modules sans connaître les prérequis :
+//    des notions servaient avant d'être expliquées. Le contenu de l'app suit
+//    désormais src/content/parcours.js. L'automatique ne sert plus qu'aux
+//    contenus hors parcours (pack importé) et à relire la progression
+//    acquise avant (« Reprise de l'ancien parcours », plus bas).
+
+import { PARCOURS, PALIER_DE_LECON, DEPARTS } from "../content/parcours.js";
+import { ANCIENS_COURS } from "./ancienParcours.js";
+
 export const UNIT_CHECK_PASS_PCT = 70;
+/**
+ * Seuil quand on passe la vérification SANS avoir fait les leçons (« Je
+ * connais déjà ») : plus exigeant, car rien d'autre n'atteste que l'unité
+ * est sue, et la réussir ouvre la suite.
+ */
+export const UNIT_CHECK_DIRECT_PCT = 80;
 export const MODULE_ORDER = ["neck", "scales", "harmony", "rhythm", "impro"];
 export const MAX_LEVEL = 9;
 
@@ -131,9 +149,9 @@ export const unitCheckSize = (lessonCount) => Math.min(
  * Bonnes réponses nécessaires sur `n` questions pour atteindre le seuil
  * (même règle que l'écran : pourcentage arrondi ≥ UNIT_CHECK_PASS_PCT).
  */
-export function bonnesReponsesRequises(n) {
+export function bonnesReponsesRequises(n, seuil = UNIT_CHECK_PASS_PCT) {
   if (!(n > 0)) return 0;
-  for (let k = 0; k <= n; k++) if (Math.round((k / n) * 100) >= UNIT_CHECK_PASS_PCT) return k;
+  for (let k = 0; k <= n; k++) if (Math.round((k / n) * 100) >= seuil) return k;
   return n;
 }
 
@@ -242,13 +260,88 @@ function ouvrirParLaPratique(chunk, faible) {
   return enTete(l => MODULES_PRATIQUES.includes(l.courseId));
 }
 
+/** Unités des modules annexes, après tout le parcours (voir estModuleAnnexe). */
+function unitesAnnexes(courses) {
+  return courses.filter(estModuleAnnexe).filter(c => (c.lessons || []).length > 0).map(c => {
+    const lessons = c.lessons.map(l => ({ ...l, courseId: c.id, courseTitle: c.title, annexe: true }));
+    return {
+      id: c.id,
+      level: undefined,   // et non null : voir decouperAutomatiquement
+      part: null,
+      parts: 1,
+      title: c.title,
+      prelude: false,
+      annexe: true,
+      courseIds: [c.id],
+      lessons,
+      bonusXp: 0,
+      checkSize: 0,
+      quizPoolSize: new Set(lessons.flatMap(l => l.quiz || [])).size,
+    };
+  });
+}
+
+/** Ce contenu est-il celui du parcours écrit à la main (content/parcours.js) ? */
+const suitLeParcours = (courses) => courses.some(c => (c.lessons || []).some(l => PALIER_DE_LECON.has(l.id)));
+
 /**
- * Construit la séquence d'unités PAR PALIER (sans statut).
+ * La séquence d'unités, sans statut. Contenu de l'app : l'ordre écrit dans
+ * content/parcours.js. Tout autre contenu : découpage automatique.
+ *
+ * Une leçon absente du parcours (pack importé, oubli que test/parcours
+ * signale) n'est jamais perdue : elle forme des unités automatiques après le
+ * palier 9, aux identifiants préfixés pour ne pas être prises pour celles de
+ * l'ancien découpage.
+ */
+export function buildUnits(courses = [], state = null, options = {}) {
+  if (!suitLeParcours(courses)) return decouperAutomatiquement(courses, state, options);
+
+  const parId = new Map();
+  for (const c of courses) {
+    if (estModuleAnnexe(c)) continue;
+    for (const l of c.lessons || []) parId.set(l.id, { ...l, courseId: c.id, courseTitle: c.title });
+  }
+  const units = [];
+  for (const p of PARCOURS) {
+    let premiere = true;
+    for (const u of p.unites) {
+      const lessons = u.lecons.map(id => parId.get(id)).filter(Boolean);
+      if (lessons.length === 0) continue;
+      units.push({
+        id: u.id,
+        level: p.palier,
+        part: null,
+        parts: p.unites.length,
+        title: u.titre,
+        palierTitre: p.titre,
+        // Première unité de son palier : l'écran y affiche le titre et le but.
+        ouvrePalier: premiere ? { titre: p.titre, but: p.but } : null,
+        prelude: p.palier === 0,
+        courseIds: [...new Set(lessons.map(l => l.courseId))],
+        lessons,
+        bonusXp: unitBonusXp(lessons.length),
+        checkSize: unitCheckSize(lessons.length),
+        quizPoolSize: new Set(lessons.flatMap(l => l.quiz || [])).size,
+      });
+      premiere = false;
+    }
+  }
+  const horsParcours = courses.filter(c => !estModuleAnnexe(c))
+    .map(c => ({ ...c, lessons: (c.lessons || []).filter(l => !PALIER_DE_LECON.has(l.id)) }))
+    .filter(c => c.lessons.length > 0);
+  if (horsParcours.length > 0) {
+    units.push(...decouperAutomatiquement(horsParcours, state).map(u => ({ ...u, id: `hors-${u.id}`, prelude: false })));
+  }
+  return [...units, ...unitesAnnexes(courses)];
+}
+
+/**
+ * Découpage AUTOMATIQUE : la séquence d'unités par palier (sans statut).
  * Chaque leçon reçoit son courseId/courseTitle d'origine, ce qui permet au
  * reste de l'app (thème visuel, « prochaine leçon », badges par module) de
  * savoir de quelle discipline elle vient même regroupée.
  */
-export function buildUnits(courses = [], state = null, { regroupementHistorique = false } = {}) {
+export function decouperAutomatiquement(courses = [], state = null, { regroupementHistorique = false } = {}) {
   const order = moduleOrderFor(state);
   const wm = state?.onboarding?.weakestModule;
   const faible = MODULE_ORDER.includes(wm) && !MODULES_APPLICATION.includes(wm) ? wm : null;
@@ -343,24 +436,7 @@ export function buildUnits(courses = [], state = null, { regroupementHistorique 
   // alors que toute comparaison avec undefined est fausse. Pas de
   // vérification (`checkSize: 0`), pas de coffre (`bonusXp: 0`) : voir
   // estModuleAnnexe et buildPath.
-  for (const c of courses.filter(estModuleAnnexe)) {
-    const lessons = (c.lessons || []).map(l => ({ ...l, courseId: c.id, courseTitle: c.title, annexe: true }));
-    if (lessons.length === 0) continue;
-    units.push({
-      id: c.id,
-      level: undefined,
-      part: null,
-      parts: 1,
-      title: c.title,
-      prelude: false,
-      annexe: true,
-      courseIds: [c.id],
-      lessons,
-      bonusXp: 0,
-      checkSize: 0,
-      quizPoolSize: new Set(lessons.flatMap(l => l.quiz || [])).size,
-    });
-  }
+  units.push(...unitesAnnexes(courses));
   return units;
 }
 
@@ -491,7 +567,7 @@ function leconsOuvertesHistorique(courses, state, headstartCount, facultatif) {
   if (!traces) return ouvertes;
 
   // Les annexes n'existaient pas sous l'ancien découpage : hors de la chaîne.
-  const anciennes = buildUnits(courses, state, { regroupementHistorique: true }).filter(u => !u.annexe);
+  const anciennes = decouperAutomatiquement(courses, state, { regroupementHistorique: true }).filter(u => !u.annexe);
   let precedenteFranchie = true;
   let palierIdx = 0;
   anciennes.forEach((u, i) => {
@@ -547,12 +623,12 @@ function leconsOuvertesHistorique(courses, state, headstartCount, facultatif) {
  *      accessible n'est jamais reverrouillée, même déplacée dans une unité
  *      plus lointaine.
  */
-export function buildPath(content, state) {
+export function buildPathAutomatique(content, state) {
   const completed = state?.completedLessons || {};
   const claimed   = state?.claimedUnits || {};
   const checks    = state?.unitChecks || {};
   const courses = content?.courses || [];
-  const units = buildUnits(courses, state);
+  const units = decouperAutomatiquement(courses, state);
 
   const tier = state?.onboarding?.overallTier;
   const headstartCount = state?.onboarding?.done ? (TIER_HEADSTART[tier] ?? 0) : 0;
@@ -619,6 +695,149 @@ export function buildPath(content, state) {
       bonusClaimed,
     };
   });
+}
+
+// ── Reprise de l'ancien parcours ──────────────────────────────────────────
+//
+// Jusqu'au 22/12/2026, les unités étaient découpées automatiquement et
+// identifiées par leur rang (`palier-6-2`, `debut-1`). L'ordre écrit à la
+// main les remplace, avec d'autres identifiants et d'autres contenus. Pour
+// que personne ne perde rien, la progression acquise avant est relue avec
+// l'ancien découpage (figé dans ancienParcours.js), puis reportée LEÇON PAR
+// LEÇON :
+//   • unité validée hier → ses leçons sont « validées » ; une unité
+//     d'aujourd'hui dont toutes les leçons d'alors sont validées est acquise,
+//     vérification comprise. Idem pour les coffres : jamais re-crédités ;
+//   • leçon ouverte hier → son unité d'aujourd'hui est ouverte ;
+//   • une leçon jamais faite que le nouvel ordre place derrière le joueur
+//     (« les accords d'une tonalité » est passée du palier 7 au 5) lui est
+//     proposée en rattrapage, sans rien refermer devant lui.
+// Les leçons faites, l'XP et les badges ne dépendent pas des unités.
+
+/**
+ * Une leçon faite avant cette date (AAAA-MM-JJ) a pu l'être sous l'ancien
+ * découpage. Doit être POSTÉRIEURE au déploiement, avec de la marge pour les
+ * appareils mis à jour tardivement : trop tardive, elle laisse ouvertes
+ * quelques unités de plus aux anciens comptes, jamais moins. Les comptes créés
+ * depuis (`onboarding.palierDepart` renseigné) ne sont pas concernés.
+ */
+export const DATE_PARCOURS = "2027-01-31";
+const ID_ANCIENNE_UNITE = /^(palier-\d+(-\d+)?|debut-\d+)$/;
+const LECONS_ANCIENNES = new Set(ANCIENS_COURS.flatMap(c => c.lessons.map(l => l.id)));
+const filtrer = (table, garder) => Object.fromEntries(Object.entries(table || {}).filter(garder));
+
+function reprendreAncienParcours(state) {
+  const avant = (v) => !!v && (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(v) || v < DATE_PARCOURS);
+  const compteRecent = Number.isInteger(state?.onboarding?.palierDepart);
+  const completedLessons = compteRecent ? {}
+    : filtrer(state?.completedLessons, ([id, v]) => LECONS_ANCIENNES.has(id) && avant(v));
+  // Un identifiant d'alors n'a pu être écrit que par l'ancienne version :
+  // il vaut quelle que soit sa date (app pas encore mise à jour).
+  const unitChecks   = filtrer(state?.unitChecks,   ([id]) => ID_ANCIENNE_UNITE.test(id));
+  const claimedUnits = filtrer(state?.claimedUnits, ([id]) => ID_ANCIENNE_UNITE.test(id));
+  if (![completedLessons, unitChecks, claimedUnits].some(t => Object.keys(t).length > 0)) return null;
+
+  const path = buildPathAutomatique({ courses: ANCIENS_COURS }, { ...state, completedLessons, unitChecks, claimedUnits });
+  const lecons = (pred) => new Set(path.filter(pred).flatMap(u => u.lessons.map(l => l.id)));
+  return {
+    validees: lecons(u => !!u.check?.passed || u.bonusClaimed),
+    coffres:  lecons(u => u.bonusClaimed),
+    ouvertes: lecons(u => u.unlocked),
+  };
+}
+
+/**
+ * Palier de départ (0 = Premiers pas). Les paliers d'avant sont ouverts et
+ * franchis d'emblée, sans être marqués comme faits.
+ *   • débutant déclaré : 0 ;
+ *   • le palier établi par le test (`onboarding.palierDepart`, voir
+ *     placementEngine.palierDeDepart) ;
+ *   • test passé avant qu'il existe : ce que le placement ouvrait alors, pas
+ *     davantage — on ne déplace pas quelqu'un en cours de route (« Je
+ *     connais déjà » est là pour avancer plus vite).
+ */
+function depart(state) {
+  const ob = state?.onboarding || {};
+  if (!ob.done || ob.experience === "debutant") return 0;
+  if (DEPARTS.includes(ob.palierDepart)) return ob.palierDepart;
+  return { A2: 2, B1: 3, B2: 3 }[ob.overallTier] ?? 1;
+}
+
+/**
+ * Le parcours complet avec statuts : ceux de buildPathAutomatique, plus
+ *   acquise       vérification réussie ou coffre ouvert (leçons faites ou non)
+ *   testDirect    « Je connais déjà » : la vérification peut être passée
+ *                 avant les leçons (unité courante seulement)
+ *
+ * Une unité est ouverte si la précédente est FRANCHIE, c'est-à-dire acquise,
+ * ouverte par le placement, facultative, ou située AVANT une unité acquise.
+ * Ce dernier cas permet d'ajouter une unité au milieu du parcours sans
+ * bloquer ni renvoyer en arrière ceux qui sont déjà plus loin.
+ */
+export function buildPath(content, state) {
+  const courses = content?.courses || [];
+  if (!suitLeParcours(courses)) return buildPathAutomatique(content, state);
+
+  const completed = state?.completedLessons || {};
+  const checks    = state?.unitChecks || {};
+  const claimed   = state?.claimedUnits || {};
+  const units  = buildUnits(courses, state);
+  const ancien = reprendreAncienParcours(state);
+  const palierDepart = depart(state);
+  const facultatif = debutFacultatif(state, units);
+
+  const bases = units.map(u => {
+    const done = u.lessons.filter(l => completed[l.id]).length;
+    const total = u.lessons.length;
+    const dAlors = u.lessons.filter(l => LECONS_ANCIENNES.has(l.id));
+    const herite = (table) => !!ancien && dAlors.length > 0 && dAlors.every(l => table.has(l.id));
+    const check = checks[u.id] || (herite(ancien?.validees) ? { passed: true, herite: true } : null);
+    const bonusClaimed = !!claimed[u.id] || herite(ancien?.coffres);
+    return { u, done, total, dAlors, check, bonusClaimed, lessonsComplete: total > 0 && done === total,
+             acquise: !u.annexe && (!!check?.passed || bonusClaimed) };
+  });
+  const frontiere = bases.reduce((max, b, i) => (b.acquise ? i : max), -1);
+
+  let prevPassable = true;
+  const path = bases.map(({ u, done, total, dAlors, check, bonusClaimed, lessonsComplete, acquise }, i) => {
+    if (u.annexe) {
+      return {
+        ...u,
+        index: i, done, total, complete: lessonsComplete, unlocked: true, isCurrent: false, optional: true,
+        lessonsComplete, needsCheck: false, check: null, headstart: false, acquise: false, testDirect: false,
+        bonusClaimable: false, bonusClaimed: false,
+      };
+    }
+    const checkPassed = !!check?.passed;
+    const complete  = lessonsComplete && checkPassed;
+    const headstart = !u.prelude && u.level < palierDepart;
+    const optional  = !!u.prelude && facultatif && !complete;
+    const derriere  = i < frontiere;
+    const unlocked  = i === 0 || prevPassable || done > 0 || headstart || optional || acquise || derriere
+      || u.lessons.some(l => ancien?.ouvertes.has(l.id));
+    prevPassable = acquise || headstart || optional || derriere;
+    const rattrapage = !!ancien && dAlors.some(l => !completed[l.id] && !ancien.validees.has(l.id));
+    return {
+      ...u,
+      index: i, done, total, complete, unlocked, isCurrent: false, optional,
+      lessonsComplete, needsCheck: lessonsComplete && !checkPassed, check, headstart, acquise, testDirect: false,
+      // Candidate au titre d'unité « courante » : ce qu'il reste vraiment à
+      // travailler. Ni les bases qu'un joueur confirmé a sautées, ni une
+      // unité déjà validée, ni une nouveauté ajoutée derrière lui.
+      _aFaire: unlocked && !complete && !optional && !headstart && !acquise && (!derriere || rattrapage),
+      bonusClaimable: complete && !bonusClaimed,
+      bonusClaimed,
+    };
+  });
+
+  // Tout est franchi : on propose de finir ce qui est commencé (leçon
+  // ajoutée depuis à une unité validée) avant d'annoncer la fin.
+  const courante = path.find(u => u._aFaire)
+    || path.find(u => !u.annexe && !u.optional && u.unlocked && u.done > 0 && !u.complete);
+  return path.map(({ _aFaire, ...u }) => (u.id !== courante?.id ? u : {
+    ...u, isCurrent: true,
+    testDirect: !u.lessonsComplete && !u.acquise && u.quizPoolSize >= UNIT_CHECK_MIN_QUESTIONS,
+  }));
 }
 
 /**
@@ -742,13 +961,17 @@ export function getNextLesson(content, state) {
   // Les unités d'initiation facultatives passent en dernier : elles ne
   // sont jamais proposées avant le contenu du parcours lui-même.
   // Les annexes ne sont jamais proposées : on y va quand on veut.
+  // Une unité sautée (placement) ou déjà validée passe après une
+  // vérification en attente : c'est elle qui ouvre la suite.
   const parcours = path.filter(u => !u.annexe);
-  const ordered = [...parcours.filter(u => u.isCurrent), ...parcours.filter(u => !u.optional), ...parcours.filter(u => u.optional)];
+  const deCote = (u) => u.optional || u.headstart || u.acquise;
+  const ordered = [...parcours.filter(u => u.isCurrent), ...parcours.filter(u => !deCote(u)), ...parcours.filter(u => deCote(u) && !u.optional), ...parcours.filter(u => u.optional)];
   const seen = new Set();
 
   for (const u of ordered) {
     if (!u.unlocked || seen.has(u.id)) continue;
     seen.add(u.id);
+    if (pendingCheckUnit && deCote(u)) break;
     if (u.needsCheck && !pendingCheckUnit) pendingCheckUnit = u;
     for (const lesson of u.lessons) {
       if (!completed[lesson.id]) {

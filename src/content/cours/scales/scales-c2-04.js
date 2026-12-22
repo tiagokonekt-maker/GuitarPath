@@ -11,7 +11,7 @@ const CYCLE = {
 };
 
 export default {
-  id: "scales-c2-04", level: 6,
+  id: "scales-c2-04", level: 5,
   title: "Le cycle des quintes : la carte des tonalités",
   duration: 8,
   gropiTip: "Pour lire une armure en dièses, prends le dernier dièse et monte d'un demi-ton : Fa#, Do#, Sol# → le dernier est Sol#, donc La majeur.",

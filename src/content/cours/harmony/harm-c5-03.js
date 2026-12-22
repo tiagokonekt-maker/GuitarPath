@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "harm-c5-03", level: 8,
+  id: "harm-c5-03", level: 7,
   title: "Les familles fonctionnelles",
   duration: 9,
   gropiTip: "Deux accords qui partagent deux notes ont souvent la même fonction : Do et Lam partagent Do et Mi, Fa et Rém partagent Fa et La. Pratique pour deviner une substitution.",
@@ -31,6 +31,7 @@ export default {
     ] },
     { type: "idee", titre: "La tension", texte: [
       "Dominante : V et vii°. G7 et Si diminué partagent Si et Fa, deux notes qui tirent vers Do et Mi.",
+      "Avec la 7e de la gamme, les degrés donnent Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7♭5. Seul le V est un accord 7 : d'où l'écriture V7.",
       "V → I est la résolution la plus forte de la musique tonale.",
     ] },
     { type: "question", quizId: "q-logic-07" },
@@ -54,7 +55,7 @@ export default {
       "Dans une même famille, les accords se remplacent : IV par ii, I par vi.",
     ] },
   ],
-  quiz: ["q-harm-15","q-logic-07","q-harm-08","q-harm-10","q-harm-11","q-harm-p89-c503-01","q-harm-p89-c503-02"],
+  quiz: ["q-harm-15","q-logic-07","q-harm-08","q-harm-p89-c503-01","q-harm-p89-c503-02"],
 };
 
 export const quiz = [

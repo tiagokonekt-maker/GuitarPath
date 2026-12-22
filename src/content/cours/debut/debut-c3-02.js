@@ -4,7 +4,7 @@
 // Bloc `tab` : voir debut-c3-01.js.
 
 export default {
-  id: "debut-c3-02", level: 0, unite: 3,
+  id: "debut-c3-02", level: 0,
   title: "Les symboles de la tablature",
   duration: 7,
   gropiTip: "Rejoue le riff de la leçon en remplaçant le 2h3 par un glissé 2/3 : mêmes notes, autre couleur. Tu entends tout de suite la différence entre frapper la note et la faire glisser.",

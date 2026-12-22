@@ -19,7 +19,7 @@ const LICK_MI_PENTA = {
 };
 
 export default {
-  id: "impro-06b", level: 8,
+  id: "impro-06b", level: 9,
   title: "Vocabulaire jazz : 9e, 11e et pentatonique décalée",
   duration: 8,
   gropiTip: "Sur un Lam7 qui sonne, joue Si (corde 1 case 7), puis La (corde 1 case 5) : la première flotte, la seconde conclut. Garde la 9 pour les phrases qui doivent relancer.",

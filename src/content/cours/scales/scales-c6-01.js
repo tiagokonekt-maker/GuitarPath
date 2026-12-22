@@ -44,7 +44,7 @@ export default {
       "Son Sol# est la tierce de E7, et il monte d'un demi-ton sur le La de Am : la résolution se fait toute seule.",
     ] },
     { type: "idee", titre: "Vue depuis Mi", texte: [
-      "Joue La mineure harmonique en partant de Mi : Mi, Fa, Sol#, La, Si, Do, Ré. Tu retrouves le phrygien dominant, croisé au palier précédent : c'est le 5e mode de cette gamme.",
+      "Joue La mineure harmonique en partant de Mi : Mi, Fa, Sol#, La, Si, Do, Ré. Tu retrouves le phrygien dominant, croisé avec le phrygien : c'est le 5e mode de cette gamme.",
       "Une même gamme, deux façons de la penser sur E7.",
     ] },
     { type: "question", quizId: "q-scales-20" },

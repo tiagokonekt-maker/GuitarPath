@@ -9,7 +9,7 @@ const REM = { type: "chord_diagram", caption: "Ré mineur (Dm) — xx0231 : quat
 const LAM = { type: "chord_diagram", caption: "La mineur (Am) — x02210 : la forme de Mi, une corde plus loin", data: { name: "Am", frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], startFret: 1 } };
 
 export default {
-  id: "harm-acc-01", level: 2,
+  id: "harm-acc-01", level: 1,
   title: "Trois accords ouverts de plus : La, Mi et Ré mineur",
   duration: 8,
   gropiTip: "Pour La, essaie aussi l'index sur la corde 3, le majeur sur la corde 4 et l'annulaire sur la corde 2 : selon la taille de tes doigts, l'une des deux façons laissera mieux sonner la corde 1.",

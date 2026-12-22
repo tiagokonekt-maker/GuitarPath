@@ -4,13 +4,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  buildUnits, buildPath, getNextLesson, MODULES_PRATIQUES, MODULES_APPLICATION, DATE_ENTRELACEMENT,
+  buildUnits, buildPath, buildPathAutomatique, decouperAutomatiquement, getNextLesson, MODULES_PRATIQUES, MODULES_APPLICATION, DATE_ENTRELACEMENT,
 } from "../src/store/pathEngine.js";
 import { defaultState } from "../src/store/state.js";
 import { COURSES } from "../src/content/index.js";
+import { ANCIENS_COURS } from "../src/store/ancienParcours.js";
 
 const AVANT = "2026-01-10";   // progression acquise sous l'ancien découpage
-const APRES = "2027-01-10";   // progression acquise sous le nouveau
+const APRES = "2027-06-10";   // progression acquise sous le nouveau
 assert.ok(AVANT < DATE_ENTRELACEMENT && APRES > DATE_ENTRELACEMENT);
 
 // Un palier scindé qui reproduit l'ancien palier 6 : 5 gammes, 2 harmonie,
@@ -161,24 +162,25 @@ test("compat : une valeur de leçon non datée (ancien format) compte comme ant�
   for (const l of b2.lessons) assert.ok(ouvertes.has(l.id));
 });
 
-// ── Contenu réel : propriétés (pas de séquence exacte, le contenu bouge) ──
+// ── Ancien contenu réel (figé) : le découpage automatique ne sert plus qu'à
+// relire la progression d'avant (store/ancienParcours.js) ─────────────────
 
 const contenuReel = { courses: COURSES, quiz: [], exercises: [] };
 
 test("contenu réel : unités de 2 à 8 leçons, rien de perdu, mêmes ids qu'avant", () => {
-  const nouveaux = buildUnits(COURSES);
-  const anciens = buildUnits(COURSES, null, { regroupementHistorique: true });
+  const nouveaux = decouperAutomatiquement(ANCIENS_COURS);
+  const anciens = decouperAutomatiquement(ANCIENS_COURS, null, { regroupementHistorique: true });
   assert.deepEqual(nouveaux.map(u => [u.id, u.lessons.length]), anciens.map(u => [u.id, u.lessons.length]));
   for (const u of nouveaux) assert.ok(u.lessons.length >= 2 && u.lessons.length <= 8, `${u.id} : ${u.lessons.length}`);
   const ids = nouveaux.flatMap(u => u.lessons.map(l => l.id));
-  assert.equal(new Set(ids).size, COURSES.reduce((n, c) => n + c.lessons.length, 0));
+  assert.equal(new Set(ids).size, ANCIENS_COURS.reduce((n, c) => n + c.lessons.length, 0));
 });
 
 test("contenu réel : ordre interne des modules conservé, impro en fin de palier", () => {
-  const units = buildUnits(COURSES).filter(u => !u.prelude);
+  const units = decouperAutomatiquement(ANCIENS_COURS).filter(u => !u.prelude);
   for (const level of new Set(units.map(u => u.level))) {
     const seq = units.filter(u => u.level === level).flatMap(u => u.lessons);
-    for (const c of COURSES) {
+    for (const c of ANCIENS_COURS) {
       const attendu = c.lessons.filter(l => l.level === level).map(l => l.id);
       assert.deepEqual(seq.filter(l => l.courseId === c.id).map(l => l.id), attendu, `palier ${level}, ${c.id}`);
     }
@@ -190,7 +192,7 @@ test("contenu réel : ordre interne des modules conservé, impro en fin de palie
 
 /** Ancienne règle de déblocage, rejouée sur l'ancien découpage. */
 function ancienDeblocage(state) {
-  const units = buildUnits(COURSES, state, { regroupementHistorique: true });
+  const units = decouperAutomatiquement(ANCIENS_COURS, state, { regroupementHistorique: true });
   const faites = state.completedLessons, checks = state.unitChecks;
   let prev = true;
   const ouvertes = new Set();
@@ -216,7 +218,7 @@ test("contenu réel : un débutant qui progressait sous l'ancien découpage ne p
       unitChecks: { ...state.unitChecks, [u.id]: { passed: true, attempts: 1, lastAttemptAt: AVANT } },
       claimedUnits: { ...state.claimedUnits, [u.id]: AVANT } };
     const avant = ancienDeblocage(state).ouvertes;
-    const path = buildPath(contenuReel, state);
+    const path = buildPathAutomatique({ courses: ANCIENS_COURS }, state);
     const maintenant = new Set(path.filter(x => x.unlocked).flatMap(x => x.lessons.map(l => l.id)));
     for (const id of avant) assert.ok(maintenant.has(id), `après ${u.id} : ${id} reverrouillée`);
     for (const x of path) {

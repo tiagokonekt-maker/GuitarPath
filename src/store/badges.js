@@ -74,10 +74,10 @@ const BADGES = [
   { id: "first_quiz",     cat: "Premiers pas", tint: "amber",   rarity: "commun", icon: "ti-help-circle",   label: "Premier quiz",     cond: s => Object.keys(s.quizResults).length >= 1 },
   { id: "debut_done",     cat: "Premiers pas", tint: "blue",    rarity: "commun", icon: "ti-guitar-pick",   label: "Premiers pas franchis", cond: (s, ctx) => debutTermine(s, ctx) },
 
-  // ── Streak
-  { id: "streak_3",  cat: "Streak", tint: "amber", rarity: "commun", icon: "ti-flame", label: "3 jours",  cond: s => s.streak >= 3 },
-  { id: "streak_7",  cat: "Streak", tint: "coral", rarity: "rare",   icon: "ti-flame", label: "7 jours",  cond: s => s.streak >= 7 },
-  { id: "streak_30", cat: "Streak", tint: "coral", rarity: "epique", icon: "ti-flame", label: "30 jours", cond: s => s.streak >= 30 },
+  // ── Série de jours
+  { id: "streak_3",  cat: "Série de jours", tint: "amber", rarity: "commun", icon: "ti-flame", label: "3 jours",  cond: s => s.streak >= 3 },
+  { id: "streak_7",  cat: "Série de jours", tint: "coral", rarity: "rare",   icon: "ti-flame", label: "7 jours",  cond: s => s.streak >= 7 },
+  { id: "streak_30", cat: "Série de jours", tint: "coral", rarity: "epique", icon: "ti-flame", label: "30 jours", cond: s => s.streak >= 30 },
 
   // ── Expérience
   { id: "xp_500",  cat: "Expérience", tint: "primary", rarity: "commun", icon: "ti-star",   label: "500 XP",   cond: s => s.xp >= 500 },

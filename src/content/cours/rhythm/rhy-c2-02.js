@@ -8,7 +8,7 @@ const DOUBLES = {
 };
 
 export default {
-  id: "rhy-c2-02", level: 4,
+  id: "rhy-c2-02", level: 3,
   title: "Croches et doubles-croches",
   duration: 8,
   gropiTip: "Dis les syllabes à voix haute avant de jouer : « 1 e et a » à 60 BPM. Ta main descend sur le chiffre et le « et », remonte sur le « e » et le « a ». Toujours dans cet ordre.",

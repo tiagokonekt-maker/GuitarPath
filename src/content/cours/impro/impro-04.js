@@ -18,7 +18,7 @@ const GUIDE_TONES = {
 };
 
 export default {
-  id: "impro-04", level: 9,
+  id: "impro-04", level: 8,
   title: "Jouer les changements : le ii-V-I",
   duration: 8,
   gropiTip: "Fredonne l'autre ligne de guide tones du ii-V-I : Fa sur Dm7, Fa sur G7, Mi sur Cmaj7. Une seule note qui descend d'un demi-ton : si tu l'entends, tu entends le changement.",

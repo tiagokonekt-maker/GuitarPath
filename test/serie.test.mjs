@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { serieActuelle, fusionnerSeries } from "../src/store/serie.js";
+import { serieActuelle, fusionnerSeries, messageSerie, prochainJalon } from "../src/store/serie.js";
+import { ajouterMoment, badgesAMontrer, momentDeBadges, momentDeSerie } from "../src/store/moments.js";
 import { mergeStates, defaultState } from "../src/store/state.js";
 import { reducer } from "../src/store/reducer.js";
 import { daysAgoStr, todayStr } from "../src/store/dates.js";
@@ -44,4 +45,62 @@ test("resynchroniser son propre état ne gonfle pas la série, gel compris", () 
   assert.equal(fusionnerSeries(s(31, "2026-12-22"), s(30, "2026-12-21")).streak, 31);
   assert.equal(fusionnerSeries(s(31, "2026-12-22"), s(30, "2026-12-20", 1)).streak, 31);
   assert.equal(fusionnerSeries(s(5, "2026-12-22"), s(5, "2026-12-22")).streak, 5);
+});
+
+// ── Prochain cap et phrase du jour ──────────────────────────────────────────
+
+test("prochain cap : badge pas encore gagné, gel, puis dizaine", () => {
+  const cap = (streak, streakFreezes, unlockedBadges) => prochainJalon({ streak, streakFreezes, unlockedBadges });
+  assert.deepEqual(cap(1, 2, []), { dans: 2, pct: 33, texte: "Encore 2 jours pour le badge « 3 jours »" });
+  assert.match(cap(5, 1, ["streak_3"]).texte, /^Encore 2 jours pour le badge « 7 jours »$/, "à égalité, le badge passe avant le gel");
+  assert.match(cap(8, 1, ["streak_3", "streak_7"]).texte, /^Encore 6 jours pour gagner un gel$/);
+  assert.match(cap(8, 2, ["streak_3", "streak_7"]).texte, /^Encore 22 jours pour le badge « 30 jours »$/);
+  assert.match(cap(34, 2, ["streak_3", "streak_7", "streak_30"]).texte, /^Encore 6 jours pour atteindre 40 jours$/);
+  assert.match(cap(2, 2, []).texte, /^Encore 1 jour pour/);
+  for (let n = 0; n < 80; n++) for (const g of [0, 2]) {
+    const { dans, pct } = cap(n, g, []);
+    assert.ok(dans >= 1 && pct >= 0 && pct < 100, `${n} jours, ${g} gels`);
+  }
+});
+
+test("la phrase de la série dit quoi faire aujourd'hui", () => {
+  const auj = "2026-12-22";
+  assert.match(messageSerie(s(0, ""), auj), /première flamme/);
+  assert.match(messageSerie(s(0, "2026-12-01"), auj), /relancer/);
+  assert.match(messageSerie(s(6, "2026-12-22"), auj), /C'est fait/);
+  assert.match(messageSerie(s(6, "2026-12-21"), auj), /passer à 7 jours/);
+  assert.match(messageSerie(s(6, "2026-12-20", 1), auj), /gel protège/);
+});
+
+// ── Récompenses à montrer ───────────────────────────────────────────────────
+
+test("la série se fête une fois par jour, sur le premier MARK_STREAK", () => {
+  const jouer = (e) => reducer(e, { type: "MARK_STREAK" });
+  const avant = { ...defaultState(), ...s(6, daysAgoStr(1), 1) };
+  const apres = jouer(avant);
+  assert.deepEqual(momentDeSerie(avant, apres), { type: "serie", avant: 6, jours: 7, gelUtilise: false, gelGagne: true });
+  assert.equal(momentDeSerie(apres, jouer(apres)), null, "deuxième activité du jour");
+
+  const manque = { ...defaultState(), ...s(4, daysAgoStr(2), 1) };
+  assert.equal(momentDeSerie(manque, jouer(manque)).gelUtilise, true);
+  const perdue = { ...defaultState(), ...s(9, daysAgoStr(5), 1) };
+  assert.deepEqual(momentDeSerie(perdue, jouer(perdue)), { type: "serie", avant: 0, jours: 1, gelUtilise: false, gelGagne: false });
+  const plein = { ...defaultState(), ...s(13, daysAgoStr(1), 2) };
+  assert.equal(momentDeSerie(plein, jouer(plein)).gelGagne, false, "réserve déjà pleine");
+});
+
+test("file des récompenses : série d'abord, un seul lot de badges, rien pour le grade de départ", () => {
+  assert.equal(momentDeBadges(["grade_bebe_rockeur"]), null);
+  assert.equal(momentDeBadges(["inconnu"]), null);
+  let file = ajouterMoment([], momentDeBadges(["first_quiz"]));
+  file = ajouterMoment(file, { type: "serie", jours: 7 });
+  file = ajouterMoment(file, momentDeBadges(["streak_7", "first_quiz"]));
+  assert.deepEqual(file, [{ type: "serie", jours: 7 }, { type: "badges", ids: ["first_quiz", "streak_7"] }]);
+  assert.equal(ajouterMoment(file, null), file);
+});
+
+test("jusqu'à trois badges, le plus rare en dernier ; au-delà, lui seul", () => {
+  assert.deepEqual(badgesAMontrer(["streak_30", "streak_3", "streak_7"]).badges.map(b => b.id), ["streak_3", "streak_7", "streak_30"]);
+  const { badges, autres } = badgesAMontrer(["streak_30", "streak_3", "streak_7", "first_quiz"]);
+  assert.deepEqual([badges.map(b => b.id), autres], [["streak_30"], 3]);
 });

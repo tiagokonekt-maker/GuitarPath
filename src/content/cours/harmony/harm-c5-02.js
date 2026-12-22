@@ -2,7 +2,7 @@
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
 export default {
-  id: "harm-c5-02", level: 7,
+  id: "harm-c5-02", level: 5,
   title: "Le chiffrage romain et le système Nashville",
   duration: 8,
   gropiTip: "Joue 1-5-6m-4 en Sol (Sol-Ré-Mim-Do), puis enchaîne les mêmes chiffres en La : La-Mi-Fa#m-Ré. Quand ça vient sans réfléchir, tu penses déjà en Nashville.",
@@ -57,7 +57,7 @@ export default {
       "Pour transposer, garde les chiffres et change seulement la tonique.",
     ] },
   ],
-  quiz: ["q-harm-14","q-harm-04","q-harm-07","q-harm-p7-c502-01","q-harm-p7-c502-02"],
+  quiz: ["q-harm-14","q-harm-04","q-harm-p7-c502-01","q-harm-p7-c502-02"],
 };
 
 export const quiz = [

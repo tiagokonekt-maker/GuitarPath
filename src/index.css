@@ -426,6 +426,176 @@ img, svg { max-width: 100%; }
   animation: gr-confetti var(--t, 1.4s) cubic-bezier(.15, .7, .3, 1) var(--dl, 0s) forwards;
 }
 
+/* ── Halo d'une bonne réponse ─────────────────────────────────────────────
+   Un anneau vert part du bouton et s'efface. */
+.gr-halo { position: relative; }
+.gr-halo::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 3px solid var(--gr-green);
+  opacity: 0;
+  pointer-events: none;
+  animation: gr-halo .6s var(--gr-ease-out);
+}
+@keyframes gr-halo { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.05, 1.32); } }
+
+/* ── Écrans d'activité : leçons, quiz, révision ───────────────────────────
+   --ton : couleur de la carte ou de la question en cours. Déclarée comme une vraie couleur,
+   elle se fond d'une carte à l'autre au lieu de sauter. */
+@property --ton { syntax: "<color>"; inherits: true; initial-value: #E85D1A; }
+.gr-ecran {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  touch-action: pan-y;
+  --gr-r-carte: 28px;
+  transition: --ton .5s ease;
+}
+.gr-ambiance {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 62vh;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 100% 0, color-mix(in srgb, var(--ton) 26%, transparent), transparent),
+    linear-gradient(color-mix(in srgb, var(--ton) 16%, transparent), transparent);
+}
+.gr-ambiance-fin { height: 100%; }
+
+/* Progression : une étape par carte, celle en cours s'allonge. */
+.gr-etapes { flex: 1; min-width: 0; display: flex; gap: 4px; }
+.gr-etapes > span {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 8px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--gr-text) 14%, transparent);
+  transition: flex-grow var(--gr-dur-slow) var(--gr-ease-spring), background-color var(--gr-dur) ease;
+}
+.gr-etapes > [data-etat="faite"] { background: var(--etape); }
+.gr-etapes > [data-etat="ici"]   { background: var(--etape); flex-grow: 2.6; }
+
+/* La pile : le bord des cartes qui restent dépasse sous celle qu'on lit. */
+.gr-pile { position: relative; }
+.gr-pile::before, .gr-pile::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  z-index: -1;
+  border-radius: 28px;
+  border: 2px solid var(--gr-border);
+  background: var(--gr-surface);
+  transition: transform var(--gr-dur-slow) var(--gr-ease-spring), opacity var(--gr-dur) ease;
+}
+.gr-pile::before { transform: translateY(16px) scaleX(.88); opacity: .55; }
+.gr-pile::after  { transform: translateY(8px) scaleX(.94); }
+.gr-pile[data-reste="1"]::before, .gr-pile[data-reste="0"]::before { transform: none; opacity: 0; }
+.gr-pile[data-reste="0"]::after { transform: none; opacity: 0; }
+
+.gr-carte { position: relative; border-radius: var(--gr-r-carte); box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--ton) 60%, transparent); }
+.gr-monte   { animation: gr-monte   var(--gr-dur-slow) var(--gr-ease-spring) backwards; }
+.gr-revient { animation: gr-revient var(--gr-dur-slow) var(--gr-ease-out) backwards; }
+@keyframes gr-monte   { from { transform: translateY(10px) scale(.94); } }
+@keyframes gr-revient { from { transform: translateX(-104%) rotate(-7deg); } }
+.gr-sortie { position: absolute; left: 0; right: 0; z-index: 2; margin: 0; pointer-events: none; will-change: translate; }
+.gr-sortie, .gr-sortie *, .gr-sortie *::after { animation: none !important; }
+
+.gr-actions {
+  position: sticky;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  margin: 12px calc(var(--marge, 20px) * -1) 0;
+  padding: 14px var(--marge, 20px) 12px;
+  background: linear-gradient(transparent, var(--gr-bg) 38%);
+}
+
+/* Fin de leçon : des rayons tournent lentement derrière Tourinho. */
+.gr-rayons {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  width: 420px; height: 420px;
+  margin-left: -210px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--ton) 30%, transparent) 0 9deg, transparent 9deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent);
+  mask: radial-gradient(closest-side, #000 20%, transparent);
+  animation: gr-spin 40s linear infinite, gr-fade .8s ease backwards;
+}
+
+/* ── Parcours ─────────────────────────────────────────────────────────────
+   Le ciel : un voile qui reste en haut de l'écran et prend la couleur du
+   palier qu'on traverse. */
+.gr-ciel { position: sticky; top: 0; height: 0; z-index: -1; pointer-events: none; }
+.gr-ciel::before {
+  content: "";
+  position: absolute;
+  /* Déborde des marges de l'écran (20 px) : le voile va d'un bord à l'autre. */
+  inset: calc(env(safe-area-inset-top, 0px) * -1) -20px auto;
+  height: 58vh;
+  background:
+    radial-gradient(90% 60% at 100% 0, color-mix(in srgb, var(--ton) 24%, transparent), transparent),
+    linear-gradient(color-mix(in srgb, var(--ton) 15%, transparent), transparent);
+}
+
+/* Le lien vers la leçon suivante se trace, puis le nœud éclot. */
+.gr-trace { animation: gr-trace .7s .45s var(--gr-ease-in-out) backwards; }
+@keyframes gr-trace { from { clip-path: inset(-6px -6px 100% -6px); } to { clip-path: inset(-6px); } }
+.gr-eclot { animation: gr-tada var(--gr-dur-fete) 1s var(--gr-ease-spring) backwards; }
+
+/* Reflet : le disque d'une leçon prend du volume. */
+.gr-bombe { background-image: linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 58%) !important; }
+
+/* Coffre prêt : une lueur respire derrière. */
+.gr-lueur { position: relative; }
+.gr-lueur::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--lueur) 60%, transparent), transparent);
+  animation: gr-glow 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Les leçons apparaissent au fil du défilement. Animation liée au défilement,
+   native : le navigateur s'en charge seul ; ailleurs, elles sont juste là. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .gr-defile {
+      animation: gr-defile linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes gr-defile { from { opacity: .25; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+
+/* ── Récompenses ──────────────────────────────────────────────────────────
+   Scène : les rayons (z-index -1) restent dans la fenêtre. */
+.gr-scene { position: relative; isolation: isolate; }
+
+/* Aujourd'hui s'allume dans la semaine, après le chiffre. */
+.gr-allume { animation: gr-tada var(--gr-dur-fete) .8s var(--gr-ease-spring) backwards; }
+
+/* Badge rare : un reflet balaie la tuile de temps en temps. */
+.gr-brille { position: relative; overflow: hidden; }
+.gr-brille::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%);
+  transform: translateX(-100%);
+  pointer-events: none;
+  animation: gr-brille 5s var(--gr-ease-in-out) var(--retard, 0s) infinite;
+}
+@keyframes gr-brille { 0%, 72% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
 /* ── Coche qui se dessine ─────────────────────────────────────────────── */
 .gr-check-draw path {
   stroke-dasharray: 24;

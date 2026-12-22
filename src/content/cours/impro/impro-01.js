@@ -51,7 +51,7 @@ export default {
       "Varie le rythme sur peu de notes avant d'en ajouter.",
     ] },
   ],
-  quiz: ["q-rhy-36","q-impro-23","q-impro-24","q-impro-01"],
+  quiz: ["q-rhy-36","q-impro-23","q-impro-24"],
 };
 
 export const quiz = [

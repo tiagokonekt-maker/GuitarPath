@@ -65,7 +65,7 @@ export default {
       "Octave : de la corde 6 à la corde 4, deux cases plus loin.",
     ] },
   ],
-  quiz: ["q-neck-29", "q-neck-30", "q-neck-31", "q-neck-09", "q-neck-p34-04", "q-neck-31-app"],
+  quiz: ["q-neck-29", "q-neck-30", "q-neck-31", "q-neck-p34-04", "q-neck-31-app"],
 };
 
 export const quiz = [

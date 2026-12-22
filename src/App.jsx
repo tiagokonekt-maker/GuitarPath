@@ -32,6 +32,7 @@ import { useProgress } from "./supabase/useProgress.js";
 import { AuthScreen } from "./supabase/AuthScreen.jsx";
 import { FONTS, T } from "./design/tokens.js";
 import { Toast, Button, LoadingScreen } from "./design/ui.jsx";
+import { Moments } from "./design/Moments.jsx";
 import { NavBar } from "./design/NavBar.jsx";
 import { TABS, NAV_HEIGHT } from "./design/nav.js";
 import { Gropi } from "./design/Gropi.jsx";
@@ -40,7 +41,8 @@ import { loadState, saveState, loadContent, mergeStates, defaultState, STATE_KEY
 import { preparerStockagePour, purgerDonneesPersonnelles, garderNonSynchronise, delaiNouvelEssai } from "./store/compte.js";
 import { reducer } from "./store/reducer.js";
 import { serieActuelle } from "./store/serie.js";
-import { BADGES, computeNewBadges } from "./store/badges.js";
+import { computeNewBadges } from "./store/badges.js";
+import { ajouterMoment, momentDeBadges, momentDeSerie } from "./store/moments.js";
 import { buildReviewSession } from "./store/reviewEngine.js";
 import { questionsGenereesPour } from "./store/generateurs.js";
 import { vivierDuDomaine } from "./store/seance.js";
@@ -111,6 +113,8 @@ const ECRANS_VALIDES = new Set([
   "challenge", "practice", "explorer", "jam", "review", "ear",
   "courses", "exercises", "quiz",   // anciennes routes, redirigées
 ]);
+// On y joue, sans fin nette : une récompense attend qu'on en sorte.
+const ECRANS_ABSORBANTS = new Set(["jam", "ear", "practice"]);
 
 // ═══════════════════════════════════════════════════════════════════════════
 export default function App() {
@@ -144,6 +148,8 @@ function AppInner({ onThemeChange }) {
   const [screen, setScreen] = useState("home");
   const [reviewQuestions, setReviewQuestions] = useState([]);
   const [toast, setToast] = useState(null);
+  // Récompenses à montrer à la prochaine pause (série du jour, badges).
+  const [moments, setMoments] = useState([]);
   const [showSettings, setShowSettings] = useState(false);
   const [progressLoaded, setProgressLoaded] = useState(false);
   // Échec du chargement cloud : on réessaie, et en attendant AUCUNE écriture
@@ -171,6 +177,12 @@ function AppInner({ onThemeChange }) {
   // appelé DANS l'updater (que React peut invoquer deux fois) et une seconde
   // fois dans le reducer lui-même.
   const dispatch = useCallback((action) => {
+    // La série se fête sur le geste de la personne, jamais sur une progression
+    // relue depuis le cloud : d'où ce calcul ici et non dans un effet.
+    if (action.type === "MARK_STREAK") {
+      const serie = momentDeSerie(stateRef.current, reducer(stateRef.current, action));
+      if (serie) setMoments(file => ajouterMoment(file, serie));
+    }
     setState(prev => reducer(prev, action));
     if (action.type === "SET_THEME") onThemeChange(action.theme);
     analytics.trackAction(action);
@@ -213,8 +225,7 @@ function AppInner({ onThemeChange }) {
     const nouveaux = computeNewBadges(state, content);
     if (nouveaux.length === 0) return;
     dispatch({ type: "UNLOCK_BADGES", badgeIds: nouveaux });
-    const dernier = BADGES.find(b => b.id === nouveaux[nouveaux.length - 1]);
-    if (dernier) setToast(`Badge débloqué : ${dernier.label}`);
+    setMoments(file => ajouterMoment(file, momentDeBadges(nouveaux)));
     for (const id of nouveaux) analytics.track("badge_unlocked", { badge: id });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signatureBadges, content]);
@@ -254,6 +265,7 @@ function AppInner({ onThemeChange }) {
     analytics.reset();
     const neuf = defaultState();
     setState(neuf);
+    setMoments([]);
     onThemeChange(neuf.theme);
     setScreen("home");
   }, [userId, onThemeChange]);
@@ -480,7 +492,7 @@ function AppInner({ onThemeChange }) {
   //   retour  : écran où revenir à la fin (la séance du jour revient à Pratique) ;
   //   cible   : nombre de questions de révision (selon la durée de séance) ;
   //   domaine : réviser un seul domaine ("Premiers pas", "Manche", "Théorie", "Oreille", "Rythme", "Impro") ;
-  //   outil   : avec "toolbox", l'onglet à ouvrir ("metronome", "tuner", "chords", "neck", "tablature", "morceaux") ;
+  //   outil   : avec "toolbox", l'onglet à ouvrir ("metronome", "tuner", "chords", "neck", "tablature", "morceaux", "guides") ;
   //   morceau : avec outil "morceaux", l'identifiant du morceau à ouvrir directement
   //             (src/morceaux/catalogue.js) — son bouton retour ramène à la liste.
   //   Ex. : navigate("toolbox", { outil: "morceaux", morceau: "premiers-accords" }).
@@ -657,9 +669,9 @@ function AppInner({ onThemeChange }) {
       // « exercises » ouvre directement la liste des exercices de Pratique.
       case "exercises": return <TrainingScreen key="exercices" {...props} vueInitiale="exercices" />;
       case "progress":  return <ProgressScreen state={etatAffiche} content={content} onOpenSettings={ouvrirReglages} />;
-      case "ear":       return <EarTraining onBack={() => navigate(retourEcran || "toolbox")} dispatch={dispatch} state={state} />;
+      case "ear":       return <EarTraining onBack={() => navigate(retourEcran || "training")} dispatch={dispatch} state={state} />;
       case "explorer":  return <FretboardExplorer onBack={() => navigate("home")} />;
-      case "jam":       return <JamSession onBack={() => navigate(retourEcran || "toolbox")} dispatch={dispatch} state={state} />;
+      case "jam":       return <JamSession onBack={() => navigate(retourEcran || "training")} dispatch={dispatch} state={state} />;
       // Toolbox est un onglet à part entière désormais : on n'a plus besoin
       // de la flèche retour qu'elle affichait quand elle n'était accessible
       // que par un bouton flottant. Le bouton est protégé par
@@ -667,7 +679,7 @@ function AppInner({ onThemeChange }) {
       // prop suffit à le faire disparaître, sans toucher au fichier.
       // Avec `retour` (séance du jour, fin de leçon…), une flèche retour
       // ramène à l'écran d'origine.
-      case "toolbox":   return <ToolboxScreen key={cibleOutil?.n || 0} navigate={navigate} dispatch={dispatch}
+      case "toolbox":   return <ToolboxScreen key={cibleOutil?.n || 0} {...props}
                           outilInitial={cibleOutil?.outil} morceauInitial={cibleOutil?.morceau}
                           onBack={retourEcran ? () => navigate(retourEcran) : undefined} />;
       case "review":    return <ReviewSession questions={reviewQuestions} state={state} dispatch={dispatch} onDone={() => navigate(retourEcran || "home")} />;
@@ -679,8 +691,9 @@ function AppInner({ onThemeChange }) {
 
   return (
     <>
-      {toast && <Toast key={toast} msg={toast} onClose={() => setToast(null)}
-        sticker={BADGES.find(b => toast === `Badge débloqué : ${b.label}`)?.id} />}
+      {toast && <Toast key={toast} msg={toast} onClose={() => setToast(null)} />}
+      <Moments file={moments} state={state} occupe={ECRANS_ABSORBANTS.has(screen)}
+        onSuivant={() => setMoments(file => file.slice(1))} />
 
       <main
         className="gr-vscroll"

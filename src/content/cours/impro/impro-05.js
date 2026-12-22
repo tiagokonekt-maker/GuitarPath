@@ -18,7 +18,7 @@ const MOTIF = {
 };
 
 export default {
-  id: "impro-05", level: 9,
+  id: "impro-05", level: 8,
   title: "Construire un solo : motif et trois actes",
   duration: 8,
   gropiTip: "Prends les trois premières notes que tu joues, même par hasard, et répète-les en changeant une seule chose à la fois. Un accident répété devient une intention.",

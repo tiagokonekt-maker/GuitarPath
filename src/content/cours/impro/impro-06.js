@@ -17,7 +17,7 @@ const LICK_BLUES = {
 };
 
 export default {
-  id: "impro-06", level: 8,
+  id: "impro-06", level: 6,
   title: "Vocabulaire blues : les licks",
   duration: 8,
   gropiTip: "La note bleue Ré# se joue surtout en passage : glisse Ré→Ré#→Mi plutôt que de t'arrêter dessus. Elle sonne alors blues, et non fausse, sur la grille en La.",
@@ -49,7 +49,7 @@ export default {
       "La note bleue (Ré# en La) se traverse, elle ne se tient pas.",
     ] },
   ],
-  quiz: ["q-impro-30","q-impro-blues-lot4","q-impro-transpo-lot4","q-impro-14"],
+  quiz: ["q-impro-30","q-impro-blues-lot4","q-impro-transpo-lot4"],
 };
 
 export const quiz = [

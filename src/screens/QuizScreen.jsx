@@ -1,14 +1,16 @@
 // Tocaí — screens/QuizScreen.jsx
 import { useState } from "react";
-import { MODULE, T } from "../design/tokens.js";
+import { MODULE, T, teinteModule } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
 import { Embleme, Sticker } from "../design/Sticker.jsx";
 import {
-  AnswerOption, Button, Card, EmptyState, Eyebrow, Feedback, IconTile,
-  ProgressBar, QuestionCard, ResultScreen, ScreenHero, SessionBar,
+  ActionsBas, AnswerOption, Button, Card, CarteQuestion, EcranColore, EmptyState, Eyebrow, Feedback, IconTile,
+  ProgressBar, ResultScreen, ScreenHero, SessionBar,
 } from "../design/ui.jsx";
-import { vibrer } from "../design/hooks.js";
+import { etapesReponses, useReponses, vibrer } from "../design/hooks.js";
+import { useCarteVolante } from "../design/mouvement.js";
+import { jouerSon } from "../design/sons.js";
 import { Gropi } from "../design/Gropi.jsx";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import { makeEarQuizQuestion, loadAudio } from "../audioEngine.js";
@@ -116,7 +118,7 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
 
   if (mode) {
     const player = (
-      <QuizPlayer pool={mode.pool} title={mode.label} state={state} dispatch={dispatch} content={content} onDone={() => setMode(null)} />
+      <QuizPlayer pool={mode.pool} title={mode.label} state={state} dispatch={dispatch} content={content} embedded={embedded} onDone={() => setMode(null)} />
     );
     // Intégré : l'hôte (onglet Pratique) a déjà sa marge latérale de 16 px ;
     // on la rend au lecteur pour ne pas l'empiler avec la sienne.
@@ -199,7 +201,7 @@ function QuizScreen({ state, dispatch, content, embedded = false }) {
 }
 
 // ── QuizPlayer ────────────────────────────────────────────────────────────────
-function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
+function QuizPlayer({ pool, title, state, dispatch, content, embedded = false, onDone }) {
   const { FretboardQuizQuestion } = useRenderers();
   const C = useC();
   // On glisse 2 questions d'oreille dans la série, à des positions
@@ -244,6 +246,9 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
   const [fretCorrect,  setFretCorrect]  = useState(null);
   const [score, setScore]   = useState(0);
   const [finished, setFinished] = useState(false);
+  const [bilans, setBilans] = useState([]);   // question → juste ou non
+  const [serie, repondre] = useReponses();
+  const { carteRef, sortir } = useCarteVolante(idx);
 
   if (questions.length === 0) return (
     <EmptyState action={<Button onClick={onDone}>Retour</Button>}>
@@ -261,6 +266,8 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
     if (answered) return;
     setSel(i);
     const ok = i === q.a;
+    repondre(ok);
+    setBilans(b => [...b, ok]);
     if (ok) setScore(s => s+1);
     dispatch({ type:"QUIZ_ANSWER", id:q.id, correct:ok, xp:q.xp||30 });
     dispatch({ type:"MARK_STREAK" });
@@ -270,6 +277,8 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
   const handleFretComplete = (result) => {
     const ok = result.complete;
     setFretAnswered(true); setFretCorrect(ok);
+    repondre(ok);
+    setBilans(b => [...b, ok]);
     if (ok) setScore(s => s+1);
     dispatch({ type:"QUIZ_ANSWER", id:q.id, correct:ok, xp:q.xp||40 });
     dispatch({ type:"MARK_STREAK" });
@@ -279,9 +288,12 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
   const next = () => {
     if (idx+1 >= questions.length) {
       setFinished(true);
-      if (score === questions.length || (isReview && score / questions.length >= 0.6)) vibrer([12, 40, 18]);
+      const fete = score === questions.length || (isReview && score / questions.length >= 0.6);
+      jouerSon(fete ? "fin" : "clic");
+      if (fete) vibrer([12, 40, 18]);
       dispatch({ type:"QUIZ_SESSION_DONE", id:title, title, xp:score*30, score:`${score}/${questions.length}` });
     } else {
+      jouerSon("clic"); sortir();
       setSel(null); setFretAnswered(false); setFretCorrect(null);
       setIdx(i => i+1);
     }
@@ -325,63 +337,63 @@ function QuizPlayer({ pool, title, state, dispatch, content, onDone }) {
   const last = idx+1 >= questions.length;
   const etatDe = (i) => !answered ? "idle" : i === q.a ? "correct" : i === sel ? "wrong" : "muted";
 
+  // Chaque question prend la couleur de son module (l'oreille a la sienne).
+  const ton = q.type === "ear" ? "teal" : teinteModule(q.courseId);
+  const retour = (ok, xp, exp, lesson) => (
+    <FeedbackBox ok={ok} titre={titreReponse(ok, serie, xp)} exp={exp} lesson={lesson} />
+  );
+
   return (
-    <div className="gr-in-push" style={{ padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <EcranColore tone={ton} ambiance={!embedded} className="gr-in-push" style={{ "--marge": "16px", padding: "14px 16px 0", display: "flex", flexDirection: "column", gap: 12 }}>
       <SessionBar onClose={onDone} current={idx+1} total={questions.length}
-        pct={(idx + (answered ? 1 : 0)) / questions.length * 100} />
+        etapes={etapesReponses(questions.length, idx, i => bilans[i], ton)} />
 
-      <QuestionCard key={idx} eyebrow={<>
-        {linkedCourse?.title} · Niv. {q.lvl}
-        {isFretQ && <span style={{ marginLeft: 6, color: C.amberInk }}>· Manche</span>}
+      <CarteQuestion cle={idx} carteRef={carteRef} tone={ton} reste={questions.length - 1 - idx} question={q.q} eyebrow={<>
+        {q.type === "ear" ? MODULE.ear.label : linkedCourse?.title} · Niv. {q.lvl}{isFretQ && " · Manche"}
       </>}>
-        {q.q}
-      </QuestionCard>
-
-      {/* Bouton d'écoute — questions d'oreille uniquement */}
-      {q.type === "ear" && (
-        <Button variant="soft" size="lg" full icon="volume" onClick={async () => { await loadAudio(); q.play?.(); }}>
-          Écouter
-        </Button>
-      )}
-
-      {/* Fretboard ou QCM */}
-      {isFretQ ? (
-        <>
-          {FretboardQuizQuestion && <FretboardQuizQuestion question={q} onComplete={handleFretComplete} answered={fretAnswered} />}
-          {fretAnswered && (
-            <FeedbackBox ok={fretCorrect} xp={q.xp||40} exp={q.exp} lesson={null} onNext={next} last={last} />
-          )}
-        </>
-      ) : (
-        <>
-          <div key={idx} className="gr-stagger" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {/* Bouton d'écoute — questions d'oreille uniquement */}
+        {q.type === "ear" && (
+          <Button variant="soft" tone={ton} size="lg" full icon="volume" onClick={async () => { await loadAudio(); q.play?.(); }}>
+            Écouter
+          </Button>
+        )}
+        {!isFretQ && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {q.o.map((opt, i) => (
               <AnswerOption key={i} etat={etatDe(i)} marker={LETTRES[i]} locked={answered} onClick={() => choose(i)}>
                 {opt}
               </AnswerOption>
             ))}
           </div>
-          {answered && (
-            <FeedbackBox ok={sel===q.a} xp={q.xp||30} exp={q.exp||q.x} lesson={linkedLesson} onNext={next} last={last} />
-          )}
-        </>
+        )}
+        {!isFretQ && answered && retour(sel===q.a, q.xp||30, q.exp||q.x, linkedLesson)}
+      </CarteQuestion>
+
+      {/* Le manche garde toute la largeur : il est sous la carte, pas dedans. */}
+      {isFretQ && FretboardQuizQuestion && <FretboardQuizQuestion question={q} onComplete={handleFretComplete} answered={fretAnswered} />}
+      {isFretQ && fretAnswered && retour(fretCorrect, q.xp||40, q.exp, null)}
+
+      {answered && (
+        <ActionsBas>
+          <Button size="lg" full className="gr-in-pop" tone={bilans[idx] ? "green" : "primary"} iconRight={last ? undefined : "arrow-right"} onClick={next} style={{ minHeight: 56 }}>
+            {last ? "Voir les résultats" : "Suivant"}
+          </Button>
+        </ActionsBas>
       )}
-    </div>
+    </EcranColore>
   );
 }
 
 // ── Retour après une réponse ──────────────────────────────────────────────────
-function FeedbackBox({ ok, xp, exp, lesson, onNext, last }) {
+/** « Correct · +30 XP », et la série dès trois bonnes réponses d'affilée. */
+function titreReponse(ok, serie, xp) {
+  if (!ok) return "Pas tout à fait…";
+  return `${serie >= 3 ? `${serie} d'affilée !` : "Correct"} · +${xp} XP`;
+}
+
+function FeedbackBox({ ok, titre, exp, lesson }) {
   return (
-    <Feedback
-      correct={ok}
-      title={ok ? `Correct · +${xp} XP` : "Pas tout à fait…"}
-      action={
-        <Button size="lg" full tone={ok ? "green" : "primary"} iconRight={last ? undefined : "arrow-right"} onClick={onNext}>
-          {last ? "Voir les résultats" : "Suivant"}
-        </Button>
-      }
-    >
+    <Feedback correct={ok} title={titre} remonter>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           {exp}
@@ -389,7 +401,7 @@ function FeedbackBox({ ok, xp, exp, lesson, onNext, last }) {
         </div>
         {/* Tourinho réagit sans ralentir : petite taille, aucune attente avant
             « Suivant ». Content si c'est juste, pensif sinon — jamais moqueur. */}
-        <Gropi key={ok ? "ok" : "ko"} pose={ok ? POSE_ROLE.bonne : POSE_ROLE.erreur} size={40} anim="pop" />
+        <Gropi key={ok ? "ok" : "ko"} pose={ok ? POSE_ROLE.bonne : POSE_ROLE.erreur} size={48} anim="cheer" />
       </div>
     </Feedback>
   );

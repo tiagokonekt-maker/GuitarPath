@@ -9,13 +9,22 @@
 // Navigation : bouton « Continuer » (ou « Passer », « C'est fait »), bouton
 // « Retour », balayage gauche/droite, flèches du clavier. Au changement de
 // carte, le titre de la carte reçoit le focus (lecteurs d'écran, clavier).
-// La carte en cours est mémorisée (localStorage `groply:lecon-carte:<id>`) :
+//
+// Mouvement : les cartes forment une pile. Celle qu'on quitte part sur le côté
+// (elle suit le doigt pendant un balayage), la suivante monte du dessous. Chaque
+// type de carte a sa couleur, reprise par le fond, la progression et l'étiquette.
+// Tout passe par index.css (section « Leçon en cartes ») et l'API Web Animations :
+// aucune bibliothèque. La carte en cours est mémorisée (localStorage `groply:lecon-carte:<id>`) :
 // quitter la leçon puis y revenir reprend au même endroit.
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
-import { T } from "../design/tokens.js";
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from "react";
+import { R, T } from "../design/tokens.js";
+import { NAV_HEIGHT } from "../design/nav.js";
+import { toneOf, useReducedMotion, vibrer } from "../design/hooks.js";
+import { jouerSon } from "../design/sons.js";
+import { defilerJusqua, faireSortir } from "../design/mouvement.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
-import { AnswerOption, Button, Card, Feedback, ResultScreen, SessionBar, Tag } from "../design/ui.jsx";
+import { ActionsBas, AnswerOption, Button, Card, EcranColore, Etapes, Feedback, IconButton, ResultScreen, Tag } from "../design/ui.jsx";
 import { Gropi, GropiCoach } from "../design/Gropi.jsx";
 import { useRenderers } from "../renderers.jsx";
 import { stopAll } from "../audioEngine.js";
@@ -35,6 +44,8 @@ const ENTETE = {
   "a-toi":  { libelle: "À toi de jouer",  icone: "guitar-pick", teinte: "green" },
   recap:    { libelle: "Récap",           icone: "sparkles",    teinte: "amber" },
 };
+
+const teinteDe = (carte) => ENTETE[carte?.type]?.teinte || "primary";
 
 /** Faut-il ignorer ce geste (il a commencé dans une zone qui défile en largeur, comme une tab) ? */
 function dansZoneDefilante(cible, racine) {
@@ -76,7 +87,9 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
   const [bilan, setBilan] = useState(false);
   const titreRef = useRef(null);
   const racineRef = useRef(null);
+  const carteRef = useRef(null);
   const toucher = useRef(null);
+  const reduit = useReducedMotion();
   const montage = useRef(true);
 
   const carte = cartes[index];
@@ -95,9 +108,19 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
   const aller = useCallback((i) => {
     const cible = bornerIndex(i, n);
     if (cible === index) return;
+    const avance = cible > index;
+    jouerSon(avance ? "clic" : "retour");
+    vibrer(6);
+    if (avance && !reduit) faireSortir(carteRef.current, -window.scrollY);
     setSens(cible > index ? 1 : -1);
     setIndex(cible);
-  }, [index, n]);
+  }, [index, n, reduit]);
+
+  // La carte est réutilisée d'un geste à l'autre : on efface la trace du doigt.
+  useLayoutEffect(() => {
+    const el = carteRef.current;
+    if (el) { el.style.translate = ""; el.style.rotate = ""; }
+  }, [index]);
 
   const continuer = () => {
     if (!derniere) return aller(index + 1);
@@ -124,21 +147,49 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
   const debutToucher = (e) => {
     const p = e.touches?.[0];
     if (!p || e.touches.length > 1 || dansZoneDefilante(e.target, racineRef.current)) { toucher.current = null; return; }
-    toucher.current = { x: p.clientX, y: p.clientY };
+    toucher.current = { x: p.clientX, y: p.clientY, axe: null };
+  };
+  // La carte suit le doigt ; elle résiste quand il n'y a rien de ce côté.
+  const suivreToucher = (e) => {
+    const d = toucher.current, p = e.touches?.[0], el = carteRef.current;
+    if (!d || !p || !el || reduit) return;
+    const dx = p.clientX - d.x, dy = p.clientY - d.y;
+    if (!d.axe && Math.hypot(dx, dy) > 10) d.axe = Math.abs(dx) > Math.abs(dy) * 1.2 ? "x" : "y";
+    if (d.axe !== "x") return;
+    const libre = dx < 0 ? !derniere : index > 0;
+    const x = libre ? dx : dx * 0.18;
+    el.style.translate = `${x}px 0px`;
+    el.style.rotate = `${(x / 45).toFixed(2)}deg`;
+  };
+  const relacher = () => {
+    const el = carteRef.current;
+    if (!el?.style.translate) return;
+    const de = { translate: el.style.translate, rotate: el.style.rotate };
+    el.style.translate = ""; el.style.rotate = "";
+    el.animate?.([de, { translate: "0px 0px", rotate: "0deg" }], { duration: 420, easing: "cubic-bezier(.34,1.56,.64,1)" });
   };
   const finToucher = (e) => {
     const d = toucher.current; toucher.current = null;
     const p = e.changedTouches?.[0];
-    if (!d || !p) return;
+    if (!d || !p) return relacher();
     const dir = directionBalayage(p.clientX - d.x, p.clientY - d.y);
     if (dir === "suivante" && !derniere) aller(index + 1);
     else if (dir === "precedente" && index > 0) aller(index - 1);
+    else relacher();
   };
 
   const choisir = (i, question) => {
     if (reponses[index] !== undefined) return;
-    setReponses(r => ({ ...r, [index]: i }));
     const ev = evaluerReponse(question, i);
+    // Bonnes réponses d'affilée jusqu'ici : le son monte d'un cran à chacune.
+    let serie = 1;
+    for (let k = index - 1; k >= 0; k--) {
+      if (reponses[k] === undefined) continue;
+      if (reponses[k] !== resoudreQuestion(cartes[k], quizParId)?.a) break;
+      serie++;
+    }
+    setReponses(r => ({ ...r, [index]: i }));
+    jouerSon(ev.correct ? "juste" : "faux", { serie });
     try { navigator.vibrate?.(ev.correct ? 12 : [10, 40, 10]); } catch { /* non supporté */ }
     const action = actionRevision(question, ev.correct, state?.reviewHistory, todayStr());
     if (action) dispatch?.(action);
@@ -157,17 +208,19 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
   if (bilan) {
     const questions = cartes.map((c, i) => [c, i]).filter(([c]) => c.type === "question");
     const bonnes = questions.filter(([c, i]) => reponses[i] !== undefined && reponses[i] === resoudreQuestion(c, quizParId)?.a).length;
+    const jours = state?.streak || 0;
     return (
       <div ref={racineRef}>
         <ResultScreen
-          confetti pose="celebrate" anim="cheer" gropiSize={120}
+          confetti pose="celebrate" anim="cheer" gropiSize={168}
           title={<h2 ref={titreRef} tabIndex={-1} style={{ margin: 0, font: "inherit", letterSpacing: "inherit" }}>Leçon complétée !</h2>}
           subtitle={nbQuiz > 0 ? `Ses ${nbQuiz} question${nbQuiz > 1 ? "s" : ""} de quiz reviendront dans ta révision, au bon moment.` : undefined}
           stats={[
             { value: 30, prefix: "+", label: "XP", tone: "primary" },
             ...(questions.length > 0
-              ? [{ value: bonnes, label: `bonne${bonnes > 1 ? "s" : ""} réponse${bonnes > 1 ? "s" : ""} sur ${questions.length}`, tone: "green" }]
+              ? [{ value: bonnes, label: `juste${bonnes > 1 ? "s" : ""} sur ${questions.length}`, tone: "green" }]
               : []),
+            ...(jours > 1 ? [{ value: jours, label: "jours de suite", tone: "amber" }] : []),
           ]}
           actions={<>
             <Button tone="green" size="lg" full onClick={onBack}>Retour au parcours</Button>
@@ -182,6 +235,7 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
 
   if (!carte) return null;
   const entete = ENTETE[carte.type];
+  const ton = toneOf(C, entete.teinte);
   const question = carte.type === "question" ? resoudreQuestion(carte, quizParId) : null;
   const repondue = reponses[index] !== undefined;
   // Question pas encore jouée : le bouton principal devient un discret « Passer ».
@@ -191,23 +245,31 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
     : carte.titre || (carte.type === "a-toi" ? "À toi de jouer" : "");
 
   return (
-    <div ref={racineRef} onTouchStart={debutToucher} onTouchEnd={finToucher} style={{ padding: "14px 20px 24px" }}>
-      {/* En-tête : retour au parcours, progression, titre de la leçon. Le
-          libellé « Carte N sur M » est porté par la carte elle-même. */}
-      <SessionBar onClose={onBack} closeLabel="Retour au parcours" pct={prog.pct}
-        right={<span aria-hidden="true" style={{ fontSize: T.small, fontWeight: 800, color: C.text2, fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{prog.libelle}</span>} />
-      <div style={{ marginTop: 10, fontSize: T.small, fontWeight: 700, color: C.text2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lesson.title}</div>
+    <EcranColore ref={racineRef} tone={entete.teinte} style={{ padding: "14px 20px 0" }}
+      onTouchStart={debutToucher} onTouchMove={suivreToucher} onTouchEnd={finToucher}
+      onTouchCancel={() => { toucher.current = null; relacher(); }}>
+      {/* En-tête : retour au parcours, une étape par carte (à la couleur de
+          son type), titre de la leçon. */}
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <IconButton icon="x" label="Retour au parcours" variant="ghost" onClick={onBack} size={44} iconSize={22} style={{ marginLeft: -10, color: C.text }} />
+        <Etapes numero={prog.numero} nom="Carte"
+          etapes={cartes.map((c, i) => ({ tone: teinteDe(c), etat: i < index ? "faite" : i === index ? "ici" : "reste" }))} />
+        <span aria-hidden="true" style={{ fontSize: T.small, fontWeight: 800, color: C.text, fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>{prog.libelle}</span>
+      </div>
+      <div style={{ marginTop: 6, fontSize: T.small, fontWeight: 700, color: C.text, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lesson.title}</div>
 
-      {/* La carte : elle entre du côté où l'on va (suivante / précédente). */}
-      <Card as="section" key={index} aria-roledescription="carte" aria-label={`Carte ${prog.numero} sur ${prog.total}`}
-        className={sens > 0 ? "gr-in-push" : sens < 0 ? "gr-in-back" : undefined}
-        pad="16px 16px 18px"
-        style={{ marginTop: 10, minHeight: "52vh", display: "flex", flexDirection: "column", gap: 14 }}>
-        <Tag tone={entete.teinte} icon={entete.icone} style={{ alignSelf: "flex-start", padding: "4px 10px", fontWeight: 800, letterSpacing: ".07em", textTransform: "uppercase" }}>
+      {/* La carte, posée sur la pile de celles qui restent. */}
+      <div className="gr-pile" data-reste={Math.min(2, n - 1 - index)} style={{ marginTop: 12 }}>
+      <Card as="section" key={index} ref={carteRef} aria-roledescription="carte" aria-label={`Carte ${prog.numero} sur ${prog.total}`}
+        className={`gr-carte gr-stagger ${sens > 0 ? "gr-monte" : sens < 0 ? "gr-revient" : ""}`}
+        pad="20px 18px 22px"
+        style={{ minHeight: "54vh", display: "flex", flexDirection: "column", gap: 16, borderColor: ton.b, borderRadius: "var(--gr-r-carte)",
+          background: `linear-gradient(${ton.l}, ${C.surface} 150px)` }}>
+        <Tag solid tone={entete.teinte} icon={entete.icone} style={{ alignSelf: "flex-start", padding: "6px 13px", gap: 6, fontSize: 12, fontWeight: 800 }}>
           {entete.libelle}
         </Tag>
         <h2 ref={titreRef} tabIndex={-1}
-          style={{ margin: 0, fontSize: carte.type === "question" ? T.h3 : T.h2, fontWeight: 800, lineHeight: 1.3, letterSpacing: "-.3px", color: C.text }}>
+          style={{ margin: 0, fontSize: carte.type === "question" ? T.h2 : T.h1, fontWeight: 800, lineHeight: 1.2, letterSpacing: "-.6px", textWrap: "balance", color: C.text }}>
           {titreCarte}
         </h2>
 
@@ -245,25 +307,27 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
           </>
         )}
       </Card>
+      </div>
 
-      {/* Navigation */}
-      <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+      {/* Navigation : toujours sous le pouce, même sur une carte longue. */}
+      <ActionsBas>
         {index > 0 && (
-          <Button variant="secondary" size="lg" icon="chevron-left" onClick={() => aller(index - 1)}>Retour</Button>
+          <IconButton icon="chevron-left" label="Carte précédente" size={56} iconSize={24} onClick={() => aller(index - 1)} style={{ borderRadius: R.lg }} />
         )}
-        <Button size="lg" onClick={continuer} style={{ flex: 1 }}
+        <Button key={passer ? "passer" : "suite"} size="lg" onClick={continuer} className={repondue ? "gr-bump" : undefined}
+          style={{ flex: 1, minHeight: 56, borderRadius: R.lg }}
           variant={passer ? "secondary" : "primary"}
           tone={!passer && derniere && done ? "green" : "primary"}
           iconRight={derniere ? undefined : "chevron-right"}>
           {libelleContinuer(carte, { repondue, derniere, terminee: done })}
         </Button>
-      </div>
+      </ActionsBas>
       {index === 0 && !done && (
-        <p style={{ margin: "10px 0 0", fontSize: 12, color: C.text3, textAlign: "center" }}>
+        <p style={{ margin: 0, fontSize: 12, color: C.text3, textAlign: "center" }}>
           Une idée par carte. Balaie l'écran ou utilise les boutons pour avancer.
         </p>
       )}
-    </div>
+    </EcranColore>
   );
 }
 
@@ -271,6 +335,16 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
 function QuestionCarte({ question, choix, onChoisir }) {
   const repondue = choix !== undefined;
   const ev = repondue ? evaluerReponse(question, choix) : null;
+  // L'explication arrive sous les réponses : on la remonte au-dessus des
+  // boutons si elle dépasse (jamais en revenant sur une question déjà jouée).
+  const retourRef = useRef(null);
+  const reduit = useReducedMotion();
+  const dejaJouee = useRef(repondue);
+  useEffect(() => {
+    if (!repondue || dejaJouee.current) return undefined;
+    dejaJouee.current = true;
+    return defilerJusqua(retourRef.current, NAV_HEIGHT + 104, { doux: !reduit });
+  }, [repondue, reduit]);
   return (
     <>
       <div role="group" aria-label="Choix de réponse" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -286,10 +360,10 @@ function QuestionCarte({ question, choix, onChoisir }) {
         })}
       </div>
       {/* Zone d'annonce toujours présente : le retour y est lu dès qu'il arrive. */}
-      <div role="status" aria-live="polite">
+      <div ref={retourRef} role="status" aria-live="polite">
         {ev && (
-          <div style={{ display: "flex", gap: 10, alignItems: "flex-end" }}>
-            <Gropi pose={ev.pose} size={56} anim="pop" />
+          <div style={{ display: "flex", gap: 8, alignItems: "flex-end" }}>
+            <Gropi pose={ev.pose} size={54} anim="cheer" />
             <Feedback correct={ev.correct} title={ev.titre} style={{ flex: 1, minWidth: 0 }}>{ev.message}</Feedback>
           </div>
         )}

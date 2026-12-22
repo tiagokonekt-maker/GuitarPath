@@ -2,9 +2,9 @@
 // ANNEXES — leçons pratiques facultatives
 // ═══════════════════════════════════════════════════════════════════════════
 // Hors progression : changer ses cordes, régler son ampli, écrire un premier
-// morceau. `facultatif: true` les range dans une unité « Annexes » placée
-// APRÈS le palier 9, toujours ouverte, sans vérification ni coffre, jamais
-// « courante » ni proposée comme prochaine leçon : elles ne bloquent rien
+// morceau. Elles se lisent dans Outils › Guides, pas dans le Parcours.
+// `facultatif: true` en fait une unité à part, toujours ouverte, sans
+// vérification ni coffre, jamais proposée comme prochaine leçon
 // (voir `estModuleAnnexe` dans src/store/pathEngine.js). Leurs questions
 // (courseId "annexes", ids suffixés `-annexe`) n'entrent pas dans le test de
 // placement. Les leçons n'ont pas de `level` (pas de palier) et portent

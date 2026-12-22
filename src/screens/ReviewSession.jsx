@@ -1,15 +1,17 @@
 // Tocaí — screens/ReviewSession.jsx
 // Session de révision espacée — mélange QCM et manche interactif
 import { useState, useEffect } from "react";
-import { R, T } from "../design/tokens.js";
+import { R, T, teinteModule } from "../design/tokens.js";
 import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
 import { Gropi } from "../design/Gropi.jsx";
 import {
-  AnswerOption, Button, Card, Eyebrow, Feedback, Gauge,
-  QuestionCard, ResultScreen, SessionBar, Tag,
+  ActionsBas, AnswerOption, Button, Card, CarteQuestion, EcranColore, Eyebrow, Feedback, Gauge,
+  ResultScreen, SessionBar, Tag,
 } from "../design/ui.jsx";
-import { vibrer } from "../design/hooks.js";
+import { etapesReponses, useReponses, vibrer } from "../design/hooks.js";
+import { useCarteVolante } from "../design/mouvement.js";
+import { jouerSon } from "../design/sons.js";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import { updateReviewHistory } from "../store/reviewEngine.js";
 import { todayStr } from "../store/dates.js";
@@ -61,6 +63,8 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
   // les questions d'écoute de la séance, sans pénalité.
   const [ecoutee, setEcoutee] = useState(false);
   const [sansSon, setSansSon] = useState(false);
+  const [serie, repondre] = useReponses();
+  const { carteRef, sortir } = useCarteVolante(idx);
   useEffect(() => () => { try { stopAll(); } catch { /* noop */ } }, []);
 
   const today = todayStr();
@@ -85,6 +89,7 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
 
   // ── Enregistrement de la reponse ─────────────────────────────────────────
   const recordAnswer = (correct) => {
+    repondre(correct);
     // Mettre a jour l'historique de revision dans le state
     const newHistory = updateReviewHistory(
       state.reviewHistory || {},
@@ -126,9 +131,12 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
       dispatch({ type: "REVIEW_SESSION_DONE", xp: currentCorrect * 20, score: `${currentCorrect}/${results.length}` });
       dispatch({ type: "MARK_STREAK" });
       dispatch({ type: "UPDATE_WEEKLY", field: "quizzes" });
-      if (currentCorrect / results.length >= 0.8) vibrer([12, 40, 18]);
+      const fete = currentCorrect / results.length >= 0.8;
+      jouerSon(fete ? "fin" : "clic");
+      if (fete) vibrer([12, 40, 18]);
       setFinished(true);
     } else {
+      jouerSon("clic"); sortir();
       setSel(null);
       setSuiviFamille(null);
       setEcoutee(false);
@@ -238,42 +246,39 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
   const etatDe = (i) => !answered ? "idle" : i === q.a ? "correct" : i === sel ? "wrong" : "muted";
   const monte = suiviFamille && suiviFamille.apres > suiviFamille.avant;
 
+  // Chaque question prend la couleur de son module ; une écoute, celle de l'oreille.
+  const ton = q.audio ? "teal" : teinteModule(q.courseId);
+  const resultatDe = (i) => i > idx ? undefined : results.find(r => r.id === questions[i].id)?.correct;
+
   // Retour après la réponse : explication, Tourinho qui réagit en un clin d'œil
-  // (rien n'attend), puis le bouton pour avancer. `avant` : encart inséré
-  // au-dessus du bouton (progression de la compétence).
+  // (rien n'attend). `avant` : encart ajouté dessous (progression de la
+  // compétence). Le bouton pour avancer est dans les actions du bas.
   const retour = (explication, avant = null) => (
     <Feedback
-      correct={isCorrect}
-      title={isCorrect ? `Correct${xpReelle > 0 ? ` · +${xpReelle} XP` : ""}` : "Pas tout à fait…"}
-      action={<>
-        {avant}
-        <Button size="lg" full tone={isCorrect ? "green" : "primary"} iconRight={derniere ? undefined : "arrow-right"} onClick={() => next()}>
-          {derniere ? "Voir les résultats" : "Suivant"}
-        </Button>
-      </>}
+      correct={isCorrect} remonter
+      title={isCorrect ? `${serie >= 3 ? `${serie} d'affilée !` : "Correct"}${xpReelle > 0 ? ` · +${xpReelle} XP` : ""}` : "Pas tout à fait…"}
+      action={avant}
     >
       <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
         <div style={{ flex: 1, minWidth: 0 }}>{explication}</div>
-        <Gropi key={isCorrect ? "ok" : "ko"} pose={isCorrect ? POSE_ROLE.bonne : POSE_ROLE.erreur} size={40} anim="pop" />
+        <Gropi key={isCorrect ? "ok" : "ko"} pose={isCorrect ? POSE_ROLE.bonne : POSE_ROLE.erreur} size={48} anim="cheer" />
       </div>
     </Feedback>
   );
 
   return (
-    <div style={{ padding: "14px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <EcranColore tone={ton} style={{ "--marge": "16px", padding: "14px 16px 0", display: "flex", flexDirection: "column", gap: 12 }}>
       <SessionBar onClose={onDone} current={idx + 1} total={questions.length}
-        pct={(idx + (answered ? 1 : 0)) / questions.length * 100} />
+        etapes={etapesReponses(questions.length, idx, resultatDe, ton)} />
 
-      <QuestionCard key={idx} eyebrow={
+      <CarteQuestion cle={idx} carteRef={carteRef} tone={ton} reste={questions.length - 1 - idx} question={q.q} eyebrow={
         <span style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-          <Tag tone={isFret ? "amber" : "primary"}>
+          <Tag solid tone={ton} style={{ padding: "5px 11px" }}>
             {q.genere ? `${q.famille} · niveau ${q.niveauFamille}/3` : `${isFret ? "Manche" : "QCM"} · Niv. ${q.lvl}`}
           </Tag>
-          {q.genere && <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 600 }}>{q.libelleNiveau}</span>}
+          {q.genere && <span style={{ fontWeight: 600 }}>{q.libelleNiveau}</span>}
         </span>
       }>
-        {q.q}
-      </QuestionCard>
 
       {/* Grille affichée dans l'énoncé (lecture de mesure) — avant l'écoute et
           les options : c'est elle qui pose la question. */}
@@ -300,22 +305,10 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
         </div>
       )}
 
-      {/* Question fretboard */}
-      {isFret ? (
+      {/* QCM */}
+      {!isFret && (
         <>
-          {FretboardQuizQuestion && (
-            <FretboardQuizQuestion
-              question={q}
-              onComplete={handleFretComplete}
-              answered={fretAnswered}
-            />
-          )}
-          {fretAnswered && retour(q.exp)}
-        </>
-      ) : (
-        /* QCM */
-        <>
-          <div key={idx} className="gr-stagger" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {q.o.map((opt, i) => (
               <AnswerOption key={i} etat={etatDe(i)} marker={LETTRES[i]} locked={answered}
                 disabled={attendEcoute} aria-label={q.grilles ? opt : undefined}
@@ -346,6 +339,21 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
           ))}
         </>
       )}
-    </div>
+      </CarteQuestion>
+
+      {/* Le manche garde toute la largeur : il est sous la carte, pas dedans. */}
+      {isFret && FretboardQuizQuestion && (
+        <FretboardQuizQuestion question={q} onComplete={handleFretComplete} answered={fretAnswered} />
+      )}
+      {isFret && fretAnswered && retour(q.exp)}
+
+      {answered && (
+        <ActionsBas>
+          <Button size="lg" full className="gr-in-pop" tone={isCorrect ? "green" : "primary"} iconRight={derniere ? undefined : "arrow-right"} onClick={() => next()} style={{ minHeight: 56 }}>
+            {derniere ? "Voir les résultats" : "Suivant"}
+          </Button>
+        </ActionsBas>
+      )}
+    </EcranColore>
   );
 }

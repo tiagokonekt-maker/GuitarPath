@@ -4,13 +4,17 @@
 // sous les identifiants d'avant, et qui avance au palier 7, ne doit rien
 // perdre : aucune unité ouverte ne se referme, aucun coffre déjà ouvert
 // n'est reproposé, aucune vérification réussie n'est à repasser.
+// Depuis l'ordre écrit à la main (content/parcours.js), ces règles ne servent
+// plus qu'à relire la progression d'avant : elles se vérifient sur le contenu
+// d'alors, figé dans store/ancienParcours.js, avec le découpage automatique.
+// La reprise dans le nouveau parcours est testée dans parcours.test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildUnits, buildPath, DATE_ENTRELACEMENT, UNITES_AJOUTEES } from "../src/store/pathEngine.js";
-import { COURSES, QUIZ, EXERCISES } from "../src/content/index.js";
+import { decouperAutomatiquement as buildUnits, buildPathAutomatique as buildPath, DATE_ENTRELACEMENT, UNITES_AJOUTEES } from "../src/store/pathEngine.js";
+import { ANCIENS_COURS as COURSES } from "../src/store/ancienParcours.js";
 import { defaultState } from "../src/store/state.js";
 
-const content = { courses: COURSES, quiz: QUIZ, exercises: EXERCISES };
+const content = { courses: COURSES, quiz: [], exercises: [] };
 
 // Découpage du palier 6 AVANT l'ajout des leçons (13 leçons, 3 unités) et
 // du palier 7, figés ici : c'est sous ces identifiants que la progression a
