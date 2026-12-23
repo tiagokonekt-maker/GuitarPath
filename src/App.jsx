@@ -34,7 +34,8 @@ import { FONTS, T } from "./design/tokens.js";
 import { Toast, Button, LoadingScreen } from "./design/ui.jsx";
 import { Moments } from "./design/Moments.jsx";
 import { NavBar } from "./design/NavBar.jsx";
-import { TABS, NAV_HEIGHT } from "./design/nav.js";
+import { TABS } from "./design/nav.js";
+import { useHauteurOnglets } from "./design/onglets.js";
 import { Gropi } from "./design/Gropi.jsx";
 import { ThemeProvider, useC } from "./design/ThemeContext.jsx";
 import { loadState, saveState, loadContent, mergeStates, defaultState, STATE_KEY } from "./store/state.js";
@@ -541,6 +542,7 @@ function AppInner({ onThemeChange }) {
   // L'écouteur lit showSettings par une ref : quand l'effet dépendait de
   // showSettings, il rejouait l'ancrage initial (replaceState) à chaque
   // ouverture des Réglages et écrasait l'entrée #reglages.
+  const hauteurOnglets = useHauteurOnglets();   // 0 pendant une activité
   const ecranRef = useRef(screen);
   const showSettingsRef = useRef(showSettings);
   useEffect(() => {
@@ -701,7 +703,7 @@ function AppInner({ onThemeChange }) {
           maxWidth: 440, margin: "0 auto",
           background: C.bg, minHeight: "100dvh",
           position: "relative",
-          paddingBottom: `calc(${NAV_HEIGHT}px + env(safe-area-inset-bottom, 0px) + 24px)`,
+          paddingBottom: `calc(${hauteurOnglets}px + env(safe-area-inset-bottom, 0px) + ${hauteurOnglets ? 24 : 0}px)`,
           paddingTop: "env(safe-area-inset-top, 0px)",
         }}
       >
@@ -713,7 +715,7 @@ function AppInner({ onThemeChange }) {
         </Suspense>
       </main>
 
-      {!showSettings && <NavBar screen={screen} navigate={navigate} preload={PRELOAD} />}
+      {!showSettings && hauteurOnglets > 0 && <NavBar screen={screen} navigate={navigate} preload={PRELOAD} />}
 
       {/* Le bouton flottant a disparu : la Boîte à outils a désormais son
           propre onglet (voir TABS). Ça règle au passage un problème

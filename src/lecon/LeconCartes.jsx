@@ -18,7 +18,7 @@
 // quitter la leçon puis y revenir reprend au même endroit.
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } from "react";
 import { R, T } from "../design/tokens.js";
-import { NAV_HEIGHT } from "../design/nav.js";
+import { useHauteurOnglets } from "../design/onglets.js";
 import { toneOf, useReducedMotion, vibrer } from "../design/hooks.js";
 import { jouerSon } from "../design/sons.js";
 import { defilerJusqua, faireSortir } from "../design/mouvement.js";
@@ -247,7 +247,7 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
     : carte.titre || (carte.type === "a-toi" ? "À toi de jouer" : "");
 
   return (
-    <EcranColore ref={racineRef} tone={entete.teinte} style={{ padding: "14px 20px 0" }}
+    <EcranColore ref={racineRef} tone={entete.teinte} style={{ padding: "14px 20px 0", display: "flex", flexDirection: "column", minHeight: "calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))" }}
       onTouchStart={debutToucher} onTouchMove={suivreToucher} onTouchEnd={finToucher}
       onTouchCancel={() => { toucher.current = null; relacher(); }}>
       {/* En-tête : retour au parcours, une étape par carte (à la couleur de
@@ -311,8 +311,18 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
       </Card>
       </div>
 
-      {/* Navigation : toujours sous le pouce, même sur une carte longue. */}
-      <ActionsBas>
+      {index === 0 && !done && (
+        <p style={{ margin: "18px 0 0", fontSize: 12, color: C.text3, textAlign: "center" }}>
+          Une idée par carte. Balaie l'écran ou utilise les boutons pour avancer.
+        </p>
+      )}
+
+      {/* Carte courte : les boutons restent en bas de l'écran, à la même place. */}
+      <div style={{ flex: 1 }} />
+
+      {/* Navigation : toujours sous le pouce, même sur une carte longue. Le
+          clic et le minuteur aussi : on les lance guitare en main. */}
+      <ActionsBas haut={carte.type === "a-toi" && (carte.bpm || carte.minuteur) ? <Lanceurs key={index} carte={carte} /> : null}>
         {index > 0 && (
           <IconButton icon="chevron-left" label="Carte précédente" size={56} iconSize={24} onClick={() => aller(index - 1)} style={{ borderRadius: R.lg }} />
         )}
@@ -324,11 +334,6 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
           {libelleContinuer(carte, { repondue, derniere, terminee: done })}
         </Button>
       </ActionsBas>
-      {index === 0 && !done && (
-        <p style={{ margin: 0, fontSize: 12, color: C.text3, textAlign: "center" }}>
-          Une idée par carte. Balaie l'écran ou utilise les boutons pour avancer.
-        </p>
-      )}
     </EcranColore>
   );
 }
@@ -342,6 +347,7 @@ function QuestionCarte({ question, choix, onChoisir }) {
   // boutons si elle dépasse (jamais en revenant sur une question déjà jouée).
   const retourRef = useRef(null);
   const reduit = useReducedMotion();
+  const onglets = useHauteurOnglets();
   const dejaJouee = useRef(repondue);
   // Question d'oreille : on écoute d'abord, on choisit ensuite. Sans son, le
   // bouton « Passer » reste disponible.
@@ -356,8 +362,8 @@ function QuestionCarte({ question, choix, onChoisir }) {
   useEffect(() => {
     if (!repondue || dejaJouee.current) return undefined;
     dejaJouee.current = true;
-    return defilerJusqua(retourRef.current, NAV_HEIGHT + 104, { doux: !reduit });
-  }, [repondue, reduit]);
+    return defilerJusqua(retourRef.current, onglets + 104, { doux: !reduit });
+  }, [repondue, reduit, onglets]);
   return (
     <>
       {question.audio && (
@@ -399,24 +405,31 @@ function QuestionCarte({ question, choix, onChoisir }) {
   );
 }
 
-// ── Carte « À toi de jouer » : consigne, diagramme, clic, minuteur ───────
+// ── Carte « À toi de jouer » : consigne et diagramme ─────────────────────
 function AToiCarte({ carte, renderDiagramBlock }) {
   const C = useC();
   return (
     <>
       <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: C.text }}>{carte.consigne}</p>
       {carte.bloc && renderDiagramBlock?.(carte.bloc, "bloc")}
-      {(carte.bpm || carte.minuteur) && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {carte.bpm && <Clic bpm={carte.bpm} />}
-          {carte.minuteur && <Minuteur secondes={carte.minuteur} />}
-        </div>
-      )}
     </>
   );
 }
 
-function Clic({ bpm }) {
+// ── Clic et minuteur : côte à côte, juste au-dessus de « C'est fait » ────
+function Lanceurs({ carte }) {
+  const seul = !carte.bpm || !carte.minuteur;
+  return (
+    <div style={{ display: "flex", gap: 10 }}>
+      {carte.bpm && <Clic bpm={carte.bpm} seul={seul} />}
+      {carte.minuteur && <Minuteur secondes={carte.minuteur} seul={seul} />}
+    </div>
+  );
+}
+
+const STYLE_LANCEUR = { flex: 1, minWidth: 0, minHeight: 52, padding: "0 10px", borderRadius: R.lg, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" };
+
+function Clic({ bpm, seul }) {
   const C = useC();
   const [actif, setActif] = useState(false);
   const [temps, setTemps] = useState(-1);
@@ -442,24 +455,22 @@ function Clic({ bpm }) {
   };
 
   return (
-    <Card tone="neutral" soft pad="10px 12px" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-      <Button onClick={basculer} aria-pressed={actif} tone={actif ? "neutral" : "primary"}
-        icon={actif ? "player-stop-filled" : "metronome"} style={{ minHeight: 48 }}>
-        {actif ? "Arrêter le clic" : `Lancer le clic · ${bpm} BPM`}
-      </Button>
-      <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        {[0, 1, 2, 3].map(b => (
-          <span key={b} style={{ width: b === 0 ? 14 : 11, height: b === 0 ? 14 : 11, borderRadius: "50%", background: temps === b ? (b === 0 ? C.primary : C.amber) : C.border, transition: "background-color var(--gr-dur-press) ease" }} />
-        ))}
-      </div>
-    </Card>
+    <Button onClick={basculer} aria-pressed={actif} aria-label={`Clic à ${bpm} BPM`}
+      variant={actif ? "soft" : "secondary"} tone="green" icon={actif ? "player-stop-filled" : "metronome"} style={STYLE_LANCEUR}>
+      {actif ? (
+        <span aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          {[0, 1, 2, 3].map(b => (
+            <span key={b} style={{ width: b === 0 ? 14 : 11, height: b === 0 ? 14 : 11, borderRadius: "50%", background: temps === b ? (b === 0 ? C.primary : C.amber) : C.borderStrong, transition: "background-color var(--gr-dur-press) ease" }} />
+          ))}
+        </span>
+      ) : seul ? `Lancer le clic · ${bpm} BPM` : `Clic · ${bpm} BPM`}
+    </Button>
   );
 }
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-function Minuteur({ secondes }) {
-  const C = useC();
+function Minuteur({ secondes, seul }) {
   const [reste, setReste] = useState(secondes);
   const [etat, setEtat] = useState("pret");   // pret · en-cours · fini
   const fin = useRef(0);
@@ -480,19 +491,21 @@ function Minuteur({ secondes }) {
   const lancer = () => { fin.current = Date.now() + secondes * 1000; setReste(secondes); setEtat("en-cours"); };
   const libelle = secondes === 60 ? "la minute" : secondes % 60 === 0 ? `les ${secondes / 60} minutes` : `les ${secondes} secondes`;
 
+  const enCours = etat === "en-cours", fini = etat === "fini";
   return (
-    <Card tone="neutral" soft pad={12} style={{ textAlign: "center" }}>
-      <div role="timer" aria-label={`Temps restant : ${mmss(reste)}`} style={{ fontSize: 40, fontWeight: 800, fontVariantNumeric: "tabular-nums", color: etat === "fini" ? C.greenInk : C.text, lineHeight: 1.1 }}>
-        {mmss(reste)}
-      </div>
-      <div role="status" aria-live="polite" style={{ fontSize: T.small, color: C.text2, minHeight: 18, marginTop: 2 }}>
-        {etat === "en-cours" ? "C'est parti, ne t'arrête pas !" : etat === "fini" ? "Temps écoulé ! Note ton score, tu le battras demain." : ""}
-      </div>
-      <Button size="lg" full tone={etat === "en-cours" ? "neutral" : "green"} style={{ marginTop: 8 }}
-        icon={etat === "en-cours" ? "player-stop-filled" : etat === "fini" ? "refresh" : "clock"}
-        onClick={etat === "en-cours" ? () => { setEtat("pret"); setReste(secondes); } : lancer}>
-        {etat === "en-cours" ? "Arrêter" : etat === "fini" ? "Recommencer" : `Lancer ${libelle}`}
+    <>
+      <Button onClick={enCours ? () => { setEtat("pret"); setReste(secondes); } : lancer}
+        aria-label={enCours ? `Arrêter le minuteur, reste ${mmss(reste)}` : fini ? "Temps écoulé, recommencer" : `Lancer ${libelle}`}
+        variant={enCours || fini ? "soft" : "secondary"} tone="green" className={fini ? "gr-bump" : undefined}
+        icon={enCours ? "player-stop-filled" : fini ? "refresh" : "clock"} style={STYLE_LANCEUR}>
+        <span style={enCours ? { fontSize: T.h2, lineHeight: 1 } : undefined}>
+          {enCours ? mmss(reste) : fini ? "Refaire" : seul ? `Lancer ${libelle}` : `Lancer ${mmss(secondes)}`}
+        </span>
       </Button>
-    </Card>
+      {/* Fin annoncée au-dessus des boutons, sans pousser la carte. */}
+      <div role="status" aria-live="polite" className="gr-fin-minuteur">
+        {fini && <span className="gr-in-pop">Temps écoulé ! Note ton score, tu le battras demain.</span>}
+      </div>
+    </>
   );
 }

@@ -6,6 +6,8 @@
 //      5, 15 ou 30 min, qui enchaîne des activités existantes. Chaque étape
 //      est faite quand la progression RÉELLE le dit : rien ne se coche à la
 //      main, et une séance commencée sur un appareil continue sur un autre.
+//      Juste après : le défi du jour ; tout en bas, le mot de Tourinho
+//      (tous deux étaient dans la fenêtre de bienvenue de l'accueil).
 //   2. « Jouer librement » — Jam Session et Ear Training, sans détour par un
 //      domaine : ce sont les deux activités qu'on ouvre pour le plaisir.
 //   3. « Cette semaine » — les jours de pratique, face à l'objectif tiré du
@@ -45,6 +47,8 @@ import { buildPath, buildUnits, debutFacultatif, DEBUT_MODULE } from "../store/p
 import { todayStr, weekStr } from "../store/state.js";
 import { FAMILLES, domaineDe, progressionFamilles, itemsGeneres } from "../store/generateurs.js";
 import { getReviewStats } from "../store/reviewEngine.js";
+import { DAILY_CHALLENGES } from "../store/challenges.js";
+import { MotDeTo } from "./MotDeTo.jsx";
 import { exercicesDesModules, DUREES, dureeParDefaut, objectifJoursSemaine, planSeance, joursDeLaSemaine } from "../store/seance.js";
 
 const CLE_DUREE = "groply:duree-seance";
@@ -98,7 +102,8 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
     return debut.lessons.some(l => state.completedLessons?.[l.id])
       || !debutFacultatif(state, buildUnits(content.courses, state));
   }, [content.courses, state]);
-  const uniteEnAttente = useMemo(() => buildPath(content, state).find(u => u.needsCheck) || null, [content, state]);
+  const path = useMemo(() => buildPath(content, state), [content, state]);
+  const uniteEnAttente = path.find(u => u.needsCheck) || null;
 
   const lancerEtape = (e) => {
     if (e.aJour) return;
@@ -155,6 +160,8 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
             onDuree={(v) => { setDuree(v); ecrireDuree(v); }} onLancer={lancerEtape} />
         )}
 
+        <DefiDuJour C={C} state={state} today={today} navigate={navigate} />
+
         <JouerLibrement C={C} state={state} navigate={navigate} />
 
         <Semaine C={C} state={state} objectifJours={objectifJoursSemaine(state.onboarding?.timePerWeek)} />
@@ -185,6 +192,8 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
             ))}
           </div>
         </section>
+
+        <MotDeTo state={state} dispatch={dispatch} content={content} path={path} />
       </div>
     </div>
   );
@@ -247,6 +256,23 @@ function SeanceDuJour({ C, seance, duree, onDuree, onLancer }) {
           {commencee ? `Continuer : ${prochaine.titre}` : `Commencer · ${totalMinutes} min`}
         </Button>
       )}
+    </Card>
+  );
+}
+
+// ── Défi du jour ───────────────────────────────────────────────────────────
+function DefiDuJour({ C, state, today, navigate }) {
+  const fait = state.dailyChallengeDone && state.dailyChallengeDate === today;
+  const defi = DAILY_CHALLENGES[(state.dailyChallengeIdx || 0) % DAILY_CHALLENGES.length];
+  return (
+    <Card onClick={() => navigate("challenge", { retour: "training" })} tone={fait ? "green" : "amber"} soft pad="12px 14px"
+      style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left" }}>
+      <Sticker id="daily_30" size={40} deborde={3} repli={<IconTile icon="bolt" tone="amber" solid />} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: 14, fontWeight: 700, color: fait ? C.greenD : C.amberD }}>{fait ? "Défi du jour relevé" : "Défi du jour · +80 XP"}</div>
+        <div className="gr-deux-lignes" style={{ fontSize: 12, color: fait ? C.greenD : C.amberD, lineHeight: 1.4 }}>{defi}</div>
+      </div>
+      <Ti name={fait ? "check" : "chevron-right"} size={20} color={fait ? C.greenD : C.amberD} />
     </Card>
   );
 }

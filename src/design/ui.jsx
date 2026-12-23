@@ -16,7 +16,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FONTS, R, T } from "./tokens.js";
-import { NAV_HEIGHT } from "./nav.js";
+import { useHauteurOnglets, useSansOnglets } from "./onglets.js";
 import { useOccupe } from "./calme.js";
 import { defilerJusqua, remonterEnHaut } from "./mouvement.js";
 import { useC } from "./ThemeContext.jsx";
@@ -754,6 +754,7 @@ export function ConfirmDialog({
 export function EcranColore({ tone = "primary", ambiance = true, className, style, children, ...rest }) {
   const C = useC();
   useOccupe();   // les récompenses attendent la fin de l'activité
+  useSansOnglets();
   return (
     <div className={cx("gr-ecran", className)} style={{ "--ton": toneOf(C, tone).c, ...style }} {...rest}>
       {ambiance && <div aria-hidden="true" className="gr-ambiance" />}
@@ -801,9 +802,13 @@ export function CarteQuestion({ cle, carteRef, tone = "primary", reste = 0, eyeb
 }
 
 /** Actions principales, collées au-dessus de la barre d'onglets : sous le pouce. */
-export function ActionsBas({ children }) {
+export function ActionsBas({ haut, children }) {
+  const onglets = useHauteurOnglets();
   return (
-    <div className="gr-actions" style={{ bottom: `calc(${NAV_HEIGHT}px + env(safe-area-inset-bottom, 0px))` }}>{children}</div>
+    <div className="gr-actions" style={{ bottom: `calc(${onglets}px + env(safe-area-inset-bottom, 0px))` }}>
+      {haut}
+      <div style={{ display: "flex", gap: 10 }}>{children}</div>
+    </div>
   );
 }
 
@@ -917,7 +922,8 @@ export function Feedback({ correct, title, children, action, remonter = false, s
   const C = useC();
   const ref = useRef(null);
   const reduit = useReducedMotion();
-  const montrer = useEffectEvent(() => remonter ? defilerJusqua(ref.current, NAV_HEIGHT + 104, { doux: !reduit }) : undefined);
+  const onglets = useHauteurOnglets();
+  const montrer = useEffectEvent(() => remonter ? defilerJusqua(ref.current, onglets + 104, { doux: !reduit }) : undefined);
   useEffect(() => montrer(), []);
   const k = toneOf(C, correct ? "green" : "danger");
   return (

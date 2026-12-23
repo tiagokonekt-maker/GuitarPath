@@ -10,19 +10,16 @@ import { useC } from "../design/ThemeContext.jsx";
 import { Ti } from "../design/Ti.jsx";
 import { Sticker, Embleme } from "../design/Sticker.jsx";
 import {
-  AnimatedNumber, Button, Card, Confetti, Etapes, Eyebrow, IconTile, Modal, ProgressBar,
+  AnimatedNumber, Button, Card, Confetti, Etapes, Eyebrow, ProgressBar,
   ScreenHero, SessionBar, Tag, XPPop,
 } from "../design/ui.jsx";
 import { relief, toneOf, vibrer } from "../design/hooks.js";
 import { useOccupe } from "../design/calme.js";
 import { buildModuleTheme } from "../store/moduleTheme.js";
 import { buildPath, getPathStats, UNIT_BONUS_XP } from "../store/pathEngine.js";
-// todayStr en heure LOCALE (voir store/dates.js) — surtout ne pas
-// réimplémenter avec `new Date().toISOString()`, qui reproduirait le bug
-// UTC corrigé plus tôt cette année : une session jouée après 22h ferait
-// apparaître le conseil du jour déjà fermé.
-import { todayStr } from "../store/state.js";
+import { etapeSuivante } from "../store/depart.js";
 import { UnitCheckScreen } from "./UnitCheckScreen.jsx";
+import { CarteDepart, HAUTEUR_DEPART } from "./CarteDepart.jsx";
 import { Gropi, GropiCoach, GropiBubble } from "../design/Gropi.jsx";
 
 // ── Composants de rendu injectés par contexte ─────────────────────────────
@@ -34,30 +31,11 @@ import { useRenderers } from "../renderers.jsx";
 import { playLessonComplete, playChestOpen } from "../audioEngine.js";
 import { jouerSon } from "../design/sons.js";
 import { useWakeLock } from "../hooks/useWakeLock.js";
-import { pickTip, contexteGropi } from "../store/gropiTips.js";
-import { getReviewStats } from "../store/reviewEngine.js";
 import { POSE_ROLE } from "../design/gropiPoses.js";
 import { LeconCartes } from "../lecon/LeconCartes.jsx";
 import { useCorpsLecon } from "../lecon/corpsLecon.js";
 import { MorceauxLies } from "../lecon/MorceauxLies.jsx";
-import { gradeForLevel } from "../store/grades.js";
 import { lessonMastery, MASTERY } from "../store/mastery.js";
-
-// ── Popup de bienvenue : affiché une fois PAR CHARGEMENT DE PAGE ──────────
-// Volontairement une variable de MODULE, pas un état React ni une donnée
-// persistée (state.gropiTipDate, utilisée avant). La nuance :
-//   • un état React (useState) se réinitialise à chaque fois que le
-//     composant est remonté — donc à chaque fois qu'on change d'onglet et
-//     qu'on revient sur Accueil, ce qui rouvrirait le popup bien plus
-//     souvent que voulu ;
-//   • une donnée persistée (localStorage, state.gropiTipDate) survivrait au
-//     rechargement de la page — l'inverse de ce qui est demandé ;
-//   • une variable de module n'est réinitialisée que lorsque le fichier
-//     JavaScript est réévalué depuis le début, ce qui n'arrive QUE lors
-//     d'un vrai rechargement de page (F5, fermeture/réouverture de
-//     l'onglet) — jamais lors d'une simple navigation entre les onglets de
-//     l'app, qui réutilise le même module déjà chargé en mémoire.
-let popupDejaAffiche = false;
 
 // ── Thème d'une unité ─────────────────────────────────────────────────────
 // Une unité d'initiation ne mélange pas les disciplines : elle prend le thème
@@ -242,12 +220,6 @@ function PathNode({ lesson, state, th, onSelect, isCurrent, isLocked, gropiTip, 
             {lesson.title}
           </div>
           <div style={{fontSize:T.micro,color:C.text2,marginTop:3}}>{lesson.duration} min</div>
-          {isCurrent&&(
-            <Tag tone={th.tone} solid icon="player-play"
-              style={{marginTop:8,padding:"5px 12px",letterSpacing:".06em",textTransform:"uppercase"}}>
-              Commencer
-            </Tag>
-          )}
         </Card>
       )}
 
@@ -504,127 +476,12 @@ function UnitHeader({ unit, th, teaser = false, onJeConnais }) {
   );
 }
 
-// ── Popup de bienvenue ──────────────────────────────────────────────────
-// Troisième tentative sur ce même besoin, et la plus simple des trois.
-//
-// v1 : bandeau fixe en haut de la page — mangeait de la place en continu.
-// v2 : panneau inséré dans la boucle, au niveau de l'unité en cours —
-//      fonctionnait, mais ajoutait de la complexité (calcul de position,
-//      cas de repli si aucune unité n'est "en cours") pour un bénéfice
-//      finalement incertain.
-// v3 (celle-ci) : un simple "coucou" à l'ouverture de l'app. Fermé une
-//      fois, on se retrouve directement sur le chemin, à l'endroit où on
-//      en est — le cadrage automatique (plus bas dans ce fichier) s'en
-//      charge de toute façon, indépendamment de ce popup. Aucune position
-//      dans le document à gérer, aucun cas de repli à prévoir.
-//
-// Une fois par jour (state.gropiTipDate), comme l'était déjà le conseil de
-// Tourinho avant toutes ces itérations.
-function WelcomeModal({ state, tip, navigate, onClose, onAutreConseil }) {
-  const C = useC();
-  const dateStr = new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long" });
-  const grade = gradeForLevel(state.level);
-  const defiFait = state.dailyChallengeDone && state.dailyChallengeDate === todayStr();
-  const allerAuDefi = () => { onClose(); navigate("challenge"); };
-
-  return (
-    // overflowX masqué : le bandeau photo épouse les coins arrondis du panneau
-    // (qui garde son défilement vertical sur les petits écrans).
-    <Modal label="Bienvenue" onClose={onClose} pad={0} panelStyle={{ overflowX:"hidden" }}>
-      {/* Même traitement photo que Progrès/Pratique : voile sombre fixe,
-          texte blanc, indépendant du thème de l'app. Le logo vit dans
-          public/ (/logo.svg), comme la photo. */}
-      <ScreenHero
-        image="/alhambra.jpg" color="#4A2E14" overlay="rgba(20,10,5,.65)" position="center 35%"
-        title="Bonjour !"
-        subtitle={<span style={{ textTransform:"capitalize" }}>{dateStr}</span>}
-        right={(
-          <div style={{ display:"flex", alignItems:"center", gap:6, flexShrink:0 }}>
-            {/* Tête de Tourinho (sticker logo_gropi) ; en repli, le monogramme
-                passé en blanc : la photo est toujours assombrie. */}
-            <Sticker id="logo_gropi" size={26} deborde={2}
-              repli={<img src="/logo.svg" alt="" style={{ height:20, width:20, filter:"brightness(0) invert(1)" }}/>}/>
-            <span style={{ fontSize:T.small, fontWeight:800, color:"#fff", letterSpacing:"-.1px" }}>Tocaí</span>
-          </div>
-        )}
-        style={{ padding:"20px 20px 18px", borderRadius:0 }}
-      />
-
-      <div className="gr-stagger" style={{ padding:"16px 18px 18px", display:"flex", flexDirection:"column", gap:12 }}>
-        {/* Série, grade — les deux chiffres qui font plaisir à voir en
-            ouvrant l'app, sans pour autant dupliquer tout Progrès. */}
-        <div style={{ display:"flex", gap:8 }}>
-          <Card tone="primary" soft pad="9px 11px" style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8 }}>
-            <span aria-hidden="true" className={state.streak>0 ? "gr-flame" : undefined} style={{ display:"flex" }}>
-              {/* Flamme des badges de série ; éteinte (grise) à 0 jour. */}
-              <Sticker id="streak_3" size={28} deborde={2}
-                style={state.streak>0 ? undefined : { filter:"grayscale(1)", opacity:.55 }}
-                repli={<Ti name="flame" size={20} color={state.streak>0?C.primary:C.text3}/>}/>
-            </span>
-            <div style={{ minWidth:0 }}>
-              <div style={{ fontSize:T.lead, fontWeight:800, color:C.text, lineHeight:1.1, fontVariantNumeric:"tabular-nums" }}>
-                <AnimatedNumber value={state.streak}/>
-              </div>
-              <div style={{ fontSize:T.micro, fontWeight:700, color:C.text2, textTransform:"uppercase", letterSpacing:".05em" }}>
-                {state.streak > 1 ? "jours de série" : "jour de série"}
-              </div>
-            </div>
-          </Card>
-          <Card tone="amber" soft pad="9px 11px" style={{ flex:1, minWidth:0, display:"flex", alignItems:"center", gap:8 }}>
-            <Sticker id={`grade_${grade.id}`} size={28} deborde={2} repli={<Ti name="medal" size={20} color={C.amber}/>}/>
-            <div style={{ minWidth:0 }}>
-              <div style={{ fontSize:T.small, fontWeight:800, color:C.text, lineHeight:1.25, overflowWrap:"anywhere" }}>{grade.label}</div>
-              <div style={{ fontSize:T.micro, fontWeight:700, color:C.text2, textTransform:"uppercase", letterSpacing:".05em" }}>
-                Niveau <AnimatedNumber value={state.level}/>
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {/* Défi du jour : une action, pas juste une info — sa propre ligne
-            pleine largeur. La presser ferme le popup ET navigue direct. */}
-        <Button
-          variant="soft" tone={defiFait ? "green" : "amber"} full
-          icon={defiFait ? "check" : undefined} iconRight={defiFait ? undefined : "arrow-right"}
-          onClick={allerAuDefi}
-        >
-          {/* Calendrier-éclair des badges de défis du jour (éclair en repli). */}
-          {!defiFait && <Sticker id="daily_30" size={26} deborde={2} repli={<Ti name="bolt" size={18} color={C.amber}/>}/>}
-          <span style={{ flex:1, textAlign:"left" }}>{defiFait ? "Défi du jour relevé" : "Défi du jour"}</span>
-        </Button>
-
-        {/* Conseil du jour */}
-        <div style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
-          {/* La pose suit le type : ampoule pour un conseil, livre pour
-              une anecdote, fierté (ou rocker pour la série) pour un
-              rappel de progression. `key` relance l'apparition quand on
-              demande un autre conseil. */}
-          <Gropi key={tip.id} pose={tip.pose} size={48} anim="pop"/>
-          <div style={{ flex:1, minWidth:0 }}>
-            <Eyebrow style={{ marginBottom:3 }}>{tip.label}</Eyebrow>
-            <p style={{ margin:0, fontSize:T.small, lineHeight:1.5, fontWeight:500, color:C.text }}>{tip.text}</p>
-            {onAutreConseil && (
-              <Button variant="ghost" size="sm" icon="refresh" onClick={onAutreConseil} style={{ padding:0, marginTop:2 }}>
-                Un autre conseil
-              </Button>
-            )}
-          </div>
-        </div>
-
-        <Button size="lg" full onClick={onClose}>Commencer</Button>
-      </div>
-    </Modal>
-  );
-}
-
 // ── LE PARCOURS ───────────────────────────────────────────────────────────────
 //
 // `variant` distingue deux présentations d'un seul et même parcours :
 //   "courses" (par défaut)  l'en-tête photo existant, inchangé.
-//   "home"                  en-tête compact : conseil de Tourinho, défi du
-//                            jour, accès rapide, bannière d'unité — pensé
-//                            pour servir d'écran d'accueil, sans empiler une
-//                            seconde bannière photo par-dessus la première.
+//   "home"                  l'accueil : pas de bandeau, le chemin lui-même.
+// Dans les deux cas, la carte de départ (CarteDepart) reste en haut.
 //
 // Le corps du chemin (nœuds, connecteurs, coffres, LessonView, tout ce qui
 // est déjà testé) est rigoureusement identique dans les deux cas — seul
@@ -662,18 +519,6 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   useOccupe(!!chestPop);   // un badge gagné avec le coffre attend qu'il soit ouvert
   const currentRef = useRef(null);
 
-  // ── En-tête « accueil » uniquement : popup de bienvenue ─────────────────
-  // `useState(() => ...)` avec une fonction : la valeur initiale n'est
-  // calculée QU'UNE FOIS, à la création du composant — pas à chaque rendu.
-  // C'est ce qui permet de lire `popupDejaAffiche` une seule fois par
-  // montage réel du composant, puis de piloter l'affichage avec un état
-  // React normal ensuite (pour que fermer le popup redéclenche un rendu).
-  const [tipDismissed, setTipDismissed] = useState(() => popupDejaAffiche);
-  const fermerPopup = () => {
-    popupDejaAffiche = true;
-    setTipDismissed(true);
-    dispatch({ type: "DISMISS_GROPI_TIP" });   // conservé : sans effet sur l'affichage désormais, mais gardé pour compatibilité avec le reste de l'état
-  };
   // Identifiant de la leçon sur laquelle on a scrollé la dernière fois. Sert à
   // ne pas re-scroller à chaque rendu, tout en re-scrollant bien quand la
   // cible change — c'est-à-dire au retour d'une leçon terminée.
@@ -689,29 +534,6 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   // désormais de `state` entier, seule liste exacte de ce que lit buildPath.
   const path  = useMemo(()=>buildPath(content, state), [content, state]);
   const stats = useMemo(()=>getPathStats(content, state), [content, state]);
-
-  // ── Conseil de Tourinho (popup d'accueil) ───────────────────────────────────
-  // Contexte d'étude = la prochaine leçon de l'unité courante : Tourinho parle
-  // de ce qu'on travaille. pickTip est pur ; c'est GROPI_TIP_VU qui le fige
-  // pour la journée (state.gropiJour) et l'ajoute à l'historique — dispatché
-  // seulement quand le popup est réellement affiché.
-  const jour = todayStr();
-  const toReview = useMemo(
-    () => getReviewStats(content.quiz || [], state.reviewHistory, state.completedLessons).toReview,
-    [content.quiz, state.reviewHistory, state.completedLessons],
-  );
-  const ctxGropi = useMemo(() => contexteGropi(path, state, { toReview, jour }), [path, state, toReview, jour]);
-  const tip = useMemo(() => pickTip(state, ctxGropi), [state, ctxGropi]);
-  const popupVisible = variant === "home" && !tipDismissed;
-  useEffect(() => {
-    if (!popupVisible || tip.id === "defaut") return;
-    if (state.gropiJour?.date === jour && state.gropiJour?.id === tip.id) return;
-    dispatch({ type: "GROPI_TIP_VU", id: tip.id, jour });
-  }, [popupVisible, tip.id, jour, state.gropiJour, dispatch]);
-  const autreConseil = () => {
-    const suivant = pickTip(state, { ...ctxGropi, nouveau: true });
-    if (suivant.id !== "defaut") dispatch({ type: "GROPI_TIP_VU", id: suivant.id, jour });
-  };
 
   // Première unité verrouillée : la seule qui reçoit le teaser « mystère ».
   const premiereVerrouillee = path.find(u => !u.unlocked)?.id ?? null;
@@ -739,22 +561,17 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   //
   // On renvoie donc une clé qui désigne soit une leçon, soit un coffre, et le
   // ref de cadrage est posé sur l'un ou l'autre.
-  const focus = useMemo(()=>{
-    // 1. Un coffre gagné mais pas encore ouvert : on sort d'une vérification
-    //    réussie, c'est LUI qu'on vient chercher, même si une autre unité
-    //    attend aussi la sienne.
-    const aOuvrir = path.find(u => u.bonusClaimable);
-    if (aOuvrir) return { type:"chest", id:aOuvrir.id, key:`chest:${aOuvrir.id}` };
+  const focus = useMemo(() => etapeSuivante(path, state.completedLessons), [path, state.completedLessons]);
 
-    // 2. Une unité dont les leçons sont finies mais la vérification en attente.
-    const aVerifier = path.find(u => u.unlocked && u.needsCheck);
-    if (aVerifier) return { type:"chest", id:aVerifier.id, key:`chest:${aVerifier.id}` };
-
-    // 3. Sinon, la prochaine leçon à faire.
-    const u = path.find(x => x.isCurrent);
-    const lid = u ? (u.lessons.find(l => !state.completedLessons[l.id])?.id ?? null) : null;
-    return lid ? { type:"lesson", id:lid, key:`lesson:${lid}` } : null;
-  }, [path, state.completedLessons]);
+  // Le geste de la carte de départ : il fait la prochaine chose, il n'y mène pas.
+  const lancerDepart = () => {
+    if (!focus) return navigate("training");
+    if (focus.type === "lesson") return ouvrirLecon(focus.lesson);
+    if (focus.action === "verifier") return ouvrirVerif(focus.unit);
+    // On doit voir le coffre s'ouvrir, même si on avait fait défiler le chemin.
+    currentRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    claimChest(focus.unit);
+  };
 
   // Auto-scroll vers la leçon courante.
   //
@@ -864,16 +681,6 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
   return (
     <div>
       {chestPop!=null && <XPPop amount={chestPop.xp} onDone={()=>{}}/>}
-      {/* Popup de bienvenue — voir WelcomeModal. Il n'a AUCUNE position dans
-          le document : c'est une fenêtre par-dessus tout, qui se ferme sur
-          le chemin déjà cadré à l'endroit où on en est (le cadrage
-          automatique, `focus` + scrollIntoView, s'en charge tout seul). */}
-      {popupVisible && (
-        <WelcomeModal
-          state={state} tip={tip} navigate={navigate}
-          onClose={fermerPopup} onAutreConseil={autreConseil}
-        />
-      )}
 
       {/* ── En-tête ──────────────────────────────────────────────────────
           Variante "courses" : bandeau photo de l'onglet, avec l'unité en
@@ -888,6 +695,10 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
           <CurrentUnitBanner stats={stats} MODULE_THEME={MODULE_THEME}/>
         </ScreenHero>
       )}
+
+      <CarteDepart etape={focus} state={state} quiz={content.quiz}
+        tone={focus ? themeUnite(focus.unit, MODULE_THEME).tone : "green"}
+        onLancer={lancerDepart} onLecon={ouvrirLecon} onReviser={(cible)=>navigate("review", { cible, retour:"home" })}/>
 
       {/* ── Le parcours ── */}
       <div ref={cheminRef} className="gr-ecran gr-chemin" style={{padding:"8px 20px 40px"}}>
@@ -905,7 +716,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
           const cadreEntete = focus?.type==="lesson" && focus.id===unit.lessons[0].id;
 
           return (
-            <div key={unit.id} data-ton={toneOf(C, th.tone).c} ref={cadreEntete ? currentRef : null} style={cadreEntete ? { scrollMarginTop: 16 } : undefined}>
+            <div key={unit.id} data-ton={toneOf(C, th.tone).c} ref={cadreEntete ? currentRef : null} style={cadreEntete ? { scrollMarginTop: HAUTEUR_DEPART } : undefined}>
               {unit.ouvrePalier&&<PalierHeading {...unit.ouvrePalier} tone={th.tone} premier={unit.index===0}/>}
               <UnitHeader unit={unit} th={th} teaser={unit.id===premiereVerrouillee} onJeConnais={ouvrirVerif}/>
 
@@ -932,7 +743,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
                 return (
                   <div key={lesson.id}
                        ref={li>0 && focus?.type==="lesson" && focus.id===lesson.id ? currentRef : null}
-                       style={li>0 && focus?.type==="lesson" && focus.id===lesson.id ? { scrollMarginTop: 170 } : undefined}>
+                       style={li>0 && focus?.type==="lesson" && focus.id===lesson.id ? { scrollMarginTop: HAUTEUR_DEPART + 60 } : undefined}>
                     {li>0&&(
                       <PathConnector
                         from={prevLay} to={lay}
@@ -965,7 +776,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
                 trace={vientDeFinir===unit.lessons[unit.lessons.length-1].id}
               />
               <div ref={focus?.type==="chest" && focus.id===unit.id ? currentRef : null}
-                   style={focus?.type==="chest" && focus.id===unit.id ? { scrollMarginTop: 16 } : undefined}>
+                   style={focus?.type==="chest" && focus.id===unit.id ? { scrollMarginTop: HAUTEUR_DEPART } : undefined}>
                 <UnitChest unit={unit} th={th} onClaim={claimChest} onCheck={ouvrirVerif}
                   justOpened={chestPop?.id===unit.id}/>
               </div>

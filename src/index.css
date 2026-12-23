@@ -507,10 +507,50 @@ img, svg { max-width: 100%; }
   position: sticky;
   z-index: 3;
   display: flex;
+  flex-direction: column;
   gap: 10px;
   margin: 12px calc(var(--marge, 20px) * -1) 0;
   padding: 14px var(--marge, 20px) 12px;
   background: linear-gradient(transparent, var(--gr-bg) 38%);
+}
+
+/* Fin du minuteur : une bulle au-dessus des boutons, la carte ne bouge pas. */
+.gr-fin-minuteur { position: absolute; bottom: 100%; left: 0; right: 0; text-align: center; pointer-events: none; }
+.gr-fin-minuteur > span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--gr-surface);
+  border: 2px solid var(--gr-border);
+  color: var(--gr-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Carte de départ de l'accueil : elle reste en haut du chemin. */
+.gr-depart {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  z-index: 5;
+  margin: 8px 12px 0;
+  width: auto;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .35);
+}
+.gr-deux-lignes {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.gr-lien {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Fin de leçon : des rayons tournent lentement derrière Tourinho. */

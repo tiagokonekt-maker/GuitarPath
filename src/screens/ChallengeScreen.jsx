@@ -39,7 +39,7 @@ function ChallengeScreen({ state, dispatch, navigate }) {
     <div>
       {pop && <XPPop amount={80} onDone={() => {}} />}
       {fete && <Confetti />}
-      <SubHeader tone={ton} onBack={() => navigate("home")} title="Défi du jour" />
+      <SubHeader tone={ton} onBack={() => navigate("training")} title="Défi du jour" />
 
       <div className="gr-stagger" style={{ padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
         <Card tone={ton} soft pad={20}>
