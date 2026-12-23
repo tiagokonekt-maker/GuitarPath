@@ -18,6 +18,8 @@ import * as rhyC302 from "./rhy-c3-02.js";
 import * as rhyC303 from "./rhy-c3-03.js";
 import * as rhyC401 from "./rhy-c4-01.js";
 import * as rhyC402 from "./rhy-c4-02.js";
+import * as rhyNuances01 from "./rhy-nuances-01.js";
+import * as rhyChant01 from "./rhy-chant-01.js";
 import * as rhyC403 from "./rhy-c4-03.js";
 import * as rhyC501 from "./rhy-c5-01.js";
 import * as rhyC502 from "./rhy-c5-02.js";
@@ -59,6 +61,8 @@ export const LECONS = [
   rhyC401,
   rhyMed01,    // palier 3 : médiator alterné (après le mouvement pendulaire)
   rhyC402,
+  rhyNuances01,
+  rhyChant01,
   rhyMed02,    // palier 4 : changer de corde au médiator
   rhyC403,
   rhyTech03,   // palier 6 : hammer-on et pull-off

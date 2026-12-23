@@ -1,6 +1,6 @@
 # Parcours cible
 
-Proposition du 22 décembre 2026. Les lots 1 (fondations) et 2 (Premiers pas à palier 3) sont codés : les 148 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. À partir du palier 4, les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
+Proposition du 22 décembre 2026. Les lots 1 (fondations), 2 (Premiers pas à palier 3) et 3 (paliers 4 et 5) sont codés : les 161 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. À partir du palier 6, les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
 
 ## L'objectif
 
@@ -47,7 +47,7 @@ Chaque palier se termine par un jalon concret, indiqué plus bas.
 
 1. **Fondations** (codé) : ordre écrit à la main, noms d'unités, progression conservée, point de départ selon le niveau, « Je connais déjà ».
 2. **Premiers pas à palier 3** (codé) : 7 leçons nouvelles, 2 coupées en deux ; tous les débutants y passent.
-3. **Paliers 4 et 5** : barrés, manche complet, tonalité.
+3. **Paliers 4 et 5** (codé) : 13 leçons nouvelles ; barrés, manche complet, tonalité.
 4. **Paliers 6 et 7** : le cœur de l'objectif, improviser et relier le manche.
 5. **Paliers 8 et 9** : autonomie et projet final.
 6. **Défis à la guitare** avec le micro, si l'essai est concluant.
@@ -171,24 +171,24 @@ Chaque lot peut être mis en ligne seul.
 1. Les notes des cordes Si et Mi aigu (cordes 2 et 1) (`neck-c2-05`)
 1. Intervalles : entendre les distances (`neck-03`)
 1. Changer de corde au médiator (`rhy-med-02`)
-1. **Nouvelle** · Une note, tout le manche : le défi : Entraînement chronométré : une note tirée au hasard, toutes ses places. À refaire chaque jour jusqu'au réflexe.
-1. **Nouvelle** · Improviser avec les notes d’un accord : La mineur, puis Do : trois notes par accord, trouvées à plusieurs endroits du manche, avec questions et réponses.
-
-### Les barrés, par étapes
-
-1. **Nouvelle** · Préparer le barré : Deux cordes, puis trois, en case 5. Force, angle de l'index, repos. Aucun accord complet.
-1. Le petit Fa, puis le Fa complet (`harm-acc-03`)
-1. Le barré forme Mi : Fa, Sol et La (`harm-acc-04`)
-1. **Nouvelle** · Les barrés mineurs et 7, forme Mi : Fa mineur, Sol mineur, La 7 : un doigt en moins change la couleur.
-1. Le barré forme La : Si mineur, Do et Ré (`harm-acc-05`)
-1. **Nouvelle** · Une chanson avec des barrés : Mélanger accords ouverts et barrés sans casser le rythme, avec un morceau de l'app.
+1. **Nouvelle** · Une note, tout le manche : le défi (`neck-defi-01`) : Entraînement chronométré : une note tirée au hasard, toutes ses places. À refaire chaque jour jusqu'au réflexe.
+1. **Nouvelle** · Improviser avec les notes d’un accord (`impro-accord-01`) : La mineur, puis Do : trois notes par accord, trouvées à plusieurs endroits du manche, avec questions et réponses.
 
 ### Accompagner
 
 1. Patterns de strumming : folk, pop, rock (`rhy-c4-02`)
-1. **Nouvelle** · Jouer avec des nuances : Doux, fort, faire monter un refrain. Accentuer, retenir, respirer.
-1. **Nouvelle** · Les accords sus2, sus4 et add9 : Ré sus, La sus, Do add9 : suspendre puis résoudre. Très courants en pop.
-1. **Nouvelle** · Chanter en jouant : Rythmique automatique, parler puis fredonner, enfin chanter. Choisir une tonalité pour sa voix.
+1. **Nouvelle** · Jouer avec des nuances (`rhy-nuances-01`) : Doux, fort, faire monter un refrain. Accentuer, retenir, respirer.
+1. **Nouvelle** · Les accords sus2, sus4 et add9 (`harm-sus-01`) : Ré sus, La sus, Do add9 : suspendre puis résoudre. Très courants en pop.
+1. **Nouvelle** · Chanter en jouant (`rhy-chant-01`) : Rythmique automatique, parler puis fredonner, enfin chanter. Choisir une tonalité pour sa voix.
+
+### Les barrés, par étapes
+
+1. **Nouvelle** · Préparer le barré (`harm-barre-01`) : Deux cordes, puis trois, en case 5. Force, angle de l'index, repos. Aucun accord complet.
+1. Le petit Fa, puis le Fa complet (`harm-acc-03`)
+1. Le barré forme Mi : Fa, Sol et La (`harm-acc-04`)
+1. **Nouvelle** · Les barrés mineurs et 7, forme Mi (`harm-barre-02`) : Fa mineur, Sol mineur, La 7 : un doigt en moins change la couleur.
+1. Le barré forme La : Si mineur, Do et Ré (`harm-acc-05`)
+1. **Nouvelle** · Une chanson avec des barrés (`harm-barre-03`) : Mélanger accords ouverts et barrés sans casser le rythme, avec un morceau de l'app.
 
 ## Palier 5 (23 leçons)
 
@@ -208,11 +208,18 @@ Chaque lot peut être mis en ligne seul.
 ### La gamme dans toutes les tonalités
 
 1. Les degrés et leurs noms (`scales-c2-03`)
-1. **Nouvelle** · La gamme majeure, deuxième position : Fondamentale sur la corde 5. Relier les deux positions.
-1. **Nouvelle** · Changer de tonalité sans réfléchir : La même forme en Sol, La, Si♭, Do et Ré, en ne pensant qu'à la fondamentale.
-1. **Nouvelle** · Jouer un air avec la gamme : Retrouver une mélodie connue en degrés, puis la rejouer dans une autre tonalité.
-1. **Nouvelle** · Improviser avec la gamme majeure : Une mélodie simple sur I, IV et V : partir de la fondamentale, se poser sur une note de l'accord.
+1. **Nouvelle** · La gamme majeure, deuxième position (`scales-majeure-02`) : Fondamentale sur la corde 5. Relier les deux positions.
+1. **Nouvelle** · Changer de tonalité sans réfléchir (`scales-tonalites-01`) : La même forme en Sol, La, Si♭, Do et Ré, en ne pensant qu'à la fondamentale.
+1. **Nouvelle** · Jouer un air avec la gamme (`scales-air-01`) : Retrouver une mélodie connue en degrés, puis la rejouer dans une autre tonalité.
+1. **Nouvelle** · Improviser avec la gamme majeure (`impro-majeure-01`) : Une mélodie simple sur I, IV et V : partir de la fondamentale, se poser sur une note de l'accord.
 1. Le cycle des quintes : la carte des tonalités (`scales-c2-04`, venait de : Palier 6)
+
+### Rythmes et arrangements
+
+1. La syncope : décaler l'accent (`rhy-c3-01`)
+1. Jouer aux doigts : p-i-m-a (`rhy-doigts-01`)
+1. Valse et 6/8 à la guitare (`rhy-mes-01`)
+1. Le capodastre et la transposition (`harm-capo-01`)
 
 ### Les accords viennent de la gamme
 
@@ -222,14 +229,7 @@ Chaque lot peut être mis en ligne seul.
 1. Le chiffrage romain et le système Nashville (`harm-c5-02`, venait de : Palier 7)
 1. I-V-vi-IV : la progression pop (`harm-c6-02`, venait de : Palier 7)
 1. I-IV-V : le blues et le rock (`harm-c6-01`)
-
-### Rythmes et arrangements
-
-1. La syncope : décaler l'accent (`rhy-c3-01`)
-1. Jouer aux doigts : p-i-m-a (`rhy-doigts-01`)
-1. Valse et 6/8 à la guitare (`rhy-mes-01`)
-1. Le capodastre et la transposition (`harm-capo-01`)
-1. **Nouvelle** · Reconnaître I, IV et V à l’oreille : Entendre le repos, le départ et la tension dans une chanson, avant de toucher la guitare.
+1. **Nouvelle** · Reconnaître I, IV et V à l’oreille (`harm-oreille-02`) : Entendre le repos, le départ et la tension dans une chanson, avant de toucher la guitare.
 
 ## Palier 6 (27 leçons)
 

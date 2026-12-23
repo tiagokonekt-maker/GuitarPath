@@ -323,7 +323,8 @@ export const accordDuStyle = (style) => (ACCORD_STYLE[style] || ACCORD_STYLE.fol
 /**
  * Pattern de grattage → séquence. Cellules : "B" bas, "H" haut, "BH" bas
  * puis haut dans la même cellule, "-H" silence puis haut, "x" coup étouffé,
- * "-" silence.
+ * "-" silence. `accents` (facultatif) : cases à appuyer ; les autres coups sont
+ * alors joués nettement plus doucement.
  * @returns { evenements, dureeMesure, cellules, bpm }
  */
 export function strumBlockToEvents(data, { mesures = 2 } = {}) {
@@ -335,6 +336,8 @@ export function strumBlockToEvents(data, { mesures = 2 } = {}) {
   const dureeMesure = beats * spb;
   const dc = dureeMesure / cellules;
   const parTemps = cellules / beats;
+  const appuyees = Array.isArray(data?.accents) ? new Set(data.accents) : null;
+  const force = (c, normale) => (!appuyees ? normale : appuyees.has(c.step) ? 1 : 0.42);
   const accord = accordDuStyle(style);
   const aigus = accord.slice(-Math.min(4, accord.length));   // un coup vers le haut ne touche que les cordes aiguës
   const graves = accord.slice(0, 3);
@@ -361,8 +364,8 @@ export function strumBlockToEvents(data, { mesures = 2 } = {}) {
       const tSuiv = suivant ? suivant.t : dureeMesure + (coups.find(x => x.kind !== "silence")?.t ?? 0);
       const tient = Math.max(0.08, tSuiv - c.t);
       const t = decal + c.t;
-      if (c.kind === "down") evenements.push({ t, notes: accord, duree: tient, velocite: c.accent ? 0.92 : 0.8, strum: "down", ecart: 0.016, step: c.step, kind: "down" });
-      else if (c.kind === "up") evenements.push({ t, notes: aigus, duree: tient, velocite: 0.6, strum: "up", ecart: 0.014, step: c.step, kind: "up" });
+      if (c.kind === "down") evenements.push({ t, notes: accord, duree: tient, velocite: force(c, c.accent ? 0.92 : 0.8), strum: "down", ecart: 0.016, step: c.step, kind: "down" });
+      else if (c.kind === "up") evenements.push({ t, notes: aigus, duree: tient, velocite: force(c, 0.6), strum: "up", ecart: 0.014, step: c.step, kind: "up" });
       else if (c.kind === "mute") evenements.push({ t, notes: graves, duree: 0.04, velocite: 0.32, strum: "down", ecart: 0.008, step: c.step, kind: "mute" });
       else evenements.push({ t, notes: [], duree: 0, step: c.step, kind: "silence" });
     });
@@ -599,7 +602,7 @@ export const NOIRE_ECOUTE = 0.6;
  * jouerEcoute (audioEngine.js), avec en plus le rythme d'une mélodie :
  *   { type: "intervalle", notes: ["A3", "D4"], mode?: "harmonic" }
  *   { type: "accord",  notes: [du grave à l'aigu] }
- *   { type: "suite",   accords: [[notes], …] }
+ *   { type: "suite",   accords: [[notes], …], forces?: [de 0,1 (très doux) à 1 (fort)] }
  *   { type: "melodie", notes: [...], durees?: [en noires, 1 par défaut] }
  */
 export function sequenceEcoute(spec) {
@@ -609,7 +612,7 @@ export function sequenceEcoute(spec) {
     return spec.notes.map((n, i) => ({ t: i * 0.8, notes: n, duree: 0.75 }));
   }
   if (spec.type === "accord") return [{ t: 0, notes: [...spec.notes], duree: 2.2, strum: "down" }];
-  if (spec.type === "suite") return spec.accords.map((a, i) => ({ t: i * 1.6, notes: [...a], duree: 1.5, strum: "down" }));
+  if (spec.type === "suite") return spec.accords.map((a, i) => ({ t: i * 1.6, notes: [...a], duree: 1.5, strum: "down", ...(spec.forces ? { velocite: spec.forces[i] } : {}) }));
   if (spec.type === "melodie") {
     let t = 0;
     return spec.notes.map((n, i) => {

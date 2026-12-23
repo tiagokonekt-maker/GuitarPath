@@ -15,6 +15,7 @@ import * as neckC202 from "./neck-c2-02.js";
 import * as neckC203 from "./neck-c2-03.js";
 import * as neckC204 from "./neck-c2-04.js";
 import * as neckC205 from "./neck-c2-05.js";
+import * as neckDefi01 from "./neck-defi-01.js";
 import * as neckC301 from "./neck-c3-01.js";
 import * as neckC302 from "./neck-c3-02.js";
 import * as neckC303 from "./neck-c3-03.js";
@@ -35,6 +36,7 @@ export const LECONS = [
   neckC203,
   neckC204,
   neckC205,
+  neckDefi01,
   neckC301,
   neckC302,
   neckC303,

@@ -35,6 +35,8 @@ export const LIENS_MORCEAUX = {
   "rhy-c2-03": ["blues-en-la", "rising-sun", "irish-washerwoman"],
   // Patterns de strumming : à appliquer sur une grille d'accords ouverts.
   "rhy-c4-02": ["premiers-accords"],
+  // Nuances : la même boucle de quatre accords, à rejouer du plus doux au plus fort.
+  "rhy-nuances-01": ["premiers-accords"],
   // Blues shuffle : la grille de 12 mesures, longue-courte.
   "rhy-c5-01": ["blues-en-la", "blues-lent-mi"],
   // Reggae : le skank sur chaque « et », Lam puis Rém, deux mesures chacun
@@ -71,9 +73,14 @@ export const LIENS_MORCEAUX = {
   // Le riff power chords enchaîne E5, G5, A5 et D5 : les formes de la leçon.
   "neck-pow-01": ["riff-rock-mi", "riff-power-chords"],
 
+  // Un seul barré (Si mineur) au milieu d'accords ouverts, rythmique passe-partout.
+  "harm-barre-03": ["ballade-si-mineur"],
+
   // ── Gammes ───────────────────────────────────────────────────────────
   // Le riff rock est construit sur la pentatonique de Mi mineur.
   "scales-c3-01": ["riff-rock-mi"],
+  // Un air en degrés : les deux airs de la leçon, en Do, pour comparer.
+  "scales-air-01": ["au-clair-de-la-lune", "frere-jacques"],
   // La gamme blues : son terrain naturel, le blues en La.
   "scales-c3-04": ["blues-en-la"],
   // Dorien : Scarborough Fair est en Ré dorien (Si bécarre, la sixte majeure).

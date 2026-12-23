@@ -1420,7 +1420,8 @@ export function StrumPattern({ data, caption }) {
   const DC = useC();
   const STRUM_COLORS = useMemo(() => getStrumColors(DC), [DC]);
   const STYLE_COLORS = useMemo(() => getStyleColors(DC), [DC]);
-  const { pattern = [], beats = 4, style = "folk", bpm } = data;
+  const { pattern = [], beats = 4, style = "folk", bpm, accents } = data;
+  const appuyees = Array.isArray(accents) ? new Set(accents) : null;
   const CELL_W = 40;
   const CELL_H = 44;
   const LEFT_PAD = 8;
@@ -1463,9 +1464,11 @@ export function StrumPattern({ data, caption }) {
         {pattern.map((p, i) => {
           const col = STRUM_COLORS[p] || STRUM_COLORS["-"];
           const x = LEFT_PAD + i * CELL_W;
+          // Coups appuyés : cellule pleine et « > » ; les autres, plus petites.
+          const doux = appuyees && !appuyees.has(i) ? 9 : 0;
           return (
             <g key={i}>
-              <rect x={x + 2} y={TOP_PAD} width={CELL_W - 4} height={CELL_H}
+              <rect x={x + 2} y={TOP_PAD + doux} width={CELL_W - 4} height={CELL_H - 2 * doux}
                 fill={col.bg} rx={6}
                 stroke={caseSonne === i ? DC.text : "none"} strokeWidth={caseSonne === i ? 2.5 : 0}
               />
@@ -1473,7 +1476,7 @@ export function StrumPattern({ data, caption }) {
                 textAnchor="middle"
                 fontSize={col.label.length > 2 ? 10 : 14}
                 fill={col.text} fontFamily={FONT} fontWeight={700}
-              >{col.label}</text>
+              >{appuyees?.has(i) ? `${col.label} >` : col.label}</text>
             </g>
           );
         })}
@@ -1494,7 +1497,7 @@ export function StrumPattern({ data, caption }) {
         {/* Légende */}
         <text x={svgW / 2} y={TOP_PAD + CELL_H + 16}
           textAnchor="middle" fontSize={9} fill={DC.text3} fontFamily={FONT}
-        >↓ bas · ↑ haut · – silence · × étouffé</text>
+        >{appuyees ? "grande case, > : coup appuyé · petite case : coup doux" : "↓ bas · ↑ haut · – silence · × étouffé"}</text>
       </svg>
     </DiagramCard>
   );

@@ -477,4 +477,6 @@ export default [
   },
 
   {id:"ex-neck-air-01-01",mod:"neck",lvl:1,title:"Le même air dans cinq tonalités",dur:8,bpm:70,unlockedBy:["neck-air-01"],courseLink:"neck-air-01",steps:["Frère Jacques sur la corde 5, départ case 3 : joue le début au clic à 70.","Sans t'arrêter, reprends depuis la case 5, puis la case 7, en nommant ta première note : Ré, puis Mi.","Sur deux cordes maintenant : départ corde 6, case 3, puis case 5.","Prends un autre air que tu sais jouer et déplace-le de deux cases, puis de cinq."],tip:"Pense « deux cases, deux cases, retour » plutôt que des numéros : c'est la forme que tu déplaces.",xp:50},
+
+  {id:"ex-neck-defi-01-01",mod:"neck",lvl:2,title:"Dix notes au hasard",dur:8,bpm:null,unlockedBy:["neck-defi-01"],courseLink:"neck-defi-01",steps:["Pioche dix notes : les sept naturelles, puis Fa#, Si♭ et Do#. Mets-les en pile, face cachée.","Retourne la première et trouve-la sur les cordes 6, 1, 4, 5, 3, 2. Dis chaque case à voix haute.","Lance un chrono et fais les dix à la suite. Note ton temps total.","Refais seulement les trois notes les plus lentes, deux fois chacune."],tip:"Si une corde te bloque à chaque fois, joue ses notes naturelles de haut en bas avant de recommencer.",xp:55},
 ];

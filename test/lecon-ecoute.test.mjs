@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { COURSES } from "../src/content/index.js";
 import { MORCEAUX } from "../src/morceaux/catalogue.js";
 import { defautAudio, resoudreQuestion, validerCartes, reponsesDonneesAvant } from "../src/lecon/cartes.js";
-import { sequenceEcoute, NOIRE_ECOUTE } from "../src/fretboard/diagrammesSon.js";
+import { sequenceEcoute, strumBlockToEvents, NOIRE_ECOUTE } from "../src/fretboard/diagrammesSon.js";
 
 const lecons = COURSES.flatMap(c => c.lessons).filter(l => Array.isArray(l.cartes));
 const questions = lecons.flatMap(l => l.cartes.filter(c => c.type === "question" && c.audio).map(c => [l.id, c]));
@@ -25,7 +25,12 @@ const couleur = (notes) => {
   assert.ok(ecarts.has(7) && ecarts.size === 3 && ecarts.has(3) !== ecarts.has(4), `ni majeur ni mineur : ${notes}`);
   return ecarts.has(4) ? "Majeur" : "Mineur";
 };
-const nomAccord = (nom) => { const [, r, m] = /^(\S+)( mineur)?$/.exec(nom.trim()); const b = pcFr(r); return ensemble([b, (b + (m ? 3 : 4)) % 12, (b + 7) % 12]); };
+const TIERCE = { "": 4, " mineur": 3, " sus4": 5, " sus2": 2 };
+const nomAccord = (nom) => { const [, r, t = ""] = /^(\S+)( mineur| sus4| sus2)?$/.exec(nom.trim()); const b = pcFr(r); return ensemble([b, (b + TIERCE[t]) % 12, (b + 7) % 12]); };
+const fond = (notes) => Math.min(...notes.map(midi));
+const MAJEURE = [0, 2, 4, 5, 7, 9, 11];
+/** « 5, 6, 5 » : vrai s'il existe une tonique pour laquelle le 1 final est le plus grave et les écarts collent. */
+const degres = (o, m) => { const d = o.split(", ").map(x => MAJEURE[x - 1]); return d.length === m.length && d.every((x, i) => x - d[0] === m[i] - m[0]); };
 const pcs = (notes) => ensemble(notes.map(n => midi(n) % 12));
 const INTERVALLES = { "Tierce majeure": 4, "Quarte juste": 5, "Quinte juste": 7, Octave: 12 };
 
@@ -41,9 +46,23 @@ function vrais(c) {
     }],
     [o => /^(Plus (haute|aiguë|basse|grave)|La même)$/.test(o), o => (/haute|aiguë/.test(o) ? d > 0 : /même/.test(o) ? d === 0 : d < 0)],
     [o => /^Un (petit pas|grand saut)$/.test(o), o => (/pas/.test(o) ? Math.abs(d) <= 2 : Math.abs(d) >= 5)],
+    [o => /degrés/.test(c.q) && /^\d(, \d)+$/.test(o), o => degres(o, m)],
     [o => /^\d+(, \d+)+$/.test(o), o => o.split(", ").map(x => 40 + Number(x)).join() === m.join()],
     [o => a.type === "accord" && /^(Do|La mineur)$/.test(o), o => nomAccord(o) === pcs(a.notes)],
     [o => /la plus grave/.test(c.q) && o in NOM, o => NOM[o] === Math.min(...m) % 12],
+    // Du I vers le IV ou le V : écart entre les fondamentales des deux accords.
+    [o => /^(Le|Vers le) (IV|V)$/.test(o), o => {
+      const e = ((fond(a.accords[1]) - fond(a.accords[0])) % 12 + 12) % 12;
+      return e === (o.endsWith("IV") ? 5 : 7);
+    }],
+    [o => /, sur le (I|V)$/.test(o), o => {
+      const e = ((fond(a.accords.at(-1)) - fond(a.accords[0])) % 12 + 12) % 12;
+      return e === (o.endsWith(" I") ? 0 : 7);
+    }],
+    [() => /Que fait cette boucle/.test(c.q), o => {
+      const f = a.forces, monte = f.every((x, i) => !i || x > f[i - 1]), baisse = f.every((x, i) => !i || x < f[i - 1]);
+      return /monte/.test(o) ? monte : /s'éteint/.test(o) ? baisse : new Set(f).size === 1;
+    }],
     [() => /Quel chemin/.test(c.q), o => {
       const haut = Math.max(...m), i = m.indexOf(haut), monteDescend = i > 0 && i < m.length - 1 && m.at(-1) === m[0]
         && m.slice(1, i + 1).every((x, k) => x > m[k]) && m.slice(i + 1).every((x, k) => x < m[i + k]);
@@ -81,6 +100,36 @@ test("blocs « ecoute » : ce qui est écrit à côté du bouton est ce qui sonn
     if (p) { assert.equal(midi((a.notes || a.accords[0])[0]), [0, 64, 59, 55, 50, 45, 40][p[1]] + Number(p[2] || 0), ou); verifies++; }
   }
   assert.ok(verifies >= 25, `${verifies} libellés vérifiés`);
+});
+
+// « Les notes : La Do Mi, puis Mi Do La. » sous une tab : comparées à la tab.
+test("tabs des leçons : les notes annoncées sont celles qu'on lit", () => {
+  let verifiees = 0;
+  const A_VIDE = [64, 59, 55, 50, 45, 40];
+  for (const l of lecons) for (const c of l.cartes) {
+    if (c.bloc?.type !== "tab") continue;
+    const dit = /Les notes : ([^.]+)\./.exec(c.bloc.text || "");
+    if (!dit) continue;
+    const lues = [];
+    c.bloc.data.lines.forEach((ligne, k) => { for (const m of ligne.slice(2).matchAll(/\d+/g)) lues.push([m.index, (A_VIDE[k] + Number(m[0])) % 12]); });
+    assert.equal(new Set(c.bloc.data.lines.map(x => x.length)).size, 1, `${l.id} : lignes de longueurs différentes`);
+    const attendues = dit[1].replace(/puis|,/g, " ").trim().split(/\s+/).map(pcFr);
+    const jouees = lues.sort((x, y) => x[0] - y[0]).map(x => x[1]).slice(0, attendues.length);
+    assert.deepEqual(jouees, attendues, `${l.id} : ${c.bloc.caption}`);
+    verifiees++;
+  }
+  assert.ok(verifiees >= 12, `${verifiees} tabs`);
+});
+
+test("nuances : les accents du schéma s'entendent, les autres coups s'effacent", () => {
+  const data = { pattern: ["B", "H", "B", "H"], beats: 2, style: "folk", bpm: 80 };
+  const v = (d) => strumBlockToEvents(d, { mesures: 1 }).evenements.map(e => e.velocite);
+  assert.deepEqual(v({ ...data, accents: [2] }), [0.42, 0.42, 1, 0.42]);
+  assert.deepEqual(v(data), [0.92, 0.6, 0.92, 0.6], "sans accents : rien ne change");
+  const suite = { type: "suite", accords: [["C3", "E3"], ["D3", "F3"]] };
+  assert.deepEqual(sequenceEcoute({ ...suite, forces: [0.2, 1] }).map(e => e.velocite), [0.2, 1]);
+  assert.ok(!("velocite" in sequenceEcoute(suite)[0]));
+  assert.ok(defautAudio({ ...suite, forces: [0.2] }));
 });
 
 test("les airs traditionnels des leçons sont ceux du catalogue de morceaux", () => {

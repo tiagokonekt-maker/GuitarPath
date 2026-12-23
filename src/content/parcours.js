@@ -67,9 +67,11 @@ export const PARCOURS = [
     but: "Connaître toutes les notes du manche et déplacer tes accords.",
     unites: [
       { id: "p4-tout-le-manche", titre: "Tout le manche",
-        lecons: ["neck-c2-03", "neck-c2-04", "neck-c2-05", "neck-03", "rhy-med-02"] },
-      { id: "p4-barres", titre: "Rythmiques et barrés",
-        lecons: ["rhy-c4-02", "harm-acc-03", "harm-acc-04", "harm-acc-05"] },
+        lecons: ["neck-c2-03", "neck-c2-04", "neck-c2-05", "neck-03", "rhy-med-02", "neck-defi-01", "impro-accord-01"] },
+      { id: "p4-accompagner", titre: "Accompagner",
+        lecons: ["rhy-c4-02", "rhy-nuances-01", "harm-sus-01", "rhy-chant-01"] },
+      { id: "p4-barres", titre: "Les barrés, par étapes",
+        lecons: ["harm-barre-01", "harm-acc-03", "harm-acc-04", "harm-barre-02", "harm-acc-05", "harm-barre-03"] },
     ],
   },
   {
@@ -79,11 +81,11 @@ export const PARCOURS = [
       { id: "p5-gamme-majeure", titre: "Octaves et gamme majeure",
         lecons: ["neck-c3-01", "scales-c2-01", "scales-c2-02", "neck-c3-02", "neck-c3-03", "scales-c2-05"] },
       { id: "p5-tonalites", titre: "D'une tonalité à l'autre",
-        lecons: ["scales-c2-03", "scales-c2-04"] },
+        lecons: ["scales-c2-03", "scales-majeure-02", "scales-tonalites-01", "scales-air-01", "impro-majeure-01", "scales-c2-04"] },
       { id: "p5-arrangements", titre: "Rythmes et arrangements",
         lecons: ["rhy-c3-01", "rhy-doigts-01", "rhy-mes-01", "harm-capo-01"] },
       { id: "p5-accords-gamme", titre: "Les accords d'une tonalité",
-        lecons: ["harm-c2-01", "harm-c2-02", "harm-c5-01", "harm-c5-02", "harm-c6-02", "harm-c6-01"] },
+        lecons: ["harm-c2-01", "harm-c2-02", "harm-c5-01", "harm-c5-02", "harm-c6-02", "harm-c6-01", "harm-oreille-02"] },
     ],
   },
   {

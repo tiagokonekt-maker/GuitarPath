@@ -15,6 +15,9 @@ import * as scalesC202 from "./scales-c2-02.js";
 import * as scalesC203 from "./scales-c2-03.js";
 import * as scalesC204 from "./scales-c2-04.js";
 import * as scalesC205 from "./scales-c2-05.js";
+import * as scalesMajeure02 from "./scales-majeure-02.js";
+import * as scalesTonalites01 from "./scales-tonalites-01.js";
+import * as scalesAir01 from "./scales-air-01.js";
 import * as scalesC301 from "./scales-c3-01.js";
 import * as scalesC302 from "./scales-c3-02.js";
 import * as scalesC303 from "./scales-c3-03.js";
@@ -51,6 +54,9 @@ export const LECONS = [
   scalesC203,
   scalesC204,
   scalesC205,
+  scalesMajeure02,
+  scalesTonalites01,
+  scalesAir01,
   scalesC301,
   scalesC302,
   scalesC303,

@@ -68,6 +68,7 @@ export function defautAudio(a) {
   if (!a || typeof a !== "object") return "écoute absente";
   if (a.type === "intervalle") return notesValides(a.notes, 2) && a.notes.length === 2 ? null : "un intervalle a 2 notes (« A3 »)";
   if (a.type === "accord") return notesValides(a.notes, 2) ? null : "accord : au moins 2 notes (« A3 »)";
+  if (a.type === "suite" && a.forces && (a.forces.length !== a.accords?.length || a.forces.some(f => !(f >= 0.1 && f <= 1)))) return "suite : une force par accord, de 0,1 à 1";
   if (a.type === "suite") return Array.isArray(a.accords) && a.accords.length > 1 && a.accords.every(x => notesValides(x, 2)) ? null : "suite : au moins 2 accords valides";
   if (a.type === "melodie") {
     if (!notesValides(a.notes, 1)) return "mélodie : notes invalides (« A3 »)";

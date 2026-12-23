@@ -24,6 +24,7 @@ import frereJacques from "./titres/frereJacques.js";
 import ahVousDiraiJe from "./titres/ahVousDiraiJe.js";
 import greensleeves from "./titres/greensleeves.js";
 import premiersAccords from "./titres/premiersAccords.js";
+import balladeSiMineur from "./titres/balladeSiMineur.js";
 import pickingDoLamFaSol from "./titres/pickingDoLamFaSol.js";
 import risingSun from "./titres/risingSun.js";
 import riffRockMi from "./titres/riffRockMi.js";
@@ -51,6 +52,7 @@ export const MORCEAUX = [
   frereJacques,
   ahVousDiraiJe,
   premiersAccords,
+  balladeSiMineur,
   riffRockMi,
   greensleeves,
   pickingDoLamFaSol,

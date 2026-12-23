@@ -128,13 +128,18 @@ notes en notation anglaise avec leur octave (`"C#4"`) :
 - `{ type: "intervalle", notes: ["A3", "D4"], mode: "harmonic" }` : l'une après
   l'autre, ou ensemble avec `mode: "harmonic"` ;
 - `{ type: "accord", notes: ["C3", "E3", "G3"] }` ;
-- `{ type: "suite", accords: [["A2", "C3", "E3"], ["F2", "A2", "C3"]] }` ;
+- `{ type: "suite", accords: [["A2", "C3", "E3"], ["F2", "A2", "C3"]], forces: [0.3, 1] }` :
+  `forces` est facultatif (0,1 très doux, 1 fort) ;
 - `{ type: "melodie", notes: ["C4", "D4"], durees: [1, 0.5] }` : durées en temps
   (facultatives).
 
 `test/lecon-ecoute.test.mjs` recalcule chaque son et le compare au texte : une
 bonne réponse fausse, ou un libellé qui ne correspond pas aux notes, fait
 échouer le test. Un choix d'un genre nouveau demande d'y ajouter sa règle.
+
+Un `strum_pattern` accepte `accents: [2, 6]` (indices des cases) : ces coups
+ressortent, les autres sont joués doucement. Sous une tab, écrire « Les notes :
+Do Ré Mi. » dans `text` : le test les compare à la tab.
 
 ## Ajouter une leçon
 

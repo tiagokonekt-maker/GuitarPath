@@ -78,6 +78,11 @@ const PREREQUIS = [
   ["harm-c3-03", "harm-c6-03"], ["scales-c4-01", "scales-c4-02"], ["harm-c6-03", "impro-04"], ["impro-03", "impro-03b"],
   ["impro-04", "impro-04b"], ["impro-05", "impro-05b"], ["scales-c5-03", "harm-c6-04"], ["scales-c5-04", "harm-c6-04"],
   ["scales-c5-03", "scales-c6-01"], ["scales-c6-01", "scales-c6-03"], ["harm-c4-01", "impro-06b"],
+  ["neck-c2-05", "neck-defi-01"], ["impro-intro-02", "impro-accord-01"], ["neck-c2-05", "impro-accord-01"],
+  ["harm-barre-01", "harm-acc-03"], ["harm-acc-04", "harm-barre-02"], ["harm-acc-02", "harm-barre-02"], ["harm-acc-05", "harm-barre-03"],
+  ["rhy-c4-02", "rhy-nuances-01"], ["neck-air-01", "rhy-chant-01"], ["scales-c2-05", "scales-majeure-02"], ["scales-c2-03", "scales-majeure-02"],
+  ["scales-majeure-02", "scales-tonalites-01"], ["scales-tonalites-01", "scales-air-01"], ["scales-air-01", "impro-majeure-01"], ["impro-accord-01", "impro-majeure-01"],
+  ["harm-c6-01", "harm-oreille-02"], ["scales-oreille-02", "harm-oreille-02"],
 ];
 test("une leçon vient après ses prérequis", () => {
   const rang = new Map(ordre.map((id, i) => [id, i]));

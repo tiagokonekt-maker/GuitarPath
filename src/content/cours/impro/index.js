@@ -5,6 +5,8 @@
 import * as improIntro01 from "./impro-intro-01.js";
 import * as improIntro02 from "./impro-intro-02.js";
 import * as improOreille01 from "./impro-oreille-01.js";
+import * as improAccord01 from "./impro-accord-01.js";
+import * as improMajeure01 from "./impro-majeure-01.js";
 import * as impro01 from "./impro-01.js";
 import * as impro02 from "./impro-02.js";
 import * as impro03 from "./impro-03.js";
@@ -20,6 +22,8 @@ export const LECONS = [
   improIntro01,
   improIntro02,
   improOreille01,
+  improAccord01,
+  improMajeure01,
   impro01,
   impro02,
   impro03,
