@@ -2,9 +2,9 @@
 
 export default [
   // ═══ GAMMES ═══
-  {id:"ex-scales-01",mod:"scales",lvl:1,title:"Penta Am pos. 1 propre",dur:12,bpm:60,courseLink:"scales-c3-01",steps:["Index case 5, annulaire case 7, auriculaire case 8.","Joue corde 6 → 1 montant à 60 BPM. Chaque note doit sonner claire.","Redescends c1 → c6 même tempo.","Augmente progressivement : 70, 80, 90 BPM."],tip:"Lenteur = propreté. Propreté = vélocité future.",xp:50},
+  {id:"ex-scales-01",mod:"scales",lvl:1,title:"Penta mineure de La, pos. 1 propre",dur:12,bpm:60,courseLink:"scales-c3-01",steps:["Index case 5, annulaire case 7, auriculaire case 8.","Joue corde 6 → 1 montant à 60 BPM. Chaque note doit sonner claire.","Redescends c1 → c6 même tempo.","Augmente progressivement : 70, 80, 90 BPM."],tip:"Lenteur = propreté. Propreté = vélocité future.",xp:50},
 
-  {id:"ex-scales-02",mod:"scales",lvl:2,title:"Penta Am 5 positions enchaînées",dur:20,bpm:60,unlockedBy:["scales-c3-07"],courseLink:"scales-c3-07",steps:["Position 1 (case 5) → 2 (case 8) → 3 (case 10) → 4 (case 12) → 5 (case 15) → 1 à l'octave (case 17), une note par temps.","Boucle 3 fois à 60 BPM en montant.","Boucle 3 fois en descendant.","Change de position sur les notes communes (cases 7-8, 9-10, 12-13, 14-15)."],tip:"4 à 6 semaines de pratique pour automatiser. C'est le boss de la pentatonique.",xp:90},
+  {id:"ex-scales-02",mod:"scales",lvl:2,title:"Penta mineure de La, 5 positions enchaînées",dur:20,bpm:60,unlockedBy:["scales-c3-07"],courseLink:"scales-c3-07",steps:["Position 1 (case 5) → 2 (case 8) → 3 (case 10) → 4 (case 12) → 5 (case 15) → 1 à l'octave (case 17), une note par temps.","Boucle 3 fois à 60 BPM en montant.","Boucle 3 fois en descendant.","Change de position sur les notes communes (cases 7-8, 9-10, 12-13, 14-15)."],tip:"4 à 6 semaines de pratique pour automatiser. C'est le boss de la pentatonique.",xp:90},
 
   {id:"ex-scales-pos2-01",mod:"scales",lvl:2,title:"Le raccord position 1 → position 2",dur:10,bpm:60,unlockedBy:["scales-c3-05"],courseLink:"scales-c3-05",steps:["Position 2 seule (cases 7 à 10), en montant et en descendant, au clic à 60.","Monte les cordes 6 à 4 en position 1, change de doigt sur La (corde 4 case 7) et finis en position 2.","Fais le chemin inverse : redescends de la position 2 vers la position 1.","Improvise une minute en passant d'une position à l'autre ; termine sur un La."],tip:"Les cases 7 et 8 appartiennent aux deux positions : vise-les pour changer.",xp:55},
 
@@ -43,7 +43,7 @@ export default [
         selectionRules:{mode:"all"},
         fretRange:[6,11], stringRange:[1,6],
         display:{showNotes:false},
-        hint:"Même 5 notes, zone différente. Commence par repérer les La (fondamentales).",
+        hint:"Mêmes 5 notes, zone différente. Commence par repérer les La (fondamentales).",
         exp:"Position 2 = la continuité naturelle de la position 1 vers les aigus.",
         xp:25
       },
@@ -84,7 +84,7 @@ export default [
         fretRange:[0,12], stringRange:[1,6],
         display:{showNotes:false},
         hint:"Ré dorien = mêmes notes que Do majeur, mais depuis Ré. Entends la différence.",
-        exp:"Ré dorien = Do majeur joué depuis Ré. Même notes, couleur différente.",
+        exp:"Ré dorien = Do majeur joué depuis Ré. Mêmes notes, couleur différente.",
         xp:25
       },
       {
@@ -171,7 +171,7 @@ export default [
     tip:"Une gamme majeure, c'est une formule et une fondamentale : trouve la fondamentale d'abord, la forme suit."
   },
 
-  {id:"ex-scales-c2-03-01",mod:"scales",lvl:2,title:"Parler en degrés dans trois tonalités",dur:10,bpm:60,unlockedBy:["scales-c2-03"],courseLink:"scales-c2-03",steps:["En Sol majeur : Sol, Do, Ré, Sol, quatre coups par accord au clic à 60. Dis le degré à voix haute sur chaque accord.","En Ré majeur : trouve toi-même les accords des degrés I, IV et V, puis joue I-IV-V-I en disant les degrés.","En La majeur : même travail. Puis tiens le V deux mesures avant de revenir au I, et écoute la tension.","Joue I-V-vi-IV en Sol, puis en Ré : trouve chaque accord à partir de sa place dans la gamme."],tip:"Pour trouver le V d'une tonalité, compte cinq notes depuis la tonique, bornes comprises.",xp:55},
+  {id:"ex-scales-c2-03-01",mod:"scales",lvl:2,title:"Parler en degrés dans trois tonalités",dur:10,bpm:60,unlockedBy:["scales-c2-03"],courseLink:"scales-c2-03",steps:["En Sol majeur : G, C, D, G, quatre coups par accord au clic à 60. Dis le degré à voix haute sur chaque accord.","En Ré majeur : trouve toi-même les accords des degrés I, IV et V, puis joue I-IV-V-I en disant les degrés.","En La majeur : même travail. Puis tiens le V deux mesures avant de revenir au I, et écoute la tension.","Joue I-V-vi-IV en Sol, puis en Ré : trouve chaque accord à partir de sa place dans la gamme."],tip:"Pour trouver le V d'une tonalité, compte cinq notes depuis la tonique, bornes comprises.",xp:55},
 
   {id:"ex-scales-c2-04-01",mod:"scales",lvl:2,title:"Vérifier le cycle des quintes à la guitare",dur:12,bpm:null,unlockedBy:["scales-c2-04"],courseLink:"scales-c2-04",steps:["Sans guitare : depuis Do, récite le cycle vers la droite jusqu'à Mi ; pour chaque tonalité, dis combien de dièses et lesquels.","Vérifie : joue Ré majeur sur la seule corde 4, de la corde à vide à la case 12, et nomme chaque note altérée.","Même chose pour La majeur sur la corde 5, depuis la corde à vide. Les dièses arrivent-ils dans l'ordre Fa, Do, Sol ?","Vers la gauche : Fa majeur sur la corde 6 depuis la case 1, puis Si♭ majeur sur la corde 6 depuis la case 6. Quels bémols apparaissent ?"],tip:"Chaque tonalité garde les altérations de la précédente et en ajoute une : tu n'as qu'une note nouvelle à chercher.",xp:60},
 
@@ -203,7 +203,7 @@ export default [
   },
 
   // Majeur, mineur et modes (paliers 7 et 8)
-  {id:"ex-scales-c4-01-01",mod:"scales",lvl:3,title:"Sol majeur ou Mi mineur ?",dur:10,bpm:60,unlockedBy:["scales-c4-01"],courseLink:"scales-c4-01",steps:["Plaque Em, puis monte et descends la gamme de Sol majeur en position ouverte, en commençant et en finissant sur un Mi, au clic à 60.","Plaque Sol, puis rejoue exactement les mêmes notes en commençant et en finissant sur un Sol.","Trouve seul la relative mineure de Ré majeur, puis celle de Fa majeur : plaque chaque paire d'accords l'un après l'autre.","Une minute d'impro sur Em, une minute sur Sol, avec les mêmes notes : seule ta note de repos change."],tip:"La relative mineure est sur le 6e degré : compte six notes depuis la tonique majeure, ou descends d'un ton et demi.",xp:65},
+  {id:"ex-scales-c4-01-01",mod:"scales",lvl:3,title:"Sol majeur ou Mi mineur ?",dur:10,bpm:60,unlockedBy:["scales-c4-01"],courseLink:"scales-c4-01",steps:["Plaque Em, puis monte et descends la gamme de Sol majeur en position ouverte, en commençant et en finissant sur un Mi, au clic à 60.","Plaque G, puis rejoue exactement les mêmes notes en commençant et en finissant sur un Sol.","Trouve seul la relative mineure de Ré majeur, puis celle de Fa majeur : plaque chaque paire d'accords l'un après l'autre.","Une minute d'impro sur Em, une minute sur G, avec les mêmes notes : seule ta note de repos change."],tip:"La relative mineure est sur le 6e degré : compte six notes depuis la tonique majeure, ou descends d'un ton et demi.",xp:65},
 
   {id:"ex-scales-c4-02-01",mod:"scales",lvl:3,title:"Un réservoir, trois drones",dur:12,bpm:60,unlockedBy:["scales-c4-02"],courseLink:"scales-c4-02",steps:["Laisse sonner la corde 4 à vide et joue les notes de Do majeur de Ré à Ré sur la corde 2, de la case 3 à la case 15, au clic à 60.","Laisse sonner la corde 6 à vide et joue les mêmes notes de Mi à Mi sur la corde 1, de la corde à vide à la case 12.","Laisse sonner la corde 5 à vide et joue-les de La à La sur la corde 3, de la case 2 à la case 14.","Pour chaque drone, nomme le mode (le degré de départ dans Do majeur) et dis si sa tierce est majeure ou mineure."],tip:"Garde le drone fort et la mélodie douce : c'est la note grave qui dit à l'oreille où est la maison.",xp:70},
 
@@ -233,7 +233,7 @@ export default [
     tip:"La note caractéristique se vise depuis la fondamentale : une case au-dessus, sur la même corde."
   },
 
-  {id:"ex-scales-c5-04-01",mod:"scales",lvl:3,title:"Do lydien sur Do – Ré",dur:12,bpm:70,unlockedBy:["scales-c5-04"],courseLink:"scales-c5-04",steps:["Enregistre une boucle Do (x32010) et Ré (xx0232), deux mesures chacun, au clic à 70.","Sur la boucle, joue Do majeur en position ouverte, puis remplace chaque Fa par un Fa# : c'est Do lydien.","Pose Fa# (corde 4 case 4) en note longue pendant l'accord de Do, sans le résoudre.","Improvise deux minutes en Do lydien ; finis tes phrases sur Do, Mi ou Fa#, jamais sur Fa."],tip:"Le Fa# n'a pas besoin d'aller quelque part : laisse-le flotter, c'est lui qui fait le lydien.",xp:75},
+  {id:"ex-scales-c5-04-01",mod:"scales",lvl:3,title:"Do lydien sur C – D",dur:12,bpm:70,unlockedBy:["scales-c5-04"],courseLink:"scales-c5-04",steps:["Enregistre une boucle C (x32010) et D (xx0232), deux mesures chacun, au clic à 70.","Sur la boucle, joue Do majeur en position ouverte, puis remplace chaque Fa par un Fa# : c'est Do lydien.","Pose Fa# (corde 4 case 4) en note longue pendant l'accord de C, sans le résoudre.","Improvise deux minutes en Do lydien ; finis tes phrases sur Do, Mi ou Fa#, jamais sur Fa."],tip:"Le Fa# n'a pas besoin d'aller quelque part : laisse-le flotter, c'est lui qui fait le lydien.",xp:75},
 
   {
     id:"ex-scales-c5-06-01", type:"fretboard_exercise", mod:"scales", lvl:3,
@@ -276,5 +276,5 @@ export default [
 
   {id:"ex-scales-penta-tonalites-01-01",mod:"scales",lvl:2,title:"La pentatonique au hasard",dur:8,bpm:60,unlockedBy:["scales-penta-tonalites-01"],courseLink:"scales-penta-tonalites-01",steps:["Tire une note naturelle au sort et trouve-la sur la corde 6.","Monte et descends la position 1 à cet endroit, une note par temps.","Improvise trente secondes, en finissant sur la fondamentale.","Recommence avec quatre autres notes, dont Mi avec les cordes à vide."],tip:"Pose l'index et dis « maison » : c'est là que chaque phrase reviendra.",xp:60},
 
-  {id:"ex-scales-majeure-cinq-01-01",mod:"scales",lvl:3,title:"Accord, gamme, accord",dur:12,bpm:60,unlockedBy:["scales-majeure-cinq-01"],courseLink:"scales-majeure-cinq-01",steps:["Zone de la forme G, cases 4 à 8 : plaque Do, monte la gamme, redescends, plaque Do.","Zone de la forme D, cases 9 à 13 : même travail.","Zone de la forme C, cases 0 à 3 : même travail.","Enchaîne les cinq zones de bas en haut, une seule montée par zone."],tip:"Accroche chaque zone à ses deux fondamentales. Si tu les trouves, le reste suit.",xp:60},
+  {id:"ex-scales-majeure-cinq-01-01",mod:"scales",lvl:3,title:"Accord, gamme, accord",dur:12,bpm:60,unlockedBy:["scales-majeure-cinq-01"],courseLink:"scales-majeure-cinq-01",steps:["Zone de la forme G, cases 4 à 8 : plaque C, monte la gamme, redescends, plaque C.","Zone de la forme D, cases 9 à 13 : même travail.","Zone de la forme C, cases 0 à 3 : même travail.","Enchaîne les cinq zones de bas en haut, une seule montée par zone."],tip:"Accroche chaque zone à ses deux fondamentales. Si tu les trouves, le reste suit.",xp:60},
 ];

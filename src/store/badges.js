@@ -140,11 +140,11 @@ const BADGES = [
   // ── Jam Session ─────────────────────────────────────────────────────────
   // Du jeu réel, guitare en main : une séance ne compte qu'après 3 minutes
   // de jeu (décompte exclu), et le temps total ne tourne que pendant la lecture.
-  { id: "jam_1",   cat: "Jam Session", tint: "pink", rarity: "commun", icon: "ti-music-plus",   label: "Première jam",          cond: s => (s.jam?.seances || 0) >= 1 },
-  { id: "jam_10",  cat: "Jam Session", tint: "pink", rarity: "rare",   icon: "ti-music-plus",   label: "10 jams",               cond: s => (s.jam?.seances || 0) >= 10 },
-  { id: "jam_5h",  cat: "Jam Session", tint: "pink", rarity: "epique", icon: "ti-clock",        label: "5 heures de jam",       cond: s => (s.jam?.secondes || 0) >= 5 * 3600 },
-  { id: "jam_c10", cat: "Jam Session", tint: "amber", rarity: "rare",  icon: "ti-target-arrow", label: "10 contraintes tenues", cond: s => (s.jam?.contraintes || 0) >= 10 },
-  { id: "jam_c50", cat: "Jam Session", tint: "amber", rarity: "epique", icon: "ti-trophy",      label: "50 contraintes tenues", cond: s => (s.jam?.contraintes || 0) >= 50 },
+  { id: "jam_1",   cat: "Improviser", tint: "pink", rarity: "commun", icon: "ti-music-plus",   label: "Première impro",          cond: s => (s.jam?.seances || 0) >= 1 },
+  { id: "jam_10",  cat: "Improviser", tint: "pink", rarity: "rare",   icon: "ti-music-plus",   label: "10 impros",               cond: s => (s.jam?.seances || 0) >= 10 },
+  { id: "jam_5h",  cat: "Improviser", tint: "pink", rarity: "epique", icon: "ti-clock",        label: "5 heures d'impro",       cond: s => (s.jam?.secondes || 0) >= 5 * 3600 },
+  { id: "jam_c10", cat: "Improviser", tint: "amber", rarity: "rare",  icon: "ti-target-arrow", label: "10 contraintes tenues", cond: s => (s.jam?.contraintes || 0) >= 10 },
+  { id: "jam_c50", cat: "Improviser", tint: "amber", rarity: "epique", icon: "ti-trophy",      label: "50 contraintes tenues", cond: s => (s.jam?.contraintes || 0) >= 50 },
 
   // ── Grade (généré depuis grades.js)
   ...GRADE_BADGES,
@@ -188,11 +188,11 @@ const RAISONS = {
   comp_manche:  "Tu connais les notes des 6 cordes au niveau 3.",
   comp_oreille: "Hauteur, intervalles et accords à l'oreille : tout est au niveau 3.",
   comp_accords: "Triades, accords de septième et notes guides : tout est au niveau 3.",
-  jam_1:   "Tu as joué ta première Jam Session (3 minutes au moins).",
-  jam_10:  "Tu as joué 10 Jam Sessions.",
-  jam_5h:  "Tu as cumulé 5 heures de jeu en Jam Session.",
-  jam_c10: "Tu as tenu 10 contraintes en Jam Session.",
-  jam_c50: "Tu as tenu 50 contraintes en Jam Session.",
+  jam_1:   "Tu as improvisé ta première séance (3 minutes au moins).",
+  jam_10:  "Tu as joué 10 séances d'impro.",
+  jam_5h:  "Tu as cumulé 5 heures de jeu dans Improviser.",
+  jam_c10: "Tu as tenu 10 contraintes dans Improviser.",
+  jam_c50: "Tu as tenu 50 contraintes dans Improviser.",
 };
 
 /** Raison du déblocage d'un badge, ou null. */

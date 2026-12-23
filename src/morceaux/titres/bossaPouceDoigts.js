@@ -1,11 +1,11 @@
 // Tocaí — morceaux/titres/bossaPouceDoigts.js
-// Bossa nova Lam7 – Ré7 — exercice original écrit pour Tocaí.
-// Pouce : La / Mi sur Lam7, Ré / La sur Ré7, un temps sur deux chacun.
+// Bossa nova Am7 – D7 — exercice original écrit pour Tocaí.
+// Pouce : La / Mi sur Am7, Ré / La sur D7, un temps sur deux chacun.
 // Doigts : mesure impaire sur les colonnes 0, 6 et 12 (3 + 3 + 2 croches),
 // mesure paire sur les colonnes 4 et 10.
 export default {
   id: "bossa-pouce-doigts",
-  titre: "Bossa nova Lam7 – Ré7",
+  titre: "Bossa nova Am7 – D7",
   auteur: "Exercice original Tocaí",
   description: "Le pouce marque chaque temps, fondamentale puis quinte ; les doigts posent l'accord à contretemps, sur un rythme qui s'étale sur deux mesures.",
   niveau: "intermediaire",

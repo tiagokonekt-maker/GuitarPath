@@ -41,10 +41,10 @@ export default {
     { type: "question", quizId: "q-impro-11" },
     { type: "idee", titre: "Rêve et espace", texte: [
       "Du plus lumineux au plus sombre, il ouvre la liste : c'est le plus brillant des sept. Les musiques de film y puisent souvent le merveilleux, le jazz fusion aussi.",
-      "Son terrain : un accord maj7 qui ne résout pas, ou deux accords majeurs à un ton d'écart. Sur Fa – Sol, le Si de Sol colore le Fa.",
+      "Son terrain : un accord maj7 qui ne résout pas, ou deux accords majeurs à un ton d'écart. Sur F – G, le Si de G colore le F.",
     ] },
-    { type: "a-toi", titre: "Fa lydien sur Fa – Sol",
-      consigne: "Fais tourner Fa et Sol majeurs, deux mesures chacun, au clic à 70 : enregistre-toi ou utilise une boucle. Joue la tab, qui finit suspendue sur Si (corde 4 case 9), puis improvise dans la position case 8 en laissant sonner ce Si sans le résoudre.",
+    { type: "a-toi", titre: "Fa lydien sur F – G",
+      consigne: "Fais tourner F et G, deux mesures chacun, au clic à 70 : enregistre-toi ou utilise une boucle. Joue la tab, qui finit suspendue sur Si (corde 4 case 9), puis improvise dans la position case 8 en laissant sonner ce Si sans le résoudre.",
       bloc: {
         type: "tab",
         caption: "Fa lydien, position case 8 : une montée qui reste suspendue sur Si, la quarte augmentée",

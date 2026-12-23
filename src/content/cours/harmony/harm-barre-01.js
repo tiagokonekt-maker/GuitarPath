@@ -22,7 +22,7 @@ export default {
     ] },
     { type: "question", quizId: "q-harm-65" },
     { type: "a-toi", titre: "Deux cordes", consigne: "Couche l'index sur les cordes 1 et 2, case 5. Joue-les une par une, puis ensemble. Tiens trois secondes, relâche trois secondes. Dix fois.", bloc: DEUX },
-    { type: "a-toi", titre: "Trois cordes, une surprise", consigne: "Ajoute la corde 3, toujours en case 5. Une corde se tait ? Fais glisser l'index d'un ou deux millimètres dans sa longueur : elle était dans un pli. Écoute bien : ces trois notes forment un La mineur.", bloc: TROIS },
+    { type: "a-toi", titre: "Trois cordes, une surprise", consigne: "Ajoute la corde 3, toujours en case 5. Une corde se tait ? Fais glisser l'index d'un ou deux millimètres dans sa longueur : elle était dans un pli. Écoute bien : ces trois notes forment un Am.", bloc: TROIS },
     { type: "question", quizId: "q-harm-66" },
     { type: "idee", titre: "La force minimale", texte: [
       "Appuie, puis relâche peu à peu jusqu'à ce que ça frise. Remonte d'un rien : voilà la force qu'il te faut. Presque toujours, tu en mettais le double.",
@@ -41,6 +41,6 @@ export default {
 
 export const quiz = [
   {id:"q-harm-65",courseId:"harmony",lessonId:"harm-barre-01",lvl:1,q:"Ta corde frise alors que tu appuies déjà fort. Que changes-tu en premier ?",o:["La place de l'index, plus près de la frette","La force du pouce, encore plus grande","La main droite, qui gratte plus doucement","La case, plus proche de la tête"],a:0,exp:"Juste derrière la frette, il faut bien moins de force. Serrer davantage fatigue la main sans régler le problème.",xp:25},
-  {id:"q-harm-66",courseId:"harmony",lessonId:"harm-barre-01",lvl:2,q:"Index couché sur les cordes 3, 2 et 1, cette fois en case 7. Quelles notes sonnent ?",o:["Do, Mi, La","Mi, Sol#, Do#","Ré, Sol, Si","Ré, Fa#, Si"],a:3,exp:"Deux cases plus haut, chaque note monte d'un ton : Do devient Ré, Mi devient Fa#, La devient Si. C'est un Si mineur.",xp:30},
+  {id:"q-harm-66",courseId:"harmony",lessonId:"harm-barre-01",lvl:2,q:"Index couché sur les cordes 3, 2 et 1, cette fois en case 7. Quelles notes sonnent ?",o:["Do, Mi, La","Mi, Sol#, Do#","Ré, Sol, Si","Ré, Fa#, Si"],a:3,exp:"Deux cases plus haut, chaque note monte d'un ton : Do devient Ré, Mi devient Fa#, La devient Si. C'est un Bm.",xp:30},
   {id:"q-harm-67",courseId:"harmony",lessonId:"harm-barre-01",lvl:1,q:"Ta main se crispe au bout d'une minute de barré. Que fais-tu ?",o:["Tu serres plus fort pour t'habituer","Tu relâches et tu reprends reposé","Tu tiens jusqu'à la fin du minuteur","Tu appuies avec deux doigts"],a:1,exp:"Le muscle progresse pendant le repos. Une main crispée apprend surtout à se crisper.",xp:25},
 ];

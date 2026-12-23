@@ -16,7 +16,7 @@ export default {
     ] },
     { type: "idee", titre: "Six lignes = six cordes", texte: [
       "Une ligne par corde. En HAUT, la corde la plus fine (corde 1, Mi aigu) ; en BAS, la plus grosse (corde 6, Mi grave).",
-      "C'est l'inverse de ce que tu vois en baissant les yeux : retiens « en haut = aigu ». Les lettres e B G D A E nomment les cordes.",
+      "C'est l'inverse de ce que tu vois en baissant les yeux : retiens « en haut = aigu ». À gauche, le nom des cordes. Ailleurs, tu les verras souvent en lettres : e B G D A E.",
     ] },
     { type: "question", quizId: "q-debut-42" },
     { type: "idee", titre: "Les chiffres = les cases", texte: [
@@ -39,11 +39,11 @@ export default {
     } },
     { type: "idee", titre: "Chiffres empilés = accord", texte: [
       "Des chiffres alignés verticalement se jouent en même temps : c'est un accord.",
-      "Ici, tu reconnais Mi mineur : cordes 5 et 4 en case 2, toutes les autres à vide.",
+      "Ici, tu reconnais Em : cordes 5 et 4 en case 2, toutes les autres à vide.",
     ], bloc: {
       type: "tab",
-      caption: "Mi mineur écrit en tablature : les chiffres empilés se jouent ensemble",
-      text: "Tab — de la corde 1 à la corde 6 : 0, 0, 0, 2, 2, 0, joués en même temps. C'est Mi mineur (022000 lu de la corde 6 à la corde 1).",
+      caption: "Em écrit en tablature : les chiffres empilés se jouent ensemble",
+      text: "Tab — de la corde 1 à la corde 6 : 0, 0, 0, 2, 2, 0, joués en même temps. C'est Em (022000 lu de la corde 6 à la corde 1).",
       data: { lines: [
         "e|--0--|",
         "B|--0--|",

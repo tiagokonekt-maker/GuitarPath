@@ -8,7 +8,7 @@ import { Button, Card, Chip, Eyebrow, IconButton, Segmented, SubHeader, Tag } fr
 import { Fretboard } from "../Fretboard.jsx";
 import { SCALES, CHORD_TYPES, getScaleNotes, getChordNotes, normalizeNote } from "../fretboardUtils.js";
 import { NOTES_DIESES_EN } from "../music/notes.js";
-import { nomsGamme, nomsAccord, nomRacineGamme, nomRacineAccord } from "../music/orthographe.js";
+import { nomsGamme, nomsAccord, nomRacineGamme, nomRacineAccord, symboleAccord } from "../music/orthographe.js";
 import { getChordShapes } from "../music/chordShapes.js";
 import { ChordDiagram } from "../diagrams.jsx";
 import { playScaleFromRoot, playChordFromRoot, playArpeggioFromRoot, stopAll, unlockAudio } from "../audioEngine.js";
@@ -76,6 +76,11 @@ const CHORD_INFO = {
  *                  boîte à outils : on masque alors son en-tête et son
  *                  bouton retour, puisque l'écran hôte les fournit déjà.
  */
+/** Barre d'une forme, au format de ChordDiagram : de la première à la dernière corde jouée. */
+const barreDe = ({ barre, frets }) => barre
+  ? { fret: barre, from: frets.findIndex(f => f >= 0), to: frets.findLastIndex(f => f >= 0) }
+  : undefined;
+
 export function FretboardExplorer({ onBack, embedded = false }) {
   const C = useC();
   const [tab, setTab]             = useState("scale");
@@ -182,8 +187,10 @@ export function FretboardExplorer({ onBack, embedded = false }) {
   // Orthographe selon le contexte : la tonique et les notes s'écrivent comme
   // dans la tonalité (Fa majeur : Sib, pas La#). Les valeurs internes
   // (activeNotes, root) restent en dièses pour l'audio et le manche.
-  const nomRacine = (r) => tab === "scale" ? nomRacineGamme(r, scaleKey) : nomRacineAccord(r, chordKey);
-  const rootFr = nomRacine(root);
+  const nomRacine = (r) => tab === "scale" ? nomRacineGamme(r, scaleKey) : nomRacineAccord(r, chordKey, "en");
+  const nomTonique = nomRacine(root);
+  // Une gamme se dit en français (La mineur), un accord s'écrit en lettres (Am7).
+  const nomComplet = tab === "scale" ? `${nomTonique} ${activeLabel}` : symboleAccord(root, chordKey);
   const nomsActifs = tab === "scale" ? nomsGamme(root, scaleKey) : nomsAccord(root, chordKey);
 
   const transposeSemitone = (dir) => {
@@ -192,7 +199,7 @@ export function FretboardExplorer({ onBack, embedded = false }) {
     setRoot(ROOTS[next]);
   };
 
-  const sousTitre = `${rootFr} - ${activeLabel}`;
+  const sousTitre = tab === "scale" ? `${nomTonique} - ${activeLabel}` : `${nomComplet} - ${activeLabel}`;
   // Carré d'arrêt pendant la lecture, plutôt qu'une roue d'attente : une roue
   // signifie « patiente », un carré signifie « tu peux arrêter ». C'est le
   // second message qui est vrai maintenant.
@@ -231,7 +238,7 @@ export function FretboardExplorer({ onBack, embedded = false }) {
             <IconButton icon="chevron-left" label="Tonique : un demi-ton plus bas" size={46} onClick={() => transposeSemitone(-1)} />
             <Button variant="soft" aria-expanded={showRootPicker} onClick={() => setShowRootPicker(!showRootPicker)}
               style={{ flex: 1, fontSize: T.lead }}>
-              {rootFr}
+              {nomTonique}
             </Button>
             <IconButton icon="chevron-right" label="Tonique : un demi-ton plus haut" size={46} onClick={() => transposeSemitone(1)} />
           </div>
@@ -311,7 +318,7 @@ export function FretboardExplorer({ onBack, embedded = false }) {
               {shapes.map((sh, i) => (
                 <div key={i} style={{ flexShrink: 0, width: 150 }}>
                   <ChordDiagram
-                    data={{ name: rootFr, frets: sh.frets, fingers: sh.fingers, startFret: sh.startFret, barre: sh.barre }}
+                    data={{ name: nomComplet, frets: sh.frets, fingers: sh.fingers, startFret: sh.startFret, barre: barreDe(sh) }}
                     caption={`${sh.label} · case ${sh.startFret}`}
                   />
                 </div>
@@ -323,7 +330,7 @@ export function FretboardExplorer({ onBack, embedded = false }) {
         {/* Notes actives */}
         <Card pad="12px 14px">
           <Eyebrow tone="neutral" style={{ color: C.text2, marginBottom: 8 }}>
-            Notes - {rootFr} {activeLabel}
+            Notes - <span style={{ textTransform: "none" }}>{nomComplet}</span>
           </Eyebrow>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {activeNotes.map((note, i) => (

@@ -44,7 +44,7 @@ export default {
       "Deux arrivées sûres : par en dessous, Sol puis La ; par au-dessus, Do puis La.",
     ] },
     { type: "a-toi", titre: "Ton solo de huit mesures",
-      consigne: "Enregistre La mineur, un coup par temps, pendant deux minutes. Improvise par-dessus dans le petit coin : une mesure jouée, une mesure vide. À la huitième mesure, pose La et laisse sonner.",
+      consigne: "Enregistre Am, un coup par temps, pendant deux minutes. Improvise par-dessus dans le petit coin : une mesure jouée, une mesure vide. À la huitième mesure, pose La et laisse sonner.",
       bloc: { type: "scale_pattern", caption: "La pentatonique mineure, position 1 : les La en ambre", data: { startFret: 4, endFret: 9, rootColor: "amber", noteColor: "primary", strings: [
       { frets: [5, 8], root: [5] },
       { frets: [5, 7], root: [] },
@@ -66,6 +66,6 @@ export default {
 
 export const quiz = [
   {id:"q-impro-46",courseId:"impro",lessonId:"impro-position-01",lvl:1,q:"Tu improvises avec six notes seulement et tu tournes en rond. Que changes-tu d'abord ?",o:["Le rythme et la place des silences", "La position, plus haut sur le manche", "La vitesse, en doublant le tempo", "La gamme, pour une plus riche"],a:0,exp:"Avec les mêmes notes, un autre rythme donne une autre phrase. Une position de plus ne règle rien : tu tournerais en rond ailleurs.",xp:30},
-  {id:"q-impro-47",courseId:"impro",lessonId:"impro-position-01",lvl:2,q:"Tu joues sur La mineur et tu veux une fin bien posée. Sur quelle note t'arrêtes-tu ?",o:["Sol", "Ré", "La", "Si"],a:2,exp:"La est la fondamentale de l'accord et de la gamme : c'est le repos le plus net. Sol et Ré laissent la phrase ouverte.",xp:35},
+  {id:"q-impro-47",courseId:"impro",lessonId:"impro-position-01",lvl:2,q:"Tu joues sur Am et tu veux une fin bien posée. Sur quelle note t'arrêtes-tu ?",o:["Sol", "Ré", "La", "Si"],a:2,exp:"La est la fondamentale de l'accord et de la gamme : c'est le repos le plus net. Sol et Ré laissent la phrase ouverte.",xp:35},
   {id:"q-impro-48",courseId:"impro",lessonId:"impro-position-01",lvl:2,q:"Pendant un solo, tu te perds dans la position. Quel est le meilleur réflexe ?",o:["Jouer plus vite jusqu'à retomber juste", "T'arrêter, puis repartir d'une fondamentale", "Monter jusqu'à la corde 1", "Rejouer toute la gamme depuis le grave"],a:1,exp:"Un silence ne s'entend pas comme une erreur. Repars d'une note que tu connais, et la phrase suivante est sauvée.",xp:35},
 ];

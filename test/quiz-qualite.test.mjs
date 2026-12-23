@@ -21,8 +21,8 @@ test("faits musicaux corrigés", () => {
 });
 
 test("pivot Do → Sol : une seule réponse commune aux deux tonalités", () => {
-  const DO = ["Do majeur", "Ré mineur", "Mi mineur", "Fa majeur", "Sol majeur", "La mineur", "Si diminué"];
-  const SOL = ["Sol majeur", "La mineur", "Si mineur", "Do majeur", "Ré majeur", "Mi mineur", "Fa# diminué"];
+  const DO = ["C", "Dm", "Em", "F", "G", "Am", "B°"];
+  const SOL = ["G", "Am", "Bm", "C", "D", "Em", "F#°"];
   const communs = Q["q-harm-22"].o.filter(o => DO.includes(o) && SOL.includes(o));
   assert.deepEqual(communs, [bonne("q-harm-22")]);
 });

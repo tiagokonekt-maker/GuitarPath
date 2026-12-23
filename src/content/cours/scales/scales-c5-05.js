@@ -41,10 +41,10 @@ export default {
     { type: "question", quizId: "q-scales-16-app" },
     { type: "idee", titre: "Collé à l'accord 7", texte: [
       "G7 contient Sol, Si, Ré et Fa. Sol majeur, avec son Fa#, frotterait contre ce Fa ; le mixolydien épouse l'accord.",
-      "Autre terrain : les vamps I – ♭VII du rock, comme Sol – Fa ou Ré – Do.",
+      "Autre terrain : les vamps I – ♭VII du rock, comme G – F ou D – C.",
     ] },
-    { type: "a-toi", titre: "Sol mixolydien sur Sol – Fa",
-      consigne: "Fais tourner Sol et Fa majeurs, deux mesures chacun, au clic à 70 : enregistre-toi ou utilise une boucle. Joue la tab, qui descend jusqu'au Fa (corde 4 case 3) et remonte sur Sol, puis improvise dans la position case 3 en appuyant Fa sur l'accord de Fa.",
+    { type: "a-toi", titre: "Sol mixolydien sur G – F",
+      consigne: "Fais tourner G et F, deux mesures chacun, au clic à 70 : enregistre-toi ou utilise une boucle. Joue la tab, qui descend jusqu'au Fa (corde 4 case 3) et remonte sur Sol, puis improvise dans la position case 3 en appuyant Fa sur l'accord de F.",
       bloc: {
         type: "tab",
         caption: "Sol mixolydien, position case 3 : une descente qui passe par la septième mineure Fa",
@@ -60,7 +60,7 @@ export default {
       }, bpm: 70, minuteur: 150 },
     { type: "question", quizId: "q-scales-17" },
     { type: "idee", titre: "Le raccourci des bluesmen", texte: [
-      "Tu connais la penta mineure de La. Ajoute-lui la tierce majeure Do# et la sixte Fa# : tu tiens les notes de La mixolydien, sans tout réapprendre.",
+      "Tu connais la penta mineure de La. Ajoute-lui la tierce majeure Do#, la sixte Fa# et la seconde Si : tu as toutes les notes de La mixolydien, avec le Do en plus pour la couleur blues.",
       "Le mélange des deux couleurs, mineure et majeure, est au cœur du son blues.",
     ] },
     { type: "question", quizId: "q-impro-14" },

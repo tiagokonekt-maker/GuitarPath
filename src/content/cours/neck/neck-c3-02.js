@@ -37,7 +37,7 @@ export default {
   id: "neck-c3-02", level: 5,
   title: "Pattern octave 2 : corde 5 → corde 3",
   duration: 6,
-  gropiTip: "Tu utilises déjà ce pattern sans le savoir : dans La mineur (x02210), la corde 5 à vide et la corde 3 case 2 sont deux La à une octave d'écart.",
+  gropiTip: "Tu utilises déjà ce pattern sans le savoir : dans Am (x02210), la corde 5 à vide et la corde 3 case 2 sont deux La à une octave d'écart.",
   cartes: [
     { type: "idee", titre: "Même forme, une corde plus haut", texte: [
       "Deuxième forme d'octave : de la corde 5 à la corde 3, deux cases plus haut. Le même « L » à l'envers que la forme corde 6 → corde 4.",

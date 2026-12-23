@@ -9,7 +9,7 @@ export default {
   cartes: [
     { type: "idee", titre: "Trois accords, toute une histoire", texte: [
       "I-IV-V : blues, rock'n'roll, country et folk reposent sur ces trois accords.",
-      "I, le repos ; IV, le départ ; V, la tension qui ramène au I. En Mi : Mi, La, Si.",
+      "I, le repos ; IV, le départ ; V, la tension qui ramène au I. En Mi : E, A, B.",
     ] },
     { type: "question", quizId: "q-harm-35" },
     { type: "idee", titre: "En bref : l'accord 7", texte: [
@@ -47,7 +47,7 @@ export default {
     ] },
     { type: "question", quizId: "q-harm-36" },
     { type: "recap", points: [
-      "I-IV-V : repos, départ, tension. En La : La, Ré, Mi.",
+      "I-IV-V : repos, départ, tension. En La : A, D, E.",
       "Accord 7 = majeur + 7e mineure (10 demi-tons) : A7 = La, Do#, Mi, Sol.",
       "Blues 12 mesures : I ×4, IV ×2, I ×2, V, IV, I ×2, en accords 7.",
     ] },
@@ -56,7 +56,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-harm-35",courseId:"harmony",lessonId:"harm-c6-01",lvl:1,q:"En La, quels sont les accords I, IV et V ?",o:["La - Ré - Mi","La - Do - Mi","La - Ré - Fa#","La - Sol - Ré"],a:0,exp:"Gamme de La majeur : La (I), Si, Do#, Ré (IV), Mi (V)… Donc La - Ré - Mi.",xp:30},
+  {id:"q-harm-35",courseId:"harmony",lessonId:"harm-c6-01",lvl:1,q:"En La, quels sont les accords I, IV et V ?",o:["A - D - E","A - C - E","A - D - F#","A - G - D"],a:0,exp:"Gamme de La majeur : La (I), Si, Do#, Ré (IV), Mi (V)… Donc A - D - E.",xp:30},
   {id:"q-harm-36",courseId:"harmony",lessonId:"harm-c6-01",lvl:1,q:"Dans un blues 12 mesures standard, combien de mesures de I au début ?",o:["2","4","1","8"],a:1,exp:"4 mesures de I, 2 de IV, 2 de I, 1 de V, 1 de IV, 2 de I.",xp:30},
   {id:"q-harm-37",courseId:"harmony",lessonId:"harm-c6-01",lvl:2,q:"Pourquoi I, IV et V sont-ils souvent des accords 7 dans un blues ?",o:["C'est la règle de la gamme majeure","Pour éviter les accords barrés","C'est une licence propre au blues","Parce que la basse joue la 7e"],a:2,exp:"Dans une gamme majeure, seul le V porte naturellement un accord 7 (en Do : G7, alors que le I serait Cmaj7). Jouer des accords 7 sur I, IV et V est une licence propre au blues, qui fait toute sa couleur.",xp:40},
 ];

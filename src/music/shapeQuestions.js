@@ -29,6 +29,9 @@ const LEVEL_SPEC = {
   4: { roots: EXTENDED_ROOTS, qualities: ["dom7", "min7", "maj7", "add9"],     xp: 60 },
 };
 
+/** « Forme de Em » → « forme de Em » : la lettre de l'accord garde sa majuscule. */
+const enMinuscule = (label) => label[0].toLowerCase() + label.slice(1);
+
 /** Positions à presser d'une forme, au format attendu par le validateur. */
 function shapeToPositions(shape) {
   // shape.frets est indexé de la 6e corde (index 0) à la 1re (index 5).
@@ -81,7 +84,7 @@ export function makeShapeQuestion(level = 1, rng = Math.random) {
     // Moins de 2 doigts, il n'y a pas de forme à reproduire.
     if (positions.length < 2) continue;
 
-    // Nom orthographié selon l'accord : Sib7, pas La#7.
+    // Nom orthographié selon l'accord : Bb7, pas A#7.
     const chordName = symboleAccord(root, quality);
 
     // L'énoncé change selon le niveau : c'est lui qui porte la progression
@@ -97,13 +100,13 @@ export function makeShapeQuestion(level = 1, rng = Math.random) {
           ? `Place uniquement les doigts. La corde ${oc[0]} sonne à vide, tu n'as pas à la sélectionner.`
           : `Place uniquement les doigts. Les cordes ${oc.join(", ")} sonnent à vide, tu n'as pas à les sélectionner.`;
     } else if (spec.barreOnly) {
-      q = `Montre ${chordName} en barré, ${shape.label.toLowerCase()}`;
+      q = `Montre ${chordName} en barré, ${enMinuscule(shape.label)}`;
       hint = `L'index barre la case ${shape.startFret}.`;
     } else if (spec.notOpen) {
       q = `Montre ${chordName} ailleurs qu'en position ouverte`;
-      hint = `Indice CAGED : cherche la ${shape.label.toLowerCase()}, vers la case ${shape.startFret}.`;
+      hint = `Indice CAGED : cherche la ${enMinuscule(shape.label)}, vers la case ${shape.startFret}.`;
     } else {
-      q = `Montre ${chordName} — ${shape.label.toLowerCase()}`;
+      q = `Montre ${chordName} — ${enMinuscule(shape.label)}`;
       hint = `Autour de la case ${shape.startFret}.`;
     }
 

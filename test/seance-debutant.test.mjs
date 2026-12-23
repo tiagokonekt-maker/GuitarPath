@@ -35,7 +35,7 @@ test("joueur confirmé qui feuillette Premiers pas : il garde la Jam Session", (
   assert.equal(seanceDebutant(confirme, content), false);
   const e = jouer(confirme);
   assert.equal(e.morceau, undefined);
-  assert.match(e.detail, /Jam/);
+  assert.match(e.detail, /Improviser/);
 });
 
 test("l'étape Jouer d'un débutant n'envoie jamais en Jam, quelle que soit sa progression", () => {
@@ -44,7 +44,7 @@ test("l'étape Jouer d'un débutant n'envoie jamais en Jam, quelle que soit sa p
       const e = jouer(debutant(debut.slice(0, i)), duree);
       assert.ok(e.debutant, `${debut[i - 1]} · ${duree} min`);
       assert.ok(e.morceau || e.exercice || e.outil, "une activité concrète est proposée");
-      assert.doesNotMatch(e.detail, /Jam/);
+      assert.doesNotMatch(e.detail, /Improviser/);
       if (e.morceau) assert.ok(morceauParId(e.morceau), `${e.morceau} existe`);
     }
   }

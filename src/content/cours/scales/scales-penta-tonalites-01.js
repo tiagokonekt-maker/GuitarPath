@@ -62,6 +62,6 @@ export default {
 
 export const quiz = [
   {id:"q-scales-80",courseId:"scales",lessonId:"scales-penta-tonalites-01",lvl:1,q:"Tu veux jouer Fa# pentatonique mineure en position 1. Où poses-tu l'index sur la corde 6 ?",o:["Case 1", "Case 2", "Case 4", "Case 9"],a:1,exp:"Fa est en case 1 de la corde 6, Fa# une case plus haut. Toute la forme se pose là.",xp:30},
-  {id:"q-scales-81",courseId:"scales",lessonId:"scales-penta-tonalites-01",lvl:2,q:"Un accompagnement se repose sur Si mineur. Quelles cases couvre ta position 1 ?",o:["Cases 5 à 8", "Cases 8 à 11", "Cases 7 à 10", "Cases 2 à 5"],a:2,exp:"Si est en case 7 de la corde 6, et la forme s'étale sur quatre cases : de la 7 à la 10.",xp:35},
+  {id:"q-scales-81",courseId:"scales",lessonId:"scales-penta-tonalites-01",lvl:2,q:"Un accompagnement se repose sur Bm. Quelles cases couvre ta position 1 ?",o:["Cases 5 à 8", "Cases 8 à 11", "Cases 7 à 10", "Cases 2 à 5"],a:2,exp:"La fondamentale de Bm, Si, est en case 7 de la corde 6, et la forme s'étale sur quatre cases : de la 7 à la 10.",xp:35},
   {id:"q-scales-82",courseId:"scales",lessonId:"scales-penta-tonalites-01",lvl:2,q:"Ta phrase en La commence en case 7 de la corde 3. En Ré, où commence-t-elle ?",o:["Case 9 de la corde 3", "Case 7 de la corde 4", "Case 10 de la corde 3", "Case 12 de la corde 3"],a:3,exp:"De La à Ré, l'index passe de la case 5 à la case 10 : cinq cases. Tout le reste monte d'autant.",xp:35},
 ];

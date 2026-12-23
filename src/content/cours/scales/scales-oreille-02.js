@@ -47,7 +47,7 @@ export default {
     { type: "recap", points: [
       "Un air repère par intervalle : tierce, quarte, quinte, octave.",
       "Écoute, chante, puis compare avec l'air : c'est lui qui répond.",
-      "Cinq minutes d'Ear Training par jour, dans Pratique, et ça devient un réflexe.",
+      "Cinq minutes d'oreille par jour, dans Pratique, et ça devient un réflexe.",
     ] },
   ],
   quiz: ["q-scales-68", "q-scales-69", "q-scales-70"],

@@ -38,7 +38,7 @@ export default {
     ], bloc: { type: "fretboard_interactive", mode: "quiz", quizTarget: "F", caption: "Quiz : trouve tous les Fa — guide tone pivot du ii-V-I", lang: "fr", compact: true } },
     { type: "question", quizId: "q-impro-guide-lot4" },
     { type: "a-toi", titre: "Une case bouge",
-      consigne: "Boucle Dm7, G7, Cmaj7 (ou la Jam en Jazz ii-V-I, tonalité Do). Joue les deux notes de la tab sur le 1 de chaque accord : une seule case bouge à chaque fois. Puis garde une seule note par accord et brode autour.",
+      consigne: "Boucle Dm7, G7, Cmaj7 (ou « Improviser » en Jazz ii-V-I, tonalité Do). Joue les deux notes de la tab sur le 1 de chaque accord : une seule case bouge à chaque fois. Puis garde une seule note par accord et brode autour.",
       bloc: GUIDE_TONES, bpm: 60, minuteur: 180 },
     { type: "question", quizId: "q-impro-03" },
     { type: "recap", points: [

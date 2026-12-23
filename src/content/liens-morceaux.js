@@ -12,7 +12,7 @@
 // (leçon existante, morceau existant, pas de doublon).
 export const LIENS_MORCEAUX = {
   // ── Premiers pas ─────────────────────────────────────────────────────
-  // Changer d'accord, gratter, enchaîner : Sol – Mim – Do – Ré, un grattage par temps.
+  // Changer d'accord, gratter, enchaîner : G – Em – C – D, un grattage par temps.
   "debut-c2-04": ["premiers-accords"],
   "debut-c2-05": ["premiers-accords"],
   "debut-c2-06": ["premiers-accords"],
@@ -39,10 +39,10 @@ export const LIENS_MORCEAUX = {
   "rhy-nuances-01": ["premiers-accords"],
   // Blues shuffle : la grille de 12 mesures, longue-courte.
   "rhy-c5-01": ["blues-en-la", "blues-lent-mi"],
-  // Reggae : le skank sur chaque « et », Lam puis Rém, deux mesures chacun
+  // Reggae : le skank sur chaque « et », Am puis Dm, deux mesures chacun
   // (exactement l'exercice de la leçon).
   "rhy-c5-02": ["skank-reggae"],
-  // Funk : flux de 16e, Lam7 barré case 5 sur quatre cordes, ghost notes (x).
+  // Funk : flux de 16e, Am7 barré case 5 sur quatre cordes, ghost notes (x).
   "rhy-c5-03": ["chank-funk"],
   // Bossa : pouce sur les temps (La/Mi, Ré/La), doigts à contretemps, Am7 – D7.
   "rhy-c5-04": ["bossa-pouce-doigts"],
@@ -54,15 +54,15 @@ export const LIENS_MORCEAUX = {
   // (Bend, vibrato, slides : aucun morceau du catalogue n'en contient —
   // le blues en La est un riff rythmique, sans bend ni vibrato.)
   "rhy-tech-03": ["riff-folk-re"],
-  // Jouer aux doigts : deux arpèges basse + cordes aiguës (Do – Lam – Fa – Sol
-  // en croches ; Lam – Do – Ré – Fa – Mi en p-i-m-a-m-i).
+  // Jouer aux doigts : deux arpèges basse + cordes aiguës (Do – Am – Fa – Sol
+  // en croches ; Am – Do – Ré – Fa – Mi en p-i-m-a-m-i).
   "rhy-doigts-01": ["picking-do-lam-fa-sol", "rising-sun", "canon-pachelbel"],
   // Mesures à trois : Greensleeves et Amazing Grace en 3/4, Rising Sun et la
   // gigue irlandaise en 6/8.
   "rhy-mes-01": ["greensleeves", "rising-sun", "amazing-grace", "irish-washerwoman"],
-  // Picking Travis : le picking Do – Lam – Fa – Sol alterne deux basses au
+  // Picking Travis : le picking Do – Am – Fa – Sol alterne deux basses au
   // pouce (temps 1 et 3) sous les cordes aiguës.
-  // Le Travis Do – Lam – Rém – Sol : pouce alterné sur chaque temps, doigts sur les « et ».
+  // Le Travis C – Am – Dm – G : pouce alterné sur chaque temps, doigts sur les « et ».
   "rhy-doigts-02": ["picking-do-lam-fa-sol", "travis-do-lam-rem-sol"],
   // Construire un riff : le riff de la leçon (corde 6 à vide comme pivot,
   // cases 3 et 5, relance sur la corde 5 case 2) est celui du morceau.
@@ -98,7 +98,7 @@ export const LIENS_MORCEAUX = {
   "scales-c5-02": ["scarborough-fair"],
 
   // ── Harmonie ─────────────────────────────────────────────────────────
-  // Arpèges : l'accord joué note à note (Do – Lam – Fa – Sol, Lam – Do – Ré – Fa – Mi).
+  // Arpèges : l'accord joué note à note (Do – Am – Fa – Sol, Am – Do – Ré – Fa – Mi).
   "harmony-03": ["picking-do-lam-fa-sol", "rising-sun", "canon-pachelbel"],
   // Accords de septième : la même grille La – Ré – Mi en 12 mesures (A7, D7, E7).
   // Le blues lent en Mi tourne sur E7, A7, B7.
@@ -107,7 +107,7 @@ export const LIENS_MORCEAUX = {
   "harm-acc-03": ["picking-do-lam-fa-sol", "rising-sun", "canon-pachelbel"],
   // I-IV-V : le blues de 12 mesures en est la forme type.
   "harm-c6-01": ["blues-en-la", "blues-lent-mi"],
-  // I-V-vi-IV : Sol – Ré – Mim – Do, la grille de la leçon.
+  // I-V-vi-IV : Sol – Ré – Em – Do, la grille de la leçon.
   "harm-c6-02": ["ballade-pop"],
 };
 

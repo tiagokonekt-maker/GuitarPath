@@ -26,7 +26,7 @@ export default {
   gropiTip: "Sur la corde 5, les points des cases 3, 5 et 7 donnent Do, Ré et Mi, trois notes qui se suivent. Joue-les en remontant : un petit Do-Ré-Mi sous tes yeux, facile à retenir.",
   cartes: [
     { type: "idee", titre: "Ta deuxième ancre", texte: [
-      "La corde 5 porte la fondamentale des barrés en forme de La. Ses notes naturelles : La (0), Si (2), Do (3), Ré (5), Mi (7), Fa (8), Sol (10), La (12).",
+      "La corde 5 porte la fondamentale des barrés en forme de A. Ses notes naturelles : La (0), Si (2), Do (3), Ré (5), Mi (7), Fa (8), Sol (10), La (12).",
       "Les demi-tons Si-Do et Mi-Fa tombent entre les cases 2-3 et 7-8.",
     ], bloc: CORDE_5 },
     { type: "question", quizId: "q-base-17" },
@@ -47,8 +47,8 @@ export default {
       },
     } },
     { type: "question", quizId: "q-neck-44" },
-    { type: "idee", titre: "Les barrés en forme de La", texte: [
-      "Dans cette forme, la fondamentale est sur la corde 5. Barré en case 3 : Do majeur. En case 5 : Ré majeur. En case 7 : Mi majeur.",
+    { type: "idee", titre: "Les barrés en forme de A", texte: [
+      "Dans cette forme, la fondamentale est sur la corde 5. Barré en case 3 : C. En case 5 : D. En case 7 : E.",
       "Avec la corde 6, tu sais nommer n'importe quel barré majeur ou mineur.",
     ] },
     { type: "question", quizId: "q-neck-43-app" },
@@ -63,16 +63,16 @@ export default {
     { type: "recap", points: [
       "Corde 5 : La 0, Si 2, Do 3, Ré 5, Mi 7, Fa 8, Sol 10, La 12.",
       "Même note, même hauteur : 5 cases plus tôt sur la corde 5 que sur la corde 6.",
-      "Un barré en forme de La porte le nom de sa note sur la corde 5.",
+      "Un barré en forme de A porte le nom de sa note sur la corde 5.",
     ] },
   ],
   quiz: ["q-base-17","q-neck-43","q-neck-44","q-neck-p34-03", "q-neck-43-app"],
 };
 
 export const quiz = [
-  {id:"q-base-17",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Sur la corde de La (corde 5), quelle note trouve-t-on case 3 ?",o:["Do","Si","Ré","Do#"],a:0,exp:"Depuis La à vide : case 1 La#, case 2 Si, case 3 Do. Cette corde porte la fondamentale des accords barrés en forme de La.",xp:35},
-  {id:"q-neck-43",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Un barré en forme de La, fondamentale sur la corde 5 case 5, donne quel accord majeur ?",o:["Ré majeur","Do majeur","Mi majeur","Sol majeur"],a:0,exp:"La forme de La place la fondamentale sur la corde 5. Corde 5 case 5 = Ré : Ré majeur. Case 3 donnerait Do, case 7 Mi, case 10 Sol.",xp:40},
-  {id:"q-neck-43-app",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Un barré en forme de La, fondamentale sur la corde 5 case 10, donne quel accord majeur ?",o:["Sol majeur","Fa majeur","La majeur","Mi majeur"],a:0,exp:"La forme de La place la fondamentale sur la corde 5. Corde 5 case 10 = Sol : Sol majeur.",xp:30},
+  {id:"q-base-17",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Sur la corde de La (corde 5), quelle note trouve-t-on case 3 ?",o:["Do","Si","Ré","Do#"],a:0,exp:"Depuis La à vide : case 1 La#, case 2 Si, case 3 Do. Cette corde porte la fondamentale des accords barrés en forme de A.",xp:35},
+  {id:"q-neck-43",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Un barré en forme de A, fondamentale sur la corde 5 case 5, donne quel accord majeur ?",o:["D","C","E","G"],a:0,exp:"La forme de A place la fondamentale sur la corde 5. Corde 5 case 5 = Ré : D. Case 3 donnerait C, case 7 E, case 10 G.",xp:40},
+  {id:"q-neck-43-app",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Un barré en forme de A, fondamentale sur la corde 5 case 10, donne quel accord majeur ?",o:["G","F","A","E"],a:0,exp:"La forme de A place la fondamentale sur la corde 5. Corde 5 case 10 = Sol : G.",xp:30},
   {id:"q-neck-44",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Do est à la case 8 de la corde 6. Où joues-tu ce même Do, à la même hauteur, sur la corde 5 ?",o:["Case 3","Case 13","Case 5","Case 10"],a:0,exp:"La corde 5 est accordée 5 demi-tons plus haut que la corde 6 : pour la même note, on recule de 5 cases. 8 − 5 = 3 : Do (corde 5, case 3).",xp:40},
   {id:"q-neck-p34-03",courseId:"neck",lessonId:"neck-c2-02",lvl:2,q:"Sur la corde 5, quelle note joues-tu à la case 10 ?",o:["Sol","Fa","La","Fa#"],a:0,exp:"Corde 5 : Mi (7), Fa (8), Fa# (9), Sol (10). Autre chemin : la case 12 est l'octave, La ; deux cases plus bas, un ton en dessous, c'est Sol.",xp:35},
 ];

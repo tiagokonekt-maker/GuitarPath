@@ -74,8 +74,8 @@ const ACCORDS = {
   dim7: { fr: "diminué 7", sym: "dim7", pile: [[3, 3], [5, 6], [7, 9]] },
 };
 export const notesAccord = (r, type) => [r, ...ACCORDS[type].pile.map(([k, d]) => intervalle(r, k, d))];
+// Les accords s'écrivent en lettres (Dm7), les notes en français (Ré).
 const symbole = (r, type) => nomEn(r) + ACCORDS[type].sym;
-const symboleFr = (r, type) => `${symbole(r, type)} (${nom(r)} ${ACCORDS[type].fr})`;
 
 const GAMME_MAJ = [[1, 0], [2, 2], [3, 4], [4, 5], [5, 7], [6, 9], [7, 11]];
 export const gammeMajeure = (r) => GAMME_MAJ.map(([k, d]) => intervalle(r, k, d));
@@ -293,6 +293,8 @@ const familleRelative = {
   },
 };
 
+const FEMININ = { maj: "majeure", min: "mineure", dim: "diminuée", aug: "augmentée" };
+
 const familleTriades = {
   id: "triades", module: "harmony", lecon: "harm-c2-02", titre: "Construire une triade",
   niveaux: ["triades majeures, tonalités courantes", "majeures et mineures", "les 4 types, 12 fondamentales"],
@@ -304,8 +306,8 @@ const familleTriades = {
     const autres = ["maj", "min", "dim", "aug"].filter(x => x !== t).map(x => notesAccord(r, x)).filter(ns => ns.every(simple)).map(liste);
     const res = qcm(rng, bonne, [...autres, liste([r, intervalle(r, 3, 4), intervalle(r, 5, 6)]), liste([r, intervalle(r, 4, 5), intervalle(r, 5, 7)])]);
     const recette = { maj: "tierce majeure (4 demi-tons) + quinte juste (7)", min: "tierce mineure (3) + quinte juste (7)", dim: "tierce mineure (3) + quinte diminuée (6)", aug: "tierce majeure (4) + quinte augmentée (8)" }[t];
-    return res && { q: `Quelles sont les notes de ${nom(r)} ${ACCORDS[t].fr} ?`, ...res,
-      exp: `${ACCORDS[t].fr[0].toUpperCase() + ACCORDS[t].fr.slice(1)} = fondamentale + ${recette}. ${nom(r)} → ${bonne}.` };
+    return res && { q: `Quelles sont les notes de l'accord ${symbole(r, t)} ?`, ...res,
+      exp: `${symbole(r, t)}, triade ${FEMININ[t]} = fondamentale + ${recette} : ${bonne}.` };
   },
 };
 
@@ -331,7 +333,7 @@ const familleSeptiemes = {
     const bonne = liste(notes);
     const autres = ["maj7", "m7", "7", "m7b5"].filter(x => x !== t).map(x => notesAccord(r, x)).filter(ns => ns.every(simple)).map(liste);
     const res = qcm(rng, bonne, [...autres, liste([r, intervalle(r, 3, 4), intervalle(r, 5, 7), intervalle(r, 6, 9)])]);
-    return res && { q: `Quelles sont les notes de ${symboleFr(r, t)} ?`, ...res,
+    return res && { q: `Quelles sont les notes de ${symbole(r, t)} ?`, ...res,
       exp: `${symbole(r, t)} = fondamentale + ${RECETTE_7[t]} : ${bonne}.` };
   },
 };
@@ -344,7 +346,7 @@ const familleGuideTones = {
     if (!ns.every(simple)) return null;
     const bonne = `${nom(ns[1])} et ${nom(ns[3])}`;
     const res = qcm(rng, bonne, [`${nom(ns[0])} et ${nom(ns[2])}`, `${nom(ns[0])} et ${nom(ns[1])}`, `${nom(ns[2])} et ${nom(ns[3])}`, `${nom(ns[1])} et ${nom(ns[2])}`]);
-    return res && { q: `Quelles sont les guide tones de ${symboleFr(r, t)} ?`, ...res,
+    return res && { q: `Quelles sont les guide tones de ${symbole(r, t)} ?`, ...res,
       exp: `Les guide tones sont la 3e et la 7e : ce sont elles qui disent si l'accord est majeur, mineur ou de dominante. ${symbole(r, t)} = ${liste(ns)} → ${bonne}.` };
   },
 };
@@ -353,11 +355,11 @@ const familleHarmonisation = {
   id: "accords-de-la-gamme", module: "harmony", lecon: "harm-c5-01", titre: "Accords de la gamme majeure",
   niveaux: ["en Do, Sol, Fa", "7 tonalités", "12 tonalités"],
   generer(niv, rng) {
-    const QUAL = ["majeur", "mineur", "mineur", "majeur", "majeur", "mineur", "diminué"];
+    const QUAL = ["maj", "min", "min", "maj", "maj", "min", "dim"];
     const r = choisir(rng, RACINES[niv]), g = gammeMajeure(r);
     if (!g.every(simple)) return null;
-    const k = Math.floor(rng() * 7), bonne = `${nom(g[k])} ${QUAL[k]}`;
-    const res = qcm(rng, bonne, [`${nom(g[k])} ${QUAL[k] === "majeur" ? "mineur" : "majeur"}`, `${nom(g[(k + 1) % 7])} ${QUAL[(k + 1) % 7]}`, `${nom(g[(k + 6) % 7])} ${QUAL[(k + 6) % 7]}`, `${nom(g[k])} diminué`, `${nom(g[(k + 2) % 7])} ${QUAL[(k + 2) % 7]}`]);
+    const k = Math.floor(rng() * 7), degre = (i) => symbole(g[i % 7], QUAL[i % 7]), bonne = degre(k);
+    const res = qcm(rng, bonne, [symbole(g[k], QUAL[k] === "maj" ? "min" : "maj"), degre(k + 1), degre(k + 6), symbole(g[k], "dim"), degre(k + 2)]);
     const ROMAINS = ["I", "ii", "iii", "IV", "V", "vi", "vii°"];
     return res && { q: `En ${nom(r)} majeur, quel accord se trouve sur le ${k + 1}e degré ?`, ...res,
       exp: `Harmonisation de la gamme majeure : I, ii, iii, IV, V, vi, vii°. Le ${k + 1}e degré (${ROMAINS[k]}) de ${nom(r)} majeur est ${bonne}.` };

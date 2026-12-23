@@ -40,7 +40,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-fin-lot4" },
     { type: "a-toi", titre: "Douze mesures, un sommet",
-      consigne: "Lance la Jam en Blues 12 mesures, tonalité La (ou un La7 en boucle), et enregistre-toi. Quatre mesures calmes en position 1, puis monte vers la case 12, place ce lick vers la mesure 8, redescends et finis sur La. Rejoue plusieurs grilles.",
+      consigne: "Ouvre « Improviser » en Blues 12 mesures, tonalité La (ou un A7 en boucle), et enregistre-toi. Quatre mesures calmes en position 1, puis monte vers la case 12, place ce lick vers la mesure 8, redescends et finis sur La. Rejoue plusieurs grilles.",
       bloc: SOMMET, bpm: 80, minuteur: 240 },
     { type: "idee", titre: "Écouter sa courbe", texte: [
       "Réécoute-toi et note l'intensité de chaque mesure, de 1 à 10.",

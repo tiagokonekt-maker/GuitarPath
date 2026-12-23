@@ -1,12 +1,12 @@
 // Tocaí — morceaux/titres/skankReggae.js
-// Skank reggae Lam – Rém — exercice original écrit pour Tocaí.
+// Skank reggae Am – Dm — exercice original écrit pour Tocaí.
 // Accords sur les cordes 3, 2 et 1 uniquement, joués sur les contretemps
 // (colonnes 2, 6, 10, 14 de chaque mesure), à étouffer aussitôt.
 export default {
   id: "skank-reggae",
-  titre: "Skank reggae Lam – Rém",
+  titre: "Skank reggae Am – Dm",
   auteur: "Exercice original Tocaí",
-  description: "Rien sur les temps, un accord bref sur chaque « et » : le skank reggae sur les trois cordes aiguës, deux mesures de Lam, deux de Rém.",
+  description: "Rien sur les temps, un accord bref sur chaque « et » : le skank reggae sur les trois cordes aiguës, deux mesures de Am, deux de Dm.",
   niveau: "debutant",
   type: "accords",
   tempo: 76,

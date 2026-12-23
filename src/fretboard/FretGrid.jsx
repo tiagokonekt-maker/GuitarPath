@@ -46,7 +46,7 @@ const labelCase = (corde, fret, note, nomNote = noteToFr) => {
 // Corde 6 = Mi grave (la plus épaisse), corde 1 = Mi aigu (la plus fine)
 const EPAISSEURS_CORDES = { 6: 3, 5: 2.5, 4: 2, 3: 1.5, 2: 1.5, 1: 1 };
 
-const STRING_LABELS = { 6: "E₂", 5: "A₂", 4: "D₃", 3: "G₃", 2: "B₃", 1: "E₄" };
+const STRING_LABELS = { 6: "Mi", 5: "La", 4: "Ré", 3: "Sol", 2: "Si", 1: "mi" };
 const CORDES = [1, 2, 3, 4, 5, 6];
 
 // ── Repères (points sous le manche) ───────────────────────────────────────

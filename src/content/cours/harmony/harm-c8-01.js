@@ -5,7 +5,7 @@ export default {
   id: "harm-c8-01", level: 7,
   title: "Cibler les notes d'accord en temps réel",
   duration: 9,
-  gropiTip: "Sur un blues en La, passe du Do# (3e de La7) au Do (7e de Ré7) pile au changement d'accord. Un seul demi-ton, et tout le monde entend que l'harmonie a bougé.",
+  gropiTip: "Sur un blues en La, passe du Do# (3e de A7) au Do (7e de D7) pile au changement d'accord. Un seul demi-ton, et tout le monde entend que l'harmonie a bougé.",
   cartes: [
     { type: "idee", titre: "Suivre les accords", texte: [
       "Improviser avec la seule gamme de la tonalité, ça sonne correct, mais le solo flotte : il ne réagit pas aux changements d'accords.",

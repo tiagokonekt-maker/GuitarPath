@@ -29,7 +29,7 @@ export default {
       "Cette structure s'appelle la grille. Le blues, par exemple, tient sur une grille de 12 mesures en 4/4. Connaître la grille, c'est savoir où tu en es.",
     ] },
     { type: "question", quizId: "q-rhy-29" },
-    { type: "a-toi", titre: "Compte tes mesures", consigne: "Sur Mi mineur, quatre coups vers le bas par mesure, le 1 un peu plus appuyé. Compte à voix haute « 1-2-3-4, 2-2-3-4, 3-2-3-4… » : numéro de mesure, puis temps. Change pour La mineur toutes les 4 mesures.", bloc: { type: "strum_pattern", caption: "4 noires vers le bas — compte « 1, 2, 3, 4 »", data: { pattern: ["B", "B", "B", "B"], beats: 4, style: "folk", bpm: 70 } }, bpm: 70, minuteur: 120 },
+    { type: "a-toi", titre: "Compte tes mesures", consigne: "Sur Em, quatre coups vers le bas par mesure, le 1 un peu plus appuyé. Compte à voix haute « 1-2-3-4, 2-2-3-4, 3-2-3-4… » : numéro de mesure, puis temps. Change pour Am toutes les 4 mesures.", bloc: { type: "strum_pattern", caption: "4 noires vers le bas — compte « 1, 2, 3, 4 »", data: { pattern: ["B", "B", "B", "B"], beats: 4, style: "folk", bpm: 70 } }, bpm: 70, minuteur: 120 },
     { type: "idee", titre: "Les autres mesures", texte: [
       "3/4 : trois temps, la valse. 6/8 : six croches, ressenties en deux groupes de trois. 12/8 : quatre groupes de trois, le slow blues.",
       "Plus rares : 5/4 (« Take Five ») ou 7/4 (« Money » de Pink Floyd), qu'on écoute en comptant pour sentir l'asymétrie.",

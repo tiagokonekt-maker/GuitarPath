@@ -30,7 +30,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-76" },
     { type: "a-toi", titre: "Dix phrases empruntées à ta voix",
-      consigne: "Fais tourner un accord de La mineur. Guitare muette, chante trois à cinq notes. Joue-les. À côté ? Rechante, corrige une seule note. Recommence avec une autre phrase, dix fois.",
+      consigne: "Fais tourner un accord de Am. Guitare muette, chante trois à cinq notes. Joue-les. À côté ? Rechante, corrige une seule note. Recommence avec une autre phrase, dix fois.",
       bpm: 66, minuteur: 180 },
     { type: "idee", titre: "La voix respire", texte: [
       "La main droite peut jouer sans fin, pas la voix. Quand tu chantes en jouant, tes phrases s'arrêtent parce que tu n'as plus d'air.",

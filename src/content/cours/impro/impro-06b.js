@@ -22,7 +22,7 @@ export default {
   id: "impro-06b", level: 9,
   title: "Vocabulaire jazz : 9e, 11e et pentatonique décalée",
   duration: 8,
-  gropiTip: "Sur un Lam7 qui sonne, joue Si (corde 1 case 7), puis La (corde 1 case 5) : la première flotte, la seconde conclut. Garde la 9 pour les phrases qui doivent relancer.",
+  gropiTip: "Sur un Am7 qui sonne, joue Si (corde 1 case 7), puis La (corde 1 case 5) : la première flotte, la seconde conclut. Garde la 9 pour les phrases qui doivent relancer.",
   cartes: [
     { type: "idee", titre: "Au-delà de l'accord", texte: [
       "La 9e et la 11e colorent un accord sans le contredire. Sur Am7 : Si (9e) et Ré (11e).",
@@ -44,7 +44,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-piege-lot4" },
     { type: "a-toi", titre: "Am7 en couleurs",
-      consigne: "Fais tourner Am7 (en boucle, ou la Jam en Modal Dorien, tonalité La). Une minute en La pentatonique mineure, puis la tab en Mi pentatonique mineure, qui finit sur la 9e. Laquelle sonne plus ouverte ? Puis improvise en passant de l'une à l'autre.",
+      consigne: "Fais tourner Am7 (en boucle, ou « Improviser » en Modal Dorien, tonalité La). Une minute en La pentatonique mineure, puis la tab en Mi pentatonique mineure, qui finit sur la 9e. Laquelle sonne plus ouverte ? Puis improvise en passant de l'une à l'autre.",
       bloc: LICK_MI_PENTA, bpm: 70, minuteur: 180 },
     { type: "recap", points: [
       "La 9e et la 11e colorent sans conclure : finir sur la 9 laisse flotter.",

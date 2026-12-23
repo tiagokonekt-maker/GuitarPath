@@ -14,12 +14,12 @@ export default {
     { type: "question", quizId: "q-rhy-65" },
     { type: "idee", titre: "Lire une grille", texte: [
       "Une case, une mesure. Une barre oblique dans une case : deux accords, deux temps chacun. Le signe % : on rejoue la mesure d'avant.",
-      "| Sol | % | Do / Ré | Sol | se lit donc : deux mesures de Sol, une mesure partagée entre Do et Ré, une mesure de Sol.",
+      "| G | % | C / D | G | se lit donc : deux mesures de G, une mesure partagée entre C et D, une mesure de G.",
     ] },
     { type: "question", quizId: "q-rhy-66" },
     { type: "a-toi", titre: "Lis et joue",
-      consigne: "| Sol | % | Do / Ré | Sol |, quatre fois de suite. Un coup par temps au premier tour. Change de rythmique aux tours suivants, sans jamais t'arrêter.",
-      bloc: { type: "tab", caption: "La grille, mesure par mesure : Sol, Sol, Do puis Ré, Sol", text: "Tab — mesure 1 : Sol (3-2-0-0-0-3) ; mesure 2 : Sol (3-2-0-0-0-3) ; mesure 3 : Do (x-3-2-0-1-0) puis Ré (x-x-0-2-3-2) ; mesure 4 : Sol (3-2-0-0-0-3).", data: { lines: [
+      consigne: "| G | % | C / D | G |, quatre fois de suite. Un coup par temps au premier tour. Change de rythmique aux tours suivants, sans jamais t'arrêter.",
+      bloc: { type: "tab", caption: "La grille, mesure par mesure : G, G, C puis D, G", text: "Tab — mesure 1 : G (3-2-0-0-0-3) ; mesure 2 : G (3-2-0-0-0-3) ; mesure 3 : C (x-3-2-0-1-0) puis D (x-x-0-2-3-2) ; mesure 4 : G (3-2-0-0-0-3).", data: { lines: [
       "e|-3-------|-3-------|-0---2---|-3-------|",
       "B|-0-------|-0-------|-1---3---|-0-------|",
       "G|-0-------|-0-------|-0---2---|-0-------|",
@@ -38,7 +38,7 @@ export default {
     ] },
     { type: "question", quizId: "q-rhy-67" },
     { type: "a-toi", titre: "Un partenaire patient",
-      consigne: "Personne sous la main ? Ouvre la Jam Session dans Pratique, ou enregistre une grille. Tour 1 : accords. Tour 2 : triades aiguës, peu de coups. Tour 3 : une phrase courte dans chaque trou. Tour 4 : ne joue pas, écoute.",
+      consigne: "Personne sous la main ? Ouvre « Improviser » dans Pratique, ou enregistre une grille. Tour 1 : accords. Tour 2 : triades aiguës, peu de coups. Tour 3 : une phrase courte dans chaque trou. Tour 4 : ne joue pas, écoute.",
       minuteur: 240 },
     { type: "recap", points: [
       "Cherche la place libre : une autre hauteur, un autre rythme, un autre moment.",
@@ -51,6 +51,6 @@ export default {
 
 export const quiz = [
   {id:"q-rhy-65",courseId:"rhythm",lessonId:"rhy-jouer-ensemble-01",lvl:3,q:"L'autre guitare gratte des accords ouverts en croches. Que joues-tu pour que l'ensemble gagne en relief ?",o:["Les mêmes accords, plus fort", "Des triades aiguës, deux coups par mesure", "Les mêmes accords, avec un médiator plus dur", "Des accords ouverts, en doubles croches"],a:1,exp:"Autre hauteur, autre densité : chaque guitare s'entend. Doubler la même partie ne fait qu'épaissir le son.",xp:40},
-  {id:"q-rhy-66",courseId:"rhythm",lessonId:"rhy-jouer-ensemble-01",lvl:3,q:"Tu lis | La mineur | % | Fa / Sol | Do | en mesure à quatre temps. Combien de temps joues-tu La mineur ?",o:["2 temps", "4 temps", "8 temps", "12 temps"],a:2,exp:"Le signe % répète la mesure : deux mesures de quatre temps. Fa et Sol, eux, n'ont que deux temps chacun.",xp:40},
+  {id:"q-rhy-66",courseId:"rhythm",lessonId:"rhy-jouer-ensemble-01",lvl:3,q:"Tu lis | Am | % | F / G | C | en mesure à quatre temps. Combien de temps joues-tu Am ?",o:["2 temps", "4 temps", "8 temps", "12 temps"],a:2,exp:"Le signe % répète la mesure : deux mesures de quatre temps. F et G, eux, n'ont que deux temps chacun.",xp:40},
   {id:"q-rhy-67",courseId:"rhythm",lessonId:"rhy-jouer-ensemble-01",lvl:3,q:"Au milieu du couplet, tu ne sais plus où tu en es. Quel est ton premier réflexe ?",o:["T'arrêter et chercher la bonne mesure", "Garder la pulsation, cordes étouffées", "Rejouer le couplet depuis le début", "Tenir le dernier accord jusqu'à la fin"],a:1,exp:"Le rythme continue, personne n'entend l'accident. Pendant ce temps, la basse te redit où en est la grille.",xp:40},
 ];

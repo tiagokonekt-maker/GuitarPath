@@ -21,13 +21,13 @@ import {
 import { ChordDiagram } from "../../diagrams.jsx";
 import { playTab, stopAll, unlockAudio } from "../../audioEngine.js";
 import { MORCEAUX, morceauParId } from "../../morceaux/catalogue.js";
-import { FORMES_ACCORDS, nomAccord } from "../../morceaux/accords.js";
+import { FORMES_ACCORDS } from "../../morceaux/accords.js";
 import {
   NIVEAUX, TYPES, VITESSE_MIN, VITESSE_MAX,
   analyserMorceau, preparerLecture, positionCourante, bpmEffectif, filtrerMorceaux, texteEvenement, tempsDeMesure,
 } from "../../morceaux/morceaux.js";
 
-const CORDES_LABELS = ["e", "B", "G", "D", "A", "E"];   // corde 1 en haut, comme à l'écrit
+const CORDES_LABELS = ["mi", "Si", "Sol", "Ré", "La", "Mi"];   // corde 1 en haut, comme à l'écrit
 const LARGEUR_COL = 14;     // px par double-croche : une mesure de 4/4 = 224 px
 const HAUT_CORDE = 26;
 const HAUT_ENTETE = 22;     // numéros de mesure et noms d'accords
@@ -152,7 +152,7 @@ function TabLecture({ morceau, analyse, colCourante, debut, fin, C }) {
 
   return (
     <div style={{ display: "flex", border: `2px solid ${C.border}`, borderRadius: R.md, background: C.surface, overflow: "hidden" }}>
-      <div aria-hidden="true" style={{ flexShrink: 0, width: 22, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE }}>
+      <div aria-hidden="true" style={{ flexShrink: 0, width: 26, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE }}>
         {CORDES_LABELS.map((l, i) => (
           <div key={l + i} style={{ height: HAUT_CORDE, display: "flex", alignItems: "center", justifyContent: "center", fontSize: T.micro, fontWeight: 800, color: C.text3 }}>{l}</div>
         ))}
@@ -184,7 +184,7 @@ function TabLecture({ morceau, analyse, colCourante, debut, fin, C }) {
             <div key={"m" + m}>
               <div style={{ position: "absolute", top: 3, left: m * largeurMesure + 4, fontSize: T.micro, fontWeight: 700, color: C.text3, lineHeight: "14px", whiteSpace: "nowrap" }}>
                 {m + 1}
-                {morceau.grille?.[m] && <span style={{ marginLeft: 6, color: C.primaryInk, fontWeight: 800 }}>{nomAccord(morceau.grille[m])}</span>}
+                {morceau.grille?.[m] && <span style={{ marginLeft: 6, color: C.primaryInk, fontWeight: 800 }}>{morceau.grille[m]}</span>}
               </div>
               <div style={{ position: "absolute", top: HAUT_ENTETE + HAUT_CORDE / 2, height: HAUT_CORDE * 5 + 1.5, left: (m + 1) * largeurMesure - 1, width: 2, background: C.text3 }} />
             </div>
@@ -234,7 +234,7 @@ function Accords({ morceau, mesureCourante, C }) {
                 color: actif ? C.primaryD : C.text,
                 transition: "background-color var(--gr-dur-fast) ease, border-color var(--gr-dur-fast) ease",
               }}>
-                <span style={{ fontSize: T.micro, fontWeight: 600, color: C.text3, marginRight: 4 }}>{i + 1}</span>{nomAccord(s)}
+                <span style={{ fontSize: T.micro, fontWeight: 600, color: C.text3, marginRight: 4 }}>{i + 1}</span>{s}
               </li>
             );
           })}

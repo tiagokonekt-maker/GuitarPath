@@ -35,7 +35,7 @@ export default {
     ] },
     { type: "idee", titre: "Le dièse (#) : une case vers l'aigu", texte: [
       "Un dièse monte la note d'un demi-ton. Fa (corde 6, case 1) devient Fa# (corde 6, case 2).",
-      "Tu en joues déjà un : dans ton accord de Ré, le majeur pose Fa# (corde 1, case 2).",
+      "Tu en joues déjà un : dans ton accord de D, le majeur pose Fa# (corde 1, case 2).",
     ] },
     { type: "question", quizId: "q-base-10" },
     { type: "idee", titre: "Le bémol (♭) : une case vers le grave", texte: [

@@ -105,12 +105,12 @@ export function ChordPlayer() {
       {/* Choix de l'accord à ajouter */}
       <Card style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         <div>
-          <Eyebrow style={{ marginBottom: 8 }}>Fondamentale</Eyebrow>
+          <Eyebrow style={{ marginBottom: 8 }}>Accord</Eyebrow>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: 6 }}>
             {CHORD_ROOTS.map(code => (
               <Chip key={code} selected={root === code} onClick={() => setRoot(code)}
                 style={{ ...STYLE_CHOIX, minWidth: 0, padding: 0 }}>
-                {nomRacineAccord(code, quality)}
+                {nomRacineAccord(code, quality, "en")}
               </Chip>
             ))}
           </div>

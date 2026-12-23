@@ -22,7 +22,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-25" },
     { type: "a-toi", titre: "Atterrir sur Am7",
-      consigne: "Égrène les notes de Am7 de la tab en noires au clic, en montant puis en descendant. Puis, sur un Lam tenu ou en boucle, improvise dans la pentatonique, position 1 : chaque phrase finit sur La, Do, Mi ou Sol, au temps 1.",
+      consigne: "Égrène les notes de Am7 de la tab en noires au clic, en montant puis en descendant. Puis, sur un Am tenu ou en boucle, improvise dans la pentatonique, position 1 : chaque phrase finit sur La, Do, Mi ou Sol, au temps 1.",
       bloc: {
         type: "tab",
         caption: "Les notes de Am7 (La Do Mi Sol) dans la position 1 de la pentatonique, case 5",

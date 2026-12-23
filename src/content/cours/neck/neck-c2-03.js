@@ -8,7 +8,7 @@ export default {
   gropiTip: "Tu connais déjà la case 5 de la corde 4 : c'est le Sol qui sert à accorder la corde 3 à l'oreille. Pars de là pour remonter : La en case 7, Si en 9, Do en 10.",
   cartes: [
     { type: "idee", titre: "La corde des accords ouverts", texte: [
-      "Moins utilisée comme ancre que les cordes 6 et 5, la corde 4 est au cœur des accords ouverts Ré, Sol et Do.",
+      "Moins utilisée comme ancre que les cordes 6 et 5, la corde 4 est au cœur des accords ouverts D, G et C.",
       "Ses notes naturelles : Ré (0), Mi (2), Fa (3), Sol (5), La (7), Si (9), Do (10), Ré (12).",
     ], bloc: {
       type: "note_grid",
@@ -38,8 +38,8 @@ export default {
       "Sol (corde 6, case 3) devient Sol (corde 4, case 5). La (corde 6, case 5) devient La (corde 4, case 7).",
     ] },
     { type: "idee", titre: "Dans tes accords ouverts", texte: [
-      "Dans Ré, la corde 4 à vide est la fondamentale. Dans Sol, ce même Ré est la quinte.",
-      "Dans Do, la case 2 de la corde 4 donne Mi : la tierce de l'accord.",
+      "Dans D, la corde 4 à vide est la fondamentale. Dans G, ce même Ré est la quinte.",
+      "Dans C, la case 2 de la corde 4 donne Mi : la tierce de l'accord.",
     ] },
     { type: "question", quizId: "q-neck-p34-04" },
     { type: "a-toi", titre: "Tous les Sol des cordes graves",

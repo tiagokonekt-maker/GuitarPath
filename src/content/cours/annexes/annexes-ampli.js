@@ -23,7 +23,7 @@ export default {
       "Médiums : la présence. Les creuser donne un son impressionnant seul, qui disparaît dès que le groupe joue.",
     ] },
     { type: "a-toi", titre: "Ton clair, puis ton crunch",
-      consigne: "Volume bas, égaliseur à midi, gain au minimum : joue Mi mineur, Do, Sol, Ré, quatre coups par accord. Monte le gain peu à peu jusqu'à ce que les accords grognent quand tu grattes fort. Alterne gratté doux et gratté fort pour entendre le crunch réagir.",
+      consigne: "Volume bas, égaliseur à midi, gain au minimum : joue Em, C, G, D, quatre coups par accord. Monte le gain peu à peu jusqu'à ce que les accords grognent quand tu grattes fort. Alterne gratté doux et gratté fort pour entendre le crunch réagir.",
       bpm: 70, minuteur: 300 },
     { type: "question", quizId: "q-ampli-4-annexe" },
     { type: "idee", titre: "Overdrive ou distorsion ?", texte: [

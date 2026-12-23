@@ -29,7 +29,7 @@ export default {
     { type: "question", quizId: "q-impro-32" },
     { type: "recap", points: [
       "Improviser = faire des choix, même avec trois notes.",
-      "La, Do, Mi : les notes de La mineur, case 5 sur les cordes 6 et 5.",
+      "La, Do, Mi : les notes de Am, case 5 sur les cordes 6 et 5.",
       "Le rythme d'abord : varie quand tu joues, pas quoi.",
     ] },
   ],
@@ -38,6 +38,6 @@ export default {
 
 export const quiz = [
   {id:"q-impro-32",courseId:"impro",lessonId:"impro-intro-01",lvl:1,q:"Tu improvises avec trois notes seulement. Sur quoi porte d'abord ton attention ?",o:["Jouer le plus de notes possible","La vitesse d'exécution","Utiliser toute la gamme pentatonique","Le rythme et le placement des notes"],a:3,exp:"Se limiter à trois notes règle la question du choix : toute l'attention va à QUAND elles sont jouées, pas à lesquelles.",xp:25},
-  {id:"q-impro-33",courseId:"impro",lessonId:"impro-intro-01",lvl:1,q:"La, Do et Mi sont les trois notes de quel accord ?",o:["La mineur","Do majeur","Mi mineur","La majeur"],a:0,exp:"La, Do, Mi = La mineur (Am), l'accord vu dans Premiers pas. C'est pour ça qu'elles sonnent juste sur un fond en La mineur : ce sont les notes mêmes de l'accord. La majeur aurait Do# à la place de Do.",xp:25},
+  {id:"q-impro-33",courseId:"impro",lessonId:"impro-intro-01",lvl:1,q:"La, Do et Mi sont les trois notes de quel accord ?",o:["Am","C","Em","A"],a:0,exp:"La, Do, Mi = Am, l'accord vu dans Premiers pas. C'est pour ça qu'elles sonnent juste sur un fond en La mineur : ce sont les notes mêmes de l'accord. Un A aurait Do# à la place de Do.",xp:25},
   {id:"q-impro-36",courseId:"impro",lessonId:"impro-intro-01",lvl:1,q:"La est à la case 5 de la corde 6. Sur cette même corde, où trouves-tu Do ?",o:["Case 8","Case 7","Case 9","Case 3"],a:0,exp:"Do est 3 demi-tons au-dessus de La : 5 + 3 = 8. Tes trois notes tiennent sous la main : La (corde 6, case 5), Do (corde 6, case 8), Mi (corde 5, case 7).",xp:30},
 ];

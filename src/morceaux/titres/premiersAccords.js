@@ -1,9 +1,9 @@
 // Tocaí — morceaux/titres/premiersAccords.js
-// Premiers accords Sol – Mim – Do – Ré — exercice original écrit pour Tocaí.
+// Premiers accords Sol – Em – Do – Ré — exercice original écrit pour Tocaí.
 // Un grattage vers le bas sur chaque temps, un accord par mesure.
 export default {
   id: "premiers-accords",
-  titre: "Premiers accords : Sol – Mim – Do – Ré",
+  titre: "Premiers accords : G – Em – C – D",
   auteur: "Exercice original Tocaí",
   description: "Quatre accords ouverts, un grattage par temps : de quoi travailler les changements.",
   niveau: "debutant",

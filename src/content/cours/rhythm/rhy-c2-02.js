@@ -24,12 +24,12 @@ export default {
       "Le piège : un « et » qui arrive trop tôt ou trop tard. Le rythme boite.",
       "Compte à voix haute, sans accent sur les « et », en donnant exactement la même place à chaque syllabe. Ce que tu dis bien, ta main le joue bien.",
     ] },
-    { type: "a-toi", titre: "Noires, puis croches", consigne: "Sur La mineur, au clic : deux mesures de noires, deux mesures de croches, et ainsi de suite sans t'arrêter. Compte tout haut. Le clic reste le même : seule la densité change.", bloc: CROCHES, bpm: 70 },
+    { type: "a-toi", titre: "Noires, puis croches", consigne: "Sur Am, au clic : deux mesures de noires, deux mesures de croches, et ainsi de suite sans t'arrêter. Compte tout haut. Le clic reste le même : seule la densité change.", bloc: CROCHES, bpm: 70 },
     { type: "idee", titre: "Mélanger les deux", texte: [
       "Presque tous les rythmes mélangent noires et croches. Ici : « 1, 2 et, 3, 4 et ».",
       "Sur les noires, ta main remonte quand même, dans le vide. Le balancier reste régulier et tu choisis quand toucher les cordes.",
     ], bloc: MELANGE },
-    { type: "a-toi", titre: "Le mélange au clic", consigne: "Joue « 1, 2 et, 3, 4 et » pendant une minute sur La mineur. Puis inverse : « 1 et, 2, 3 et, 4 ». Enfin, invente ta propre mesure, dis-la à voix haute, et joue-la.", bloc: MELANGE, bpm: 70, minuteur: 60 },
+    { type: "a-toi", titre: "Le mélange au clic", consigne: "Joue « 1, 2 et, 3, 4 et » pendant une minute sur Am. Puis inverse : « 1 et, 2, 3 et, 4 ». Enfin, invente ta propre mesure, dis-la à voix haute, et joue-la.", bloc: MELANGE, bpm: 70, minuteur: 60 },
     { type: "question", quizId: "q-rhy-58" },
     { type: "recap", points: [
       "Croche = un demi-temps : deux par temps, huit par mesure de 4/4.",

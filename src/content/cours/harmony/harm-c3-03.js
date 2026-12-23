@@ -8,7 +8,7 @@ export default {
   gropiTip: "Dans un accord 7 (dominante), la 3e et la 7e sont toujours à un triton d'écart. Sur G7 : Si et Fa. Sur C7 : Mi et Sib. Sur D7 : Fa# et Do. Trouve l'une, l'autre est à 6 demi-tons.",
   cartes: [
     { type: "idee", titre: "Les notes qui parlent", texte: [
-      "Dans un accord de 7e, la fondamentale et la quinte posent la hauteur, sans plus. Joue Do et Sol : majeur, mineur, Do7 ? Impossible à dire.",
+      "Dans un accord de 7e, la fondamentale et la quinte posent la hauteur, sans plus. Joue Do et Sol : majeur, mineur, C7 ? Impossible à dire.",
       "Ajoute Mi : c'est majeur. Ajoute Si : c'est Cmaj7. La 3e et la 7e disent la qualité de l'accord. On les appelle les guide tones.",
     ] },
     { type: "idee", titre: "Les guide tones des 7e", texte: [

@@ -5,8 +5,8 @@
 
 const TAB_AM = {
   type: "tab",
-  caption: "La mineur en p-i-m-a : basse au pouce, puis cordes 3, 2, 1",
-  text: "Tab — La mineur : corde 5 à vide (pouce), corde 3 case 2 (index), corde 2 case 1 (majeur), corde 1 à vide (annulaire). Deux fois par mesure, en croches.",
+  caption: "Am en p-i-m-a : basse au pouce, puis cordes 3, 2, 1",
+  text: "Tab — Am : corde 5 à vide (pouce), corde 3 case 2 (index), corde 2 case 1 (majeur), corde 1 à vide (annulaire). Deux fois par mesure, en croches.",
   data: { lines: [
     "e|------0-------0-|",
     "B|----1-------1---|",
@@ -19,8 +19,8 @@ const TAB_AM = {
 
 const TAB_GRILLE = {
   type: "tab",
-  caption: "La mineur, Do, Sol, Mi mineur : seul le pouce change de corde",
-  text: "Tab — une mesure par accord, p-i-m-a deux fois. La mineur : basse corde 5 à vide. Do : basse corde 5 case 3. Sol : basse corde 6 case 3, corde 1 case 3. Mi mineur : basse corde 6 à vide, cordes aiguës à vide.",
+  caption: "Am, C, G, Em : seul le pouce change de corde",
+  text: "Tab — une mesure par accord, p-i-m-a deux fois. Am : basse corde 5 à vide. C : basse corde 5 case 3. G : basse corde 6 case 3, corde 1 case 3. Em : basse corde 6 à vide, cordes aiguës à vide.",
   data: { lines: [
     "e|------0-------0-|------0-------0-|------3-------3-|------0-------0-|",
     "B|----1-------1---|----1-------1---|----0-------0---|----0-------0---|",
@@ -46,20 +46,20 @@ export default {
       "L'index, le majeur et l'annulaire tirent leur corde vers la paume, sans la soulever. Pas de médiator : c'est la pulpe du doigt qui fait sonner.",
     ] },
     { type: "question", quizId: "q-rhy-pima-01-lot3" },
-    { type: "idee", titre: "Le motif p-i-m-a sur La mineur", texte: [
-      "Plaque La mineur. Le pouce joue la corde 5 à vide, la fondamentale. Puis i, m et a montent : cordes 3, 2 et 1.",
+    { type: "idee", titre: "Le motif p-i-m-a sur Am", texte: [
+      "Plaque Am. Le pouce joue la corde 5 à vide, la fondamentale. Puis i, m et a montent : cordes 3, 2 et 1.",
       "Quatre notes égales en croches, deux motifs par mesure : p-i-m-a, p-i-m-a.",
     ], bloc: TAB_AM },
     { type: "a-toi", titre: "p-i-m-a au clic",
-      consigne: "La mineur, motif p-i-m-a deux fois par mesure, au clic à 60 : deux notes par clic. Chaque note au même volume, le pouce ne cogne pas plus fort que les autres doigts.",
+      consigne: "Am, motif p-i-m-a deux fois par mesure, au clic à 60 : deux notes par clic. Chaque note au même volume, le pouce ne cogne pas plus fort que les autres doigts.",
       bloc: TAB_AM, bpm: 60, minuteur: 120 },
     { type: "idee", titre: "Le pouce cherche la basse", texte: [
-      "Chaque accord a sa basse : la corde 5 à vide pour La mineur, Do (corde 5 case 3) pour Do, Sol (corde 6 case 3) pour Sol, la corde 6 à vide pour Mi mineur.",
+      "Chaque accord a sa basse : la corde 5 à vide pour Am, Do (corde 5 case 3) pour C, Sol (corde 6 case 3) pour G, la corde 6 à vide pour Em.",
       "La main droite ne change pas : seul le pouce saute de corde. L'index, le majeur et l'annulaire restent sur les cordes 3, 2 et 1.",
     ], bloc: TAB_GRILLE },
     { type: "question", quizId: "q-rhy-pima-02-lot3" },
     { type: "a-toi", titre: "La grille aux doigts",
-      consigne: "La mineur, Do, Sol, Mi mineur : une mesure chacun, p-i-m-a deux fois, au clic à 60. Prépare la basse suivante pendant le dernier « a » de la mesure.",
+      consigne: "Am, C, G, Em : une mesure chacun, p-i-m-a deux fois, au clic à 60. Prépare la basse suivante pendant le dernier « a » de la mesure.",
       bloc: TAB_GRILLE, bpm: 60, minuteur: 180 },
     { type: "question", quizId: "q-rhy-pima-03-lot3" },
     { type: "recap", points: [
@@ -73,6 +73,6 @@ export default {
 
 export const quiz = [
   {id:"q-rhy-pima-01-lot3",courseId:"rhythm",lessonId:"rhy-doigts-01",lvl:1,q:"Avec la règle « un doigt par corde », quel doigt joue la corde 2 ?",o:["Le majeur (m)","L'index (i)","L'annulaire (a)","Le pouce (p)"],a:0,exp:"L'index sur la corde 3, le majeur sur la corde 2, l'annulaire sur la corde 1 ; le pouce garde les basses.",xp:25},
-  {id:"q-rhy-pima-02-lot3",courseId:"rhythm",lessonId:"rhy-doigts-01",lvl:2,q:"Tu passes de La mineur à Sol en arpège p-i-m-a. Qu'est-ce qui change à la main droite ?",o:["Le pouce passe de la corde 5 à la 6","L'index passe de la corde 3 à la 4","Les trois doigts descendent d'une corde","Rien, le pouce reste sur la corde 5"],a:0,exp:"La basse de Sol est sur la corde 6, case 3 : seul le pouce se déplace. L'index, le majeur et l'annulaire restent sur les cordes 3, 2 et 1.",xp:30},
+  {id:"q-rhy-pima-02-lot3",courseId:"rhythm",lessonId:"rhy-doigts-01",lvl:2,q:"Tu passes de Am à G en arpège p-i-m-a. Qu'est-ce qui change à la main droite ?",o:["Le pouce passe de la corde 5 à la 6","L'index passe de la corde 3 à la 4","Les trois doigts descendent d'une corde","Rien, le pouce reste sur la corde 5"],a:0,exp:"La basse de G est sur la corde 6, case 3 : seul le pouce se déplace. L'index, le majeur et l'annulaire restent sur les cordes 3, 2 et 1.",xp:30},
   {id:"q-rhy-pima-03-lot3",courseId:"rhythm",lessonId:"rhy-doigts-01",lvl:2,q:"En arpège p-i-m-a, ta basse sonne bien plus fort que les trois autres notes. Que corriges-tu ?",o:["Le pouce attaque plus doucement","L'index tire plus fort que les autres","Tu joues la basse avec l'index","Tu grattes la basse au médiator"],a:0,exp:"Un arpège sonne quand ses notes sont égales : on dose l'attaque du pouce plutôt que de forcer les autres doigts.",xp:30},
 ];

@@ -344,7 +344,7 @@ test("degree_chart : chaque case de chaque tableau joue quelque chose de juste",
 
 test("circle_of_fifths : les 24 tonalités jouent leur accord de tonique", () => {
   const MAJ = ["Do", "Sol", "Ré", "La", "Mi", "Si", "Fa#", "Réb", "Lab", "Mib", "Sib", "Fa"];
-  const MIN = ["Lam", "Mim", "Sim", "Fa#m", "Do#m", "Sol#m", "Ré#m", "Sibm", "Fam", "Dom", "Solm", "Rém"];
+  const MIN = ["La m", "Mi m", "Si m", "Fa# m", "Do# m", "Sol# m", "Ré# m", "Sib m", "Fa m", "Do m", "Sol m", "Ré m"];
   MAJ.forEach((nom, i) => {
     const notes = accordDuCercle(nom);
     const r = (i * 7) % 12;

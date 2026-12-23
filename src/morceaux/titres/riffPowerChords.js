@@ -1,12 +1,12 @@
 // Tocaí — morceaux/titres/riffPowerChords.js
 // Riff power chords — riff original écrit pour Tocaí.
-// Mi5 (0-2), Sol5 (3-5), La5 (5-7) sur les cordes 6 et 5 ; Ré5 (5-7) et
-// La5 à vide (0-2) sur les cordes 5 et 4.
+// E5 (0-2), G5 (3-5), A5 (5-7) sur les cordes 6 et 5 ; D5 (5-7) et
+// A5 à vide (0-2) sur les cordes 5 et 4.
 export default {
   id: "riff-power-chords",
   titre: "Riff power chords",
   auteur: "Riff original Tocaí",
-  description: "Mi5 en croches, puis Sol5, La5 et Ré5 : la même forme à deux doigts qui glisse sur le manche.",
+  description: "E5 en croches, puis G5, A5 et D5 : la même forme à deux doigts qui glisse sur le manche.",
   niveau: "debutant",
   type: "riff",
   tempo: 96,

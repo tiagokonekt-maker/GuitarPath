@@ -5,7 +5,7 @@ export default {
   id: "scales-c5-01", level: 8,
   title: "Ionien — la lumière pure (= majeur)",
   duration: 7,
-  gropiTip: "Improvise en Do ionien sur une boucle Do-Fa-Sol et termine chaque phrase sur une note de l'accord de Do (Do, Mi ou Sol). C'est ce repos qui donne à l'ionien sa stabilité.",
+  gropiTip: "Improvise en Do ionien sur une boucle C – F – G et termine chaque phrase sur une note de l'accord de C (Do, Mi ou Sol). C'est ce repos qui donne à l'ionien sa stabilité.",
   cartes: [
     { type: "idee", titre: "Le premier mode", texte: [
       "L'ionien, c'est la gamme que tu connais depuis longtemps : 1-2-3-4-5-6-7, en Do : Do, Ré, Mi, Fa, Sol, La, Si. Aucune note altérée.",

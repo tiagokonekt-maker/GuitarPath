@@ -43,7 +43,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-10" },
     { type: "a-toi", titre: "Trois arrivées sur Do",
-      consigne: "Fais tourner un Lam (en boucle, ou la Jam en Blues mineur, tonalité La). Joue la tab : Si → Do, Do# → Do, puis l'enclosure, chaque Do sur un temps fort. Ensuite, improvise dans la pentatonique et glisse une approche avant chaque fin de phrase.",
+      consigne: "Fais tourner un Am (en boucle, ou « Improviser » en Blues mineur, tonalité La). Joue la tab : Si → Do, Do# → Do, puis l'enclosure, chaque Do sur un temps fort. Ensuite, improvise dans la pentatonique et glisse une approche avant chaque fin de phrase.",
       bloc: APPROCHES_DO, bpm: 70, minuteur: 180 },
     { type: "recap", points: [
       "Une approche est à un demi-ton de la cible, juste avant elle.",

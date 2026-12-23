@@ -21,11 +21,11 @@ const estA = (n, r, num, dt) => n && n.pc === (r.pc + dt) % 12 && n.l === (r.l +
 const OUVERT = { 6: 4, 5: 9, 4: 2, 3: 7, 2: 11, 1: 4 };
 const MAJ = [0, 2, 4, 5, 7, 9, 11];
 const INTERV = { "seconde majeure": [2, 2], "tierce mineure": [3, 3], "tierce majeure": [3, 4], "quarte juste": [4, 5], "quinte juste": [5, 7], "sixte mineure": [6, 8], "sixte majeure": [6, 9], "septième mineure": [7, 10], "septième majeure": [7, 11] };
-const TRIADE = { "majeur": [[3, 4], [5, 7]], "mineur": [[3, 3], [5, 7]], "diminué": [[3, 3], [5, 6]], "augmenté": [[3, 4], [5, 8]] };
+const TRIADE = { "": [[3, 4], [5, 7]], m: [[3, 3], [5, 7]], dim: [[3, 3], [5, 6]], aug: [[3, 4], [5, 8]] };
 const SEPT = { maj7: [[3, 4], [5, 7], [7, 11]], m7: [[3, 3], [5, 7], [7, 10]], "7": [[3, 4], [5, 7], [7, 10]], "m7♭5": [[3, 3], [5, 6], [7, 10]], dim7: [[3, 3], [5, 6], [7, 9]] };
 const ARMURE = { "Do": "Aucune altération", "Sol": "1 dièse", "Ré": "2 dièses", "La": "3 dièses", "Mi": "4 dièses", "Si": "5 dièses", "Fa#": "6 dièses", "Fa": "1 bémol", "Sib": "2 bémols", "Mib": "3 bémols", "Lab": "4 bémols", "Réb": "5 bémols" };
 const MODE = { dorien: [6, 9], phrygien: [2, 1], lydien: [4, 6], mixolydien: [7, 10] };
-const QUAL_DEGRE = ["majeur", "mineur", "mineur", "majeur", "majeur", "mineur", "diminué"];
+const QUAL_DEGRE = ["", "m", "m", "", "", "m", "dim"];
 const NOMS_DEGRES = ["tonique", "sus-tonique", "médiante", "sous-dominante", "dominante", "sus-dominante", "sensible"];
 
 const TONE = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
@@ -82,23 +82,23 @@ function verifier(fid, niv, q) {
   }
   if (fid === "relative-mineure") { m = /relative mineure de (\S+) majeur/.exec(q.q); return estA(lire(bonne.replace(" mineur", "")), lire(m[1]), 6, 9) ? null : `relative de ${m[1]} ≠ ${bonne}`; }
   if (fid === "triades") {
-    m = /notes de (\S+) (majeur|mineur|diminué|augmenté) \?/.exec(q.q); const r = lire(m[1]), ns = bonne.split(" - ").map(lire);
-    const ok = ns.length === 3 && ns[0].pc === r.pc && TRIADE[m[2]].every(([k, d], i) => estA(ns[i + 1], r, k, d));
-    return ok ? null : `${m[1]} ${m[2]} ≠ ${bonne}`;
+    m = /notes de l'accord (\S+) \?/.exec(q.q); const { note: r, type } = lireEn(m[1]), ns = bonne.split(" - ").map(lire);
+    const ok = ns.length === 3 && ns[0].pc === r.pc && ns[0].l === r.l && TRIADE[type].every(([k, d], i) => estA(ns[i + 1], r, k, d));
+    return ok ? null : `${m[1]} ≠ ${bonne}`;
   }
   if (fid === "accords-7") {
-    m = /notes de (\S+) \(/.exec(q.q); const { note: r, type } = lireEn(m[1]), ns = bonne.split(" - ").map(lire);
+    m = /notes de (\S+) \?/.exec(q.q); const { note: r, type } = lireEn(m[1]), ns = bonne.split(" - ").map(lire);
     const ok = ns.length === 4 && ns[0].pc === r.pc && ns[0].l === r.l && SEPT[type].every(([k, d], i) => estA(ns[i + 1], r, k, d));
     return ok ? null : `${m[1]} ≠ ${bonne}`;
   }
   if (fid === "guide-tones") {
-    m = /guide tones de (\S+) \(/.exec(q.q); const { note: r, type } = lireEn(m[1]); const [t, s] = bonne.split(" et ").map(lire);
+    m = /guide tones de (\S+) \?/.exec(q.q); const { note: r, type } = lireEn(m[1]); const [t, s] = bonne.split(" et ").map(lire);
     return estA(t, r, 3, SEPT[type][0][1]) && estA(s, r, 7, SEPT[type][2][1]) ? null : `guide tones de ${m[1]} ≠ ${bonne}`;
   }
   if (fid === "accords-de-la-gamme") {
     m = /En (\S+) majeur, quel accord se trouve sur le (\d)e degré/.exec(q.q); const k = +m[2] - 1;
-    const [n, qual] = bonne.split(" ");
-    return estA(lire(n), lire(m[1]), k + 1, MAJ[k]) && qual === QUAL_DEGRE[k] ? null : `degré ${k + 1} de ${m[1]} ≠ ${bonne}`;
+    const { note: n, type: qual } = lireEn(bonne);
+    return estA(n, lire(m[1]), k + 1, MAJ[k]) && qual === QUAL_DEGRE[k] ? null : `degré ${k + 1} de ${m[1]} ≠ ${bonne}`;
   }
   if (fid.startsWith("mode-")) {
     m = /caractéristique de (\S+) (\S+) \?/.exec(q.q); const [num, dt] = MODE[m[2]];

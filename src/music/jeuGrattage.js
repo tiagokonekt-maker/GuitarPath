@@ -40,16 +40,16 @@ export const POSITIONS = {
 
 /** Nom affiché de chaque position. */
 export const NOMS_ACCORDS = {
-  "sol": "Sol", "re": "Ré", "la": "La", "mi": "Mi", "do": "Do", "fa": "Fa", "la-m": "La m", "mi-m": "Mi m", "re-m": "Ré m",
-  "re-m6": "Ré m6", "sol-m6": "Sol m6", "la-7": "La 7", "la-m-barre": "La m (barré)", "sol-barre": "Sol (barré)",
-  "re-9": "Ré 9", "sol-9": "Sol 9", "fa-flamenco": "Fa", "do-flamenco": "Do", "mi-flamenco": "Mi",
+  "sol": "G", "re": "D", "la": "A", "mi": "E", "do": "C", "fa": "F", "la-m": "Am", "mi-m": "Em", "re-m": "Dm",
+  "re-m6": "Dm6", "sol-m6": "Gm6", "la-7": "A7", "la-m-barre": "Am (barré)", "sol-barre": "G (barré)",
+  "re-9": "D9", "sol-9": "G9", "fa-flamenco": "F", "do-flamenco": "C", "mi-flamenco": "E",
 };
 /** Position écrite du Mi grave au Mi aigu : « x x 4 5 5 5 ». */
 export const ecrirePosition = (id) => POSITIONS[id].map(f => f ?? "x").join(" ");
 
 const OUVERTS = [
-  { id: "suite-sol", nom: "Sol · Ré · Mi m · Do", grille: ["sol", "re", "mi-m", "do"] },
-  { id: "suite-la-m", nom: "La m · Fa · Do · Sol", grille: ["la-m", "fa", "do", "sol"] },
+  { id: "suite-sol", nom: "G · D · Em · C", grille: ["sol", "re", "mi-m", "do"] },
+  { id: "suite-la-m", nom: "Am · F · C · G", grille: ["la-m", "fa", "do", "sol"] },
   ...["sol", "re", "la", "mi", "do", "fa", "la-m", "mi-m", "re-m"].map(id => ({ id, nom: NOMS_ACCORDS[id], grille: [id] })),
 ];
 
@@ -64,27 +64,27 @@ export const STYLES = {
   pompe: {
     guitare: "acier",
     accords: [
-      { id: "pompe-suite", nom: "Ré m6 · Sol m6 · La 7", grille: ["re-m6", "re-m6", "sol-m6", "sol-m6", "la-7", "la-7", "re-m6", "re-m6"] },
-      { id: "pompe-re", nom: "Ré m6", grille: ["re-m6"] },
+      { id: "pompe-suite", nom: "Dm6 · Gm6 · A7", grille: ["re-m6", "re-m6", "sol-m6", "sol-m6", "la-7", "la-7", "re-m6", "re-m6"] },
+      { id: "pompe-re", nom: "Dm6", grille: ["re-m6"] },
     ],
   },
   skank: {
     guitare: "acier",
     accords: [
-      { id: "skank-suite", nom: "La m · Sol", grille: ["la-m-barre", "la-m-barre", "sol-barre", "sol-barre"] },
-      { id: "skank-la", nom: "La m", grille: ["la-m-barre"] },
+      { id: "skank-suite", nom: "Am · G", grille: ["la-m-barre", "la-m-barre", "sol-barre", "sol-barre"] },
+      { id: "skank-la", nom: "Am", grille: ["la-m-barre"] },
     ],
   },
   funk: {
     guitare: "acier",
     accords: [
-      { id: "funk-suite", nom: "Ré 9 · Sol 9", grille: ["re-9", "re-9", "re-9", "re-9", "sol-9", "sol-9", "re-9", "re-9"] },
-      { id: "funk-re", nom: "Ré 9", grille: ["re-9"] },
+      { id: "funk-suite", nom: "D9 · G9", grille: ["re-9", "re-9", "re-9", "re-9", "sol-9", "sol-9", "re-9", "re-9"] },
+      { id: "funk-re", nom: "D9", grille: ["re-9"] },
     ],
   },
   solea: {
     guitare: "nylon",
-    accords: [{ id: "solea", nom: "Fa · Do · Fa · Mi", grille: ["fa-flamenco", "do-flamenco", "fa-flamenco", "mi-flamenco"] }],
+    accords: [{ id: "solea", nom: "F · C · F · E", grille: ["fa-flamenco", "do-flamenco", "fa-flamenco", "mi-flamenco"] }],
   },
 };
 

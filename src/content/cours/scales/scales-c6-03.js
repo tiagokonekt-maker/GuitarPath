@@ -8,7 +8,7 @@ export default {
   gropiTip: "Mini-routine : sur une vamp Am7, joue 2 tours en pentatonique mineure, 2 en éolien, puis 2 en dorien. Note la couleur que ton oreille préfère : c'est comme ça que l'instinct se construit.",
   cartes: [
     { type: "idee", titre: "1. La tonalité", texte: [
-      "Repère l'accord sur lequel la grille revient et se termine. Do ? Tu es sans doute en Do majeur. Am ? En La mineur.",
+      "Repère l'accord sur lequel la grille revient et se termine. C ? Tu es sans doute en Do majeur. Am ? En La mineur.",
       "Tu tiens ta gamme par défaut : la majeure ou la mineure naturelle de cette tonique.",
     ] },
     { type: "idee", titre: "2. Une tonalité, une gamme", texte: [

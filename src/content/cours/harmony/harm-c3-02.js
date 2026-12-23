@@ -27,11 +27,11 @@ export default {
     ], bloc: { type: "chord_diagram", caption: "D7 — accord dominante (× × 0 2 1 2)", data: { name: "D7", frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], startFret: 1 } } },
     { type: "idee", titre: "Le triton qui se résout", texte: [
       "Entre la 3e et la 7e d'une dominante, il y a toujours un triton. Dans G7 : Si et Fa, 6 demi-tons.",
-      "Vers Do, Si monte d'un demi-ton sur Do et Fa descend d'un demi-ton sur Mi. Ces deux petits pas rendent V7 → I si satisfaisant.",
+      "Vers C, Si monte d'un demi-ton sur Do et Fa descend d'un demi-ton sur Mi. Ces deux petits pas rendent V7 → I si satisfaisant.",
     ] },
     { type: "question", quizId: "q-harm-06" },
     { type: "a-toi", titre: "Les trois sur Do",
-      consigne: "Forme de La barrée en case 3 : Cmaj7, C7, Cm7. À chaque accord, une seule note descend d'un demi-ton. Quatre temps chacun, nomme le type à voix haute. Puis joue-les dans le désordre, yeux fermés.",
+      consigne: "Forme de A barrée en case 3 : Cmaj7, C7, Cm7. À chaque accord, une seule note descend d'un demi-ton. Quatre temps chacun, nomme le type à voix haute. Puis joue-les dans le désordre, yeux fermés.",
       bloc: { type: "tab", caption: "Cmaj7 (x35453), C7 (x35353), Cm7 (x35343)", text: "Tab — Cmaj7 : x-3-5-4-5-3 ; C7 : x-3-5-3-5-3 ; Cm7 : x-3-5-3-4-3, de la corde 6 à la corde 1.", data: { lines: [
       "e|-3---|-3---|-3---|",
       "B|-5---|-5---|-4---|",

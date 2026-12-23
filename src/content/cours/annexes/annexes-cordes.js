@@ -29,7 +29,7 @@ export default {
     ] },
     { type: "question", quizId: "q-cordes-2-annexe" },
     { type: "a-toi", titre: "Tends, réaccorde, recommence",
-      consigne: "Cordes neuves posées : accorde avec l'accordeur, puis tire doucement chaque corde vers le haut, au milieu du manche. Réaccorde. Refais-le deux fois. Joue ensuite Mi mineur et Sol pendant une minute et contrôle l'accord : il doit à peine bouger.",
+      consigne: "Cordes neuves posées : accorde avec l'accordeur, puis tire doucement chaque corde vers le haut, au milieu du manche. Réaccorde. Refais-le deux fois. Joue ensuite Em et G pendant une minute et contrôle l'accord : il doit à peine bouger.",
       minuteur: 300 },
     { type: "question", quizId: "q-cordes-3-annexe" },
     { type: "recap", points: [

@@ -1,6 +1,6 @@
 // Tocaí — morceaux/titres/canonPachelbel.js
 // Canon de Pachelbel — grille d'accords du Canon en Ré de Johann Pachelbel
-// (mort en 1706), transposée en Do : Do – Sol – Lam – Mim – Fa – Do – Fa – Sol.
+// (mort en 1706), transposée en Do : Do – Sol – Am – Em – Fa – Do – Fa – Sol.
 // Licence : domaine public. Arpège original Tocaí (aucun arrangement repris).
 // Fa en petite forme (xx3211), sans grand barré.
 export default {

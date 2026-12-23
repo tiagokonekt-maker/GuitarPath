@@ -35,7 +35,7 @@ export default {
     }, bpm: 50 },
     { type: "question", quizId: "q-base-13" },
     { type: "idee", titre: "Tension, puis résolution", texte: [
-      "La musique tonale vit d'un cycle : tension, puis détente. Un accord tendu appelle un accord stable : après Sol, l'oreille attend Do.",
+      "La musique tonale vit d'un cycle : tension, puis détente. Un accord tendu appelle un accord stable : après G, l'oreille attend C.",
       "Sans dissonance, pas de tension ; sans tension, pas d'émotion. Le but n'est pas d'éviter la dissonance, mais de la mener quelque part.",
     ] },
     { type: "question", quizId: "q-harm-56" },
@@ -45,7 +45,7 @@ export default {
     ] },
     { type: "recap", points: [
       "Consonance = stabilité (octave, quinte), dissonance = tension (seconde, triton, septième).",
-      "La tension se résout vers un accord stable, comme Sol vers Do.",
+      "La tension se résout vers un accord stable, comme G vers C.",
       "Ce qui sonne tendu dépend du style et de l'époque.",
     ] },
   ],

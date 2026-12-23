@@ -40,7 +40,7 @@ export default {
       "Avec les ancres et leurs voisines, chaque note se trouve en moins de deux secondes.",
     ] },
     { type: "idee", titre: "Le nom de tes barrés", texte: [
-      "Un barré en forme de Mi prend le nom de la note sous l'index, sur la corde 6. Barré en case 5 : La majeur. En case 7 : Si majeur.",
+      "Un barré en forme de E prend le nom de la note sous l'index, sur la corde 6. Barré en case 5 : A. En case 7 : B.",
       "Connaître cette corde, c'est transposer n'importe quel barré.",
     ] },
     { type: "question", quizId: "q-neck-42" },
@@ -51,14 +51,14 @@ export default {
     { type: "recap", points: [
       "Corde 6 : Mi 0, Fa 1, Sol 3, La 5, Si 7, Do 8, Ré 10, Mi 12.",
       "Mi-Fa et Si-Do sont collés (une case) ; ailleurs, deux cases.",
-      "Un barré en forme de Mi porte le nom de sa note sur la corde 6.",
+      "Un barré en forme de E porte le nom de sa note sur la corde 6.",
     ] },
   ],
   quiz: ["q-base-16","q-neck-03","q-neck-42","q-neck-p34-02"],
 };
 
 export const quiz = [
-  {id:"q-base-16",courseId:"neck",lessonId:"neck-c2-01",lvl:2,q:"Sur la corde de Mi grave (corde 6), quelle note trouve-t-on case 3 ?",o:["Fa","La","Fa#","Sol"],a:3,exp:"Depuis Mi à vide : case 1 Fa, case 2 Fa#, case 3 Sol. C'est cette corde qui porte la fondamentale des accords barrés en forme de Mi.",xp:35},
-  {id:"q-neck-42",courseId:"neck",lessonId:"neck-c2-01",lvl:2,q:"Un accord barré en forme de Mi, barré à la case 8, donne quel accord majeur ?",o:["Do majeur","Si majeur","Ré majeur","La majeur"],a:0,exp:"En forme de Mi, la fondamentale est sur la corde 6, sous le barré. Corde 6 case 8 = Do : c'est un Do majeur. Case 5 donnerait La, case 7 Si, case 10 Ré.",xp:40},
+  {id:"q-base-16",courseId:"neck",lessonId:"neck-c2-01",lvl:2,q:"Sur la corde de Mi grave (corde 6), quelle note trouve-t-on case 3 ?",o:["Fa","La","Fa#","Sol"],a:3,exp:"Depuis Mi à vide : case 1 Fa, case 2 Fa#, case 3 Sol. C'est cette corde qui porte la fondamentale des accords barrés en forme de E.",xp:35},
+  {id:"q-neck-42",courseId:"neck",lessonId:"neck-c2-01",lvl:2,q:"Un accord barré en forme de E, barré à la case 8, donne quel accord majeur ?",o:["C","B","D","A"],a:0,exp:"En forme de E, la fondamentale est sur la corde 6, sous le barré. Corde 6 case 8 = Do : c'est un C. Case 5 donnerait A, case 7 B, case 10 D.",xp:40},
   {id:"q-neck-p34-02",courseId:"neck",lessonId:"neck-c2-01",lvl:2,q:"Sur la corde 6, entre quelles cases tombe le demi-ton naturel Si-Do ?",o:["Cases 7 et 8","Cases 8 et 9","Cases 6 et 7","Cases 4 et 5"],a:0,exp:"Corde 6 : Si en case 7, Do en case 8, une seule case d'écart. L'autre demi-ton naturel, Mi-Fa, tombe entre la corde à vide et la case 1.",xp:35},
 ];

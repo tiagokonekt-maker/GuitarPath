@@ -45,7 +45,7 @@ export default {
       bpm: 60, minuteur: 120 },
     { type: "question", quizId: "q-impro-62" },
     { type: "a-toi", titre: "Le solo qui voyage",
-      consigne: "Lance la Jam ou enregistre La mineur. Improvise en partant de la position 1. Règle du jeu : chaque phrase finit dans une autre position que celle où elle a commencé. Quatre minutes.",
+      consigne: "Ouvre « Improviser » ou enregistre Am. Improvise en partant de la position 1. Règle du jeu : chaque phrase finit dans une autre position que celle où elle a commencé. Quatre minutes.",
       bloc: { type: "fretboard_interactive", mode: "scale", root: "A", scale: "pentatonic_minor", caption: "La pentatonique mineure sur tout le manche", displayMode: "notes", lang: "fr", compact: true },
       minuteur: 240 },
     { type: "question", quizId: "q-impro-63" },

@@ -4,7 +4,7 @@
 // un morceau dans Outils › Morceaux (lent, boucle A–B, puis tempo).
 // Placée au palier 2, après le métronome (rhy-c1-03).
 
-const LAM = { type: "chord_diagram", caption: "La mineur (Am) — x02210", data: { name: "Am", frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], startFret: 1 } };
+const LAM = { type: "chord_diagram", caption: "Am — x02210", data: { name: "Am", frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], startFret: 1 } };
 
 export default {
   id: "rhy-routine-01", level: 2,
@@ -21,7 +21,7 @@ export default {
     ] },
     { type: "question", quizId: "q-rhy-routine-new-01" },
     { type: "a-toi", titre: "La minute de changements",
-      consigne: "Choisis deux accords qui te résistent, par exemple Do et La mineur. Une minute de changements au clic, un coup par accord, et note ton score : c'est le deuxième temps de ta routine, à refaire chaque jour.",
+      consigne: "Choisis deux accords qui te résistent, par exemple C et Am. Une minute de changements au clic, un coup par accord, et note ton score : c'est le deuxième temps de ta routine, à refaire chaque jour.",
       bloc: LAM, bpm: 60, minuteur: 60 },
     { type: "idee", titre: "Un morceau : lent d'abord", texte: [
       "Dans Outils › Morceaux, baisse la vitesse jusqu'à jouer sans une seule erreur, même à 50 %.",

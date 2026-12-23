@@ -43,7 +43,7 @@ import {
   noteToFr,
   normalizeNote,
 } from "./fretboardUtils.js";
-import { carteNoms, lireNote, nomFr, nomEn, nomRacineGamme, nomRacineAccord, pcDeNom } from "./music/orthographe.js";
+import { carteNoms, lireNote, nomFr, nomEn, nomRacineGamme, nomRacineAccord, pcDeNom, symboleAccord } from "./music/orthographe.js";
 // Son des blocs de leçon (fretboard_interactive) : même lecteur que les
 // diagrammes (un seul joue à la fois, bouton en haut à droite).
 import { playSequence } from "./audioEngine.js";
@@ -603,6 +603,7 @@ export function FretboardLesson({ block }) {
         lang: block.lang === "en" ? "en" : "fr",
       })
     : "";
+  const nomAccord = block.mode === "chord" && block.root && block.chord ? symboleAccord(block.root, block.chord) : "";
 
   return (
     <CadreManche>
@@ -616,7 +617,10 @@ export function FretboardLesson({ block }) {
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <Eyebrow tone="amber">🎸 {rootLabel} {modeLabel}</Eyebrow>
+            <Eyebrow tone="amber">
+              {/* Un accord garde sa casse : AM7 et Am7 ne sont pas le même accord. */}
+              🎸 {nomAccord ? <span style={{ textTransform: "none" }}>{nomAccord}</span> : `${rootLabel} ${modeLabel}`}
+            </Eyebrow>
             {block.caption && (
               <div style={{ fontSize: T.small, fontWeight: 700, color: C.text, marginTop: 2, lineHeight: 1.4 }}>
                 {block.caption}
@@ -628,7 +632,7 @@ export function FretboardLesson({ block }) {
               joue={lecteur.action === "lecon" && lecteur.etat !== "repos"}
               charge={lecteur.action === "lecon" && lecteur.etat === "chargement"}
               label={block.mode === "scale" ? `Écouter la gamme ${modeLabel} de ${rootLabel}, en montant puis en descendant`
-                : block.mode === "chord" ? `Écouter l'accord ${rootLabel} ${modeLabel}, arpégé puis gratté`
+                : block.mode === "chord" ? `Écouter l'accord ${nomAccord}, arpégé puis gratté`
                 : "Écouter ces notes"}
               onClick={() => lecteur.basculer("lecon", ({ onStep, onDone }) => playSequence(lecon, { onStep, onDone }))}
             />

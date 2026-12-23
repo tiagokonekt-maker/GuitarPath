@@ -52,6 +52,6 @@ export default {
 
 export const quiz = [
   {id:"q-neck-49",courseId:"neck",lessonId:"neck-defi-01",lvl:1,q:"Fa se joue en case 1 sur la corde 6. En suivant le chemin, à quelle case le trouves-tu sur la corde 4 ?",o:["Case 1","Case 2","Case 3","Case 5"],a:2,exp:"Une octave plus haut : deux cordes plus loin, deux cases plus haut. Case 1 devient case 3.",xp:25},
-  {id:"q-neck-50",courseId:"neck",lessonId:"neck-defi-01",lvl:2,q:"Sur quelle corde Do se trouve-t-il en case 1 ?",o:["La corde 3","La corde 2","La corde 4","La corde 5"],a:1,exp:"La corde 2 est un Si à vide : une case plus haut, c'est Do. C'est le doigt que tu poses dans l'accord de Do.",xp:30},
+  {id:"q-neck-50",courseId:"neck",lessonId:"neck-defi-01",lvl:2,q:"Sur quelle corde Do se trouve-t-il en case 1 ?",o:["La corde 3","La corde 2","La corde 4","La corde 5"],a:1,exp:"La corde 2 est un Si à vide : une case plus haut, c'est Do. C'est le doigt que tu poses dans l'accord de C.",xp:30},
   {id:"q-neck-51",courseId:"neck",lessonId:"neck-defi-01",lvl:2,q:"Ré est en case 5 de la corde 5. Où le retrouves-tu sur la corde 3 ?",o:["Case 5","Case 9","Case 3","Case 7"],a:3,exp:"De la corde 5 à la corde 3, on monte de deux cases pour l'octave : 5 devient 7.",xp:30},
 ];

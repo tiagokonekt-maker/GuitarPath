@@ -28,8 +28,8 @@ function PracticeScreen({ dispatch }) {
   const generateNeck = () => {
     const challenges = [
       "trouve toutes les notes Do sur le manche en 30 secondes",
-      "joue la pentatonique Am en 5 positions enchaînées",
-      "trouve la triade de Fa majeur sur cordes 1-2-3 dans 3 positions",
+      "joue la pentatonique mineure de La en 5 positions enchaînées",
+      "trouve la triade de F sur cordes 1-2-3 dans 3 positions",
       "joue Cmaj7 dans les 5 formes CAGED",
     ];
     setCurrent({ type: "neck", title: "Défi manche", sub: challenges[Math.floor(Math.random() * challenges.length)], time: 5 });

@@ -792,7 +792,7 @@ function CoursesScreen({ state, dispatch, content, navigate, variant = "courses"
               Parcours complété ! 🎉
             </div>
             <div style={{fontSize:12,color:C.text2,marginTop:4}}>
-              Continue avec les révisions, la Jam et les défis pour entretenir tout ça.
+              Continue avec les révisions, l'impro et les défis pour entretenir tout ça.
             </div>
           </div>
         )}

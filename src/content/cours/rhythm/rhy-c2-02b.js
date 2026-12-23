@@ -32,7 +32,7 @@ export default {
       "On garde seulement le chiffre et le « a » : une croche pointée, puis une double-croche.",
       "Le point ajoute la moitié de la valeur, comme pour la blanche pointée. La première note dure donc trois doubles.",
     ], bloc: { type: "strum_pattern", caption: "Croche pointée et double — on touche sur le chiffre et le « a »", data: { pattern: ["B","-","-","H","B","-","-","H","B","-","-","H","B","-","-","H"], beats: 4, style: "rock", bpm: 60 } } },
-    { type: "a-toi", titre: "Noires, croches, doubles", consigne: "Sur La mineur, au clic : 2 mesures de noires, 2 de croches, 2 de doubles-croches, puis le chemin inverse, sans t'arrêter. Ensuite, une minute de galop.", bloc: DOUBLES, bpm: 60 },
+    { type: "a-toi", titre: "Noires, croches, doubles", consigne: "Sur Am, au clic : 2 mesures de noires, 2 de croches, 2 de doubles-croches, puis le chemin inverse, sans t'arrêter. Ensuite, une minute de galop.", bloc: DOUBLES, bpm: 60 },
     { type: "question", quizId: "q-rhy-18" },
     { type: "recap", points: [
       "Double-croche = un quart de temps : quatre par temps, seize par mesure de 4/4.",

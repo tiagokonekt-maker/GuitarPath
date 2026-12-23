@@ -31,7 +31,7 @@ export default {
       "E|-----------------|-----------------|-----------------|-----------------|",
     ] } } },
     { type: "a-toi", titre: "Quatre visages, puis un cinquième",
-      consigne: "Joue les quatre versions au clic, sur un accord de La mineur. Puis invente la cinquième en changeant encore une seule chose. Refais l'exercice avec une phrase que tu as relevée.",
+      consigne: "Joue les quatre versions au clic, sur un accord de Am. Puis invente la cinquième en changeant encore une seule chose. Refais l'exercice avec une phrase que tu as relevée.",
       bloc: { type: "tab", caption: "La phrase, autre fin, autre départ, autre registre", text: "Tab — corde 2 : cases 8, 5 ; corde 3 : cases 7, 5 ; corde 2 : cases 8, 5 ; corde 3 : case 7 ; corde 4 : case 7 ; corde 2 : cases 8, 5 ; corde 3 : case 7 ; corde 1 : cases 15, 12 ; corde 2 : cases 15, 13. Les notes : Sol Mi Ré Do, puis Sol Mi Ré La, puis Sol Mi Ré, puis Sol Mi Ré Do.", data: { lines: [
       "e|-----------------|-----------------|-----------------|-15--12----------|",
       "B|-8---5-----------|-8---5-----------|-----8---5-------|---------15--13--|",

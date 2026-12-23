@@ -8,9 +8,9 @@ export default [
 
   {id:"ex-debut-03",mod:"debut",lvl:1,title:"Accorder sans accordeur",dur:8,courseLink:"debut-c1-06",steps:["Accorde la corde 6 avec l'accordeur (Outils → Accordeur), puis ferme-le.","Désaccorde légèrement la corde 5 (un petit quart de tour vers le grave).","Joue la corde 6 case 5 et la corde 5 à vide ensemble : écoute les battements et réaccorde la corde 5 en montant.","Fais pareil pour les cordes 4, 3 (case 5) et 2 (case 4 de la corde 3), puis 1 (case 5 de la corde 2).","Vérifie le résultat avec l'accordeur : à quel point étais-tu proche ?"],tip:"Plus l'ondulation ralentit, plus tu approches. Quand elle disparaît, c'est juste.",xp:50},
 
-  {id:"ex-debut-04",mod:"debut",lvl:1,title:"Une minute de changements",dur:8,courseLink:"debut-c2-04",steps:["Lance un minuteur d'une minute.","Alterne Mi mineur et La mineur : un coup par accord, le plus de changements propres possible.","Puis recommence avec Do et La mineur.","Puis avec Sol et Ré, et avec Mi mineur et Do.","Refais l'exercice demain : tu enchaîneras naturellement plus vite."],tip:"Mieux vaut un changement lent qui sonne qu'un rapide qui frise. Cherche les doigts qui peuvent rester en place.",xp:50},
+  {id:"ex-debut-04",mod:"debut",lvl:1,title:"Une minute de changements",dur:8,courseLink:"debut-c2-04",steps:["Lance un minuteur d'une minute.","Alterne Em et Am : un coup par accord, le plus de changements propres possible.","Puis recommence avec C et Am.","Puis avec G et D, et avec Em et C.","Refais l'exercice demain : tu enchaîneras naturellement plus vite."],tip:"Mieux vaut un changement lent qui sonne qu'un rapide qui frise. Cherche les doigts qui peuvent rester en place.",xp:50},
 
-  {id:"ex-debut-05",mod:"debut",lvl:1,title:"Sol, Ré, Mi mineur, Do au métronome",dur:10,bpm:60,courseLink:"debut-c2-06",steps:["Métronome à 60 BPM. Une mesure par accord, 4 coups vers le bas : Sol, Ré, Mi mineur, Do.","Fais tourner la boucle 2 minutes sans t'arrêter, même si un accord n'est pas parfait.","Remplace les 4 coups par la rythmique bas, bas-haut, haut-bas-haut (deux mesures par accord si besoin).","Quand c'est fluide, monte à 70 BPM.","Termine en démarrant la boucle sur Mi mineur : Mi mineur, Do, Sol, Ré."],tip:"Le rythme ne s'arrête jamais : c'est la main droite qui commande, la main gauche suit.",xp:60},
+  {id:"ex-debut-05",mod:"debut",lvl:1,title:"G, D, Em, C au métronome",dur:10,bpm:60,courseLink:"debut-c2-06",steps:["Métronome à 60 BPM. Une mesure par accord, 4 coups vers le bas : G, D, Em, C.","Fais tourner la boucle 2 minutes sans t'arrêter, même si un accord n'est pas parfait.","Remplace les 4 coups par la rythmique bas, bas-haut, haut-bas-haut (deux mesures par accord si besoin).","Quand c'est fluide, monte à 70 BPM.","Termine en démarrant la boucle sur Em : Em, C, G, D."],tip:"Le rythme ne s'arrête jamais : c'est la main droite qui commande, la main gauche suit.",xp:60},
 
   {id:"ex-debut-06",mod:"debut",lvl:1,title:"Lire et jouer une tab",dur:8,courseLink:"debut-c3-03",steps:["Ouvre la leçon « Premières mélodies en tablature ».","Joue l'Ode à la joie très lentement, en disant le nom de chaque note.","Rejoue-la sans t'arrêter, même en cas d'erreur.","Joue-la de mémoire, sans regarder la tab.","Bonus : saisis-la dans Outils → Tablature et écoute-la pour vérifier."],tip:"Index pour la case 1, annulaire pour la case 3 : la main ne bouge pas, seuls les doigts se déplacent.",xp:50},
 
@@ -21,43 +21,43 @@ export default [
 
   {id:"ex-debut-c1-05-01",mod:"debut",lvl:1,title:"Le nom de tes six cordes",dur:5,bpm:null,unlockedBy:["debut-c1-05"],courseLink:"debut-c1-05",steps:["Joue les six cordes à vide de la 6 à la 1 en disant leur nom à voix haute, puis de la 1 à la 6.","Recommence avec les lettres anglaises de l'accordeur.","Les yeux fermés, joue une corde au hasard et dis son numéro et son nom, puis ouvre les yeux pour vérifier. Dix fois.","Détends la corde 1 d'un quart de tour : écoute le son descendre. Retends-la en arrivant par en dessous, jusqu'au même son que Mi (corde 2 case 5).","Vérifie ton accordage avec ton accordeur avant de jouer."],tip:"Repère la mécanique de la corde avant de tourner : sur la tête du manche, on se trompe facilement de clé.",xp:40},
 
-  {id:"ex-debut-c2-01-01",mod:"debut",lvl:1,title:"Du diagramme aux doigts",dur:6,bpm:null,unlockedBy:["debut-c2-01"],courseLink:"debut-c2-01",steps:["Regarde le diagramme de Mi mineur de la leçon dix secondes, puis cache-le.","Pose l'accord de mémoire : pour chaque doigt, dis tout haut son numéro, sa corde et sa case. Gratte les six cordes.","Ressors le diagramme et compare avec ce que tu as posé.","Écris l'accord en six caractères sur une feuille, de la corde 6 à la corde 1, puis compare avec le récap de la leçon.","Lis à voix haute x02210, corde par corde (« corde 6 muette, corde 5 à vide… »), et pose ce que ça donne, sans chercher son nom."],tip:"Pour ne plus confondre les côtés : sur un diagramme, la corde 6, la plus grave, est à gauche, comme sur ta guitare posée debout devant toi.",xp:40},
+  {id:"ex-debut-c2-01-01",mod:"debut",lvl:1,title:"Du diagramme aux doigts",dur:6,bpm:null,unlockedBy:["debut-c2-01"],courseLink:"debut-c2-01",steps:["Regarde le diagramme de Em de la leçon dix secondes, puis cache-le.","Pose l'accord de mémoire : pour chaque doigt, dis tout haut son numéro, sa corde et sa case. Gratte les six cordes.","Ressors le diagramme et compare avec ce que tu as posé.","Écris l'accord en six caractères sur une feuille, de la corde 6 à la corde 1, puis compare avec le récap de la leçon.","Lis à voix haute x02210, corde par corde (« corde 6 muette, corde 5 à vide… »), et pose ce que ça donne, sans chercher son nom."],tip:"Pour ne plus confondre les côtés : sur un diagramme, la corde 6, la plus grave, est à gauche, comme sur ta guitare posée debout devant toi.",xp:40},
 
   {
     id:"ex-debut-c2-02-01", type:"fretboard_exercise", mod:"debut", lvl:1,
-    title:"Mi mineur et La mineur sur le manche", dur:5, xp:45,
+    title:"Em et Am sur le manche", dur:5, xp:45,
     unlockedBy:["debut-c2-02"],
     courseLink:"debut-c2-02",
     stages:[
       {
-        instruction:"Montre Mi mineur : sélectionne seulement les cases à presser",
+        instruction:"Montre Em : sélectionne seulement les cases à presser",
         concept:{type:"find_shape",positions:[{string:5,fret:2},{string:4,fret:2}],neutralPositions:[{string:6,fret:0},{string:3,fret:0},{string:2,fret:0},{string:1,fret:0}]},
         selectionRules:{mode:"all"},
         fretRange:[0,4], stringRange:[1,6],
         display:{showNotes:false},
         hint:"Deux doigts côte à côte, dans la même case. Les cordes à vide n'ont rien à sélectionner.",
-        exp:"Mi mineur : corde 5 case 2 (majeur) et corde 4 case 2 (annulaire), les autres cordes à vide.",
+        exp:"Em : corde 5 case 2 (majeur) et corde 4 case 2 (annulaire), les autres cordes à vide.",
         xp:20
       },
       {
-        instruction:"Montre La mineur : sélectionne seulement les cases à presser",
+        instruction:"Montre Am : sélectionne seulement les cases à presser",
         concept:{type:"find_shape",positions:[{string:4,fret:2},{string:3,fret:2},{string:2,fret:1}],neutralPositions:[{string:5,fret:0},{string:1,fret:0}]},
         selectionRules:{mode:"all"},
         fretRange:[0,4], stringRange:[1,6],
         display:{showNotes:false},
-        hint:"Le duo de Mi mineur se décale d'une corde vers les aigus, et l'index s'ajoute.",
-        exp:"La mineur : corde 4 case 2, corde 3 case 2, corde 2 case 1 ; corde 5 et corde 1 à vide, corde 6 muette.",
+        hint:"Le duo de Em se décale d'une corde vers les aigus, et l'index s'ajoute.",
+        exp:"Am : corde 4 case 2, corde 3 case 2, corde 2 case 1 ; corde 5 et corde 1 à vide, corde 6 muette.",
         xp:25
       }
     ],
     tip:"Après l'exercice, pose les deux accords sur ta guitare, dix fois chacun, d'un seul geste."
   },
 
-  {id:"ex-debut-c2-03-02",mod:"debut",lvl:1,title:"Sol ↔ Ré, l'annulaire d'abord",dur:6,bpm:60,unlockedBy:["debut-c2-03"],courseLink:"debut-c2-03",steps:["Sans gratter : pose Sol, puis déplace seulement l'annulaire de la corde 1 à la corde 2, en case 3. Dix fois.","Ajoute l'index et le majeur : l'annulaire se pose toujours en premier.","Au clic à 60 : quatre coups sur Sol, quatre clics de silence pour changer, quatre coups sur Ré.","Réduis le silence à deux clics, puis à zéro. Deux minutes sans t'arrêter."],tip:"Regarde l'annulaire, pas toute la main : s'il arrive à sa place, les autres suivent.",xp:45},
+  {id:"ex-debut-c2-03-02",mod:"debut",lvl:1,title:"G ↔ D, l'annulaire d'abord",dur:6,bpm:60,unlockedBy:["debut-c2-03"],courseLink:"debut-c2-03",steps:["Sans gratter : pose G, puis déplace seulement l'annulaire de la corde 1 à la corde 2, en case 3. Dix fois.","Ajoute l'index et le majeur : l'annulaire se pose toujours en premier.","Au clic à 60 : quatre coups sur G, quatre clics de silence pour changer, quatre coups sur D.","Réduis le silence à deux clics, puis à zéro. Deux minutes sans t'arrêter."],tip:"Regarde l'annulaire, pas toute la main : s'il arrive à sa place, les autres suivent.",xp:45},
 
-  {id:"ex-debut-c2-03-01",mod:"debut",lvl:1,title:"Do, Sol, Ré : la bonne corde de départ",dur:8,bpm:60,unlockedBy:["debut-c2-03b"],courseLink:"debut-c2-03b",steps:["Pose Do et joue ses cordes une par une depuis sa corde de départ : la corde 3 à vide doit sonner. Pareil avec Sol, puis Ré.","Au clic à 60, quatre coups vers le bas sur chaque accord, en commençant ton geste sur sa corde de départ.","Une minute Sol ↔ Do, puis une minute Do ↔ Ré : quatre coups chacun, sans t'arrêter au changement.","Enchaîne Sol, Do, Ré, Sol, une mesure chacun, quatre tours."],tip:"Ré résiste ? Arrondis le majeur : il ne doit pas effleurer la corde 2.",xp:50},
+  {id:"ex-debut-c2-03-01",mod:"debut",lvl:1,title:"C, G, D : la bonne corde de départ",dur:8,bpm:60,unlockedBy:["debut-c2-03b"],courseLink:"debut-c2-03b",steps:["Pose C et joue ses cordes une par une depuis sa corde de départ : la corde 3 à vide doit sonner. Pareil avec G, puis D.","Au clic à 60, quatre coups vers le bas sur chaque accord, en commençant ton geste sur sa corde de départ.","Une minute G ↔ C, puis une minute C ↔ D : quatre coups chacun, sans t'arrêter au changement.","Enchaîne G, C, D, G, une mesure chacun, quatre tours."],tip:"D résiste ? Arrondis le majeur : il ne doit pas effleurer la corde 2.",xp:50},
 
-  {id:"ex-debut-c2-05-01",mod:"debut",lvl:1,title:"Trois rythmiques sans s'arrêter",dur:8,bpm:60,unlockedBy:["debut-c2-05"],courseLink:"debut-c2-05",steps:["Mi mineur, clic à 60 : quatre mesures de coups vers le bas, un par temps, en comptant tout haut.","Sans t'arrêter, passe à quatre mesures de bas-haut : bas sur les chiffres, haut sur les « et ».","Garde ce balancier et enchaîne la passe-partout : bas, bas-haut, haut-bas-haut, en passant dans le vide là où il faut.","Boucle les trois rythmiques, quatre mesures chacune, deux minutes. Puis monte à 70."],tip:"Le balancier ne s'arrête jamais : rate les cordes plutôt que de figer la main.",xp:45},
+  {id:"ex-debut-c2-05-01",mod:"debut",lvl:1,title:"Trois rythmiques sans s'arrêter",dur:8,bpm:60,unlockedBy:["debut-c2-05"],courseLink:"debut-c2-05",steps:["Em, clic à 60 : quatre mesures de coups vers le bas, un par temps, en comptant tout haut.","Sans t'arrêter, passe à quatre mesures de bas-haut : bas sur les chiffres, haut sur les « et ».","Garde ce balancier et enchaîne la passe-partout : bas, bas-haut, haut-bas-haut, en passant dans le vide là où il faut.","Boucle les trois rythmiques, quatre mesures chacune, deux minutes. Puis monte à 70."],tip:"Le balancier ne s'arrête jamais : rate les cordes plutôt que de figer la main.",xp:45},
 
   {id:"ex-debut-c2-07-01",mod:"debut",lvl:1,title:"La chanson sans s'arrêter",dur:10,bpm:60,unlockedBy:["debut-c2-07"],courseLink:"debut-c2-07",steps:["Écris le plan sur une feuille : intro, couplet, refrain, couplet, refrain, fin, avec les accords sous chaque partie.","Joue seulement les passages : la dernière mesure du couplet et la première du refrain, cinq fois.","Joue la chanson entière au clic à 60, sans t'arrêter, même après une erreur.","Enregistre un deuxième essai, puis réécoute : où ta main droite a-t-elle hésité ?","Retravaille ce seul passage deux minutes, puis rejoue tout."],tip:"Compte les mesures dans ta tête : c'est ce qui te ramène au bon endroit quand tu te perds.",xp:55},
 

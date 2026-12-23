@@ -38,16 +38,16 @@ export default {
     ] },
     { type: "question", quizId: "q-scales-57" },
     { type: "idee", titre: "La tension du V", texte: [
-      "L'accord bâti sur le V contient la sensible, à un demi-ton de la tonique. En Do, Sol contient Si.",
+      "L'accord bâti sur le V contient la sensible, à un demi-ton de la tonique. En Do, G contient Si.",
       "L'oreille l'entend comme un déséquilibre qui demande à se résoudre : V → I est la cadence la plus forte.",
     ] },
     { type: "idee", titre: "Parler en degrés", texte: [
-      "« I-V-vi-IV » décrit une suite d'accords dans toutes les tonalités (en minuscules, l'accord est mineur). En Do : Do, Sol, Lam, Fa. En Sol : Sol, Ré, Mim, Do.",
+      "« I-V-vi-IV » décrit une suite d'accords dans toutes les tonalités (en minuscules, l'accord est mineur). En Do : C, G, Am, F. En Sol : G, D, Em, C.",
       "Entre musiciens, c'est le moyen le plus rapide de se comprendre.",
     ] },
     { type: "a-toi", titre: "Entends la dominante",
-      consigne: "Enchaîne Do, Fa, Sol, Do — I, IV, V, I —, quatre coups vers le bas par accord, au clic. Écoute la tension sur Sol et le soulagement au retour sur Do. Puis joue I-V-vi-IV : Do, Sol, Lam, Fa.",
-      bloc: { type: "chord_diagram", caption: "Sol — le V de Do majeur, la dominante", data: { name: "G", frets: [3,2,0,0,0,3], fingers: [2,1,0,0,0,3], startFret: 1 } },
+      consigne: "Enchaîne C, F, G, C — I, IV, V, I —, quatre coups vers le bas par accord, au clic. Écoute la tension sur G et le soulagement au retour sur C. Puis joue I-V-vi-IV : C, G, Am, F.",
+      bloc: { type: "chord_diagram", caption: "G — le V de Do majeur, la dominante", data: { name: "G", frets: [3,2,0,0,0,3], fingers: [2,1,0,0,0,3], startFret: 1 } },
       bpm: 60, minuteur: 120 },
     { type: "question", quizId: "q-scales-58" },
     { type: "recap", points: [

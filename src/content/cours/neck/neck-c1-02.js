@@ -1,7 +1,7 @@
 // Leçon du module « neck » + les questions de quiz qui s'y rattachent.
 // Format « leçon en cartes » décrit dans src/content/README.md.
 
-const EM = { type: "chord_diagram", caption: "Mi mineur (Em) — 022000 : trois Mi, sur les cordes 6, 4 et 1", data: { name: "Em", frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0], startFret: 1 } };
+const EM = { type: "chord_diagram", caption: "Em — 022000 : trois Mi, sur les cordes 6, 4 et 1", data: { name: "Em", frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0], startFret: 1 } };
 
 export default {
   id: "neck-c1-02", level: 2,
@@ -38,10 +38,10 @@ export default {
     } },
     { type: "question", quizId: "q-neck-39-app" },
     { type: "idee", titre: "Tu en joues déjà trois", texte: [
-      "Ton Mi mineur contient trois Mi : corde 6 à vide, corde 4 case 2, corde 1 à vide. Trois octaves dans un seul accord.",
+      "Ton Em contient trois Mi : corde 6 à vide, corde 4 case 2, corde 1 à vide. Trois octaves dans un seul accord.",
       "Choisir l'octave, c'est choisir un timbre : en solo, rejouer une phrase une octave plus haut fait monter l'intensité.",
     ], bloc: EM },
-    { type: "a-toi", titre: "Les Mi de ton Mi mineur", consigne: "Pose Em et joue seulement les cordes 6, 4 et 1 : trois Mi, du grave à l'aigu. Ensuite, sans accord, retrouve les trois autres : corde 5 case 7, corde 3 case 9, corde 2 case 5.", bloc: EM, bpm: 60 },
+    { type: "a-toi", titre: "Les Mi de ton Em", consigne: "Pose Em et joue seulement les cordes 6, 4 et 1 : trois Mi, du grave à l'aigu. Ensuite, sans accord, retrouve les trois autres : corde 5 case 7, corde 3 case 9, corde 2 case 5.", bloc: EM, bpm: 60 },
     { type: "recap", points: [
       "Même corde, +12 cases = la même note une octave plus haut.",
       "Une note existe aussi à l'octave sur d'autres cordes, sans monter si haut.",

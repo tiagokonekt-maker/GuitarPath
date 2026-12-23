@@ -34,7 +34,7 @@ export default {
     } },
     { type: "idee", titre: "G7 : tendu", texte: [
       "Majeur + 7e mineure : Sol, Si, Ré, Fa. C'est l'accord de dominante, cousin des E7, A7 et D7 que tu joues déjà.",
-      "Entre Si et Fa : 6 demi-tons, un triton. Cette tension demande à se résoudre vers Do.",
+      "Entre Si et Fa : 6 demi-tons, un triton. Cette tension demande à se résoudre vers C.",
     ], bloc: {
       type: "chord_diagram",
       caption: "G7 — majeur + 7e min = tendu, blues, dominant",
@@ -42,7 +42,7 @@ export default {
     } },
     { type: "question", quizId: "q-harm-33" },
     { type: "a-toi", titre: "Triades, puis 7e",
-      consigne: "Joue Do, Sol, Lam, Fa, une mesure chacun au clic. Puis la même boucle en 7e : Cmaj7, G7, Am7, Fmaj7. Souvent, un seul doigt bouge ou se lève. Écoute ce que la 7e ajoute.",
+      consigne: "Joue C, G, Am, F, une mesure chacun au clic. Puis la même boucle en 7e : Cmaj7, G7, Am7, Fmaj7. Souvent, un seul doigt bouge ou se lève. Écoute ce que la 7e ajoute.",
       bloc: {
         type: "chord_diagram",
         caption: "Fmaj7 — accord Maj7 (× × 3 2 1 0)",
@@ -52,7 +52,7 @@ export default {
     { type: "recap", points: [
       "Accord de 7e = triade + une 7e : mineure à 10 demi-tons, majeure à 11.",
       "Cmaj7 lumineux, Am7 doux, G7 tendu.",
-      "G7 = majeur + 7e mineure : son triton Si-Fa appelle Do.",
+      "G7 = majeur + 7e mineure : son triton Si-Fa appelle C.",
     ] },
   ],
   quiz: ["q-harm-32", "q-harm-33", "q-harm-34"],
@@ -61,5 +61,5 @@ export default {
 export const quiz = [
   {id:"q-harm-32",courseId:"harmony",lessonId:"harm-c3-01",lvl:1,q:"Depuis Do, combien de demi-tons séparent la fondamentale de sa 7e mineure (Sib) ?",o:["9", "10", "11", "12"],a:1,exp:"7e mineure = 10 demi-tons (Do → Sib). La 7e majeure en fait 11 (Do → Si) : un seul demi-ton d'écart, deux couleurs très différentes.",xp:30},
   {id:"q-harm-33",courseId:"harmony",lessonId:"harm-c3-01",lvl:2,q:"Qu'est-ce qui définit un accord de dominante, comme G7 ?",o:["Triade mineure + 7e mineure", "Triade majeure + 7e majeure", "Triade majeure + 7e mineure", "Triade diminuée + 7e mineure"],a:2,exp:"Dominante = triade majeure + 7e mineure : G7 = Sol-Si-Ré-Fa.",xp:40},
-  {id:"q-harm-34",courseId:"harmony",lessonId:"harm-c3-01",lvl:2,q:"Pourquoi G7 appelle-t-il une résolution vers Do ?",o:["Il n'a pas de quinte juste","Sa fondamentale est plus grave","Il contient une 7e majeure","Il contient un triton"],a:3,exp:"Si et Fa sont séparés de 6 demi-tons : un triton, l'intervalle le plus instable. Il se résout naturellement vers Do-Mi.",xp:40},
+  {id:"q-harm-34",courseId:"harmony",lessonId:"harm-c3-01",lvl:2,q:"Pourquoi G7 appelle-t-il une résolution vers C ?",o:["Il n'a pas de quinte juste","Sa fondamentale est plus grave","Il contient une 7e majeure","Il contient un triton"],a:3,exp:"Si et Fa sont séparés de 6 demi-tons : un triton, l'intervalle le plus instable. Il se résout naturellement vers Do-Mi.",xp:40},
 ];

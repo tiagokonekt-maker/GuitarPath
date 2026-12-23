@@ -5,7 +5,7 @@ export default {
   id: "harm-c7-02", level: 9,
   title: "La substitution tritonique",
   duration: 9,
-  gropiTip: "Moyen mnémotechnique : la substitution tritonique a sa fondamentale un demi-ton au-dessus de l'accord visé. Vers Do : Réb7. Vers Sol : Lab7. Vers Fa : Solb7.",
+  gropiTip: "Moyen mnémotechnique : la substitution tritonique a sa fondamentale un demi-ton au-dessus de l'accord visé. Vers C : Db7. Vers G : Ab7. Vers F : Gb7.",
   cartes: [
     { type: "idee", titre: "Un V7 en remplace un autre", texte: [
       "Le principe : un accord de dominante peut être remplacé par l'accord 7 situé un triton plus loin, 6 demi-tons.",

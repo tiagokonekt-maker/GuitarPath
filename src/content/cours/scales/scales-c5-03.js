@@ -40,16 +40,16 @@ export default {
     } },
     { type: "question", quizId: "q-scales-p89-c503-01" },
     { type: "idee", titre: "La cadence andalouse", texte: [
-      "Lam – Sol – Fa – Mi : la boucle du flamenco. Elle se repose sur Mi, avec les notes de Do majeur : c'est du Mi phrygien.",
+      "Am – G – F – E : la boucle du flamenco. Elle se repose sur E, avec les notes de Do majeur : c'est du Mi phrygien.",
       "Le Fa → Mi des basses, à la fin, fait entendre la seconde mineure qui se résout.",
     ] },
     { type: "idee", titre: "Le phrygien dominant", texte: [
-      "Sur l'accord final, souvent Mi majeur, la tierce monte : Mi, Fa, Sol#, La, Si, Do, Ré. C'est le phrygien dominant, la couleur du flamenco, du klezmer et de bien des musiques du Moyen-Orient.",
+      "Sur l'accord final, souvent E, la tierce monte : Mi, Fa, Sol#, La, Si, Do, Ré. C'est le phrygien dominant, la couleur du flamenco, du klezmer et de bien des musiques du Moyen-Orient.",
       "Il ne vient pas de la gamme majeure, mais de la mineure harmonique, que tu verras dans cette unité.",
     ] },
     { type: "question", quizId: "q-scales-18" },
     { type: "a-toi", titre: "Fa qui retombe sur Mi",
-      consigne: "Fais tourner Am, G, F, E, une mesure chacun, au clic à 70 : enregistre-toi ou utilise une boucle. Sur le Mi, joue la tab : elle descend de Fa à Fa et fait deux fois retomber Fa sur Mi. Puis improvise en position ouverte, en finissant tes phrases par Fa → Mi.",
+      consigne: "Fais tourner Am, G, F, E, une mesure chacun, au clic à 70 : enregistre-toi ou utilise une boucle. Sur le E, joue la tab : elle descend de Fa à Fa et fait deux fois retomber Fa sur Mi. Puis improvise en position ouverte, en finissant tes phrases par Fa → Mi.",
       bloc: {
         type: "tab",
         caption: "Mi phrygien en position ouverte : la seconde mineure Fa retombe sur Mi",
@@ -75,7 +75,7 @@ export default {
 
 export const quiz = [
   {id:"q-scales-18",courseId:"scales",lessonId:"scales-c5-03",lvl:3,q:"Le mode phrygien dominant a quelle formule ?",o:["1-♭2-♭3-4-5-♭6-♭7","1-2-♭3-4-5-6-7","1-♭2-3-4-5-♭6-♭7","1-♭2-♭3-4-♭5-♭6-♭7"],a:2,exp:"Phrygien dominant = phrygien avec 3 majeure (au lieu de ♭3). Formule 1-♭2-3-4-5-♭6-♭7. Mode du flamenco authentique, du klezmer juif, et du Moyen-Orient.",xp:55},
-  {id:"q-scales-61",courseId:"scales",lessonId:"scales-c5-03",lvl:3,q:"La cadence andalouse Lam - Sol - Fa - Mi se pose sur quel accord, donc dans quel mode ?",o:["Mi, en Mi phrygien","La, en La éolien","Fa, en Fa lydien","Sol, en Sol mixolydien"],a:0,exp:"La boucle s'arrête et se repose sur Mi : c'est lui la tonique. Les notes sont celles de Do majeur jouées depuis Mi : Mi phrygien. Le Fa → Mi final fait entendre la ♭2 caractéristique.",xp:50},
+  {id:"q-scales-61",courseId:"scales",lessonId:"scales-c5-03",lvl:3,q:"La cadence andalouse Am - G - F - E se pose sur quel accord, donc dans quel mode ?",o:["E, en Mi phrygien","Am, en La éolien","F, en Fa lydien","G, en Sol mixolydien"],a:0,exp:"La boucle s'arrête et se repose sur E : Mi est la tonique. Les notes sont celles de Do majeur jouées depuis Mi : Mi phrygien. Le Fa → Mi final fait entendre la ♭2 caractéristique.",xp:50},
   {id:"q-scales-62",courseId:"scales",lessonId:"scales-c5-03",lvl:1,q:"En Mi phrygien, quelle note est la note caractéristique, la ♭2 ?",o:["Fa","Fa#","Ré","Sol"],a:0,exp:"Mi phrygien = Mi Fa Sol La Si Do Ré. Le Fa, à un demi-ton de la fondamentale, est sa signature. Avec Fa#, on retrouverait Mi éolien.",xp:30},
   {id:"q-scales-p89-c503-01",courseId:"scales",lessonId:"scales-c5-03",lvl:2,q:"Tu joues La phrygien. Quelle note est sa ♭2, à mettre en avant ?",o:["Si♭","Si","Do","Sol"],a:0,exp:"La ♭2 est à un demi-ton au-dessus de la fondamentale : La → Si♭. Si serait la seconde majeure (La éolien ou dorien), Do la tierce mineure, Sol la septième.",xp:40},
 ];

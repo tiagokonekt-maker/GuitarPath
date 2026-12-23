@@ -50,7 +50,7 @@ export default {
     } },
     { type: "question", quizId: "q-neck-25-app" },
     { type: "idee", titre: "Une triade sur les cordes aiguës", texte: [
-      "Sol (corde 3, case 0), Do (corde 2, case 1), Mi (corde 1, case 0) : les trois notes de Do majeur, sur les trois cordes aiguës.",
+      "Sol (corde 3, case 0), Do (corde 2, case 1), Mi (corde 1, case 0) : les trois notes de C, sur les trois cordes aiguës.",
       "Ces petites formes à trois cordes sont partout en pop, en funk et en R&B.",
     ] },
     { type: "question", quizId: "q-neck-26" },
@@ -94,7 +94,7 @@ export const quiz = [
   {id:"q-neck-25-app",courseId:"neck",lessonId:"neck-c2-05",lvl:2,q:"Sur la corde 1 (Mi aigu), à quelle case trouve-t-on Fa# ?",o:["Case 1","Case 2","Case 3","Case 4"],a:1,exp:"Comme sur la corde 6 : Fa en case 1, Sol en case 3, donc Fa# entre les deux, case 2.",xp:30},
   {id:"q-neck-26",courseId:"neck",lessonId:"neck-c2-05",lvl:3,q:"Sur la corde 1 (Mi aigu), quelle note trouve-t-on à la case 8 ?",o:["Do","Si","Ré","La"],a:0,exp:"0 Mi, 1 Fa, 3 Sol, 5 La, 7 Si, 8 Do — identique à la corde 6, simplement 2 octaves plus haut.",xp:45},
   {id:"q-fret-neck-01",type:"fretboard",courseId:"neck",lessonId:"neck-c2-05",lvl:1,q:"Trouve toutes les notes Do (C) sur le manche",concept:{type:"find_note",root:"C"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Case 8 corde 6, case 3 corde 5.",xp:40,exp:"Do se trouve en corde 6 case 8, corde 5 case 3, corde 4 case 10, corde 3 case 5, corde 2 case 1, corde 1 case 8."},
-  {id:"q-fret-neck-02",type:"fretboard",courseId:"neck",lessonId:"neck-c2-05",lvl:1,q:"Trouve toutes les notes Sol (G) sur le manche",concept:{type:"find_note",root:"G"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Sol est la corde 3 à vide.",xp:40,exp:"Sol en : corde 6 case 3, corde 5 case 10, corde 4 case 5, corde 3 à vide, corde 2 case 3, corde 1 case 3."},
+  {id:"q-fret-neck-02",type:"fretboard",courseId:"neck",lessonId:"neck-c2-05",lvl:1,q:"Trouve toutes les notes Sol (G) sur le manche",concept:{type:"find_note",root:"G"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Sol est la corde 3 à vide.",xp:40,exp:"Sol en : corde 6 case 3, corde 5 case 10, corde 4 case 5, corde 3 à vide, corde 2 case 8, corde 1 case 3."},
   {id:"q-fret-neck-03",type:"fretboard",courseId:"neck",lessonId:"neck-c2-05",lvl:1,q:"Trouve toutes les notes Mi (E) sur le manche",concept:{type:"find_note",root:"E"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Mi est à vide sur les cordes 6 et 1.",xp:40,exp:"Mi en : corde 6 à vide, corde 5 case 7, corde 4 case 2, corde 3 case 9, corde 2 case 5, corde 1 à vide."},
   {id:"q-fret-neck-04",type:"fretboard",courseId:"neck",lessonId:"neck-c2-05",lvl:1,q:"Trouve toutes les notes Ré (D) sur le manche",concept:{type:"find_note",root:"D"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Ré est à vide sur la corde 4.",xp:40,exp:"Ré en : corde 6 case 10, corde 5 case 5, corde 4 à vide, corde 3 case 7, corde 2 case 3, corde 1 case 10."},
 ];

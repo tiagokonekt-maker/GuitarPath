@@ -10,16 +10,16 @@ export default {
   cartes: [
     { type: "idee", titre: "Un son plus rond", texte: [
       "Même principe, un groupe de cordes plus bas. Le son perd du brillant et gagne du corps.",
-      "Do à l'état fondamental : Do (corde 4 case 10), Mi (corde 3 case 9), Sol (corde 2 case 8). Une diagonale bien droite.",
-    ], bloc: { type: "chord_diagram", caption: "Do majeur — état fondamental sur les cordes 4-3-2", data: { name: "Do", frets: [-1, -1, 10, 9, 8, -1], fingers: [0, 0, 3, 2, 1, 0], startFret: 8 } } },
+      "C à l'état fondamental : Do (corde 4 case 10), Mi (corde 3 case 9), Sol (corde 2 case 8). Une diagonale bien droite.",
+    ], bloc: { type: "chord_diagram", caption: "C — état fondamental sur les cordes 4-3-2", data: { name: "C", frets: [-1, -1, 10, 9, 8, -1], fingers: [0, 0, 3, 2, 1, 0], startFret: 8 } } },
     { type: "idee", titre: "Un seul doigt", texte: [
       "Sol à la basse, et tout s'aligne : Sol (corde 4 case 5), Do (corde 3 case 5), Mi (corde 2 case 5).",
-      "Tu peux la jouer d'un seul doigt, couché. C'est la forme du La ouvert, sans la basse.",
-    ], bloc: { type: "chord_diagram", caption: "Do majeur — 2e inversion, cordes 4-3-2, case 5", data: { name: "Do", frets: [-1, -1, 5, 5, 5, -1], fingers: [0, 0, 1, 1, 1, 0], startFret: 4 } } },
+      "Tu peux la jouer d'un seul doigt, couché. C'est la forme du A ouvert, sans la basse.",
+    ], bloc: { type: "chord_diagram", caption: "C — 2e inversion, cordes 4-3-2, case 5", data: { name: "C", frets: [-1, -1, 5, 5, 5, -1], fingers: [0, 0, 1, 1, 1, 0], startFret: 4 } } },
     { type: "question", quizId: "q-neck-59" },
-    { type: "a-toi", titre: "Trois Do, set du milieu",
+    { type: "a-toi", titre: "Trois C, set du milieu",
       consigne: "Case 5, case 8, case 12, puis redescends. Quatre temps par position au clic. Étouffe la corde 1 avec le bas de l'index : on ne doit entendre que trois notes.",
-      bloc: { type: "tab", caption: "Do majeur sur les cordes 4-3-2", text: "Tab — accords de trois notes, cordes 4, 3, 2 : Do 5-5-5 ; Do 10-9-8 ; Do 14-12-13 ; Do 10-9-8 ; Do 5-5-5.", data: { lines: [
+      bloc: { type: "tab", caption: "C sur les cordes 4-3-2", text: "Tab — accords de trois notes, cordes 4, 3, 2 : C 5-5-5 ; C 10-9-8 ; C 14-12-13 ; C 10-9-8 ; C 5-5-5.", data: { lines: [
       "e|-----|-----|-----|-----|-----|",
       "B|-5---|-8---|-13--|-8---|-5---|",
       "G|-5---|-9---|-12--|-9---|-5---|",
@@ -29,13 +29,13 @@ export default {
     ] } },
       bpm: 60, minuteur: 90 },
     { type: "idee", titre: "Le chemin le plus court", texte: [
-      "De Do à Sol, inutile de sauter. Reste en case 5 et cherche la forme de Sol la plus proche : 5-4-3.",
+      "De C à G, inutile de sauter. Reste en case 5 et cherche la position de G la plus proche : 5-4-3.",
       "La note Sol ne bouge pas, les deux autres descendent d'une ou deux cases. Le changement s'entend, la main ne bouge presque pas.",
     ] },
     { type: "question", quizId: "q-neck-60" },
-    { type: "a-toi", titre: "Do, Fa, Do, Sol",
+    { type: "a-toi", titre: "C, F, C, G",
       consigne: "Une mesure par accord, quatre petits coups chacun. Fais bouger les doigts le moins possible, et écoute la note commune qui reste en place.",
-      bloc: { type: "tab", caption: "I, IV, I, V sans quitter la case 5", text: "Tab — accords de trois notes, cordes 4, 3, 2 : Do 5-5-5 ; Fa 7-5-6 ; Do 5-5-5 ; Sol 5-4-3.", data: { lines: [
+      bloc: { type: "tab", caption: "I, IV, I, V sans quitter la case 5", text: "Tab — accords de trois notes, cordes 4, 3, 2 : C 5-5-5 ; F 7-5-6 ; C 5-5-5 ; G 5-4-3.", data: { lines: [
       "e|-----|-----|-----|-----|",
       "B|-5---|-6---|-5---|-3---|",
       "G|-5---|-5---|-5---|-4---|",
@@ -50,7 +50,7 @@ export default {
     ] },
     { type: "question", quizId: "q-neck-61" },
     { type: "recap", points: [
-      "Cordes 4-3-2 : 5-5-5, 10-9-8 et 14-12-13 pour Do.",
+      "Cordes 4-3-2 : 5-5-5, 10-9-8 et 14-12-13 pour C.",
       "Entre deux accords, prends la forme la plus proche.",
       "Une note commune qui reste en place, et l'enchaînement devient fluide.",
     ] },
@@ -59,7 +59,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-neck-59",courseId:"neck",lessonId:"neck-05b",lvl:3,q:"Tu couches un doigt en case 7 sur les cordes 4, 3 et 2. Quel accord entends-tu ?",o:["Ré majeur", "Sol majeur", "La majeur", "Mi mineur"],a:0,exp:"La, Ré, Fa# : c'est Ré majeur, sa quinte à la basse. Case 5 donnait Do, deux cases plus haut donnent Ré.",xp:40},
-  {id:"q-neck-60",courseId:"neck",lessonId:"neck-05b",lvl:3,q:"Tu passes de Do (Do, Mi, Sol) à Fa (Fa, La, Do) au plus court. Quelle note gardes-tu ?",o:["Mi", "Sol", "Do", "Fa"],a:2,exp:"Do est dans les deux accords. Mi monte d'un demi-ton vers Fa, et Sol d'un ton vers La.",xp:40},
+  {id:"q-neck-59",courseId:"neck",lessonId:"neck-05b",lvl:3,q:"Tu couches un doigt en case 7 sur les cordes 4, 3 et 2. Quel accord entends-tu ?",o:["D", "G", "A", "Em"],a:0,exp:"La, Ré, Fa# : c'est D, sa quinte à la basse. Case 5 donnait C, deux cases plus haut donnent D.",xp:40},
+  {id:"q-neck-60",courseId:"neck",lessonId:"neck-05b",lvl:3,q:"Tu passes de C (Do, Mi, Sol) à F (Fa, La, Do) au plus court. Quelle note gardes-tu ?",o:["Mi", "Sol", "Do", "Fa"],a:2,exp:"Do est dans les deux accords. Mi monte d'un demi-ton vers Fa, et Sol d'un ton vers La.",xp:40},
   {id:"q-neck-61",courseId:"neck",lessonId:"neck-05b",lvl:2,q:"Une autre guitare tient des accords ouverts dans le grave. Où places-tu tes triades ?",o:["Sur les cordes 6-5-4", "Sur les cordes 5-4-3", "Au même endroit qu'elle", "Sur les cordes 4-3-2 ou 3-2-1"],a:3,exp:"Deux guitares dans le même registre se couvrent. Plus haut, tes trois notes s'entendent sans forcer.",xp:35},
 ];

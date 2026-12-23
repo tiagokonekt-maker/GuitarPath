@@ -14,8 +14,8 @@ export default {
       "Quatre accords joués toujours aussi fort, c'est une phrase dite sur un seul ton. On décroche vite.",
       "Les mêmes accords, du plus doux au plus fort, et l'on attend la suite. Rien d'autre n'a changé.",
     ], bloc: { type: "ecoute", caption: "La même boucle, deux intentions", data: { sons: [
-      { titre: "Toujours pareil", sous: "Sol, Ré, Mi mineur, Do", audio: boucle([0.7, 0.7, 0.7, 0.7]) },
-      { titre: "Ça monte", sous: "Sol, Ré, Mi mineur, Do", audio: boucle([0.2, 0.4, 0.7, 1]) },
+      { titre: "Toujours pareil", sous: "G, D, Em, C", audio: boucle([0.7, 0.7, 0.7, 0.7]) },
+      { titre: "Ça monte", sous: "G, D, Em, C", audio: boucle([0.2, 0.4, 0.7, 1]) },
     ] } } },
     { type: "idee", titre: "Trois réglages, sans ampli", texte: [
       "L'ampleur du geste : petit mouvement, petit son. Le nombre de cordes : trois, puis toutes.",
@@ -26,13 +26,13 @@ export default {
       "Un accent, c'est un coup qui ressort parmi les autres. En pop et en rock, il tombe souvent sur le 2 et le 4, avec la caisse claire.",
       "Le piège : taper plus fort. Un accent n'existe que par contraste.",
     ], bloc: { type: "strum_pattern", caption: "Huit croches, accents sur le 2 et le 4", data: { pattern: ["B", "H", "B", "H", "B", "H", "B", "H"], beats: 4, style: "folk", bpm: 80, accents: [2, 6] } } },
-    { type: "a-toi", titre: "2 et 4", consigne: "Sur Sol, quatre coups vers le bas par mesure, les plus légers possible. Puis appuie seulement le 2 et le 4. Quand c'est stable, passe en croches, en gardant les accents au même endroit.", bpm: 70, minuteur: 120 },
+    { type: "a-toi", titre: "2 et 4", consigne: "Sur G, quatre coups vers le bas par mesure, les plus légers possible. Puis appuie seulement le 2 et le 4. Quand c'est stable, passe en croches, en gardant les accents au même endroit.", bpm: 70, minuteur: 120 },
     { type: "question", quizId: "q-rhy-59" },
     { type: "idee", titre: "Faire monter un refrain", texte: [
       "Couplet : petits gestes, trois cordes graves. Fin du couplet : le geste s'agrandit, mesure après mesure. Refrain : toutes les cordes, franchement.",
       "Garde toujours une réserve : si le couplet est déjà à fond, le refrain n'a nulle part où aller.",
     ] },
-    { type: "a-toi", titre: "Douze mesures, trois volumes", consigne: "Sol, Ré, Mi mineur, Do, une mesure chacun. Premier tour tout doux, deuxième tour qui monte, troisième tour à pleine voix. Puis recommence sans accélérer : jouer fort donne envie de courir.", bpm: 72, minuteur: 180 },
+    { type: "a-toi", titre: "Douze mesures, trois volumes", consigne: "G, D, Em, C, une mesure chacun. Premier tour tout doux, deuxième tour qui monte, troisième tour à pleine voix. Puis recommence sans accélérer : jouer fort donne envie de courir.", bpm: 72, minuteur: 180 },
     { type: "question", quizId: "q-rhy-60" },
     { type: "recap", points: [
       "Trois réglages : l'ampleur du geste, le nombre de cordes, l'endroit où l'on gratte.",

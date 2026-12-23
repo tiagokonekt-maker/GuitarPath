@@ -1,10 +1,10 @@
 // Tocaí — morceaux/titres/travisDoLamRemSol.js
-// Travis Do – Lam – Rém – Sol — exercice original écrit pour Tocaí.
+// Travis Do – Am – Dm – Sol — exercice original écrit pour Tocaí.
 // Pouce : basse de l'accord sur les temps 1 et 3, seconde basse sur 2 et 4 ;
 // doigts sur les « et ». Pincé (basse + corde 1) sur le premier temps.
 export default {
   id: "travis-do-lam-rem-sol",
-  titre: "Travis Do – Lam – Rém – Sol",
+  titre: "Travis C – Am – Dm – G",
   auteur: "Exercice original Tocaí",
   description: "Le pouce alterne deux basses sur chaque temps, les doigts répondent sur les « et » : le picking Travis sur une grille en Do.",
   niveau: "intermediaire",

@@ -36,7 +36,7 @@ export default {
     ], bloc: { type: "fretboard_interactive", mode: "scale", root: "A", scale: "blues", caption: "Gamme blues de La — la ♭5 (Ré#) est ta note bleue caractéristique", displayMode: "notes", lang: "fr", compact: true } },
     { type: "question", quizId: "q-impro-blues-lot4" },
     { type: "a-toi", titre: "Un lick, trois gestes",
-      consigne: "Lance la Jam en Blues 12 mesures, tonalité La (ou un La7 en boucle). Joue le lick : bend de Ré à Mi, Sol, Mi, puis Ré, Ré#, Mi qui montent vers La, avec vibrato. Puis transforme-le : un autre rythme, une note de moins, une autre fin.",
+      consigne: "Ouvre « Improviser » en Blues 12 mesures, tonalité La (ou un A7 en boucle). Joue le lick : bend de Ré à Mi, Sol, Mi, puis Ré, Ré#, Mi qui montent vers La, avec vibrato. Puis transforme-le : un autre rythme, une note de moins, une autre fin.",
       bloc: LICK_BLUES, bpm: 70, minuteur: 180 },
     { type: "idee", titre: "Un lick, partout", texte: [
       "Apprendre un lick, c'est savoir le jouer ailleurs : dans une autre tonalité, sur un autre rythme, avec une autre fin.",

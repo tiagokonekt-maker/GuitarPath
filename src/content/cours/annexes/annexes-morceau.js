@@ -24,8 +24,8 @@ export default {
   gropiTip: "Une idée qui te paraît banale aujourd'hui sonnera peut-être très bien dans une semaine : garde tous tes mémos, même ceux que tu n'aimes pas sur le moment.",
   cartes: [
     { type: "idee", titre: "Tu as déjà de quoi écrire", texte: [
-      "Quatre accords suffisent. Une suite très courante : I–V–vi–IV. En Do majeur, elle donne Do, Sol, La mineur, Fa.",
-      "Les chiffres romains te permettent de la transposer. En Sol majeur, les degrés valent : I Sol, ii La mineur, iii Si mineur, IV Do, V Ré, vi Mi mineur.",
+      "Quatre accords suffisent. Une suite très courante : I–V–vi–IV. En Do majeur, elle donne C, G, Am, F.",
+      "Les chiffres romains te permettent de la transposer. En Sol majeur, les degrés valent : I = G, ii = Am, iii = Bm, IV = C, V = D, vi = Em.",
     ] },
     { type: "question", quizId: "q-morceau-2-annexe" },
     { type: "a-toi", titre: "Ta suite, en boucle",
@@ -37,7 +37,7 @@ export default {
     ], bloc: MOTIF },
     { type: "idee", titre: "Couplet et refrain", texte: [
       "Le couplet raconte : sa musique revient, ses paroles changent. Le refrain résume : il revient à l'identique, souvent plus fort ou plus aigu.",
-      "Pour les distinguer, change un élément : l'ordre des accords (Mi mineur, Do, Sol, Ré au couplet), le rythme ou l'énergie du gratté.",
+      "Pour les distinguer, change un élément : l'ordre des accords (Em, C, G, D au couplet), le rythme ou l'énergie du gratté.",
       "Structure simple : couplet, refrain, couplet, refrain.",
     ] },
     { type: "question", quizId: "q-morceau-3-annexe" },
@@ -60,7 +60,7 @@ export default {
 
 export const quiz = [
   {id:"q-morceau-1-annexe",courseId:"annexes",lessonId:"annexes-morceau",lvl:1,q:"Dans une chanson, quelle partie revient à l'identique, paroles comprises ?",o:["Le refrain","Le couplet","L'introduction","Le solo"],a:0,exp:"Le refrain revient tel quel et résume la chanson ; les couplets gardent leur musique, mais leurs paroles changent à chaque fois.",xp:20},
-  {id:"q-morceau-2-annexe",courseId:"annexes",lessonId:"annexes-morceau",lvl:2,q:"En Sol majeur, quels accords donne la suite I–V–vi–IV ?",o:["Sol, Ré, Mi mineur, Do","Sol, Do, Ré, Mi mineur","Sol, Ré, La mineur, Do","Do, Sol, La mineur, Fa"],a:0,exp:"En Sol majeur : I = Sol, V = Ré, vi = Mi mineur, IV = Do. « Do, Sol, La mineur, Fa » est la même suite, mais en Do majeur.",xp:25},
+  {id:"q-morceau-2-annexe",courseId:"annexes",lessonId:"annexes-morceau",lvl:2,q:"En Sol majeur, quels accords donne la suite I–V–vi–IV ?",o:["G, D, Em, C","G, C, D, Em","G, D, Am, C","C, G, Am, F"],a:0,exp:"En Sol majeur : I = G, V = D, vi = Em, IV = C. « C, G, Am, F » est la même suite, mais en Do majeur.",xp:25},
   {id:"q-morceau-3-annexe",courseId:"annexes",lessonId:"annexes-morceau",lvl:2,q:"Ton motif de quatre notes te plaît. Comment en faire une phrase qui accroche ?",o:["Le rejouer, puis modifier sa fin","Changer toutes ses notes à chaque mesure","Le jouer une fois, puis passer à autre chose","L'allonger jusqu'à douze notes différentes"],a:0,exp:"La répétition installe l'idée dans l'oreille ; une fin modifiée crée la surprise. Changer tout, tout le temps, empêche l'auditeur de s'accrocher à quoi que ce soit.",xp:25},
   {id:"q-morceau-4-annexe",courseId:"annexes",lessonId:"annexes-morceau",lvl:1,q:"Pourquoi enregistrer une idée en mémo vocal dès qu'elle te vient ?",o:["Pour ne pas l'oublier avant de la retravailler","Pour qu'elle soit déjà prête à être publiée","Pour pouvoir te passer du métronome","Pour vérifier l'accordage de ta guitare"],a:0,exp:"Une idée musicale s'efface vite. Le mémo est un aide-mémoire, pas une version finale : tu la retravailleras plus tard, à tête reposée.",xp:20},
 ];

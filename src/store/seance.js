@@ -241,7 +241,7 @@ export function planSeance({ duree = 15, objectif = "global", state, content, to
     }
   } else {
     etapes.push({ id: "jouer", titre: "Jouer", minutes: jouer, ...jeuTempo,
-      detail: "Jam Session · avec une contrainte à tenir" });
+      detail: "Improviser · avec une contrainte à tenir" });
   }
 
   const prochaine = etapes.find(e => !e.fait) || null;

@@ -8,7 +8,7 @@ export default {
   id: "fur-elise",
   titre: "Für Elise (thème)",
   auteur: "Ludwig van Beethoven (1770–1827)",
-  description: "Le thème de la Lettre à Élise, en première position : l'aller-retour Mi – Ré# entre deux cordes, puis les arpèges de La mineur et de Mi.",
+  description: "Le thème de la Lettre à Élise, en première position : l'aller-retour Mi – Ré# entre deux cordes, puis les arpèges de Am et de E.",
   niveau: "intermediaire",
   type: "melodie",
   tempo: 66,

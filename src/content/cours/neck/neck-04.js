@@ -6,24 +6,24 @@ export default {
   id: "neck-04", level: 7,
   title: "CAGED : les formes C, A et E",
   duration: 9,
-  gropiTip: "Joue le même accord de Do trois fois, dans ses trois formes, sur une chanson que tu connais. Le nom ne change pas, mais la couleur si : grave et ample, medium, brillante.",
+  gropiTip: "Joue le même accord de C trois fois, dans ses trois formes, sur une chanson que tu connais. Le nom ne change pas, mais la couleur si : grave et ample, medium, brillante.",
   cartes: [
     { type: "idee", titre: "Un accord, plusieurs adresses", texte: [
-      "Do, La, Sol, Mi, Ré : tu connais ces cinq accords ouverts. Leurs noms anglais donnent C-A-G-E-D.",
+      "C, A, G, E, D : tu connais ces cinq accords ouverts. Leurs noms mis bout à bout donnent le mot CAGED.",
       "Chaque forme se déplace comme un barré. Un même accord existe donc à cinq endroits du manche. Aujourd'hui, les trois que tu as déjà sous les doigts.",
-    ], bloc: { type: "chord_diagram", caption: "Forme C : le Do ouvert (x32010), fondamentale Do (corde 5 case 3)", data: { name: "C", frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], startFret: 1 } } },
+    ], bloc: { type: "chord_diagram", caption: "Forme C : le C ouvert (x32010), fondamentale Do (corde 5 case 3)", data: { name: "C", frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], startFret: 1 } } },
     { type: "idee", titre: "Forme A : le barré case 3", texte: [
-      "C'est le barré forme La, index en case 3.",
-      "La fondamentale est sur la corde 5, sous l'index : Do (corde 5 case 3). La même que dans le Do ouvert : les deux formes se touchent.",
+      "C'est le barré forme A, index en case 3.",
+      "La fondamentale est sur la corde 5, sous l'index : Do (corde 5 case 3). La même que dans le C ouvert : les deux formes se touchent.",
     ], bloc: { type: "chord_diagram", caption: "Forme A : barré case 3 (x35553), fondamentale Do (corde 5 case 3)", data: { name: "C", frets: [-1, 3, 5, 5, 5, 3], fingers: [0, 1, 2, 3, 4, 1], startFret: 3, barre: { fret: 3, from: 1, to: 5 } } } },
     { type: "question", quizId: "q-neck-14-app" },
     { type: "idee", titre: "Forme E : le barré case 8", texte: [
-      "Le barré forme Mi, index en case 8. Cette fois, la fondamentale est sur la corde 6 : Do (corde 6 case 8).",
+      "Le barré forme E, index en case 8. Cette fois, la fondamentale est sur la corde 6 : Do (corde 6 case 8).",
       "Le même accord, plus haut, avec un son plus plein.",
-    ], bloc: { type: "caged_form", caption: "Forme E : barré case 8 (8-10-10-9-8-8), fondamentale Do (corde 6 case 8)", data: { form: "E", root: "Do", rootFret: 8, startFret: 7, frets: 5, notes: [{ string: 6, fret: 8, label: "Do", color: "amber", root: true }, { string: 5, fret: 10, label: "Sol", color: "primary" }, { string: 4, fret: 10, label: "Do", color: "amber", root: true }, { string: 3, fret: 9, label: "Mi", color: "primary" }, { string: 2, fret: 8, label: "Sol", color: "primary" }, { string: 1, fret: 8, label: "Do", color: "amber", root: true }] } } },
-    { type: "a-toi", titre: "Trois fois Do",
-      consigne: "Do ouvert, barré case 3, barré case 8 : quatre coups par forme au clic, puis redescends. Avant chaque forme, pose d'abord le doigt de la fondamentale et dis « Do ».",
-      bloc: { type: "tab", caption: "Do majeur : formes C, A et E", text: "Tab — forme C : x-3-2-0-1-0 ; forme A : x-3-5-5-5-3 ; forme E : 8-10-10-9-8-8, de la corde 6 à la corde 1.", data: { lines: [
+    ], bloc: { type: "caged_form", caption: "Forme E : barré case 8 (8-10-10-9-8-8), fondamentale Do (corde 6 case 8)", data: { form: "E", root: "C", rootFret: 8, startFret: 7, frets: 5, notes: [{ string: 6, fret: 8, label: "Do", color: "amber", root: true }, { string: 5, fret: 10, label: "Sol", color: "primary" }, { string: 4, fret: 10, label: "Do", color: "amber", root: true }, { string: 3, fret: 9, label: "Mi", color: "primary" }, { string: 2, fret: 8, label: "Sol", color: "primary" }, { string: 1, fret: 8, label: "Do", color: "amber", root: true }] } } },
+    { type: "a-toi", titre: "Trois fois C",
+      consigne: "C ouvert, barré case 3, barré case 8 : quatre coups par forme au clic, puis redescends. Avant chaque forme, pose d'abord le doigt de la fondamentale et dis « Do ».",
+      bloc: { type: "tab", caption: "L'accord C : formes C, A et E", text: "Tab — forme C : x-3-2-0-1-0 ; forme A : x-3-5-5-5-3 ; forme E : 8-10-10-9-8-8, de la corde 6 à la corde 1.", data: { lines: [
       "e|-0---|-3---|-8---|",
       "B|-1---|-5---|-8---|",
       "G|-0---|-5---|-9---|",
@@ -40,7 +40,7 @@ export default {
     { type: "question", quizId: "q-neck-11" },
     { type: "recap", points: [
       "CAGED : cinq accords ouverts, cinq formes qui se déplacent.",
-      "Pour Do : C ouvert, A en case 3, E en case 8.",
+      "Pour l'accord C : forme C ouverte, A en case 3, E en case 8.",
       "La fondamentale guide : corde 5 pour C et A, corde 6 pour E.",
     ] },
   ],
@@ -48,8 +48,8 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-neck-11",courseId:"neck",lessonId:"neck-04",lvl:2,q:"En partant de la forme de Do et en montant le manche, quelle forme vient juste après ?",o:["La forme de Sol","La forme de La","La forme de Mi","La forme de Ré"],a:1,exp:"Ordre fixe et cyclique : C → A → G → E → D, puis retour à C une octave plus haut. Cet ordre est valable pour TOUS les accords majeurs.",xp:30},
-  {id:"q-neck-12",courseId:"neck",lessonId:"neck-04",lvl:3,q:"La forme E barrée case 7 donne quel accord majeur ?",o:["La majeur","Sol majeur","Si majeur","Mi majeur"],a:2,exp:"Forme E = E majeur. Décalée case 7, on monte de 7 demi-tons : Mi + 7dt = Si. Donc Si majeur. Vérification : la fondamentale est sur corde 6 case 7 = Si.",xp:45},
-  {id:"q-neck-14",courseId:"neck",lessonId:"neck-04",lvl:3,q:"Tu joues un Do majeur en forme de La barrée. À quelle case se trouve le barré ?",o:["Case 3","Case 5","Case 8","Case 10"],a:0,exp:"En forme de La, la fondamentale est sur la corde 5, sous le barré. Do est à la case 3 de la corde 5 : barré case 3. La case 8 donnerait Do en forme de Mi, fondamentale sur la corde 6.",xp:55},
-  {id:"q-neck-14-app",courseId:"neck",lessonId:"neck-04",lvl:3,q:"Tu joues un Mi majeur en forme de La barrée. À quelle case se trouve le barré ?",o:["Case 7","Case 5","Case 9","Case 12"],a:0,exp:"En forme de La, la fondamentale est sur la corde 5, sous le barré. Mi est à la case 7 de la corde 5 : barré case 7. La case 12 donnerait Mi en forme de Mi, fondamentale sur la corde 6.",xp:35},
+  {id:"q-neck-11",courseId:"neck",lessonId:"neck-04",lvl:2,q:"En partant de la forme de C et en montant le manche, quelle forme vient juste après ?",o:["La forme de G","La forme de A","La forme de E","La forme de D"],a:1,exp:"Ordre fixe et cyclique : C → A → G → E → D, puis retour à C une octave plus haut. Cet ordre est valable pour TOUS les accords majeurs.",xp:30},
+  {id:"q-neck-12",courseId:"neck",lessonId:"neck-04",lvl:3,q:"La forme E barrée case 7 donne quel accord majeur ?",o:["A","G","B","E"],a:2,exp:"Forme E ouverte = E. Décalée case 7, on monte de 7 demi-tons : Mi + 7dt = Si. Donc B. Vérification : la fondamentale est sur corde 6 case 7 = Si.",xp:45},
+  {id:"q-neck-14",courseId:"neck",lessonId:"neck-04",lvl:3,q:"Tu joues un C en forme de A barrée. À quelle case se trouve le barré ?",o:["Case 3","Case 5","Case 8","Case 10"],a:0,exp:"En forme de A, la fondamentale est sur la corde 5, sous le barré. Do est à la case 3 de la corde 5 : barré case 3. La case 8 donnerait C en forme de E, fondamentale sur la corde 6.",xp:55},
+  {id:"q-neck-14-app",courseId:"neck",lessonId:"neck-04",lvl:3,q:"Tu joues un E en forme de A barrée. À quelle case se trouve le barré ?",o:["Case 7","Case 5","Case 9","Case 12"],a:0,exp:"En forme de A, la fondamentale est sur la corde 5, sous le barré. Mi est à la case 7 de la corde 5 : barré case 7. La case 12 donnerait E en forme de E, fondamentale sur la corde 6.",xp:35},
 ];

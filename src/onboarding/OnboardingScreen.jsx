@@ -67,8 +67,8 @@ const ALL_PROFILE_MODULES = [...new Set([...TESTABLE_MODULES, "impro"])];
 export function OnboardingScreen({ content, onComplete, onEvent }) {
   const C = useC();
 
-  // phase : "welcome" → "experience" → "testIntro" → "testing" → "results" → "goal" → "time"
-  //                                  ↘ "debutant" (test sauté) ────────────↗
+  // phase : "welcome" → "experience" → "notation" → "testIntro" → "testing" → "results" → "goal" → "time"
+  //                                               ↘ "debutant" (test sauté) ────────────↗
   const [phase, setPhase] = useState("welcome");
   const [experience, setExperience] = useState(null);
 
@@ -218,11 +218,18 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, currentQ, queue]);
 
+  // Comment les accords et les notes s'écrivent, avant tout le reste : le
+  // test de placement et les leçons en dépendent.
+  function chooseExperience() {
+    emit("onboarding_experience", { experience });
+    setPhase("notation");
+    emit("onboarding_step_view", { step: "notation" });
+  }
+
   // Débutant complet : pas de test. Profil A1 partout (aucune valeur
   // inventée : c'est ce qu'il a déclaré), départ au niveau 1, et le
   // Parcours commence par le module « Premiers pas ».
-  function chooseExperience() {
-    emit("onboarding_experience", { experience });
+  function apresNotation() {
     if (experience === "debutant") {
       setSkillLevels(Object.fromEntries(TESTABLE_MODULES.map(m => [m, "A1"])));
       setOverallTier("A1");
@@ -268,6 +275,7 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
   const progressPct =
     phase === "welcome"   ? 0  :
     phase === "experience" ? 3 :
+    phase === "notation"  ? 4  :
     phase === "debutant"  ? 60 :
     phase === "testIntro" ? 5  :
     phase === "testing"   ? Math.round(5 + ((questionNumber - (answered ? 0 : 1)) / Math.max(1, nbQuestions)) * 65) :
@@ -321,6 +329,15 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
             <Button size="lg" full style={{ marginTop: 8 }} disabled={!experience} onClick={chooseExperience}>
               Continuer
             </Button>
+          </StepLayout>
+        )}
+
+        {/* ── Accords en lettres, notes en français ─────────────────── */}
+        {phase === "notation" && (
+          <StepLayout pose={POSE_ROLE.bonne} eyebrow="Bon à savoir" title="Les accords en lettres, les notes en français"
+            subtitle="Sur les grilles et les tablatures, les accords s'écrivent en lettres. Autant s'y habituer tout de suite.">
+            <DeuxEcritures />
+            <Button size="lg" full style={{ marginTop: 8 }} onClick={apresNotation}>C'est noté</Button>
           </StepLayout>
         )}
 
@@ -533,6 +550,45 @@ function NoteNeutre({ children }) {
 
 // `pose` : un Tourinho à droite du titre — « choix » sur les questions où l'on
 // choisit son chemin.
+const LETTRES = [["C", "Do"], ["D", "Ré"], ["E", "Mi"], ["F", "Fa"], ["G", "Sol"], ["A", "La"], ["B", "Si"]];
+
+/** La règle d'écriture de l'app, en un exemple et une table de correspondance. */
+function DeuxEcritures() {
+  const C = useC();
+  const exemples = [
+    { signe: "B7", quoi: "un accord", tone: "primary", encre: C.primaryInk || C.primary },
+    { signe: "Si", quoi: "une note", tone: "amber", encre: C.amberInk || C.text },
+  ];
+  return (
+    <>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
+        {exemples.map(e => (
+          <Card key={e.signe} tone={e.tone} soft pad="14px 10px" style={{ textAlign: "center" }}>
+            <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.1, color: e.encre }}>{e.signe}</div>
+            <div style={{ marginTop: 4, fontSize: T.small, fontWeight: 700, color: C.text2 }}>{e.quoi}</div>
+          </Card>
+        ))}
+      </div>
+      <p style={{ margin: "4px 0", fontSize: T.body, lineHeight: 1.5, color: C.text, textAlign: "center" }}>
+        Dans un <b>B7</b>, il y a <b>Si</b>, <b>Ré#</b>, <b>Fa#</b> et <b>La</b>.
+      </p>
+      <Card pad="12px 8px">
+        <dl style={{ margin: 0, display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))" }}>
+          {LETTRES.map(([lettre, note]) => (
+            <div key={lettre} style={{ textAlign: "center" }}>
+              <dt style={{ fontSize: T.lead, fontWeight: 800, color: C.primaryInk || C.primary }}>{lettre}</dt>
+              <dd style={{ margin: "2px 0 0", fontSize: T.small, fontWeight: 600, color: C.text2 }}>{note}</dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
+      <p style={{ margin: 0, fontSize: T.small, lineHeight: 1.5, color: C.text2, textAlign: "center" }}>
+        Un petit <b style={{ color: C.text }}>m</b> veut dire mineur : <b style={{ color: C.text }}>Am</b> se lit « La mineur ».
+      </p>
+    </>
+  );
+}
+
 function StepLayout({ eyebrow, title, subtitle, pose, children }) {
   const C = useC();
   return (

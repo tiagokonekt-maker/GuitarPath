@@ -43,7 +43,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-07" },
     { type: "a-toi", titre: "Des phrases qui enjambent",
-      consigne: "Boucle Dm7, G7, Cmaj7 (ou la Jam en Jazz ii-V-I, tonalité Do). Joue la tab : Do glisse sur Si au changement, Fa sur Mi au suivant. Puis improvise : chaque fin de mesure prépare, à un demi-ton, la cible de l'accord suivant.",
+      consigne: "Boucle Dm7, G7, Cmaj7 (ou « Improviser » en Jazz ii-V-I, tonalité Do). Joue la tab : Do glisse sur Si au changement, Fa sur Mi au suivant. Puis improvise : chaque fin de mesure prépare, à un demi-ton, la cible de l'accord suivant.",
       bloc: ENJAMBER, bpm: 70, minuteur: 180 },
     { type: "recap", points: [
       "La cible tombe au temps 1 du nouvel accord ; entre deux cibles, tout est permis.",

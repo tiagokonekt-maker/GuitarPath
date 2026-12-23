@@ -25,7 +25,7 @@ export default {
       "Le schéma de base du rock : étouffé sur 1, 2, 3, puis une note ouverte sur le 4 pour l'accent.",
     ], bloc: {
       type: "strum_pattern",
-      caption: "Drill palm mute — PM (×) sur 1, 2, 3, note ouverte (B) sur le 4",
+      caption: "Drill palm mute — PM (×) sur 1, 2, 3, note ouverte (↓) sur le 4",
       data: { pattern: ["x","x","x","B"], beats: 4, style: "rock", bpm: 80 },
     } },
     { type: "question", quizId: "q-rhy-47" },

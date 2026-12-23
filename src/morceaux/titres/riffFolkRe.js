@@ -1,6 +1,6 @@
 // Tocaí — morceaux/titres/riffFolkRe.js
 // Riff folk en Ré — riff original écrit pour Tocaí : arpèges sur
-// Ré, Ré sus4, Sol et La, avec des hammer-ons (h).
+// Ré, Dsus4, Sol et La, avec des hammer-ons (h).
 export default {
   id: "riff-folk-re",
   titre: "Riff folk en Ré",

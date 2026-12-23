@@ -1,12 +1,12 @@
 // Tocaí — morceaux/titres/balladeSiMineur.js
-// Ballade Sol – Sim – Do – Ré — exercice original écrit pour Tocaí.
+// Ballade Sol – Bm – Do – Ré — exercice original écrit pour Tocaí.
 // La rythmique passe-partout (B-, BH, -H, BH) et un seul barré, Si mineur, au
 // milieu d'accords ouverts : c'est le sujet de la leçon harm-barre-03.
 export default {
   id: "ballade-si-mineur",
-  titre: "Ballade au barré : Sol – Sim – Do – Ré",
+  titre: "Ballade au barré : G – Bm – C – D",
   auteur: "Exercice original Tocaí",
-  description: "Un seul barré, Si mineur, au milieu d'accords ouverts : de quoi le placer sans casser le rythme.",
+  description: "Un seul barré, Bm, au milieu d'accords ouverts : de quoi le placer sans casser le rythme.",
   niveau: "intermediaire",
   type: "accords",
   tempo: 72,

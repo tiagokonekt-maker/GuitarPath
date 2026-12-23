@@ -37,7 +37,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-acte1-lot4" },
     { type: "a-toi", titre: "Un motif qui évolue",
-      consigne: "Fais tourner un Lam (en boucle, ou la Jam en Blues mineur, tonalité La). Joue le motif, puis ses deux variantes, et finis sur La. Ensuite, deux minutes : invente un motif de trois notes et fais-le évoluer en ne changeant qu'un élément à la fois.",
+      consigne: "Fais tourner un Am (en boucle, ou « Improviser » en Blues mineur, tonalité La). Joue le motif, puis ses deux variantes, et finis sur La. Ensuite, deux minutes : invente un motif de trois notes et fais-le évoluer en ne changeant qu'un élément à la fois.",
       bloc: MOTIF, bpm: 70, minuteur: 180 },
     { type: "idee", titre: "Monter la courbe", texte: [
       "Registre, densité, tension : fais-les monter ensemble, peu à peu.",

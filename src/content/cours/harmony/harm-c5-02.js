@@ -5,7 +5,7 @@ export default {
   id: "harm-c5-02", level: 5,
   title: "Le chiffrage romain et le système Nashville",
   duration: 8,
-  gropiTip: "Joue 1-5-6m-4 en Sol (Sol-Ré-Mim-Do), puis enchaîne les mêmes chiffres en La : La-Mi-Fa#m-Ré. Quand ça vient sans réfléchir, tu penses déjà en Nashville.",
+  gropiTip: "Joue 1-5-6m-4 en Sol (G-D-Em-C), puis enchaîne les mêmes chiffres en La : A-E-F#m-D. Quand ça vient sans réfléchir, tu penses déjà en Nashville.",
   cartes: [
     { type: "idee", titre: "Parler en degrés", texte: [
       "Le chiffrage romain décrit une grille sans nommer la tonalité : I tonique, IV sous-dominante, V dominante.",
@@ -32,7 +32,7 @@ export default {
     { type: "question", quizId: "q-harm-14" },
     { type: "idee", titre: "Transposer sans effort", texte: [
       "Le chanteur veut monter d'un ton ? Les chiffres ne changent pas : seule la tonalité de départ bouge.",
-      "1-5-6m-4 en Sol : Sol, Ré, Mim, Do. Un ton plus haut, en La : La, Mi, Fa#m, Ré.",
+      "1-5-6m-4 en Sol : G, D, Em, C. Un ton plus haut, en La : A, E, F#m, D.",
     ] },
     { type: "question", quizId: "q-harm-p7-c502-01" },
     { type: "idee", titre: "Quatre grilles à connaître", texte: [
@@ -45,10 +45,10 @@ export default {
       "Les ♭ se mesurent par rapport à La majeur : ce sont simplement les degrés naturels de la gamme mineure, rien n'est emprunté.",
     ] },
     { type: "a-toi", titre: "Une grille, trois tonalités",
-      consigne: "Joue 1-5-6m-4 en Sol (Sol Ré Mim Do), puis en La (La Mi Fa#m Ré), puis en Ré (Ré La Sim Sol), une mesure par accord au clic. Dis les chiffres en jouant. Puis capo case 2 sur la version en Sol : mêmes doigtés, tu sonnes en La.",
+      consigne: "Joue 1-5-6m-4 en Sol (G D Em C), puis en La (A E F#m D), puis en Ré (D A Bm G), une mesure par accord au clic. Dis les chiffres en jouant. Puis capo case 2 sur la version en Sol : mêmes doigtés, tu sonnes en La.",
       bloc: {
         type: "chord_diagram",
-        caption: "Fa#m — barré forme de Mi mineur, case 2 (le 6m de La)",
+        caption: "F#m — barré forme de Em, case 2 (le 6m de La)",
         data: { name: "F#m", frets: [2,4,4,2,2,2], fingers: [1,3,4,1,1,1], startFret: 1 },
       }, bpm: 70, minuteur: 180 },
     { type: "recap", points: [
@@ -61,7 +61,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-harm-14",courseId:"harmony",lessonId:"harm-c5-02",lvl:3,q:"En chiffrage Nashville, la progression '1-6-4-5' en Sol donne…",o:["Sol-La-Do-Ré","Sol-Mim-Do-Ré","Sol-Mim-Lam-Ré","Sol-Si-Do-Ré"],a:1,exp:"En Sol : 1=Sol(maj), 6=Mim, 4=Do(maj), 5=Ré(maj). Donc Sol-Mim-Do-Ré. Le doo-wop classique des années 50.",xp:50},
-  {id:"q-harm-p7-c502-01",courseId:"harmony",lessonId:"harm-c5-02",lvl:2,q:"Ta grille 1-5-6m-4 est en Do. Le chanteur demande un ton plus haut : que joues-tu ?",o:["Ré-La-Sim-Sol","Ré-Sol-Sim-La","Do#-Sol#-La#m-Fa#","Mi-Si-Do#m-La"],a:0,exp:"Un ton au-dessus de Do : Ré. En Ré, 1 = Ré, 5 = La, 6m = Sim, 4 = Sol. Les chiffres restent, seule la tonique change.",xp:45},
-  {id:"q-harm-p7-c502-02",courseId:"harmony",lessonId:"harm-c5-02",lvl:2,q:"En La majeur, que donne la grille Nashville 1-4-5 ?",o:["La-Ré-Mi","La-Do#m-Mi","La-Sim-Mi","La-Ré-Fa#m"],a:0,exp:"En La majeur : 1 = La, 4 = Ré, 5 = Mi. La grille du blues et du rock’n’roll.",xp:40},
+  {id:"q-harm-14",courseId:"harmony",lessonId:"harm-c5-02",lvl:3,q:"En chiffrage Nashville, la progression '1-6-4-5' en Sol donne…",o:["G-A-C-D","G-Em-C-D","G-Em-Am-D","G-B-C-D"],a:1,exp:"En Sol : 1=G, 6=Em, 4=C, 5=D. Donc G-Em-C-D. Le doo-wop classique des années 50.",xp:50},
+  {id:"q-harm-p7-c502-01",courseId:"harmony",lessonId:"harm-c5-02",lvl:2,q:"Ta grille 1-5-6m-4 est en Do. Le chanteur demande un ton plus haut : que joues-tu ?",o:["D-A-Bm-G","D-G-Bm-A","C#-G#-A#m-F#","E-B-C#m-A"],a:0,exp:"Un ton au-dessus de Do : Ré. En Ré, 1 = D, 5 = A, 6m = Bm, 4 = G. Les chiffres restent, seule la tonique change.",xp:45},
+  {id:"q-harm-p7-c502-02",courseId:"harmony",lessonId:"harm-c5-02",lvl:2,q:"En La majeur, que donne la grille Nashville 1-4-5 ?",o:["A-D-E","A-C#m-E","A-Bm-E","A-D-F#m"],a:0,exp:"En La majeur : 1 = A, 4 = D, 5 = E. La grille du blues et du rock’n’roll.",xp:40},
 ];

@@ -7,7 +7,7 @@ export default {
   id: "harm-c6-04", level: 9,
   title: "Les progressions modales",
   duration: 9,
-  gropiTip: "Sur une vamp Lam7-Ré7 (La dorien), insiste sur le Fa# : c'est la note qui distingue le dorien du La mineur naturel. Sans elle, ton impro perd la couleur dorienne.",
+  gropiTip: "Sur une vamp Am7-D7 (La dorien), insiste sur le Fa# : c'est la note qui distingue le dorien du La mineur naturel. Sans elle, ton impro perd la couleur dorienne.",
   cartes: [
     { type: "idee", titre: "Tourner plutôt que voyager", texte: [
       "Une progression tonale voyage : tension, résolution, retour à la tonique. Une progression modale tourne : deux accords en boucle autour d'un centre, sans cadence V-I qui ramènerait ailleurs.",
@@ -19,8 +19,8 @@ export default {
       "On peut même rester sur un seul accord : dans « So What » de Miles Davis, Dm7 tient des sections entières.",
     ], bloc: { type: "chord_diagram", caption: "Vamp dorienne en Ré (2/2) — G7, 320001 : son Si est la sixte majeure de Ré", data: {name: "G7", frets: [3,2,0,0,0,1], fingers: [3,2,0,0,0,1], startFret: 1} } },
     { type: "idee", titre: "Mixolydien et phrygien", texte: [
-      "Mixolydien : I - ♭VII, un accord majeur et celui un ton plus bas. Ré - Do, La - Sol : son rock, ouvert.",
-      "Phrygien : Im - ♭II, le demi-ton au-dessus de la tonique. Am - Si♭ sonne tout de suite espagnol.",
+      "Mixolydien : I - ♭VII, un accord majeur et celui un ton plus bas. D - C, A - G : son rock, ouvert.",
+      "Phrygien : Im - ♭II, le demi-ton au-dessus de la tonique. Am - Bb sonne tout de suite espagnol.",
     ] },
     { type: "idee", titre: "La cadence andalouse", texte: [
       "Am - G - F - E : on la croit en La mineur, mais elle se pose sur Mi. C'est du Mi phrygien : iv - ♭III - ♭II - I.",
@@ -28,7 +28,7 @@ export default {
     ] },
     { type: "question", quizId: "q-harm-61" },
     { type: "idee", titre: "La vamp lydienne", texte: [
-      "Imaj7 - II : Cmaj7 - D en boucle. Le Fa# de l'accord de Ré est la quarte augmentée de Do, la couleur du lydien.",
+      "Imaj7 - II : Cmaj7 - D en boucle. Le Fa# de l'accord de D est la quarte augmentée de Do, la couleur du lydien.",
       "Un son suspendu, lumineux, souvent entendu dans les musiques de film.",
     ] },
     { type: "a-toi", titre: "Trois vamps, trois couleurs",

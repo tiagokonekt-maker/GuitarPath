@@ -531,9 +531,9 @@ Main accent color: raspberry #C4306A, balanced with the mascot's warm browns and
 Rarity: epic — place a soft warm circular glow burst behind the subject, plus three small sparkles, all inside the sticker border.
 ```
 
-## Badges · Jam Session
+## Badges · Improviser
 
-### Première jam — `jam_1.png`
+### Première impro — `jam_1.png`
 
 Teinte pink · rareté commun
 
@@ -547,7 +547,7 @@ Main accent color: magenta #C430A5, balanced with the mascot's warm browns and c
 Rarity: common — the subject alone, no extra effects.
 ```
 
-### 10 jams — `jam_10.png`
+### 10 impros — `jam_10.png`
 
 Teinte pink · rareté rare
 
@@ -561,7 +561,7 @@ Main accent color: magenta #C430A5, balanced with the mascot's warm browns and c
 Rarity: rare — add two small four-pointed sparkles tucked inside the sticker border.
 ```
 
-### 5 heures de jam — `jam_5h.png`
+### 5 heures d'impro — `jam_5h.png`
 
 Teinte pink · rareté epique
 

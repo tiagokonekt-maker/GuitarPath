@@ -92,7 +92,7 @@ function ReglageSons() {
         <Interrupteur actif={actifs} />
       </button>
       <p id="reglage-sons-aide" style={{ margin:0, padding:"0 16px 14px", fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
-        Clics, réponses et récompenses. La guitare, le métronome et la Jam ne changent pas.
+        Clics, réponses et récompenses. La guitare, le métronome et Improviser ne changent pas.
       </p>
     </Card>
   );
@@ -284,7 +284,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
           <Card style={{ display:"flex", flexDirection:"column", gap:12 }}>
             <p style={{ margin:0, fontSize:T.small, color:C.text2, lineHeight:1.6 }}>
               Les sons sont téléchargés à la première écoute. Tu peux tous les
-              enregistrer maintenant (guitare, Jam Session, Rythmique) pour jouer
+              enregistrer maintenant (guitare, Improviser, Rythmique) pour jouer
               sans connexion : environ 17 Mo, à faire de préférence en Wi-Fi.
             </p>
             <Button variant="secondary" full icon="download" onClick={activerAudioOffline}>
@@ -304,7 +304,7 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
         <SettingsSection title="Crédits des sons">
           <Card style={{ display:"flex", flexDirection:"column", gap:12 }}>
             <p style={{ margin:0, fontSize:T.small, color:C.text2, lineHeight:1.6 }}>
-              Les instruments de la Jam et de l'entraîneur de rythmiques sont de vrais instruments
+              Les instruments d'Improviser et de l'entraîneur de rythmiques sont de vrais instruments
               enregistrés, partagés librement par leurs auteurs.
             </p>
             <ul style={{ margin:0, padding:0, listStyle:"none", display:"flex", flexDirection:"column", gap:10 }}>

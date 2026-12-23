@@ -25,7 +25,7 @@ export default {
       "Il donne aussi l'ambiance : ballades vers 60–80 BPM, funk souvent 90–110, rock énergique 120–160.",
     ] },
     { type: "question", quizId: "q-base-06" },
-    { type: "a-toi", titre: "Une minute sur la pulsation", consigne: "Pose Mi mineur. Tape du pied avec le clic et gratte un coup vers le bas par battement, en comptant « 1, 2, 3, 4 ». Une minute sans accélérer ni ralentir : plus dur qu'il n'y paraît.", bloc: { type: "strum_pattern", caption: "4 noires vers le bas — compte « 1, 2, 3, 4 »", data: { pattern: ["B", "B", "B", "B"], beats: 4, style: "folk", bpm: 60 } }, bpm: 60, minuteur: 60 },
+    { type: "a-toi", titre: "Une minute sur la pulsation", consigne: "Pose Em. Tape du pied avec le clic et gratte un coup vers le bas par battement, en comptant « 1, 2, 3, 4 ». Une minute sans accélérer ni ralentir : plus dur qu'il n'y paraît.", bloc: { type: "strum_pattern", caption: "4 noires vers le bas — compte « 1, 2, 3, 4 »", data: { pattern: ["B", "B", "B", "B"], beats: 4, style: "folk", bpm: 60 } }, bpm: 60, minuteur: 60 },
     { type: "idee", titre: "Le rythme, ce qu'on pose dessus", texte: [
       "Troisième idée : le rythme musical, la façon dont les notes se placent par rapport à la pulsation. Longues ou courtes, sur le temps ou entre les temps.",
       "Mêmes notes, autre rythme : un tout autre morceau.",

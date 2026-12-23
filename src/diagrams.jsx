@@ -475,8 +475,9 @@ export function ScalePattern({ data, caption }) {
 //   showMinors: true,                 // afficher l'anneau des relatifs mineurs (défaut: true)
 // }
 // ═══════════════════════════════════════════════════════════════════════════
+// Des tonalités, pas des accords : elles se disent en français (« La m » = La mineur).
 const FIFTHS_MAJORS = ["Do","Sol","Ré","La","Mi","Si","Fa#","Réb","Lab","Mib","Sib","Fa"];
-const FIFTHS_MINORS = ["Lam","Mim","Sim","Fa#m","Do#m","Sol#m","Ré#m","Sibm","Fam","Dom","Solm","Rém"];
+const FIFTHS_MINORS = ["La m","Mi m","Si m","Fa# m","Do# m","Sol# m","Ré# m","Sib m","Fa m","Do m","Sol m","Ré m"];
 
 export function CircleOfFifths({ data, caption }) {
   const DC = useC();
@@ -503,11 +504,11 @@ export function CircleOfFifths({ data, caption }) {
   const ecouterTout = () => lecteur.basculer("cercle", jouerSequence(parcours.map((nom, i) => ({
     t: i * 1.15, notes: accordDuCercle(nom) || [], duree: 1.2, velocite: 0.82, strum: "down", ecart: 0.028, step: nom,
   }))));
-  const nomLisible = (nom) => nom.endsWith("m") ? `${nom.slice(0, -1)} mineur` : `${nom} majeur`;
+  const nomLisible = (nom) => nom.endsWith(" m") ? `${nom.slice(0, -2)} mineur` : `${nom} majeur`;
   // Une tonalité du cercle se comporte comme un bouton (clic, Entrée, Espace).
   const propsTouche = (nom) => ({
     role: "button", tabIndex: 0,
-    "aria-label": `Écouter l'accord de ${nomLisible(nom)}`,
+    "aria-label": `Écouter l'accord de la tonalité ${nomLisible(nom)}`,
     "aria-pressed": etatBouton(lecteur, `ton:${nom}`).joue,
     style: { cursor: "pointer", outline: "none", WebkitTapHighlightColor: "transparent" },
     onClick: () => ecouterTon(nom),
@@ -525,7 +526,7 @@ export function CircleOfFifths({ data, caption }) {
   return (
     <DiagramCard caption={caption || "Cercle des quintes"} accent={DC.primary} actions={
       <BoutonEcoute {...etatBouton(lecteur, "cercle")}
-        label={`Écouter les accords de ${parcours.length > 1 ? parcours.join(", ") : parcours[0]} majeur, dans l'ordre du cercle`}
+        label={`Écouter les accords des tonalités ${parcours.length > 1 ? parcours.join(", ") : parcours[0]} majeur, dans l'ordre du cercle`}
         onClick={ecouterTout} />
     }>
       <svg
@@ -932,7 +933,7 @@ export function ChordDiagram({ data, caption }) {
 //
 // data = {
 //   form: "E",              // C | A | G | E | D
-//   root: "La",
+//   root: "A",               // l'accord joué, en lettres
 //   rootFret: 5,
 //   notes: [ ... ],         // même format que FretboardDiagram
 //   startFret: 4,
@@ -944,7 +945,7 @@ const CAGED_COLORS = { C: "green", A: "amber", G: "pink", E: "primary", D: "cora
 export function CAGEDForm({ data, caption }) {
   const DC = useC();
   const NOTE_COLORS = useMemo(() => getNoteColors(DC), [DC]);
-  const { form = "E", root = "La", rootFret = 5, notes = [], startFret = 4, frets = 5 } = data;
+  const { form = "E", root = "A", rootFret = 5, notes = [], startFret = 4, frets = 5 } = data;
   const color = CAGED_COLORS[form] || "primary";
   const tint = NOTE_COLORS[color];
 
@@ -1123,6 +1124,12 @@ const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace
 const TAB_BPM = 90;
 const TAB_SUBDIVISION = 0.25;
 
+// Les lignes gardent l'écriture universelle (« e| »), que lit tabParser ; à
+// l'écran, la corde porte son nom français, sur 3 caractères pour l'alignement.
+const CORDES_TAB = { e: "mi", B: "Si", G: "Sol", D: "Ré", A: "La", E: "Mi" };
+const nomCordeTab = (label) => `${(CORDES_TAB[label.slice(0, -1)] ?? label.slice(0, -1)).padEnd(3)}|`;
+const ELARGI = 2;   // « Sol| » occupe 2 caractères de plus que « G| »
+
 export function TabBlock({ data, caption, text }) {
   const DC = useC();
   const lines = useMemo(() => (Array.isArray(data?.lines) ? data.lines : []), [data]);
@@ -1158,19 +1165,19 @@ export function TabBlock({ data, caption, text }) {
           {curseur && (
             <span style={{
               position: "absolute", top: -2, bottom: -2,
-              left: `${decalage + curseur.col}ch`, width: `${curseur.largeur}ch`,
+              left: `${decalage + ELARGI + curseur.col}ch`, width: `${curseur.largeur}ch`,
               background: DC.primaryL, borderRadius: 3,
               boxShadow: `0 0 0 2px ${DC.primary}`,
             }} />
           )}
           {lines.map((ligne, i) => {
-            // Nom de corde (« e| ») en secondaire, chiffres (cases) mis en
-            // valeur, tirets et barres en tertiaire.
+            // Nom de corde en secondaire, chiffres (cases) mis en valeur,
+            // tirets et barres en tertiaire.
             const m = /^([A-Za-z]{1,2}\|)?(.*)$/.exec(String(ligne));
             const morceaux = (m[2] || "").split(/(\d+)/);
             return (
               <span key={i} style={{ display: "block", position: "relative" }}>
-                {m[1] && <span style={{ color: DC.text2, fontWeight: 700 }}>{m[1]}</span>}
+                {m[1] && <span style={{ color: DC.text2, fontWeight: 700 }}>{nomCordeTab(m[1])}</span>}
                 {morceaux.map((t, j) => (j % 2 === 1
                   ? <span key={j} style={{ color: DC.primaryInk || DC.primary, fontWeight: 800 }}>{t}</span>
                   : t))}

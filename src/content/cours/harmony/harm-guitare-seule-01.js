@@ -28,7 +28,7 @@ export default {
       bpm: 66, minuteur: 120 },
     { type: "question", quizId: "q-harm-95" },
     { type: "idee", titre: "Une basse par mesure", texte: [
-      "Pose les doigts en Do : la basse est Do (corde 5 case 3). Pour la deuxième mesure, Sol (corde 6 case 3). Puis Do, et un dernier retour vers Sol.",
+      "Pose les doigts en C : la basse est Do (corde 5 case 3). Pour la deuxième mesure, Sol (corde 6 case 3). Puis Do, et un dernier retour vers Sol.",
       "Pouce et doigt pincent ensemble, sur le temps 1. La basse sonne pendant que la mélodie continue.",
     ] },
     { type: "a-toi", titre: "Mélodie et basse",
@@ -43,7 +43,7 @@ export default {
     ] } },
       bpm: 56, minuteur: 180 },
     { type: "idee", titre: "Remplir, à peine", texte: [
-      "Entre deux basses, glisse la corde 3 à vide, au pouce ou à l'index. Sol appartient aux deux accords, Do et Sol : elle passe partout ici.",
+      "Entre deux basses, glisse la corde 3 à vide, au pouce ou à l'index. Sol appartient aux deux accords, C et G : elle passe partout ici.",
       "Ce remplissage se devine plus qu'il ne s'entend. C'est lui qui donne l'impression de deux guitares.",
     ] },
     { type: "a-toi", titre: "L'arrangement complet",
@@ -70,5 +70,5 @@ export default {
 export const quiz = [
   {id:"q-harm-95",courseId:"harmony",lessonId:"harm-guitare-seule-01",lvl:3,q:"Tu arranges un air pour une guitare seule, mais sa mélodie descend jusqu'à la corde 4. Quelle est la meilleure solution ?",o:["Changer de tonalité pour la monter", "Jouer les basses plus fort", "Supprimer ses notes les plus graves", "Placer les accords au-dessus d'elle"],a:0,exp:"Plus haut, la mélodie retrouve les cordes aiguës et laisse la place aux basses. Un capo peut ensuite ajuster la hauteur à la voix.",xp:40},
   {id:"q-harm-96",courseId:"harmony",lessonId:"harm-guitare-seule-01",lvl:3,q:"Mélodie, basse, remplissage : tout y est, mais personne ne reconnaît l'air. Que retires-tu en premier ?",o:["La basse du temps 1", "Les notes du milieu", "Les notes longues de l'air", "Les silences"],a:1,exp:"Le milieu est le moins important des trois rôles. Une mélodie et sa basse racontent déjà toute la chanson.",xp:40},
-  {id:"q-harm-97",courseId:"harmony",lessonId:"harm-guitare-seule-01",lvl:3,q:"Un air en Do majeur se pose sur un La, tenu toute la mesure. Quel accord peut le porter ?",o:["Do", "Sol", "Fa", "Mi mineur"],a:2,exp:"Fa contient Fa, La et Do : le La y est la tierce. Aucun des trois autres ne contient de La.",xp:40},
+  {id:"q-harm-97",courseId:"harmony",lessonId:"harm-guitare-seule-01",lvl:3,q:"Un air en Do majeur se pose sur un La, tenu toute la mesure. Quel accord peut le porter ?",o:["C", "G", "F", "Em"],a:2,exp:"F contient Fa, La et Do : le La y est la tierce. Aucun des trois autres ne contient de La.",xp:40},
 ];

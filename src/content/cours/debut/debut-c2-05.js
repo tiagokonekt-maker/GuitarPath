@@ -11,7 +11,7 @@ export default {
   cartes: [
     { type: "idee", titre: "Faire danser les accords", texte: [
       "Un accord, c'est une couleur ; la rythmique le fait danser.",
-      "On reste sur un seul accord, Mi mineur, pour que la main gauche se fasse oublier.",
+      "On reste sur un seul accord, Em, pour que la main gauche se fasse oublier.",
     ] },
     { type: "a-toi", titre: "Rythmique 1 : quatre coups vers le bas", consigne: "Un coup vers le bas sur chaque temps, en disant « 1, 2, 3, 4 » à voix haute. Lance le clic et reste régulier, sans accélérer. Simple, mais c'est la base de tout.", bloc: { type: "strum_pattern", caption: "4 noires vers le bas — compte « 1, 2, 3, 4 »", data: { pattern: ["B", "B", "B", "B"], beats: 4, style: "folk", bpm: 60 } }, bpm: 60 },
     { type: "idee", titre: "Rythmique 2 : bas-haut", texte: [
@@ -28,7 +28,7 @@ export default {
       "Ta main droite est un pendule : elle descend sur les temps et remonte sur les « et », qu'elle touche les cordes ou non.",
       "Si elle s'arrête pour « attendre », tu perds le rythme.",
     ] },
-    { type: "a-toi", titre: "La passe-partout au clic", consigne: "Joue la passe-partout sur Mi mineur pendant une minute, sans t'arrêter, avec le clic à 60 BPM. Quand c'est fluide, essaie à 70. Ensuite, change d'accord toutes les deux mesures.", bloc: PASSE_PARTOUT, bpm: 60, minuteur: 60 },
+    { type: "a-toi", titre: "La passe-partout au clic", consigne: "Joue la passe-partout sur Em pendant une minute, sans t'arrêter, avec le clic à 60 BPM. Quand c'est fluide, essaie à 70. Ensuite, change d'accord toutes les deux mesures.", bloc: PASSE_PARTOUT, bpm: 60, minuteur: 60 },
     { type: "question", quizId: "q-debut-38" },
     { type: "recap", points: [
       "Bas sur les temps, haut sur les « et ».",

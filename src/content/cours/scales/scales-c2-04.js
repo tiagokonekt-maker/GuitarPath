@@ -39,7 +39,7 @@ export default {
       "Do majeur et La mineur, Sol majeur et Mi mineur. Sur le cercle, elles occupent la même case.",
     ] },
     { type: "a-toi", titre: "Fais le tour à la guitare",
-      consigne: "Joue les accords ouverts dans l'ordre du cycle : Do, Sol, Ré, La, Mi. Quatre coups chacun, au clic. Sur chaque accord, dis à voix haute son nombre de dièses. Puis repars de Do vers Fa.",
+      consigne: "Joue les accords ouverts dans l'ordre du cycle : C, G, D, A, E. Quatre coups chacun, au clic. Sur chaque accord, dis à voix haute son nombre de dièses. Puis repars de C vers F.",
       bloc: CYCLE, bpm: 60 },
     { type: "question", quizId: "q-scales-02" },
     { type: "recap", points: [
@@ -53,7 +53,7 @@ export default {
 
 export const quiz = [
   {id:"q-scales-02",courseId:"scales",lessonId:"scales-c2-04",lvl:2,q:"La gamme de Mi majeur contient combien de dièses ?",o:["2","3","4","5"],a:2,exp:"Mi majeur = Mi-Fa#-Sol#-La-Si-Do#-Ré#. Soit 4 dièses : Fa#, Sol#, Do#, Ré#. C'est l'armure de Mi majeur (et de Do# mineur, son relatif).",xp:40},
-  {id:"q-scales-03",courseId:"scales",lessonId:"scales-c2-04",lvl:3,q:"Quelle gamme majeure contient exactement 3 bémols ?",o:["Sib majeur","Lab majeur","Réb majeur","Mib majeur"],a:3,exp:"Mib majeur = Mib-Fa-Sol-Lab-Sib-Do-Ré. 3 bémols : Mib, Lab, Sib. Sib maj = 2b. Lab maj = 4b. Réb maj = 5b. Cycle des quintes.",xp:45},
+  {id:"q-scales-03",courseId:"scales",lessonId:"scales-c2-04",lvl:3,q:"Quelle gamme majeure contient exactement 3 bémols ?",o:["Sib majeur","Lab majeur","Réb majeur","Mib majeur"],a:3,exp:"Mib majeur = Mib-Fa-Sol-Lab-Sib-Do-Ré. 3 bémols : Mib, Lab, Sib. Sib majeur = 2b. Lab majeur = 4b. Réb majeur = 5b. Cycle des quintes.",xp:45},
   {id:"q-logic-01",courseId:"scales",lessonId:"scales-c2-04",lvl:2,q:"Combien de tonalités majeures sonnent réellement différemment ?",o:["12","7","10","24"],a:0,exp:"Une par note de la gamme chromatique : 12. Certaines s'écrivent de deux façons (Fa# = Sol♭, Si = Do♭, Do# = Ré♭), d'où 15 armures sur le papier, de 0 à 7 dièses ou 7 bémols.",xp:35},
   {id:"q-logic-02",courseId:"scales",lessonId:"scales-c2-04",lvl:2,q:"En passant de Sol majeur à Ré majeur sur le cycle des quintes, quel dièse s'ajoute ?",o:["Do#","Fa#","Sol#","Ré#"],a:0,exp:"Sol majeur a déjà Fa#. Ré majeur, une quinte plus haut, le garde et ajoute Do#. Les dièses arrivent toujours dans le même ordre : Fa#, Do#, Sol#, Ré#, La#, Mi#, Si#.",xp:55},
   {id:"q-scales-30",courseId:"scales",lessonId:"scales-c2-04",lvl:1,q:"Combien de bémols compte la tonalité de Fa majeur ?",o:["1","2","0","3"],a:0,exp:"Fa majeur = Fa Sol La Si♭ Do Ré Mi : un seul bémol, Si♭. C'est le premier pas du cycle des quintes côté bémols, une quinte sous Do.",xp:30},

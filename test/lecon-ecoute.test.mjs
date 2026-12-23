@@ -25,8 +25,9 @@ const couleur = (notes) => {
   assert.ok(ecarts.has(7) && ecarts.size === 3 && ecarts.has(3) !== ecarts.has(4), `ni majeur ni mineur : ${notes}`);
   return ecarts.has(4) ? "Majeur" : "Mineur";
 };
-const TIERCE = { "": 4, " mineur": 3, " sus4": 5, " sus2": 2 };
-const nomAccord = (nom) => { const [, r, t = "", sept] = /^(\S+?)( mineur| sus4| sus2)?( 7)?$/.exec(nom.trim()); const b = pcFr(r); return ensemble([b, (b + TIERCE[t]) % 12, (b + 7) % 12, ...(sept ? [(b + 10) % 12] : [])]); };
+const TIERCE = { "": 4, m: 3, sus4: 5, sus2: 2 };
+/** Notes d'un accord écrit en lettres : « Am », « Dsus4 », « E7 ». */
+const nomAccord = (nom) => { const [, l, alt, t = "", sept] = /^([A-G])([#b]?)(m|sus4|sus2)?(7)?$/.exec(nom.trim()); const b = (LETTRE[l] + (alt === "#" ? 1 : alt === "b" ? 11 : 0)) % 12; return ensemble([b, (b + TIERCE[t]) % 12, (b + 7) % 12, ...(sept ? [(b + 10) % 12] : [])]); };
 const fond = (notes) => Math.min(...notes.map(midi));
 const MAJEURE = [0, 2, 4, 5, 7, 9, 11];
 /** « 5, 6, 5 » : vrai s'il existe une tonique pour laquelle le 1 final est le plus grave et les écarts collent. */
@@ -52,7 +53,7 @@ function vrais(c) {
     [o => /^Un (petit pas|grand saut)$/.test(o), o => (/pas/.test(o) ? Math.abs(d) <= 2 : Math.abs(d) >= 5)],
     [o => /degrés/.test(c.q) && /^\d(, \d)+$/.test(o), o => degres(o, m)],
     [o => /^\d+(, \d+)+$/.test(o), o => o.split(", ").map(x => 40 + Number(x)).join() === m.join()],
-    [o => a.type === "accord" && /^(Do|La mineur)$/.test(o), o => nomAccord(o) === pcs(a.notes)],
+    [o => a.type === "accord" && /^(C|Am)$/.test(o), o => nomAccord(o) === pcs(a.notes)],
     [o => /la plus grave/.test(c.q) && o in NOM, o => NOM[o] === Math.min(...m) % 12],
     // Du I vers le IV ou le V : écart entre les fondamentales des deux accords.
     [o => /^(Le|Vers le) (IV|V|vi)$/.test(o), o => ((fond(a.accords[1]) - fond(a.accords[0])) % 12 + 12) % 12 === ROMAINS[o.split(" ").at(-1)]],
@@ -97,7 +98,7 @@ test("blocs « ecoute » : ce qui est écrit à côté du bouton est ce qui sonn
     const a = s.audio, ou = `${id} : ${s.titre} (${s.sous || ""})`;
     assert.equal(defautAudio(a), null, ou);
     if (a.type === "accord") {
-      if (/^(Do|Ré|Mi|Fa|Sol|La|Si)( majeur| mineur)?$/.test(s.titre)) { assert.equal(pcs(a.notes), nomAccord(s.titre.replace(" majeur", "")), ou); verifies++; }
+      if (/^[A-G][#b]?(m|7|m7|sus2|sus4)?$/.test(s.titre)) { assert.equal(pcs(a.notes), nomAccord(s.titre), ou); verifies++; }
       if (/^\S+(, \S+){2,3}$/.test(s.sous || "")) { assert.equal(pcs(a.notes), ensemble(s.sous.split(", ").map(pcFr)), ou); verifies++; }
     }
     // Une grille à relever ne donne pas ses accords : la solution, plus loin
@@ -106,7 +107,7 @@ test("blocs « ecoute » : ce qui est écrit à côté du bouton est ce qui sonn
       const solution = sons.find(([i, x]) => i === id && x !== s && JSON.stringify(x.audio) === JSON.stringify(a));
       assert.ok(solution, `${ou} : pas de solution`); verifies++; continue;
     }
-    if (a.type === "suite") { assert.deepEqual(a.accords.map(pcs), s.sous.split(", ").map(nomAccord), ou); verifies++; }
+    if (a.type === "suite") { assert.deepEqual(a.accords.map(pcs), s.sous.split(/, | – /).map(nomAccord), ou); verifies++; }
     if (a.type === "intervalle") {
       const [x, y] = a.notes.map(midi);
       if (s.titre in INTERVALLES) { assert.equal(y - x, INTERVALLES[s.titre], ou); verifies++; }
@@ -180,7 +181,7 @@ test("solo à relever : la solution en tab est exactement ce qui sonne, et chaqu
   const arrivees = joues.flatMap((a, k) => {
     assert.deepEqual(colonnes(ecrits[k]).flat(), a.notes.map(midi), ecrits[k].caption);
     assert.equal(a.durees.reduce((x, y) => x + y, 0), 16, "quatre mesures à quatre temps");
-    const grille = ecrits[k].caption.split(" : ")[1].split(", ").map(nomAccord);
+    const grille = ecrits[k].caption.split(" : ")[1].split(/, | – /).map(nomAccord);
     const longues = a.notes.filter((_, i) => a.durees[i] === 2).map(midi);
     longues.forEach((n, i) => assert.ok(grille[i].split(" ").includes(String(n % 12)), `mesure ${k * 4 + i + 1}`));
     return longues;

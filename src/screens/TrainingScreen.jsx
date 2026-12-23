@@ -8,7 +8,7 @@
 //      main, et une séance commencée sur un appareil continue sur un autre.
 //      Juste après : le défi du jour ; tout en bas, le mot de Tourinho
 //      (tous deux étaient dans la fenêtre de bienvenue de l'accueil).
-//   2. « Jouer librement » — Jam Session et Ear Training, sans détour par un
+//   2. « Jouer librement » — Improviser et Oreille, sans détour par un
 //      domaine : ce sont les deux activités qu'on ouvre pour le plaisir.
 //   3. « Cette semaine » — les jours de pratique, face à l'objectif tiré du
 //      temps indiqué au test d'accueil (les objectifs hebdomadaires
@@ -16,7 +16,7 @@
 //   4. La vérification d'unité, seulement quand elle est due.
 //   5. « S'entraîner sur… » — un domaine (Manche, Théorie, Oreille, Rythme,
 //      Impro) qui réunit ses compétences, ses exercices et son outil libre :
-//      Ear Training rejoint l'Oreille, la Jam Session l'Impro. Le module
+//      l'entraînement d'oreille rejoint l'Oreille, la Jam l'Impro. Le module
 //      d'initiation « Premiers pas » y a aussi sa carte (ses exercices et ses
 //      questions n'étaient accessibles nulle part ailleurs), mais seulement
 //      pour qui en a besoin : obligatoire pour lui, ou déjà entamé.
@@ -63,9 +63,9 @@ const DOMAINES = [
   { id: "Premiers pas", couleur: "coral", icone: "sparkles", embleme: "module_debut", modules: [DEBUT_MODULE], objectif: null, prelude: true, libre: { sticker: "outil_accordeur", titre: "Accordeur", detail: "Dans la boîte à outils, onglet Accordeur", ecran: "toolbox", outil: "tuner" } },
   { id: "Manche",  couleur: "amber",  icone: "map-2",     embleme: "module_neck",     modules: ["neck"],              objectif: "manche",  libre: { sticker: "module_neck", titre: "Explorer le manche", detail: "Notes, gammes et accords sur tout le manche", ecran: "toolbox", outil: "neck" } },
   { id: "Théorie", couleur: "green",  icone: "stack-2",   embleme: "domaine_theorie", modules: ["scales", "harmony"], objectif: "theorie", libre: { sticker: "first_quiz", titre: "Quiz par module", detail: "Toutes les questions de théorie, à ton rythme", quiz: true } },
-  { id: "Oreille", couleur: "teal",   icone: "ear",       embleme: "module_ear",      modules: [],                    objectif: null,      libre: { sticker: "module_ear", titre: "Ear Training", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
+  { id: "Oreille", couleur: "teal",   icone: "ear",       embleme: "module_ear",      modules: [],                    objectif: null,      libre: { sticker: "module_ear", titre: "Entraîner l'oreille", detail: "Intervalles, accords, suites : sans limite", ecran: "ear" } },
   { id: "Rythme",  couleur: "blue",   icone: "metronome", embleme: "module_rhythm",   modules: ["rhythm"],            objectif: null,      libre: { sticker: "outil_metronome", titre: "Métronome", detail: "Dans la boîte à outils", ecran: "toolbox", outil: "metronome" } },
-  { id: "Impro",   couleur: "pink",   icone: "wand",      embleme: "module_impro",    modules: ["impro"],             objectif: "impro",   libre: { sticker: "etape_jouer", titre: "Jam Session", detail: "Un groupe qui suit les accords, et des contraintes à tenir", ecran: "jam" } },
+  { id: "Impro",   couleur: "pink",   icone: "wand",      embleme: "module_impro",    modules: ["impro"],             objectif: "impro",   libre: { sticker: "etape_jouer", titre: "Improviser", detail: "Un groupe qui suit les accords, et des contraintes à tenir", ecran: "jam" } },
 ];
 /** Exercices d'un domaine : débloqués et verrouillés (règle partagée avec la séance). */
 const exercicesDe = (d, content, state) => exercicesDesModules(content, state, d.modules);
@@ -281,9 +281,9 @@ function DefiDuJour({ C, state, today, navigate }) {
 function JouerLibrement({ C, state, navigate }) {
   const seances = state.jam?.seances || 0;
   const activites = [
-    { ecran: "jam", titre: "Jam Session", sticker: "etape_jouer", icone: "music-plus", ton: "pink",
+    { ecran: "jam", titre: "Improviser", sticker: "etape_jouer", icone: "music-plus", ton: "pink",
       detail: seances ? `${pluriel(seances, "séance")} · ${Math.floor((state.jam?.secondes || 0) / 60)} min` : "Un groupe joue avec toi" },
-    { ecran: "ear", titre: "Ear Training", sticker: "module_ear", icone: "ear", ton: "teal", detail: "Reconnais ce que tu entends" },
+    { ecran: "ear", titre: "Oreille", sticker: "module_ear", icone: "ear", ton: "teal", detail: "Reconnais ce que tu entends" },
   ];
   return (
     <section aria-labelledby="titre-jouer" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -337,7 +337,7 @@ function CarteDomaine({ C, d, state, content, progression, onOuvrir }) {
   const detail = d.prelude
     ? `${leconsFaites}/${lecons.length} leçon${lecons.length > 1 ? "s" : ""}`
     : d.id === "Impro"
-    ? `Jam Session · ${state.jam?.seances || 0} séance${(state.jam?.seances || 0) > 1 ? "s" : ""}`
+    ? `Improviser · ${state.jam?.seances || 0} séance${(state.jam?.seances || 0) > 1 ? "s" : ""}`
     : miennes.length ? `${miennes.length} compétence${miennes.length > 1 ? "s" : ""}` : "À débloquer dans le parcours";
   return (
     <Card onClick={onOuvrir} tone={d.couleur} pad={14}
@@ -396,7 +396,7 @@ function VueDomaine({ C, d, state, dispatch, content, navigate, progression, qui
           </section>
         ) : (<>
           {d.id === "Impro" ? (
-            <Bloc titre="Ta Jam Session">
+            <Bloc titre="Tes séances d'impro">
               <ListRow title={`${state.jam?.seances || 0} séance${(state.jam?.seances || 0) > 1 ? "s" : ""} comptée${(state.jam?.seances || 0) > 1 ? "s" : ""}`}
                 detail={`${Math.floor((state.jam?.secondes || 0) / 60)} min de jeu · ${state.jam?.contraintes || 0} contrainte${(state.jam?.contraintes || 0) > 1 ? "s" : ""} tenue${(state.jam?.contraintes || 0) > 1 ? "s" : ""}`} />
             </Bloc>

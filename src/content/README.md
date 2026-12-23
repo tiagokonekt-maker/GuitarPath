@@ -43,6 +43,34 @@ plus sûr. Le bloc `tab` (`data.lines` = 6 lignes ASCII, corde 1 en haut,
 tablature : `src/diagrams.jsx` (TabBlock) l'affiche en police à chasse fixe,
 défilable horizontalement, et donne `text` aux lecteurs d'écran. Un paragraphe peut porter une image : `img`, `imgAlt`, `imgSide`.
 
+## Accords en lettres, notes en français
+
+On écrit **B7** (l'accord) et **si** (la note) : les accords s'écrivent en
+lettres partout ailleurs, les notes se disent en français. La règle est
+annoncée à l'accueil ; elle vaut pour tous les textes que voit l'élève.
+
+| Ce qu'on nomme | On écrit | On n'écrit pas |
+|---|---|---|
+| Un accord, une triade, un power chord | C, Em, B7, F#m, Bb, Dsus4, E5, C/E | Do, Mi mineur, Si7, Lam |
+| Une grille | G – D – Em – C | Sol – Ré – Mi mineur – Do |
+| La forme d'un accord (barrés, CAGED) | la forme de E, la forme de Am | la forme de Mi |
+| L'arpège d'un accord | l'arpège de Am | l'arpège de La mineur |
+| Une note, une corde, une basse, une fondamentale | Si, Ré#, la corde de La | B, D#, la corde de A |
+| Une tonalité, une gamme, un mode | en Do majeur, gamme de La mineur, La dorien, blues en La | en C, gamme de Am |
+
+- « B7 = Si, Ré#, Fa#, La » : l'accord en lettres, ses notes en français.
+- Pas d'élision : « l'accord de Am », « un E7 » ; le plus simple est « l'accord Am ».
+- Majeur : la lettre seule (« G », pas « G majeur »). Mineur : « Em ».
+- Une fondamentale jouée à la basse est une note : « le Do à la basse de C ».
+- Exception : quand une leçon présente un accord pour la première fois, elle
+  peut le lire à voix haute une fois : « Em se dit Mi mineur ».
+- L'accordeur et les tablatures d'ailleurs nomment aussi les cordes en lettres
+  (E A D G B E) : on le dit dans les leçons qui en parlent, nulle part ailleurs.
+- Les coups de main droite s'écrivent ↓ et ↑, jamais B et H : B est un accord.
+
+`npm test` refuse les accords écrits en français (`scripts/notation.mjs`) :
+« Lam », « Sol7 », « l'accord de Do », « la forme de La ».
+
 ## Leçons en cartes
 
 Une leçon peut remplacer `content` par `cartes` : une carte par écran, la

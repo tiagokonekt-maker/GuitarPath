@@ -13,7 +13,7 @@ export default {
     ] },
     { type: "idee", titre: "Le ton : deux cases", texte: [
       "Un ton = deux demi-tons = deux cases. Do → Ré (en passant par Do#), Fa → Sol, Sol → La.",
-      "Sur la corde 4 : Ré à vide, puis Mi en case 2, là où ton majeur se pose dans l'accord de Do. Un ton, deux cases.",
+      "Sur la corde 4 : Ré à vide, puis Mi en case 2, là où ton majeur se pose dans l'accord de C. Un ton, deux cases.",
     ] },
     { type: "question", quizId: "q-base-11" },
     { type: "idee", titre: "Les demi-tons naturels", texte: [

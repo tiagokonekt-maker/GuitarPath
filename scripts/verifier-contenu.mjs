@@ -17,6 +17,8 @@ import { buildUnits, getUnitQuizPool } from "../src/store/pathEngine.js";
 import { LESSON_XP } from "../src/store/xp.js";
 import { GROPI_CATALOGUE } from "../src/store/gropiCatalogue.js";
 import { validerCartes, texteDeCarte, controlerQuestionsCadeaux } from "../src/lecon/cartes.js";
+import { controlerNotation } from "./notation.mjs";
+import { MORCEAUX } from "../src/morceaux/catalogue.js";
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -435,6 +437,18 @@ titre("Questions cadeaux");
   const erreurs = controlerQuestionsCadeaux(lecons, QUIZ);
   erreurs.forEach(ko);
   if (!erreurs.length) console.log("  aucun doigté dans les énoncés, aucune réponse lue sur la carte précédente");
+}
+
+// ── Accords en lettres, notes en français ────────────────────────────────
+// Bloquant (src/content/README.md) : B7 pour l'accord, Si pour la note.
+titre("Accords en lettres, notes en français");
+{
+  const fautes = [
+    ...lecons.flatMap(l => controlerNotation(l, l.id)),
+    ...[...QUIZ, ...EXERCISES, ...GROPI_CATALOGUE, ...MORCEAUX].flatMap(x => controlerNotation(x, x.id)),
+  ];
+  fautes.forEach(f => ko(`${f.chemin} : « ${f.extrait} » (un accord s'écrit en lettres)`));
+  if (!fautes.length) console.log("  aucun accord écrit en français");
 }
 
 // ── Conseils de Tourinho ───────────────────────────────────────────────────

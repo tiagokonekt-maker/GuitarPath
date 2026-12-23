@@ -1,11 +1,11 @@
 // Tocaí — morceaux/titres/balladePop.js
 // Ballade pop I–V–vi–IV — exercice original écrit pour Tocaí.
-// Sol – Ré – Mim – Do, un accord par mesure, arpège basse-3-2-1-2-3-2-1.
+// Sol – Ré – Em – Do, un accord par mesure, arpège basse-3-2-1-2-3-2-1.
 export default {
   id: "ballade-pop",
   titre: "Ballade pop I–V–vi–IV",
   auteur: "Exercice original Tocaí",
-  description: "Sol – Ré – Mim – Do, la grille de mille chansons pop, en arpège de croches : basse, puis les trois cordes aiguës.",
+  description: "G – D – Em – C, la grille de mille chansons pop, en arpège de croches : basse, puis les trois cordes aiguës.",
   niveau: "debutant",
   type: "accords",
   tempo: 76,

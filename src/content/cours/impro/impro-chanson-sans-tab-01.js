@@ -23,7 +23,7 @@ export default {
       "Trouve la note de repos, puis les basses, puis majeur ou mineur. Relève le premier couplet et le premier refrain.",
       "Au deuxième couplet, ne repars pas de zéro : joue par-dessus et vérifie. S'il change, tu l'entendras tout de suite.",
     ] },
-    { type: "question", q: "Le couplet tourne sur quatre accords. Quelle grille entends-tu ?", o: ["I, V, vi, IV", "I, vi, IV, V", "I, IV, vi, V"], a: 2, exp: "Sol, Do, Mi mineur, Ré. La basse monte d'abord d'une quarte : c'est le IV. L'accord mineur n'arrive qu'en troisième.", audio: { type: "suite", accords: [["G2", "B2", "D3", "G3", "B3", "G4"], ["C3", "E3", "G3", "C4", "E4"], ["E2", "B2", "E3", "G3", "B3", "E4"], ["D3", "A3", "D4", "F#4"]] } },
+    { type: "question", q: "Le couplet tourne sur quatre accords. Quelle grille entends-tu ?", o: ["I, V, vi, IV", "I, vi, IV, V", "I, IV, vi, V"], a: 2, exp: "G, C, Em, D. La basse monte d'abord d'une quarte : c'est le IV. L'accord mineur n'arrive qu'en troisième.", audio: { type: "suite", accords: [["G2", "B2", "D3", "G3", "B3", "G4"], ["C3", "E3", "G3", "C4", "E4"], ["E2", "B2", "E3", "G3", "B3", "E4"], ["D3", "A3", "D4", "F#4"]] } },
     { type: "idee", titre: "Le rythme, puis les détails", texte: [
       "Pose la guitare et frappe la rythmique dans tes mains. Remets les accords dessus seulement quand elle tient.",
       "Le riff d'intro, la basse qui marche, l'accord joué plus haut : tout cela vient en dernier. Une chanson tient debout sans ses détails, jamais sans son rythme.",
@@ -44,5 +44,5 @@ export default {
 export const quiz = [
   {id:"q-impro-79",courseId:"impro",lessonId:"impro-chanson-sans-tab-01",lvl:3,q:"Intro, couplet, refrain, couplet, refrain, pont, refrain. Combien de parties différentes as-tu à apprendre ?",o:["3", "4", "5", "7"],a:1,exp:"Intro, couplet, refrain et pont. Le reste, ce sont des répétitions, à vérifier en jouant par-dessus.",xp:40},
   {id:"q-impro-80",courseId:"impro",lessonId:"impro-chanson-sans-tab-01",lvl:3,q:"Tu as vingt minutes pour pouvoir accompagner une chanson inconnue ce soir. Que laisses-tu de côté ?",o:["Le nombre de mesures du couplet", "La note de repos", "Les basses du refrain", "La petite phrase entre deux couplets"],a:3,exp:"Sans elle, la chanson se chante quand même. Sans la forme, la tonalité ou les basses, tu ne peux accompagner personne.",xp:40},
-  {id:"q-impro-81",courseId:"impro",lessonId:"impro-chanson-sans-tab-01",lvl:3,q:"Capo en case 2, tes formes de Sol, Do et Ré tombent juste sur l'enregistrement. Dans quelle tonalité est la chanson ?",o:["En Sol", "En La", "En Fa", "En Ré"],a:1,exp:"Le capo monte tout de deux demi-tons : ta forme de Sol sonne La. Pour en parler à un autre musicien, c'est La qu'il faut dire.",xp:40},
+  {id:"q-impro-81",courseId:"impro",lessonId:"impro-chanson-sans-tab-01",lvl:3,q:"Capo en case 2, tes formes de G, C et D tombent juste sur l'enregistrement. Dans quelle tonalité est la chanson ?",o:["En Sol", "En La", "En Fa", "En Ré"],a:1,exp:"Le capo monte tout de deux demi-tons : ta forme de G sonne comme un A. Pour en parler à un autre musicien, c'est « en La » qu'il faut dire.",xp:40},
 ];

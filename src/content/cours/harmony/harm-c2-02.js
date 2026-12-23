@@ -3,7 +3,7 @@
 
 const DO_SUR_CORDE_5 = {
   type: "fretboard",
-  caption: "Triade de Do majeur sur la corde 5 — fondamentale, +4 cases, +7 cases",
+  caption: "Triade de C sur la corde 5 — fondamentale, +4 cases, +7 cases",
   data: {
     frets: 8, startFret: 2,
     showStringNames: true, showFretNumbers: true,
@@ -17,8 +17,8 @@ const DO_SUR_CORDE_5 = {
 
 const TAB_CORDE_5 = {
   type: "tab",
-  caption: "Do majeur puis Do mineur sur la seule corde 5 : seule la tierce bouge",
-  text: "Tab — corde 5 : cases 3, 7, 10 (Do majeur), puis cases 3, 6, 10 (Do mineur).",
+  caption: "C puis Cm sur la seule corde 5 : seule la tierce bouge",
+  text: "Tab — corde 5 : cases 3, 7, 10 (C), puis cases 3, 6, 10 (Cm).",
   data: { lines: [
     "e|---------------------|",
     "B|---------------------|",
@@ -37,7 +37,7 @@ export default {
   cartes: [
     { type: "idee", titre: "La méthode", texte: [
       "Plus besoin d'apprendre chaque accord à part : tu le construis. Pour une triade majeure, la fondamentale, puis +4 demi-tons (la tierce), puis +7 depuis la fondamentale (la quinte).",
-      "Ré majeur : Ré + 4 = Fa#, Ré + 7 = La. Donc Ré, Fa#, La.",
+      "D : Ré + 4 = Fa#, Ré + 7 = La. Donc Ré, Fa#, La.",
     ] },
     { type: "question", quizId: "q-harm-p5-c202-01" },
     { type: "idee", titre: "Les quatre types depuis Mi", texte: [
@@ -45,8 +45,8 @@ export default {
       "Diminué (+3, +6) : Mi, Sol, Si♭. Augmenté (+4, +8) : Mi, Sol#, Do.",
     ] },
     { type: "idee", titre: "Dièses, bémols, même son", texte: [
-      "Avec des bémols, les formules ne changent pas, seuls les noms : Si♭ majeur = Si♭, Ré, Fa.",
-      "Ré♭ majeur (Ré♭, Fa, La♭) et Do# majeur sonnent pareil : autre écriture, mêmes cases sur la guitare.",
+      "Avec des bémols, les formules ne changent pas, seuls les noms : Bb = Si♭, Ré, Fa.",
+      "Db (Ré♭, Fa, La♭) et C# sonnent pareil : autre écriture, mêmes cases sur la guitare.",
     ] },
     { type: "question", quizId: "q-harm-p5-c202-02" },
     { type: "idee", titre: "Compter en cases", texte: [
@@ -54,7 +54,7 @@ export default {
     ], bloc: DO_SUR_CORDE_5 },
     { type: "question", quizId: "q-harm-p5-c202-03" },
     { type: "a-toi", titre: "Construis, puis joue",
-      consigne: "Joue la tab au clic : Do majeur puis Do mineur, note par note. Ensuite, choisis une autre note sur la corde 5 et construis sa triade majeure (+4, +7), puis mineure (+3, +7). Refais avec trois notes.",
+      consigne: "Joue la tab au clic : C puis Cm, note par note. Ensuite, choisis une autre note sur la corde 5 et construis sa triade majeure (+4, +7), puis mineure (+3, +7). Refais avec trois notes.",
       bloc: TAB_CORDE_5, bpm: 60, minuteur: 180 },
     { type: "recap", points: [
       "En demi-tons depuis la fondamentale : majeure +4 +7, mineure +3 +7.",
@@ -66,9 +66,9 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-fret-harm-01",type:"fretboard",courseId:"harmony",lessonId:"harm-c2-02",lvl:1,q:"Trouve toutes les notes de Do majeur (Do Mi Sol) sur le manche",concept:{type:"find_chord",root:"C",quality:"maj"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Do majeur = Do + Mi (3ce M) + Sol (5te).",xp:45,exp:"Triade Do majeur : 3 notes distinctes, nombreuses positions sur le manche."},
-  {id:"q-fret-harm-02",type:"fretboard",courseId:"harmony",lessonId:"harm-c2-02",lvl:2,q:"Trouve toutes les notes de La mineur (La Do Mi)",concept:{type:"find_chord",root:"A",quality:"min"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"La mineur = La + Do (3ce m) + Mi (5te). Compare avec La majeur (Do#).",xp:45,exp:"Am : La-Do-Mi. La tierce mineure (Do vs Do#) fait toute la différence."},
-  {id:"q-harm-p5-c202-01",courseId:"harmony",lessonId:"harm-c2-02",lvl:1,q:"Quelles notes forment l'accord de Fa majeur ?",o:["Fa-La-Do","Fa-La♭-Do","Fa-La-Do#","Fa-Sol-Do"],a:0,exp:"Fa + 4 demi-tons = La (tierce majeure), Fa + 7 = Do (quinte juste). La♭ donnerait Fa mineur.",xp:30},
-  {id:"q-harm-p5-c202-02",courseId:"harmony",lessonId:"harm-c2-02",lvl:2,q:"Quelles notes forment l'accord de La augmenté ?",o:["La-Do#-Fa","La-Do#-Mi","La-Do-Mi♭","La-Do-Fa"],a:0,exp:"Augmenté = +4 et +8 demi-tons : La + 4 = Do#, La + 8 = Fa (écrit Mi# en notation stricte). La-Do#-Mi est La majeur, La-Do-Mi♭ La diminué.",xp:40},
-  {id:"q-harm-p5-c202-03",courseId:"harmony",lessonId:"harm-c2-02",lvl:2,q:"Ré est en case 5 de la corde 5. Sur la même corde, à quelle case est sa tierce majeure, Fa# ?",o:["Case 9","Case 8","Case 10","Case 7"],a:0,exp:"Tierce majeure = 4 demi-tons = 4 cases : 5 + 4 = 9. La case 8 donne Fa, la tierce mineure (Ré mineur) ; la case 12, la quinte La.",xp:40},
+  {id:"q-fret-harm-01",type:"fretboard",courseId:"harmony",lessonId:"harm-c2-02",lvl:1,q:"Trouve toutes les notes de C (Do Mi Sol) sur le manche",concept:{type:"find_chord",root:"C",quality:"maj"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"C = Do + Mi (3ce M) + Sol (5te).",xp:45,exp:"Triade de C : 3 notes distinctes, nombreuses positions sur le manche."},
+  {id:"q-fret-harm-02",type:"fretboard",courseId:"harmony",lessonId:"harm-c2-02",lvl:2,q:"Trouve toutes les notes de Am (La Do Mi)",concept:{type:"find_chord",root:"A",quality:"min"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Am = La + Do (3ce m) + Mi (5te). Compare avec A (Do#).",xp:45,exp:"Am : La-Do-Mi. La tierce mineure (Do vs Do#) fait toute la différence."},
+  {id:"q-harm-p5-c202-01",courseId:"harmony",lessonId:"harm-c2-02",lvl:1,q:"Quelles notes forment l'accord de F ?",o:["Fa-La-Do","Fa-La♭-Do","Fa-La-Do#","Fa-Sol-Do"],a:0,exp:"Fa + 4 demi-tons = La (tierce majeure), Fa + 7 = Do (quinte juste). La♭ donnerait Fm.",xp:30},
+  {id:"q-harm-p5-c202-02",courseId:"harmony",lessonId:"harm-c2-02",lvl:2,q:"Quelles notes forment l'accord de A augmenté ?",o:["La-Do#-Fa","La-Do#-Mi","La-Do-Mi♭","La-Do-Fa"],a:0,exp:"Augmenté = +4 et +8 demi-tons : La + 4 = Do#, La + 8 = Fa (écrit Mi# en notation stricte). La-Do#-Mi est A, La-Do-Mi♭ A diminué.",xp:40},
+  {id:"q-harm-p5-c202-03",courseId:"harmony",lessonId:"harm-c2-02",lvl:2,q:"Ré est en case 5 de la corde 5. Sur la même corde, à quelle case est sa tierce majeure, Fa# ?",o:["Case 9","Case 8","Case 10","Case 7"],a:0,exp:"Tierce majeure = 4 demi-tons = 4 cases : 5 + 4 = 9. La case 8 donne Fa, la tierce mineure (Dm) ; la case 12, la quinte La.",xp:40},
 ];

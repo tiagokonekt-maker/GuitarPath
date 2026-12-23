@@ -1,10 +1,10 @@
 // Tocaí — morceaux/titres/pickingDoLamFaSol.js
-// Picking Do – Lam – Fa – Sol — exercice original écrit pour Tocaí.
+// Picking Do – Am – Fa – Sol — exercice original écrit pour Tocaí.
 // Huit croches par mesure : basse, Sol, Si, Mi, seconde basse, Sol, Si, Sol.
 // Le Fa est joué en petite forme (xx3211) : pas de grand barré.
 export default {
   id: "picking-do-lam-fa-sol",
-  titre: "Picking Do – Lam – Fa – Sol",
+  titre: "Picking C – Am – F – G",
   auteur: "Exercice original Tocaí",
   description: "Un arpège régulier en croches sur la grille la plus jouée de la pop.",
   niveau: "intermediaire",

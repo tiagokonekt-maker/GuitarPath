@@ -42,16 +42,16 @@ export default {
   id: "neck-06", level: 9,
   title: "Connexions accords-gammes-arpèges",
   duration: 9,
-  gropiTip: "Teste les guide tones sur Rém7 → Sol7 : la 7e de Rém7 (Do) descend d'un demi-ton vers Si, tierce de Sol7, et le Fa reste en place. Deux notes suffisent pour entendre l'enchaînement.",
+  gropiTip: "Teste les guide tones sur Dm7 → G7 : la 7e de Dm7 (Do) descend d'un demi-ton vers Si, tierce de G7, et le Fa reste en place. Deux notes suffisent pour entendre l'enchaînement.",
   cartes: [
     { type: "idee", titre: "Trois vues d'une même zone", texte: [
       "L'accord plaque ses notes, l'arpège les égrène, la gamme ajoute celles qui manquent.",
       "Les trois occupent la même zone du manche : les voir ensemble, c'est jouer dans l'harmonie.",
     ] },
     { type: "idee", titre: "Cmaj7 à la case 8", texte: [
-      "Forme de Mi barrée à la case 8 : Do, Sol, Si, Mi, Sol, Do.",
+      "Forme de E barrée à la case 8 : Do, Sol, Si, Mi, Sol, Do.",
       "Ses quatre notes, Do, Mi, Sol, Si, jouées une à une : l'arpège.",
-    ], bloc: { type: "chord_diagram", caption: "Cmaj7 — forme de Mi barrée, case 8 (8 10 9 9 8 8)", data: { name: "Cmaj7", frets: [8, 10, 9, 9, 8, 8], fingers: [1, 4, 2, 3, 1, 1], startFret: 8 } } },
+    ], bloc: { type: "chord_diagram", caption: "Cmaj7 — forme de E barrée, case 8 (8 10 9 9 8 8)", data: { name: "Cmaj7", frets: [8, 10, 9, 9, 8, 8], fingers: [1, 4, 2, 3, 1, 1], startFret: 8 } } },
     { type: "idee", titre: "La gamme remplit les trous", texte: [
       "La gamme de Do majeur ajoute Ré, Fa et La : 9e, 11e et 13e. Accord, arpège, gamme : sans bouger la main.",
     ], bloc: ZONE_CASE_8 },
@@ -62,7 +62,7 @@ export default {
     ] },
     { type: "question", quizId: "q-neck-18" },
     { type: "a-toi", titre: "Un accord, une minute",
-      consigne: "Plaque Cmaj7 case 8, égrène l'arpège en noires au clic, puis une minute d'impro en Do majeur dans la zone : chaque phrase finit sur Do, Mi, Sol ou Si. Recommence avec Dm7 (forme de La barrée, case 5).",
+      consigne: "Plaque Cmaj7 case 8, égrène l'arpège en noires au clic, puis une minute d'impro en Do majeur dans la zone : chaque phrase finit sur Do, Mi, Sol ou Si. Recommence avec Dm7 (forme de A barrée, case 5).",
       bloc: ARPEGE_CMAJ7, bpm: 60, minuteur: 120 },
     { type: "idee", titre: "Les guide tones", texte: [
       "La 3e et la 7e définissent l'accord, et bougent peu d'un accord à l'autre.",

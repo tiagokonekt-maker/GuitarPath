@@ -11,10 +11,10 @@ export default {
       "Sur un blues en La, ta pentatonique marche partout. Mais elle ne dit pas quel accord passe.",
       "Une seule note suffit à le dire : la tierce de l'accord. Il y en a une par accord, et toutes sont sous ta main.",
     ] },
-    { type: "idee", titre: "Sur La7 : Do vers Do#", texte: [
-      "Do (corde 3 case 5) est dans ta gamme. Do# (corde 3 case 6), juste à côté, est la tierce de La7.",
+    { type: "idee", titre: "Sur A7 : Do vers Do#", texte: [
+      "Do (corde 3 case 5) est dans ta gamme. Do# (corde 3 case 6), juste à côté, est la tierce de A7.",
       "Glisse de l'un à l'autre en hammer-on. Mineur, puis majeur, en un seul geste : c'est le son du blues.",
-    ], bloc: { type: "tab", caption: "Sur La7", text: "Tab — corde 3 : case 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5. Les notes : Do Do# Mi La.", data: { lines: [
+    ], bloc: { type: "tab", caption: "Sur A7", text: "Tab — corde 3 : case 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5. Les notes : Do Do# Mi La.", data: { lines: [
       "e|-----------5----|",
       "B|------5---------|",
       "G|-5h6------------|",
@@ -23,8 +23,8 @@ export default {
       "E|----------------|",
     ] } } },
     { type: "a-toi", titre: "Le frottement",
-      consigne: "Joue la tab en boucle sur La7. Appuie sur le Do#, pas sur le Do : le premier ne fait que passer. Puis invente trois fins différentes après ces deux notes.",
-      bloc: { type: "tab", caption: "Sur La7", text: "Tab — corde 3 : case 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5. Les notes : Do Do# Mi La.", data: { lines: [
+      consigne: "Joue la tab en boucle sur A7. Appuie sur le Do#, pas sur le Do : le premier ne fait que passer. Puis invente trois fins différentes après ces deux notes.",
+      bloc: { type: "tab", caption: "Sur A7", text: "Tab — corde 3 : case 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5. Les notes : Do Do# Mi La.", data: { lines: [
       "e|-----------5----|",
       "B|------5---------|",
       "G|-5h6------------|",
@@ -33,10 +33,10 @@ export default {
       "E|----------------|",
     ] } },
       bpm: 66, minuteur: 90 },
-    { type: "idee", titre: "Sur Ré7 et Mi7", texte: [
-      "Ré7 : Fa# (corde 2 case 7), coincé entre deux notes de ta gamme, Mi et Sol.",
-      "Mi7 : Sol# (corde 4 case 6), juste sous le La de la case 7. Deux notes voisines, deux accords annoncés.",
-    ], bloc: { type: "tab", caption: "Sur Ré7, puis sur Mi7", text: "Tab — corde 2 : cases 8, 7 ; corde 3 : case 7 ; corde 4 : cases 7, 6 ; corde 5 : case 7. Les notes : Sol Fa# Ré, puis La Sol# Mi.", data: { lines: [
+    { type: "idee", titre: "Sur D7 et E7", texte: [
+      "D7 : Fa# (corde 2 case 7), coincé entre deux notes de ta gamme, Mi et Sol.",
+      "E7 : Sol# (corde 4 case 6), juste sous le La de la case 7. Deux notes voisines, deux accords annoncés.",
+    ], bloc: { type: "tab", caption: "Sur D7, puis sur E7", text: "Tab — corde 2 : cases 8, 7 ; corde 3 : case 7 ; corde 4 : cases 7, 6 ; corde 5 : case 7. Les notes : Sol Fa# Ré, puis La Sol# Mi.", data: { lines: [
       "e|-------------|-------------|",
       "B|-8---7-------|-------------|",
       "G|---------7---|-------------|",
@@ -46,8 +46,8 @@ export default {
     ] } } },
     { type: "question", quizId: "q-impro-70" },
     { type: "a-toi", titre: "Une cible par accord",
-      consigne: "Quatre temps de La7, quatre de Ré7, quatre de La7, quatre de Mi7. Joue le motif de chaque accord, rien d'autre. Dis le nom de l'accord au moment où tu touches sa tierce.",
-      bloc: { type: "tab", caption: "La7, Ré7, La7, Mi7", text: "Tab — corde 3 : case 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5 ; corde 2 : cases 8, 7 ; corde 3 : cases 7, 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5 ; corde 4 : cases 7, 6 ; corde 5 : case 7. Les notes : Do Do# Mi La, puis Sol Fa# Ré, puis Do Do# Mi La, puis La Sol# Mi.", data: { lines: [
+      consigne: "Quatre temps de A7, quatre de D7, quatre de A7, quatre de E7. Joue le motif de chaque accord, rien d'autre. Dis le nom de l'accord au moment où tu touches sa tierce.",
+      bloc: { type: "tab", caption: "A7, D7, A7, E7", text: "Tab — corde 3 : case 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5 ; corde 2 : cases 8, 7 ; corde 3 : cases 7, 5 liée à 6 ; corde 2 : case 5 ; corde 1 : case 5 ; corde 4 : cases 7, 6 ; corde 5 : case 7. Les notes : Do Do# Mi La, puis Sol Fa# Ré, puis Do Do# Mi La, puis La Sol# Mi.", data: { lines: [
       "e|-----------5----|----------------|-----------5----|----------------|",
       "B|------5---------|-8----7---------|------5---------|----------------|",
       "G|-5h6------------|-----------7----|-5h6------------|----------------|",
@@ -62,11 +62,11 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-71" },
     { type: "a-toi", titre: "Trois grilles de blues",
-      consigne: "Lance la Jam, Blues 12 mesures, en La. Grille 1 : pentatonique seule. Grille 2 : la tierce à chaque changement d'accord. Grille 3 : seulement quand tu en as envie.",
+      consigne: "Ouvre « Improviser », Blues 12 mesures, en La. Grille 1 : pentatonique seule. Grille 2 : la tierce à chaque changement d'accord. Grille 3 : seulement quand tu en as envie.",
       minuteur: 300 },
     { type: "recap", points: [
       "La pentatonique sert toute la grille, la tierce dit l'accord.",
-      "En La : Do# sur La7, Fa# sur Ré7, Sol# sur Mi7.",
+      "En La : Do# sur A7, Fa# sur D7, Sol# sur E7.",
       "Place-la au changement d'accord, avec parcimonie.",
     ] },
   ],
@@ -74,7 +74,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-impro-70",courseId:"impro",lessonId:"impro-penta-accords-01",lvl:3,q:"Blues en Mi : l'accord passe à La7. Quelle note annonce le mieux ce changement ?",o:["Do#", "Sol", "Ré", "Si"],a:0,exp:"Do# est la tierce de La7, et la pentatonique de Mi ne la contient pas : elle signe l'arrivée de l'accord.",xp:40},
-  {id:"q-impro-71",courseId:"impro",lessonId:"impro-penta-accords-01",lvl:3,q:"Sur La7, tu tiens Do naturel quatre temps, et ça sonne étrange. Que se passe-t-il ?",o:["Do n'est pas dans ta gamme", "La corde est désaccordée", "La fondamentale manque", "Il frotte contre la tierce de l'accord"],a:3,exp:"La7 contient Do#. Do naturel est très beau en passant, ou tiré vers Do#, mais tenu longtemps, il se cogne à l'accord.",xp:40},
+  {id:"q-impro-70",courseId:"impro",lessonId:"impro-penta-accords-01",lvl:3,q:"Blues en Mi : l'accord passe à A7. Quelle note annonce le mieux ce changement ?",o:["Do#", "Sol", "Ré", "Si"],a:0,exp:"Do# est la tierce de A7, et la pentatonique de Mi ne la contient pas : elle signe l'arrivée de l'accord.",xp:40},
+  {id:"q-impro-71",courseId:"impro",lessonId:"impro-penta-accords-01",lvl:3,q:"Sur A7, tu tiens Do naturel quatre temps, et ça sonne étrange. Que se passe-t-il ?",o:["Do n'est pas dans ta gamme", "La corde est désaccordée", "La fondamentale manque", "Il frotte contre la tierce de l'accord"],a:3,exp:"A7 contient Do#. Do naturel est très beau en passant, ou tiré vers Do#, mais tenu longtemps, il se cogne à l'accord.",xp:40},
   {id:"q-impro-72",courseId:"impro",lessonId:"impro-penta-accords-01",lvl:2,q:"Tu débutes avec les cibles. À quel moment en placer une ?",o:["Sur chaque temps", "Quand l'accord change", "À la dernière mesure seulement", "Pendant les silences"],a:1,exp:"C'est là que l'oreille guette du nouveau. Une tierce au bon moment, et on entend la grille dans ton solo.",xp:35},
 ];

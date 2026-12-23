@@ -366,13 +366,13 @@ test("orthographe : accords nommés selon la tonalité", () => {
   const ctx = (id, grille, gamme) => appliquerChoix(CONTEXTES.find(x => x.id === id), grille, gamme);
   const noms = (c, root) => c.chords.map(ch => nomAccord(root, ch, c.scale));
   // Rock en Fa : le ♭VII est Mib, pas Ré#.
-  assert.deepEqual(noms(ctx("rock", "I-bVII-IV"), "F"), ["Fa", "Mib", "Sib"]);
-  // Jazz en Sib (A# en interne) : Dom7 – Fa7 – Sibmaj7 – Sol7.
-  assert.deepEqual(noms(ctx("jazz_swing", "251-majeur"), "A#"), ["Dom7", "Fa7", "Sibmaj7", "Sol7"]);
-  // ii–V–i mineur en La : Sim7b5 – Mi7 – Lam7.
-  assert.deepEqual(noms(ctx("jazz_swing", "251-mineur"), "A"), ["Sim7b5", "Mi7", "Lam7"]);
-  // Bossa en Fa : Famaj7 – Solm7 – Do9.
-  assert.deepEqual(noms(ctx("bossa", "I-ii-V"), "F"), ["Famaj7", "Solm7", "Do9"]);
-  // Ballade en Ré : Ré – La – Sim – Sol.
-  assert.deepEqual(noms(ctx("ballade", "I-V-vi-IV"), "D"), ["Ré", "La", "Sim", "Sol"]);
+  assert.deepEqual(noms(ctx("rock", "I-bVII-IV"), "F"), ["F", "Eb", "Bb"]);
+  // Jazz en Sib (A# en interne) : Cm7 – F7 – Bbmaj7 – G7.
+  assert.deepEqual(noms(ctx("jazz_swing", "251-majeur"), "A#"), ["Cm7", "F7", "Bbmaj7", "G7"]);
+  // ii–V–i mineur en La : Bm7b5 – E7 – Am7.
+  assert.deepEqual(noms(ctx("jazz_swing", "251-mineur"), "A"), ["Bm7b5", "E7", "Am7"]);
+  // Bossa en Fa : Fmaj7 – Gm7 – C9.
+  assert.deepEqual(noms(ctx("bossa", "I-ii-V"), "F"), ["Fmaj7", "Gm7", "C9"]);
+  // Ballade en Ré : D – A – Bm – G.
+  assert.deepEqual(noms(ctx("ballade", "I-V-vi-IV"), "D"), ["D", "A", "Bm", "G"]);
 });

@@ -39,7 +39,7 @@ export default {
   id: "neck-c3-03", level: 5,
   title: "Patterns octaves 3 et 4 : l'asymétrie corde 2-3",
   duration: 7,
-  gropiTip: "Le pattern 3 se cache dans Ré ouvert (xx0232) : corde 4 à vide = Ré, corde 2 case 3 = Ré, une octave pile à +3 cases. Et dans Sol (320003), corde 3 à vide et corde 1 case 3 font le pattern 4.",
+  gropiTip: "Le pattern 3 se cache dans le D ouvert (xx0232) : corde 4 à vide = Ré, corde 2 case 3 = Ré, une octave pile à +3 cases. Et dans G (320003), corde 3 à vide et corde 1 case 3 font le pattern 4.",
   cartes: [
     { type: "idee", titre: "Dans l'aigu, trois cases", texte: [
       "Les deux dernières formes d'octave partent des cordes 4 et 3. Elles traversent la cassure entre les cordes 3 et 2 : il faut trois cases au lieu de deux.",

@@ -28,7 +28,7 @@ import {
 //   • une ligne d'aide contextuelle dit quoi faire, au lieu d'un mode
 //     d'emploi à lire avant de commencer ;
 //   • lecture et tempo en bas, dans la zone du pouce.
-const CORDES_LABELS = ["e", "B", "G", "D", "A", "E"];   // corde 1 en haut, comme à l'écrit
+const CORDES_LABELS = ["mi", "Si", "Sol", "Ré", "La", "Mi"];   // corde 1 en haut, comme à l'écrit
 const CELL_H = 34;
 const HAUT_ENTETE = 16;                          // bande des numéros de mesure
 const LARGEUR_CASE = { 2: 38, 1: 32 };           // croches : une mesure tient à l'écran
@@ -91,7 +91,7 @@ function GrilleTab({ grille, evenements, res, selection, onSelect, onKeyDown, co
       aria-activedescendant={idCase(selection.corde, selection.col)}
       style={{ position: "relative", display: "flex", border: `2px solid ${C.border}`, borderRadius: R.md, background: C.surface, overflow: "hidden" }}>
       {/* Noms de corde, fixes ; la corde sélectionnée est mise en avant */}
-      <div aria-hidden="true" style={{ flexShrink: 0, width: 24, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE }}>
+      <div aria-hidden="true" style={{ flexShrink: 0, width: 26, background: C.surface2, borderRight: `1px solid ${C.border}`, paddingTop: HAUT_ENTETE }}>
         {CORDES_LABELS.map((l, i) => (
           <div key={l + i} style={{ height: CELL_H, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11.5, fontWeight: 800, color: selection.corde === i + 1 ? C.primary : C.text3 }}>{l}</div>
         ))}
@@ -489,7 +489,7 @@ export function TabEditor() {
   // Ligne d'aide : un message ponctuel d'abord, sinon ce qu'il faut faire
   // pour la case sélectionnée. Hauteur fixe : rien ne saute à l'écran.
   const cle = `${selection.corde}-${selection.col}`;
-  const nomCorde = CORDES_LABELS[selection.corde - 1];
+  const nomCorde = `${selection.corde} (${CORDES_LABELS[selection.corde - 1]})`;
   const aide = message
     || (!cellSel ? `Choisis la case du manche pour la corde ${nomCorde}.`
       : cellSel.mute ? "Note étouffée : jouée sans hauteur, pour le rythme."

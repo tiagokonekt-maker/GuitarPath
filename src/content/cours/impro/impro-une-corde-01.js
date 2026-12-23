@@ -33,7 +33,7 @@ export default {
     ] },
     { type: "question", quizId: "q-impro-59" },
     { type: "a-toi", titre: "Un solo, une corde",
-      consigne: "Enregistre La mineur et improvise sur la corde 2 seulement, trois minutes. Glisse d'une note à l'autre, tiens-les longtemps, laisse du vide. Ensuite, refais-le sur la corde 1.",
+      consigne: "Enregistre Am et improvise sur la corde 2 seulement, trois minutes. Glisse d'une note à l'autre, tiens-les longtemps, laisse du vide. Ensuite, refais-le sur la corde 1.",
       bloc: { type: "fretboard_interactive", mode: "scale", root: "A", scale: "pentatonic_minor", caption: "La pentatonique mineure : suis une seule corde à la fois", displayMode: "notes", lang: "fr", compact: true },
       bpm: 60, minuteur: 180 },
     { type: "idee", titre: "Rapporte l'idée en position", texte: [

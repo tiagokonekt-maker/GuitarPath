@@ -8,13 +8,13 @@ export default {
   gropiTip: "En groupe, demande-toi toujours ce que joue l'autre guitare, et va ailleurs : plus haut, plus rare, plus court. On te remarquera davantage en jouant moins.",
   cartes: [
     { type: "idee", titre: "La seconde guitare", texte: [
-      "Une guitare joue Sol, Ré, Mi mineur, Do en accords ouverts. Si tu fais pareil, on entend une seule grosse guitare.",
+      "Une guitare joue G, D, Em, C en accords ouverts. Si tu fais pareil, on entend une seule grosse guitare.",
       "Joue la même grille en triades, plus haut : l'oreille entend deux instruments.",
     ] },
     { type: "idee", titre: "Quatre accords, quatre cases", texte: [
       "Tout tient entre les cases 2 et 5, sur les cordes 3-2-1.",
       "Regarde la corde 1 : Sol, Fa#, Sol, Sol. Elle bouge d'une case, puis plus du tout. C'est elle que l'on suit.",
-    ], bloc: { type: "tab", caption: "Sol, Ré, Mi mineur, Do, cordes 3-2-1", text: "Tab — accords de trois notes, cordes 3, 2, 1 : Sol 4-3-3 ; Ré 2-3-2 ; Mi mineur 4-5-3 ; Do 5-5-3.", data: { lines: [
+    ], bloc: { type: "tab", caption: "G, D, Em, C, cordes 3-2-1", text: "Tab — accords de trois notes, cordes 3, 2, 1 : G 4-3-3 ; D 2-3-2 ; Em 4-5-3 ; C 5-5-3.", data: { lines: [
       "e|-3---|-2---|-3---|-3---|",
       "B|-3---|-3---|-5---|-5---|",
       "G|-4---|-2---|-4---|-5---|",
@@ -25,7 +25,7 @@ export default {
     { type: "question", quizId: "q-harm-81" },
     { type: "a-toi", titre: "La grille sans accord ouvert",
       consigne: "Un coup par temps, une mesure par accord, au clic. Prépare la forme suivante pendant le temps 4. Quatre tours sans t'arrêter, même si une note se tait.",
-      bloc: { type: "tab", caption: "Sol, Ré, Mi mineur, Do, cordes 3-2-1", text: "Tab — accords de trois notes, cordes 3, 2, 1 : Sol 4-3-3 ; Ré 2-3-2 ; Mi mineur 4-5-3 ; Do 5-5-3.", data: { lines: [
+      bloc: { type: "tab", caption: "G, D, Em, C, cordes 3-2-1", text: "Tab — accords de trois notes, cordes 3, 2, 1 : G 4-3-3 ; D 2-3-2 ; Em 4-5-3 ; C 5-5-3.", data: { lines: [
       "e|-3---|-2---|-3---|-3---|",
       "B|-3---|-3---|-5---|-5---|",
       "G|-4---|-2---|-4---|-5---|",
@@ -40,7 +40,7 @@ export default {
     ] },
     { type: "a-toi", titre: "Un étage plus haut",
       consigne: "La même grille, entre les cases 5 et 9. Joue-la deux fois en bas, deux fois en haut : couplet, refrain. Tu n'as rien changé, et la chanson s'est ouverte.",
-      bloc: { type: "tab", caption: "La même grille, un étage plus haut", text: "Tab — accords de trois notes, cordes 3, 2, 1 : Sol 7-8-7 ; Ré 7-7-5 ; Mi mineur 9-8-7 ; Do 9-8-8.", data: { lines: [
+      bloc: { type: "tab", caption: "La même grille, un étage plus haut", text: "Tab — accords de trois notes, cordes 3, 2, 1 : G 7-8-7 ; D 7-7-5 ; Em 9-8-7 ; C 9-8-8.", data: { lines: [
       "e|-7---|-5---|-7---|-8---|",
       "B|-8---|-7---|-8---|-8---|",
       "G|-7---|-7---|-9---|-9---|",
@@ -61,7 +61,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-harm-81",courseId:"harmony",lessonId:"harm-triades-grille-01",lvl:3,q:"Tu joues Sol en cases 4-3-3. Quelle triade de Do choisis-tu pour bouger le moins possible ?",o:["12-13-12", "9-8-8", "5-5-3", "0-1-0"],a:2,exp:"En 5-5-3, le Sol de la corde 1 reste en place et les deux autres doigts bougent d'une ou deux cases.",xp:40},
+  {id:"q-harm-81",courseId:"harmony",lessonId:"harm-triades-grille-01",lvl:3,q:"Tu joues G en cases 4-3-3. Quelle triade de C choisis-tu pour bouger le moins possible ?",o:["12-13-12", "9-8-8", "5-5-3", "0-1-0"],a:2,exp:"En 5-5-3, le Sol de la corde 1 reste en place et les deux autres doigts bougent d'une ou deux cases.",xp:40},
   {id:"q-harm-82",courseId:"harmony",lessonId:"harm-triades-grille-01",lvl:2,q:"Le chant est dense et l'autre guitare gratte sans arrêt. Que joues-tu ?",o:["La même rythmique, plus fort", "Deux coups courts par mesure, plus haut", "Des accords ouverts à six cordes", "Un solo pendant le couplet"],a:1,exp:"Il reste de la place dans l'aigu et dans les silences. Un accompagnement se glisse là où les autres ne sont pas.",xp:35},
   {id:"q-harm-83",courseId:"harmony",lessonId:"harm-triades-grille-01",lvl:2,q:"Tu veux que le refrain s'ouvre, sans changer d'accords. Quelle solution est la plus simple avec tes triades ?",o:["Prendre les mêmes accords, un étage plus haut", "Descendre sur les cordes graves", "Accélérer le tempo", "Ajouter des accords au milieu"],a:0,exp:"Monter de registre éclaire la chanson tout de suite. L'harmonie ne bouge pas, le chant garde ses repères.",xp:35},
 ];

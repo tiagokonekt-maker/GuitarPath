@@ -138,11 +138,10 @@ test("dim7 : orthographe théorique avec 𝄫, simplifiée à l'affichage", () =
 });
 
 test("symboles d'accord orthographiés (français et anglais)", () => {
-  assert.equal(symboleAccord("A#", "min"), "Sibm");
-  assert.equal(symboleAccord("A#", "min", "en"), "Bbm");
-  assert.equal(symboleAccord("D#", "dom7"), "Mib7");
-  assert.equal(symboleAccord("C#", "min7"), "Do#m7");
-  assert.equal(symboleAccord("F#", "maj"), "Fa#");
+  assert.equal(symboleAccord("A#", "min"), "Bbm");
+  assert.equal(symboleAccord("D#", "dom7"), "Eb7");
+  assert.equal(symboleAccord("C#", "min7"), "C#m7");
+  assert.equal(symboleAccord("F#", "maj"), "F#");
   assert.equal(nomRacineGamme("G#", "major"), "Lab");
   assert.equal(nomRacineGamme("G#", "natural_minor"), "Sol#");
 });
@@ -216,10 +215,10 @@ import { generateEarTrainingQuestion } from "../src/audioEngine.js";
 test("Jam : accords et notes orthographiés dans la tonalité", () => {
   assert.equal(nomTonique("A#", "major"), "Sib");
   assert.equal(nomTonique("C#", "pentatonic_minor"), "Do#");
-  assert.equal(nomAccord("F", { degree: 5, quality: "dom7" }, "blues"), "Sib7");
-  assert.equal(nomAccord("D#", { degree: 2, quality: "min7" }, "major"), "Fam7");
-  assert.equal(nomAccord("D#", { degree: 7, quality: "dom7" }, "major"), "Sib7");
-  assert.equal(nomAccord("F#", { degree: 7, quality: "dom7" }, "major"), "Do#7");
+  assert.equal(nomAccord("F", { degree: 5, quality: "dom7" }, "blues"), "Bb7");
+  assert.equal(nomAccord("D#", { degree: 2, quality: "min7" }, "major"), "Fm7");
+  assert.equal(nomAccord("D#", { degree: 7, quality: "dom7" }, "major"), "Bb7");
+  assert.equal(nomAccord("F#", { degree: 7, quality: "dom7" }, "major"), "C#7");
   const n = nomsNotesAccord("F", { degree: 5, quality: "dom7" }, "blues");
   assert.deepEqual(n.map(x => x.nom), ["Sib", "Ré", "Fa", "Lab"]);
   assert.deepEqual(n.map(x => x.note), ["A#", "D", "F", "G#"]);   // valeurs internes inchangées

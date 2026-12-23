@@ -8,7 +8,7 @@ export default {
   id: "rising-sun",
   titre: "House of the Rising Sun (grille)",
   auteur: "Traditionnel américain",
-  description: "La grille Lam – Do – Ré – Fa – Mi en arpèges à six croches.",
+  description: "La grille Am – C – D – F – E en arpèges à six croches.",
   niveau: "intermediaire",
   type: "accords",
   tempo: 110,

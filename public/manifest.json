@@ -28,9 +28,9 @@
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Jam Session",
-      "short_name": "Jam",
-      "description": "Improviser sur une grille",
+      "name": "Improviser",
+      "short_name": "Improviser",
+      "description": "Jouer sur une grille, avec un groupe",
       "url": "/?shortcut=jam",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }

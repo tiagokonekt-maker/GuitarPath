@@ -5,7 +5,7 @@ export default {
   id: "harm-c4-02", level: 9,
   title: "Tensions et résolutions : comment les extensions fonctionnent",
   duration: 9,
-  gropiTip: "Tiens un accord de Do et fais sonner un Fa par-dessus pendant 4 temps, puis un Ré. Le Fa frotte avec le Mi, le Ré se fond dans l'accord : note évitée contre extension libre.",
+  gropiTip: "Tiens un accord de C et fais sonner un Fa par-dessus pendant 4 temps, puis un Ré. Le Fa frotte avec le Mi, le Ré se fond dans l'accord : note évitée contre extension libre.",
   cartes: [
     { type: "idee", titre: "Libres ou tendues", texte: [
       "Une extension n'est pas une décoration au hasard. Certaines notes sont libres : tenues sur l'accord, elles se fondent dedans.",

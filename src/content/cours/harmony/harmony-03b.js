@@ -6,7 +6,7 @@ export default {
   id: "harmony-03b", level: 7,
   title: "Arpèges de septième",
   duration: 9,
-  gropiTip: "Sur Cmaj7, joue l'arpège de Mim (Mi-Sol-Si) : tu obtiens la 3e, la 5e et la 7e de l'accord, sans la fondamentale. Un son plus moderne, parfait quand la basse joue déjà le Do.",
+  gropiTip: "Sur Cmaj7, joue l'arpège de Em (Mi-Sol-Si) : tu obtiens la 3e, la 5e et la 7e de l'accord, sans la fondamentale. Un son plus moderne, parfait quand la basse joue déjà le Do.",
   cartes: [
     { type: "idee", titre: "Une note de plus", texte: [
       "Ajoute la 7e, et l'arpège dit tout de l'accord en quatre notes. Cmaj7 : Do, Mi, Sol, Si.",
@@ -59,5 +59,5 @@ export const quiz = [
   {id:"q-harm-11",courseId:"harmony",lessonId:"harmony-03b",lvl:3,q:"Sur la progression Dm7-G7-Cmaj7, quelle stratégie d'arpèges fonctionne ?",o:["Arpège Dm7 sur les trois accords", "Pentatonique de Do sur toute la grille", "Arpège Dm7, puis G7, puis Cmaj7", "Arpège Cmaj7 sur les trois accords"],a:2,exp:"Changer d'arpège à chaque accord = solo qui suit l'harmonie. C'est la base du jazz. Sur Dm7 : Ré-Fa-La-Do. Sur G7 : Sol-Si-Ré-Fa. Sur Cmaj7 : Do-Mi-Sol-Si.",xp:55},
   {id:"q-fret-harm-06",type:"fretboard",courseId:"harmony",lessonId:"harmony-03b",lvl:3,q:"Trouve toutes les notes de l'arpège Dm7 (Ré Fa La Do)",concept:{type:"find_chord",root:"D",quality:"min7"},selectionRules:{mode:"all"},display:{showNotes:false},hint:"Dm7 = ii de Do majeur. Guide tones : Fa (3e) + Do (7e).",xp:55,exp:"Dm7 : Ré-Fa-La-Do. C'est le ii du ii-V-I en Do."},
   {id:"q-harm-09-app",courseId:"harmony",lessonId:"harmony-03b",lvl:2,q:"L'arpège d'un accord Fmaj7 contient quelles notes ?",o:["Fa-La-Do-Mi","Fa-La-Do-Mi♭","Fa-La♭-Do-Mi","Fa-La-Do"],a:0,exp:"Maj7 = 1-3-5-7 : Fa (1), La (3), Do (5), Mi (7). Avec Mi♭, ce serait F7 ; avec La♭, la tierce deviendrait mineure ; sans Mi, il manque la 7e.",xp:30},
-  {id:"q-harm-88",courseId:"harmony",lessonId:"harmony-03b",lvl:3,q:"Dans l'arpège de Fmaj7, tu baisses la 7e d'un demi-ton. Quel arpège joues-tu ?",o:["Fm7", "F majeur, trois notes", "F7", "Dm7"],a:2,exp:"Fa, La, Do, Mi devient Fa, La, Do, Mi♭ : triade majeure et 7e mineure, c'est F7.",xp:40},
+  {id:"q-harm-88",courseId:"harmony",lessonId:"harmony-03b",lvl:3,q:"Dans l'arpège de Fmaj7, tu baisses la 7e d'un demi-ton. Quel arpège joues-tu ?",o:["Fm7", "F, trois notes", "F7", "Dm7"],a:2,exp:"Fa, La, Do, Mi devient Fa, La, Do, Mi♭ : triade majeure et 7e mineure, c'est F7.",xp:40},
 ];

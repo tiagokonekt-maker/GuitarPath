@@ -7,7 +7,7 @@ export default {
   id: "irish-washerwoman",
   titre: "The Irish Washerwoman (gigue)",
   auteur: "Traditionnel irlandais",
-  description: "Une gigue en 6/8 : six croches par mesure, deux groupes de trois, sur les arpèges de Sol et de Ré.",
+  description: "Une gigue en 6/8 : six croches par mesure, deux groupes de trois, sur les arpèges de G et de D.",
   niveau: "intermediaire",
   type: "melodie",
   tempo: 120,

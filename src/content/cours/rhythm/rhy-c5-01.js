@@ -44,7 +44,7 @@ export default {
       bloc: RIFF_SHUFFLE, bpm: 70, minuteur: 120 },
     { type: "idee", titre: "La grille de 12 mesures", texte: [
       "4 mesures de I (A7), 2 de IV (D7), 2 de I, puis V (E7), IV, et 2 mesures de I.",
-      "Le même riff se transpose : sur Ré, pars de la corde 4 à vide ; sur Mi, de la corde 6 à vide.",
+      "Le même riff se transpose : sur D7, pars de la corde 4 à vide ; sur E7, de la corde 6 à vide.",
     ] },
     { type: "idee", titre: "Quick change", texte: [
       "Variante très courante : on passe au IV dès la mesure 2, puis on revient au I.",

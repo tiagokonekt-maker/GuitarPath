@@ -16,7 +16,7 @@ export default {
       "Pas de nouvelle forme à apprendre : deux notes de plus dans des doigts familiers.",
     ], bloc: {
       type: "scale_pattern",
-      caption: "La éolien (mineur naturel) — case 5. Même forme que Am pentatonique + 2 notes (Si, Fa)",
+      caption: "La éolien (mineur naturel) — case 5. Même forme que La pentatonique mineure + 2 notes (Si, Fa)",
       data: {
         startFret: 4, endFret: 9,
         rootColor: "primary", noteColor: "green",

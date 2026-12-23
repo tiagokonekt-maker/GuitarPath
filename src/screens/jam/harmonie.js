@@ -5,7 +5,7 @@
 // lecteur alors qu'elles ne dépendent d'aucun état.
 import { normalizeNote } from "../../fretboardUtils.js";
 import { NOTES_DIESES_EN, NOTES_DIESES_FR } from "../../music/notes.js";
-import { epelerDansTonalite, epelerAccord, simplifier, nomFr, nomRacineGamme } from "../../music/orthographe.js";
+import { epelerDansTonalite, epelerAccord, simplifier, nomFr, nomEn, nomRacineGamme } from "../../music/orthographe.js";
 import { generateWalkingBar, generateBassBar, toToneNote as toToneNoteFromMidi, toToneTime } from "../../music/walkingBass.js";
 
 // Toniques proposées : naturelles d'abord, altérées ensuite. `en` est la
@@ -45,22 +45,23 @@ export function notesAccord(root, chord) {
 }
 /**
  * Fondamentale de l'accord, orthographiée DANS la tonalité : en Fa, le IV
- * est Sib (pas La#) ; en Mib, le ii est Fa m. Sans gamme connue, on prend
+ * est Bb (pas A#) ; en Mib, le ii est Fm. Sans gamme connue, on prend
  * la majeure de la tonique.
  */
 const racineDansTonalite = (root, chord, scaleKey) =>
   epelerDansTonalite(CHROMATIC.indexOf(transposeNote(root, chord.degree)), root, scaleKey || "major");
 
+/** Nom de l'accord, en lettres : Bb7, Fm7 (les notes, elles, restent en français). */
 export const nomAccord = (root, chord, scaleKey) => {
   const r = racineDansTonalite(root, chord, scaleKey);
-  const nom = r ? nomFr(simplifier(r)) : transposeNote(root, chord.degree);
+  const nom = r ? nomEn(simplifier(r)) : transposeNote(root, chord.degree);
   return nom + (QUALITE_LABEL[chord.quality] ?? "");
 };
 
 /**
  * Notes de l'accord pour l'affichage : `note` reste la valeur interne
  * (dièses, comparable à la gamme et au manche), `nom` est orthographié
- * depuis la fondamentale de l'accord (Sib7 = Sib-Ré-Fa-Lab).
+ * depuis la fondamentale de l'accord (Bb7 = Sib-Ré-Fa-Lab).
  */
 export function nomsNotesAccord(root, chord, scaleKey) {
   const internes = notesAccord(root, chord);

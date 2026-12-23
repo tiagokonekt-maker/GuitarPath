@@ -38,7 +38,7 @@ export default {
     ] },
     { type: "question", quizId: "q-rhy-51" },
     { type: "a-toi", titre: "Joue le silence",
-      consigne: "Sur La mineur, au clic : des croches, avec l'accord étouffé pile sur le « et » du 2, par la paume ou en relâchant les doigts. Ta main droite remonte quand même, dans le vide. Compte « 1 et 2 chut 3 et 4 et ».",
+      consigne: "Sur Am, au clic : des croches, avec l'accord étouffé pile sur le « et » du 2, par la paume ou en relâchant les doigts. Ta main droite remonte quand même, dans le vide. Compte « 1 et 2 chut 3 et 4 et ».",
       bloc: SILENCE_ET_DU_2, bpm: 60, minuteur: 60 },
     { type: "question", quizId: "q-rhy-p34-01" },
     { type: "recap", points: [

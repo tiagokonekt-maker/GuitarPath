@@ -278,9 +278,13 @@ export const nomRacineAccord = (racine, accord, langue = "fr") => {
   return r ? nomEnLangue(r, langue) : String(racine ?? "");
 };
 
-/** Symbole d'accord orthographié : symboleAccord("A#", "min") → "Sibm" ("Bbm" en anglais). */
-export const symboleAccord = (racine, accord, langue = "fr") =>
-  nomRacineAccord(racine, accord, langue) + (CHORD_TYPES[accord]?.sym ?? "");
+/**
+ * Symbole d'accord orthographié : symboleAccord("A#", "min") → "Bbm". Toujours
+ * en lettres : dans l'app, les accords s'écrivent B7 et les notes Si
+ * (src/content/README.md, « Accords en lettres, notes en français »).
+ */
+export const symboleAccord = (racine, accord) =>
+  nomRacineAccord(racine, accord, "en") + (CHORD_TYPES[accord]?.sym ?? "");
 
 /** Nom affiché d'une note dans une tonalité ("Mib" pour la note bleue de La). */
 export const nomDansTonalite = (pcOuNom, tonique, gamme = "major", { langue = "fr", simplifierDoubles = true } = {}) => {

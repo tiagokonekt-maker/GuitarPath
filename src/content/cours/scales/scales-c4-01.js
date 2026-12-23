@@ -41,7 +41,7 @@ export default {
     { type: "question", quizId: "q-scales-34-app" },
     { type: "idee", titre: "Les tonalités relatives", texte: [
       "Do majeur et La mineur ont exactement les mêmes sept notes : La mineur est la relative de Do. Elle se trouve sur le 6e degré, un ton et demi sous la tonique.",
-      "Autres paires : Sol / Mim, Ré / Sim, La / Fa#m, Fa / Rém.",
+      "Autres paires : Sol / Mi mineur, Ré / Si mineur, La / Fa# mineur, Fa / Ré mineur.",
     ] },
     { type: "question", quizId: "q-logic-04" },
     { type: "idee", titre: "La note de repos décide", texte: [
@@ -49,7 +49,7 @@ export default {
       "Mêmes notes, mais tu reviens toujours sur La : ça devient mineur, mélancolique. L'oreille recentre la gamme sur la note qu'elle entend comme repos. C'est ce qui rend les modes possibles.",
     ] },
     { type: "a-toi", titre: "Deux phrases, deux ambiances",
-      consigne: "Plaque un Lam ouvert, puis joue la première phrase : elle se pose sur La. Plaque un Do, puis la seconde : elle se pose sur Do. Au clic à 60, quatre fois chaque. Mêmes notes, écoute l'ambiance basculer.",
+      consigne: "Plaque un Am ouvert, puis joue la première phrase : elle se pose sur La. Plaque un C, puis la seconde : elle se pose sur Do. Au clic à 60, quatre fois chaque. Mêmes notes, écoute l'ambiance basculer.",
       bloc: {
         type: "tab",
         caption: "Phrase 1 qui se pose sur La (mineur), phrase 2 qui se pose sur Do (majeur) — position case 5",

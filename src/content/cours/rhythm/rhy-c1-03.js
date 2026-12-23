@@ -17,7 +17,7 @@ export default {
       "Démarre vers 50 à 60 % du tempo visé. Quand c'est net plusieurs fois de suite, monte de 5 BPM et recommence. La vitesse vient de la répétition propre, pas de l'effort.",
     ] },
     { type: "question", quizId: "q-rhy-14" },
-    { type: "a-toi", titre: "Trouve ton tempo propre", consigne: "Enchaîne Mi mineur et Do, quatre coups vers le bas chacun, au clic. Quatre tours sans accroc ? Monte de 5 BPM. Un changement en retard ? Redescends. Note le tempo où tu t'arrêtes : c'est ton tempo propre du jour.", bloc: { type: "chord_diagram", caption: "Do majeur (C) — x32010, cordes 5 à 1", data: { name: "C", frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], startFret: 1 } }, bpm: 60, minuteur: 120 },
+    { type: "a-toi", titre: "Trouve ton tempo propre", consigne: "Enchaîne Em et C, quatre coups vers le bas chacun, au clic. Quatre tours sans accroc ? Monte de 5 BPM. Un changement en retard ? Redescends. Note le tempo où tu t'arrêtes : c'est ton tempo propre du jour.", bloc: { type: "chord_diagram", caption: "C — x32010, cordes 5 à 1", data: { name: "C", frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], startFret: 1 } }, bpm: 60, minuteur: 120 },
     { type: "idee", titre: "Le clic sur 2 et 4", texte: [
       "Règle le métronome à la moitié de ton tempo et entends chaque clic comme le temps 2 ou le 4. Pour jouer à 80, clic à 40.",
       "Les temps 1 et 3, c'est toi qui les portes. Tu sens le backbeat, comme avec un batteur.",
@@ -32,7 +32,7 @@ export default {
       },
     } },
     { type: "question", quizId: "q-rhy-15" },
-    { type: "a-toi", titre: "Le clic sur 2 et 4", consigne: "Clic à 40 BPM, entendu comme 2 et 4 : tu joues donc à 80. Sur Mi mineur, un coup vers le bas par temps, en comptant « 1, 2, 3, 4 » ; le clic doit tomber sur 2 et 4. Perdu ? Arrête, recompte, reprends.", bpm: 40, minuteur: 60 },
+    { type: "a-toi", titre: "Le clic sur 2 et 4", consigne: "Clic à 40 BPM, entendu comme 2 et 4 : tu joues donc à 80. Sur Em, un coup vers le bas par temps, en comptant « 1, 2, 3, 4 » ; le clic doit tomber sur 2 et 4. Perdu ? Arrête, recompte, reprends.", bpm: 40, minuteur: 60 },
     { type: "idee", titre: "Pour plus tard", texte: [
       "Deux variantes plus dures. Un clic par mesure : à 30 BPM pour jouer à 120, tu comptes 1-2-3-4 entre deux clics.",
       "Le clic en contretemps : chaque clic devient un « et ». Idéal pour le groove syncopé. Et pour tout le reste, cinq minutes de clic par jour suffisent à transformer ton sens du temps.",
