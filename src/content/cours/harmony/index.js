@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 // Ordre des leçons = ordre de cette liste.
 import * as harmony03 from "./harmony-03.js";
+import * as harmony03b from "./harmony-03b.js";
 import * as harmC101 from "./harm-c1-01.js";
 import * as harmC102 from "./harm-c1-02.js";
 import * as harmOreille01 from "./harm-oreille-01.js";
@@ -11,8 +12,10 @@ import * as harmC201 from "./harm-c2-01.js";
 import * as harmC202 from "./harm-c2-02.js";
 import * as harmC203 from "./harm-c2-03.js";
 import * as harmC204 from "./harm-c2-04.js";
+import * as harmTriadesGrille01 from "./harm-triades-grille-01.js";
 import * as harmC301 from "./harm-c3-01.js";
 import * as harmC302 from "./harm-c3-02.js";
+import * as harmC302b from "./harm-c3-02b.js";
 import * as harmC303 from "./harm-c3-03.js";
 import * as harmC304 from "./harm-c3-04.js";
 import * as harmC401 from "./harm-c4-01.js";
@@ -24,6 +27,8 @@ import * as harmC601 from "./harm-c6-01.js";
 import * as harmCapo01 from "./harm-capo-01.js";
 import * as harmC602 from "./harm-c6-02.js";
 import * as harmOreille02 from "./harm-oreille-02.js";
+import * as harmTonalite01 from "./harm-tonalite-01.js";
+import * as harmReleverGrille01 from "./harm-relever-grille-01.js";
 import * as harmC603 from "./harm-c6-03.js";
 import * as harmC604 from "./harm-c6-04.js";
 import * as harmC701 from "./harm-c7-01.js";
@@ -57,9 +62,12 @@ export const LECONS = [
   harmC202,
   harmC203,
   harmC204,
+  harmTriadesGrille01,
   harmC301,
   harmC302,
+  harmC302b,
   harmony03,   // arpèges : après les accords de 7e (harm-c3-01/02)
+  harmony03b,
   harmC303,
   harmC304,
   harmC401,
@@ -71,6 +79,8 @@ export const LECONS = [
   harmCapo01,  // palier 5 : capodastre et transposition (après I-IV-V)
   harmC602,
   harmOreille02,
+  harmTonalite01,
+  harmReleverGrille01,
   harmC603,
   harmC604,
   harmC701,

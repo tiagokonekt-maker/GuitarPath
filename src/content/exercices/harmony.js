@@ -8,7 +8,7 @@ export default [
 
   {id:"ex-harm-03",mod:"harmony",lvl:2,title:"ii-V-I dans 3 tonalités",dur:15,bpm:70,courseLink:"harm-c6-03",steps:["En Do : Dm7 (case 5) - G7 (case 3) - Cmaj7 (case 8). 4 mesures par accord.","En Sol : Am7 - D7 - Gmaj7. Mêmes formes décalées.","En Ré : Em7 - A7 - Dmaj7.","Boucle les 3 progressions à 70 BPM."],tip:"Le ii-V-I est universel. 3 tonalités d'entraînement → applicable aux 12.",xp:75},
 
-  {id:"ex-harm-04",mod:"harmony",lvl:3,title:"Arpèges Cmaj7 dans 3 positions",dur:15,bpm:60,courseLink:"harmony-03",steps:["Position 1 (case 8 forme E) : Do(corde 6 case 8)-Mi(corde 5 case 7)-Sol(corde 5 case 10)-Si(corde 4 case 9).","Position 2 (case 3 forme C) : Do(corde 5 case 3)-Mi(corde 4 case 2)-Sol(corde 3 à vide)-Si(corde 3 case 4).","Position 3 (case 12 aigu) : Do(corde 1 case 8)-Mi(corde 1 case 12)-Sol(corde 1 case 15)-Si... ajuste.","Connecte les 3 positions en arpège continu."],tip:"3 positions par arpège = couverture complète du manche.",xp:80},
+  {id:"ex-harm-04",mod:"harmony",lvl:3,title:"Arpèges Cmaj7 dans 3 positions",dur:15,bpm:60,courseLink:"harmony-03b",steps:["Position 1 (case 8 forme E) : Do(corde 6 case 8)-Mi(corde 5 case 7)-Sol(corde 5 case 10)-Si(corde 4 case 9).","Position 2 (case 3 forme C) : Do(corde 5 case 3)-Mi(corde 4 case 2)-Sol(corde 3 à vide)-Si(corde 3 case 4).","Position 3 (case 12 aigu) : Do(corde 1 case 8)-Mi(corde 1 case 12)-Sol(corde 1 case 15)-Si... ajuste.","Connecte les 3 positions en arpège continu."],tip:"3 positions par arpège = couverture complète du manche.",xp:80},
 
   {id:"ex-harm-05",mod:"harmony",lvl:3,title:"Harmoniser Sol majeur",dur:12,bpm:null,courseLink:"harm-c5-02",steps:["Construis les 7 accords diatoniques de Sol : Gmaj7, Am7, Bm7, Cmaj7, D7, Em7, F#m7b5.","Joue chaque accord en arpège montant.","Joue la progression complète I-ii-iii-IV-V-vi-vii°-I à 60 BPM.","Test : nomme chaque accord en chiffrage Nashville (1 à 7)."],tip:"Si tu connais l'harmonisation de Sol, tu connais celle des 12 majeures par transposition.",xp:80},
 
@@ -245,8 +245,8 @@ export default [
   {
     id:"ex-harm-c3-02-01", type:"fretboard_exercise", mod:"harmony", lvl:3,
     title:"Les cinq septièmes en forme de La", dur:12, xp:80,
-    unlockedBy:["harm-c3-02"],
-    courseLink:"harm-c3-02",
+    unlockedBy:["harm-c3-02b"],
+    courseLink:"harm-c3-02b",
     stages:[
       {
         instruction:"Pose Cmaj7, forme de La barrée, fondamentale en corde 5 case 3",
@@ -499,4 +499,14 @@ export default [
   {id:"ex-harm-sus-01-01",mod:"harmony",lvl:2,title:"Ré et La qui respirent",dur:8,bpm:76,unlockedBy:["harm-sus-01"],courseLink:"harm-sus-01",steps:["Ré, Ré sus4, Ré, Ré sus2 : deux coups chacun, sans lever l'index ni l'annulaire.","La, La sus4, La, La sus2 : même jeu.","Enchaîne une mesure de Ré et une de La, avec un sus4 sur le temps 3 et le retour sur le temps 4.","Joue Sol, Do add9, Sol, Do add9, et écoute la note qui s'ajoute."],tip:"Le sus se place avant l'accord simple, jamais après la fin : il annonce, il ne conclut pas.",xp:55},
 
   {id:"ex-harm-oreille-02-01",mod:"harmony",lvl:2,title:"IV ou V ? À l'aveugle",dur:10,bpm:null,unlockedBy:["harm-oreille-02"],courseLink:"harm-oreille-02",steps:["Enregistre dix fois Do suivi de Fa ou de Sol, dans le désordre. Note l'ordre sur une feuille.","Réécoute en tenant Do avec ta voix. Ça se fond : IV. Ça frotte : V.","Refais l'exercice en Sol, avec Do et Ré.","Choisis une chanson simple, trouve son accord de repos, puis repère chaque passage au V."],tip:"Tu hésites ? Chante la basse : une quarte, c'est le IV ; une quinte, le V.",xp:55},
+
+  {id:"ex-harm-c3-02-02",mod:"harmony",lvl:3,title:"Un demi-ton à la fois",dur:8,bpm:60,unlockedBy:["harm-c3-02"],courseLink:"harm-c3-02",steps:["Cmaj7, C7, Cm7 en case 3 : x35453, x35353, x35343. Nomme la note qui descend.","Même suite en Ré, deux cases plus haut.","Joue Dm7, G7, Cmaj7 dans les positions de ton choix, une mesure chacun.","Joue un des trois types au hasard, les yeux fermés, et nomme-le à l'oreille."],tip:"Écoute la 7e seule, juste après l'accord : c'est elle qui donne la couleur.",xp:55},
+
+  {id:"ex-harmony-03-01",mod:"harmony",lvl:2,title:"Trois notes, deux octaves",dur:8,bpm:60,unlockedBy:["harmony-03"],courseLink:"harmony-03",steps:["Arpège de Do majeur, cases 7 à 10, en montant et en descendant.","Glisse-le en Ré, puis en Si♭, sans changer de doigté.","Arpège de La mineur en position 1, puis de Si mineur, deux cases plus haut.","Do majeur et La mineur en alternance, une mesure chacun."],tip:"Lève chaque doigt dès que la note suivante sonne : l'arpège doit rester une mélodie.",xp:60},
+
+  {id:"ex-harm-triades-grille-01-01",mod:"harmony",lvl:3,title:"Couplet en bas, refrain en haut",dur:10,bpm:72,unlockedBy:["harm-triades-grille-01"],courseLink:"harm-triades-grille-01",steps:["Sol, Ré, Mi mineur, Do en bas : 4-3-3, 2-3-2, 4-5-3, 5-5-3. Un coup par temps.","La même grille en haut : 7-8-7, 7-7-5, 9-8-7, 9-8-8.","Deux tours en bas, deux tours en haut, sans pause.","Garde seulement deux coups secs par mesure, sur les temps 2 et 4."],tip:"Enregistre la grille en accords ouverts et joue tes triades par-dessus : tu entendras tout de suite la place qu'elles prennent.",xp:60},
+
+  {id:"ex-harm-tonalite-01-01",mod:"harmony",lvl:2,title:"La maison en trente secondes",dur:10,bpm:null,unlockedBy:["harm-tonalite-01"],courseLink:"harm-tonalite-01",steps:["Lance une chanson et fredonne jusqu'à trouver la note qui pourrait durer toujours.","Trouve-la sur la corde 6, puis essaie l'accord majeur et l'accord mineur.","Vérifie avec I, IV et V, ou i, iv et v.","Recommence avec quatre chansons et note tes réponses."],tip:"Trompé d'une quinte ? C'est l'erreur la plus fréquente : réécoute la toute fin de la chanson.",xp:60},
+
+  {id:"ex-harm-relever-grille-01-01",mod:"harmony",lvl:3,title:"La basse, puis le reste",dur:15,bpm:null,unlockedBy:["harm-relever-grille-01"],courseLink:"harm-relever-grille-01",steps:["Choisis une chanson lente et trouve sa tonalité.","Écris les six accords probables de cette tonalité.","Relève les basses du couplet, une par une, en les chantant.","Choisis l'accord qui va sur chaque basse, puis joue par-dessus l'enregistrement."],tip:"Un accord grince ? Garde la basse et change la couleur : majeur, mineur, ou 7.",xp:60},
 ];

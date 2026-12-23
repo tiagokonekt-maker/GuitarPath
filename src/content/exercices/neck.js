@@ -10,7 +10,7 @@ export default [
 
   {id:"ex-neck-04",mod:"neck",lvl:2,title:"Octaves 4 patterns",dur:12,bpm:null,courseLink:"neck-03",steps:["Pattern 1 (c6→c4) : +2 cases","Pattern 2 (c5→c3) : +2 cases","Pattern 3 (c4→c2) : +3 cases (à cause de la tierce maj entre c3-c2)","Pattern 4 (c3→c1) : +3 cases","Pour chaque pattern, joue 5 fondamentales différentes."],tip:"Mémorise : +2 / +2 / +3 / +3. Cette asymétrie = la 'cassure' guitare.",xp:65},
 
-  {id:"ex-neck-05",mod:"neck",lvl:2,title:"CAGED Do — 5 formes",dur:15,bpm:60,courseLink:"neck-04",steps:["Forme C : le Do ouvert (x32010), fondamentale Do (corde 5 case 3).","Forme A : barré case 3 (x35553), même fondamentale sous l'index.","Forme G : 8-7-5-5-5-8, fondamentales Do (corde 6 case 8) et Do (corde 3 case 5) ; trop étirée, garde seulement les quatre cordes aiguës (5-5-5-8).","Forme E : barré case 8 (8-10-10-9-8-8), puis forme D : x-x-10-12-13-12, fondamentale Do (corde 4 case 10).","Enchaîne les cinq formes en montant puis en redescendant, quatre coups chacune au clic à 60."],tip:"Avant de plaquer une forme, pose d'abord le doigt de la fondamentale : c'est lui qui te dit où tu es sur le manche.",xp:75},
+  {id:"ex-neck-05",mod:"neck",lvl:2,title:"CAGED Do — 5 formes",dur:15,bpm:60,courseLink:"neck-04b",steps:["Forme C : le Do ouvert (x32010), fondamentale Do (corde 5 case 3).","Forme A : barré case 3 (x35553), même fondamentale sous l'index.","Forme G : 8-7-5-5-5-8, fondamentales Do (corde 6 case 8) et Do (corde 3 case 5) ; trop étirée, garde seulement les quatre cordes aiguës (5-5-5-8).","Forme E : barré case 8 (8-10-10-9-8-8), puis forme D : x-x-10-12-13-12, fondamentale Do (corde 4 case 10).","Enchaîne les cinq formes en montant puis en redescendant, quatre coups chacune au clic à 60."],tip:"Avant de plaquer une forme, pose d'abord le doigt de la fondamentale : c'est lui qui te dit où tu es sur le manche.",xp:75},
 
   {id:"ex-neck-06",mod:"neck",lvl:3,title:"Triades Do majeur — 3 inversions",dur:12,bpm:65,courseLink:"neck-05",steps:["Cordes 3-2-1, état fondamental (Do à la basse) : corde 3 case 5 (Do), corde 2 case 5 (Mi), corde 1 case 3 (Sol).","1ère inversion (Mi à la basse) : corde 3 case 9 (Mi), corde 2 case 8 (Sol), corde 1 case 8 (Do).","2e inversion (Sol à la basse) : corde 3 case 12 (Sol), corde 2 case 13 (Do), corde 1 case 12 (Mi).","Joue les 3 positions en boucle à 65 BPM, en montant puis en redescendant le manche."],tip:"Triades = unité minimale d'harmonie. 3 voicings par accord = 9 manières d'enrichir une chanson.",xp:65},
 
@@ -122,8 +122,8 @@ export default [
   {
     id:"ex-fret-03", type:"fretboard_exercise", mod:"neck", lvl:2,
     title:"CAGED : ancres et fondamentales", dur:15, xp:90,
-    unlockedBy:["neck-04"],
-    courseLink:"neck-04",
+    unlockedBy:["neck-04b"],
+    courseLink:"neck-04b",
     stages:[
       {
         instruction:"Trouve toutes les fondamentales Sol (ancres forme G-CAGED)",
@@ -479,4 +479,12 @@ export default [
   {id:"ex-neck-air-01-01",mod:"neck",lvl:1,title:"Le même air dans cinq tonalités",dur:8,bpm:70,unlockedBy:["neck-air-01"],courseLink:"neck-air-01",steps:["Frère Jacques sur la corde 5, départ case 3 : joue le début au clic à 70.","Sans t'arrêter, reprends depuis la case 5, puis la case 7, en nommant ta première note : Ré, puis Mi.","Sur deux cordes maintenant : départ corde 6, case 3, puis case 5.","Prends un autre air que tu sais jouer et déplace-le de deux cases, puis de cinq."],tip:"Pense « deux cases, deux cases, retour » plutôt que des numéros : c'est la forme que tu déplaces.",xp:50},
 
   {id:"ex-neck-defi-01-01",mod:"neck",lvl:2,title:"Dix notes au hasard",dur:8,bpm:null,unlockedBy:["neck-defi-01"],courseLink:"neck-defi-01",steps:["Pioche dix notes : les sept naturelles, puis Fa#, Si♭ et Do#. Mets-les en pile, face cachée.","Retourne la première et trouve-la sur les cordes 6, 1, 4, 5, 3, 2. Dis chaque case à voix haute.","Lance un chrono et fais les dix à la suite. Note ton temps total.","Refais seulement les trois notes les plus lentes, deux fois chacune."],tip:"Si une corde te bloque à chaque fois, joue ses notes naturelles de haut en bas avant de recommencer.",xp:55},
+
+  {id:"ex-neck-04-01",mod:"neck",lvl:2,title:"Un accord, trois formes",dur:8,bpm:60,unlockedBy:["neck-04"],courseLink:"neck-04",steps:["Do ouvert, Do en case 3, Do en case 8 : quatre coups chacun, fondamentale d'abord.","Même travail en Ré : Ré en case 5 (forme A), puis en case 10 (forme E).","Même travail en La : ouvert, puis en case 5 (forme E).","Joue Do, La mineur, Fa, Sol en choisissant pour Do une forme différente à chaque tour."],tip:"Dis le nom de la forme en la posant : « A, case 3 ». Le mot et la main s'apprennent ensemble.",xp:60},
+
+  {id:"ex-neck-caged-02-01",mod:"neck",lvl:3,title:"Cinq adresses pour un accord",dur:10,bpm:60,unlockedBy:["neck-caged-02"],courseLink:"neck-caged-02",steps:["Tire une tonalité au sort : Ré, Mi, Fa ou Si♭.","Trouve sa fondamentale sur les cordes 6, 5 et 4, sans jouer d'accord.","Pose la forme E ou G sur la corde 6, la forme A ou C sur la corde 5, la forme D sur la corde 4.","Joue les cinq en montant le manche, puis en descendant, quatre coups chacune."],tip:"Une forme trop haute pour tes doigts ? Joue-la douze cases plus bas, elle porte le même nom.",xp:60},
+
+  {id:"ex-neck-05b-01",mod:"neck",lvl:3,title:"Trois sets, un accord",dur:10,bpm:60,unlockedBy:["neck-05b"],courseLink:"neck-05b",steps:["Do sur les cordes 4-3-2 : 5-5-5, 10-9-8, 14-12-13, en montant puis en descendant.","Mêmes positions en Ré : tout monte de deux cases, sauf la plus haute que tu prends douze cases plus bas.","Do, Fa, Do, Sol au plus court : 5-5-5, 7-5-6, 5-5-5, 5-4-3.","Rejoue la même suite sur les cordes 3-2-1 et compare les deux sons."],tip:"Gratte avec le milieu du médiator et étouffe les voisines : trois cordes, pas quatre.",xp:60},
+
+  {id:"ex-neck-triades-01-01",mod:"neck",lvl:3,title:"La tierce sous surveillance",dur:8,bpm:66,unlockedBy:["neck-triades-01"],courseLink:"neck-triades-01",steps:["Sol majeur puis Sol mineur, cordes 3-2-1 : 4-3-3 puis 3-3-3.","Ré majeur puis Ré mineur : 2-3-2 puis 2-3-1.","Do, La mineur, Fa, Sol au plus court : 5-5-3, 5-5-5, 5-6-5, 4-3-3. Quatre tours.","Même grille en ne gardant que deux coups par accord, sur les temps 2 et 4."],tip:"Avant chaque accord mineur, regarde la corde qui porte la tierce : elle seule va bouger.",xp:60},
 ];

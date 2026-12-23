@@ -4,7 +4,11 @@
 // Ordre des leçons = ordre de cette liste.
 import * as neck03 from "./neck-03.js";
 import * as neck04 from "./neck-04.js";
+import * as neck04b from "./neck-04b.js";
+import * as neckCaged02 from "./neck-caged-02.js";
 import * as neck05 from "./neck-05.js";
+import * as neck05b from "./neck-05b.js";
+import * as neckTriades01 from "./neck-triades-01.js";
 import * as neck06 from "./neck-06.js";
 import * as neckC101 from "./neck-c1-01.js";
 import * as neckC102 from "./neck-c1-02.js";
@@ -24,7 +28,11 @@ import * as neckPow01 from "./neck-pow-01.js";
 export const LECONS = [
   neck03,
   neck04,      // palier 7 : CAGED (accords ouverts + barrés du palier 4), avant les triades
+  neck04b,
+  neckCaged02,
   neck05,
+  neck05b,
+  neckTriades01,
   neck06,
   neckC101,
   neckC102,

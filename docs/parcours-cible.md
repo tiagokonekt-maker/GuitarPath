@@ -1,6 +1,6 @@
 # Parcours cible
 
-Proposition du 22 décembre 2026. Les lots 1 (fondations), 2 (Premiers pas à palier 3) et 3 (paliers 4 et 5) sont codés : les 161 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. À partir du palier 6, les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
+Proposition du 22 décembre 2026. Les lots 1 (fondations), 2 (Premiers pas à palier 3), 3 (paliers 4 et 5) et 4 (paliers 6 et 7) sont codés : les 182 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. À partir du palier 8, les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
 
 ## L'objectif
 
@@ -48,7 +48,7 @@ Chaque palier se termine par un jalon concret, indiqué plus bas.
 1. **Fondations** (codé) : ordre écrit à la main, noms d'unités, progression conservée, point de départ selon le niveau, « Je connais déjà ».
 2. **Premiers pas à palier 3** (codé) : 7 leçons nouvelles, 2 coupées en deux ; tous les débutants y passent.
 3. **Paliers 4 et 5** (codé) : 13 leçons nouvelles ; barrés, manche complet, tonalité.
-4. **Paliers 6 et 7** : le cœur de l'objectif, improviser et relier le manche.
+4. **Paliers 6 et 7** (codé) : le cœur de l'objectif, improviser et relier le manche.
 5. **Paliers 8 et 9** : autonomie et projet final.
 6. **Défis à la guitare** avec le micro, si l'essai est concluant.
 
@@ -242,9 +242,9 @@ Chaque lot peut être mis en ligne seul.
 1. Les triolets : le feel ternaire (`rhy-c2-03`)
 1. La pentatonique mineure : la gamme universelle (`scales-c3-01`)
 1. La pentatonique, position 1 : la connaître par cœur (`scales-c3-02`)
-1. **Nouvelle** · Improviser dans une seule position : Partir, revenir, se poser. Cinq notes, des silences, une fin claire.
+1. **Nouvelle** · Improviser dans une seule position (`impro-position-01`) : Partir, revenir, se poser. Cinq notes, des silences, une fin claire.
 1. Penser en phrases musicales (`impro-01`)
-1. **Nouvelle** · La pentatonique dans toutes les tonalités : Même forme, autre case : La, Do, Mi, Sol, Si. Changer de tonalité sur un accompagnement.
+1. **Nouvelle** · La pentatonique dans toutes les tonalités (`scales-penta-tonalites-01`) : Même forme, autre case : La, Do, Mi, Sol, Si. Changer de tonalité sur un accompagnement.
 
 ### Faire parler tes notes
 
@@ -252,15 +252,15 @@ Chaque lot peut être mis en ligne seul.
 1. Le vibrato : faire chanter une note (`rhy-tech-02`)
 1. Hammer-on et pull-off : le legato (`rhy-tech-03`)
 1. Les slides : glisser d'une note à l'autre (`rhy-tech-04`)
-1. **Nouvelle** · Copier une voix : Chanter une phrase courte, puis la jouer avec bends, slides et vibrato. L'oreille guide les doigts.
+1. **Nouvelle** · Copier une voix (`impro-voix-01`) : Chanter une phrase courte, puis la jouer avec bends, slides et vibrato. L'oreille guide les doigts.
 
 ### Le blues
 
 1. La gamme blues : l'ajout de la blue note (`scales-c3-04`)
 1. Blues shuffle : le feel ternaire appliqué (`rhy-c5-01`)
 1. Vocabulaire blues : les licks (`impro-06`, venait de : Palier 8)
-1. **Nouvelle** · Relever un lick à l’oreille : Découper, ralentir, chanter, trouver la position. Puis le transposer.
-1. **Nouvelle** · Ton premier solo de blues : Douze mesures : une question, sa répétition, une réponse. Enregistrer et se réécouter.
+1. **Nouvelle** · Relever un lick à l’oreille (`impro-relever-lick-01`) : Découper, ralentir, chanter, trouver la position. Puis le transposer.
+1. **Nouvelle** · Ton premier solo de blues (`impro-solo-blues-01`) : Douze mesures : une question, sa répétition, une réponse. Enregistrer et se réécouter.
 
 ### Sortir de la position 1
 
@@ -268,8 +268,8 @@ Chaque lot peut être mis en ligne seul.
 1. Pentatonique, positions 3, 4 et 5 (`scales-c3-06`)
 1. Relier les 5 positions sur tout le manche (`scales-c3-07`)
 1. Pentatonique majeure et son lien avec la mineure (`scales-c3-03`)
-1. **Nouvelle** · Improviser sur une seule corde : Sans position sous les doigts, on suit la mélodie. Un exercice qui casse les automatismes.
-1. **Nouvelle** · Changer de position au milieu d’une phrase : Trois passages utiles, puis un solo qui traverse le manche.
+1. **Nouvelle** · Improviser sur une seule corde (`impro-une-corde-01`) : Sans position sous les doigts, on suit la mélodie. Un exercice qui casse les automatismes.
+1. **Nouvelle** · Changer de position au milieu d’une phrase (`impro-traverser-01`) : Trois passages utiles, puis un solo qui traverse le manche.
 
 ### Groove et accords proches
 
@@ -288,24 +288,24 @@ Chaque lot peut être mis en ligne seul.
 ### Un accord, cinq zones
 
 1. **Coupée 1/2** · CAGED : les formes C, A et E (`neck-04`)
-1. **Coupée 2/2** · CAGED : les formes G et D, et le tour complet (`neck-04`)
-1. **Nouvelle** · CAGED dans une autre tonalité : Le tour complet en Sol, puis en La, en suivant les fondamentales.
-1. **Nouvelle** · Les cinq positions de la gamme majeure : Une position par forme CAGED : la gamme entoure l'accord que tu connais déjà.
-1. **Nouvelle** · Improviser dans les cinq zones : Un accord tenu, une phrase par zone, puis des phrases qui les relient.
+1. **Coupée 2/2** · CAGED : les formes G et D, et le tour complet (`neck-04b`)
+1. **Nouvelle** · CAGED dans une autre tonalité (`neck-caged-02`) : Le tour complet en Sol, puis en La, en suivant les fondamentales.
+1. **Nouvelle** · Les cinq positions de la gamme majeure (`scales-majeure-cinq-01`) : Une position par forme CAGED : la gamme entoure l'accord que tu connais déjà.
+1. **Nouvelle** · Improviser dans les cinq zones (`impro-cinq-zones-01`) : Un accord tenu, une phrase par zone, puis des phrases qui les relient.
 
 ### Les triades partout
 
 1. **Coupée 1/2** · Triades : les cordes 1 à 3 (`neck-05`)
-1. **Coupée 2/2** · Triades : les cordes 2 à 4 (`neck-05`)
-1. **Nouvelle** · Triades mineures et enchaînements : Déplacer une seule note d'une case ; passer d'un accord à l'autre au plus court.
-1. **Nouvelle** · Accompagner avec des triades : Une grille complète sans aucun accord ouvert, comme une seconde guitare.
-1. **Nouvelle** · Improviser avec les triades : Trois notes par accord : le solo raconte la grille sans gamme.
+1. **Coupée 2/2** · Triades : les cordes 2 à 4 (`neck-05b`)
+1. **Nouvelle** · Triades mineures et enchaînements (`neck-triades-01`) : Déplacer une seule note d'une case ; passer d'un accord à l'autre au plus court.
+1. **Nouvelle** · Accompagner avec des triades (`harm-triades-grille-01`) : Une grille complète sans aucun accord ouvert, comme une seconde guitare.
+1. **Nouvelle** · Improviser avec les triades (`impro-triades-01`) : Trois notes par accord : le solo raconte la grille sans gamme.
 
 ### Les septièmes
 
 1. Pourquoi ajouter une 7e ? (`harm-c3-01`)
 1. **Coupée 1/2** · Majeur 7, mineur 7 et 7 (`harm-c3-02`)
-1. **Coupée 2/2** · Demi-diminué et diminué (`harm-c3-02`)
+1. **Coupée 2/2** · Demi-diminué et diminué (`harm-c3-02b`)
 1. Les guide tones : 3e et 7e (`harm-c3-03`)
 1. Les familles fonctionnelles (`harm-c5-03`, venait de : Palier 8)
 1. Les voicings shell : économe et efficace (`harm-c3-04`, venait de : Palier 8)
@@ -313,18 +313,18 @@ Chaque lot peut être mis en ligne seul.
 ### Suivre les accords
 
 1. **Coupée 1/2** · Arpèges : majeur et mineur (`harmony-03`)
-1. **Coupée 2/2** · Arpèges de septième (`harmony-03`)
+1. **Coupée 2/2** · Arpèges de septième (`harmony-03b`)
 1. Cibler les notes d'accord (`impro-02`)
 1. Cibler les notes d'accord en temps réel (`harm-c8-01`)
-1. **Nouvelle** · La pentatonique qui suit les accords : Mêler la pentatonique et les notes de l'accord sur un blues : tierce majeure, tierce mineure.
+1. **Nouvelle** · La pentatonique qui suit les accords (`impro-penta-accords-01`) : Mêler la pentatonique et les notes de l'accord sur un blues : tierce majeure, tierce mineure.
 
 ### Te passer de la tab
 
 1. Mineur naturel et majeur : deux faces d'une même pièce (`scales-c4-01`)
 1. Le picking Travis : le pouce alterné (`rhy-doigts-02`)
-1. **Nouvelle** · Trouver la tonalité d’une chanson : Chercher la note de repos, vérifier majeur ou mineur, confirmer avec trois accords.
-1. **Nouvelle** · Relever une grille à l’oreille : La basse d'abord, puis majeur ou mineur, puis la logique de la tonalité pour deviner la suite.
-1. **Nouvelle** · Relever une mélodie de chant : Phrase par phrase, en degrés, puis la jouer à deux endroits du manche.
+1. **Nouvelle** · Trouver la tonalité d’une chanson (`harm-tonalite-01`) : Chercher la note de repos, vérifier majeur ou mineur, confirmer avec trois accords.
+1. **Nouvelle** · Relever une grille à l’oreille (`harm-relever-grille-01`) : La basse d'abord, puis majeur ou mineur, puis la logique de la tonalité pour deviner la suite.
+1. **Nouvelle** · Relever une mélodie de chant (`impro-relever-chant-01`) : Phrase par phrase, en degrés, puis la jouer à deux endroits du manche.
 
 ## Palier 8 (23 leçons)
 

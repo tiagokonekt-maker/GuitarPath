@@ -75,10 +75,19 @@ export const LIENS_MORCEAUX = {
 
   // Un seul barré (Si mineur) au milieu d'accords ouverts, rythmique passe-partout.
   "harm-barre-03": ["ballade-si-mineur"],
+  // Sol, Ré, Mi mineur, Do : la grille travaillée en triades.
+  "harm-triades-grille-01": ["ballade-pop"],
+  // La grille mystère de la leçon : Sol, Mi mineur, Do, Ré.
+  "harm-relever-grille-01": ["premiers-accords"],
 
   // ── Gammes ───────────────────────────────────────────────────────────
   // Le riff rock est construit sur la pentatonique de Mi mineur.
   "scales-c3-01": ["riff-rock-mi"],
+  // La phrase à relever dans la leçon.
+  "impro-relever-chant-01": ["ode-a-la-joie"],
+  // Improviser sur les douze mesures en La.
+  "impro-solo-blues-01": ["blues-en-la"],
+  "impro-penta-accords-01": ["blues-en-la"],
   // Un air en degrés : les deux airs de la leçon, en Do, pour comparer.
   "scales-air-01": ["au-clair-de-la-lune", "frere-jacques"],
   // La gamme blues : son terrain naturel, le blues en La.

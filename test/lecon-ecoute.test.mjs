@@ -31,12 +31,16 @@ const fond = (notes) => Math.min(...notes.map(midi));
 const MAJEURE = [0, 2, 4, 5, 7, 9, 11];
 /** « 5, 6, 5 » : vrai s'il existe une tonique pour laquelle le 1 final est le plus grave et les écarts collent. */
 const degres = (o, m) => { const d = o.split(", ").map(x => MAJEURE[x - 1]); return d.length === m.length && d.every((x, i) => x - d[0] === m[i] - m[0]); };
+/** Accords de septième : écarts depuis la note la plus grave. */
+const SEPTIEMES = { "Majeur 7": "0 4 7 11", "Mineur 7": "0 3 7 10", "7 de dominante": "0 4 7 10" };
+const ecarts = (notes) => { const b = fond(notes); return ensemble(notes.map(n => (midi(n) - b) % 12)); };
+const ROMAINS = { I: 0, ii: 2, iii: 4, IV: 5, V: 7, vi: 9 };
 const pcs = (notes) => ensemble(notes.map(n => midi(n) % 12));
 const INTERVALLES = { "Tierce majeure": 4, "Quarte juste": 5, "Quinte juste": 7, Octave: 12 };
 
 /** Les choix vrais pour ce son : il doit y en avoir exactement un, le bon. */
 function vrais(c) {
-  const a = c.audio, m = (a.notes || []).map(midi), d = m[1] - m[0];
+  const a = c.audio, m = (a.notes || []).map(midi), d = (/dernière/.test(c.q) ? m.at(-1) : m[1]) - m[0];
   const regles = [
     [o => o in INTERVALLES, o => a.type === "intervalle" && INTERVALLES[o] === d],
     [o => ["Majeur", "Mineur"].includes(o), o => {
@@ -51,10 +55,17 @@ function vrais(c) {
     [o => a.type === "accord" && /^(Do|La mineur)$/.test(o), o => nomAccord(o) === pcs(a.notes)],
     [o => /la plus grave/.test(c.q) && o in NOM, o => NOM[o] === Math.min(...m) % 12],
     // Du I vers le IV ou le V : écart entre les fondamentales des deux accords.
-    [o => /^(Le|Vers le) (IV|V)$/.test(o), o => {
-      const e = ((fond(a.accords[1]) - fond(a.accords[0])) % 12 + 12) % 12;
-      return e === (o.endsWith("IV") ? 5 : 7);
+    [o => /^(Le|Vers le) (IV|V|vi)$/.test(o), o => ((fond(a.accords[1]) - fond(a.accords[0])) % 12 + 12) % 12 === ROMAINS[o.split(" ").at(-1)]],
+    // « I, V, vi, IV » : fondamentale ET couleur de chaque accord.
+    [o => /^[ivIV]+(, [ivIV]+)+$/.test(o), o => {
+      const g = o.split(", "), t = fond(a.accords[0]);
+      return g.length === a.accords.length && g.every((x, i) => ((fond(a.accords[i]) - t) % 12 + 12) % 12 === ROMAINS[x]
+        && couleur(a.accords[i]) === (x === x.toUpperCase() ? "Majeur" : "Mineur"));
     }],
+    [o => o in SEPTIEMES, o => ecarts(a.notes) === SEPTIEMES[o]],
+    [o => /^\d$/.test(o) && /Combien de notes/.test(c.q), o => Number(o) === m.length],
+    // « Elle est posée, sur La » : la dernière note, et le repos seulement sur la tonique de départ.
+    [o => /^Elle est (posée|en suspens), sur \S+$/.test(o), o => pcFr(o.split(" ").at(-1)) === m.at(-1) % 12 && /posée/.test(o) === (m.at(-1) % 12 === m[0] % 12)],
     [o => /, sur le (I|V)$/.test(o), o => {
       const e = ((fond(a.accords.at(-1)) - fond(a.accords[0])) % 12 + 12) % 12;
       return e === (o.endsWith(" I") ? 0 : 7);
@@ -87,7 +98,13 @@ test("blocs « ecoute » : ce qui est écrit à côté du bouton est ce qui sonn
     assert.equal(defautAudio(a), null, ou);
     if (a.type === "accord") {
       if (/^(Do|Ré|Mi|Fa|Sol|La|Si)( majeur| mineur)?$/.test(s.titre)) { assert.equal(pcs(a.notes), nomAccord(s.titre.replace(" majeur", "")), ou); verifies++; }
-      if (/^\S+, \S+, \S+$/.test(s.sous || "")) { assert.equal(pcs(a.notes), ensemble(s.sous.split(", ").map(pcFr)), ou); verifies++; }
+      if (/^\S+(, \S+){2,3}$/.test(s.sous || "")) { assert.equal(pcs(a.notes), ensemble(s.sous.split(", ").map(pcFr)), ou); verifies++; }
+    }
+    // Une grille à relever ne donne pas ses accords : la solution, plus loin
+    // dans la même leçon, doit être exactement le même son.
+    if (/mystère/.test(s.titre)) {
+      const solution = sons.find(([i, x]) => i === id && x !== s && JSON.stringify(x.audio) === JSON.stringify(a));
+      assert.ok(solution, `${ou} : pas de solution`); verifies++; continue;
     }
     if (a.type === "suite") { assert.deepEqual(a.accords.map(pcs), s.sous.split(", ").map(nomAccord), ou); verifies++; }
     if (a.type === "intervalle") {
@@ -118,7 +135,7 @@ test("tabs des leçons : les notes annoncées sont celles qu'on lit", () => {
     assert.deepEqual(jouees, attendues, `${l.id} : ${c.bloc.caption}`);
     verifiees++;
   }
-  assert.ok(verifiees >= 12, `${verifiees} tabs`);
+  assert.ok(verifiees >= 30, `${verifiees} tabs`);
 });
 
 test("nuances : les accents du schéma s'entendent, les autres coups s'effacent", () => {
@@ -135,8 +152,8 @@ test("nuances : les accents du schéma s'entendent, les autres coups s'effacent"
 test("les airs traditionnels des leçons sont ceux du catalogue de morceaux", () => {
   const air = (id) => MORCEAUX.find(m => m.id === id).melodie.split(/[\s|]+/).filter(Boolean).map(pcFr);
   const joue = (lecon, titre) => sons.find(([id, s]) => id === lecon && s.titre === titre)[1].audio.notes.map(n => midi(n) % 12);
-  for (const [titre, id] of [["La phrase entière", "au-clair-de-la-lune"], ["Le début de l'air", "frere-jacques"]]) {
-    const notes = joue("debut-c3-04", titre);
+  for (const [titre, id, lecon = "debut-c3-04"] of [["La phrase entière", "au-clair-de-la-lune"], ["Le début de l'air", "frere-jacques"], ["La phrase à relever", "ode-a-la-joie", "impro-relever-chant-01"]]) {
+    const notes = joue(lecon, titre);
     assert.deepEqual(notes, air(id).slice(0, notes.length), id);
   }
   // Transposer = la même forme, note à note, depuis trois départs.

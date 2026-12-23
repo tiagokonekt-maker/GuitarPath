@@ -314,11 +314,18 @@ const RECETTE_7 = {
   "7": "tierce majeure, quinte juste, septième mineure", m7b5: "tierce mineure, quinte diminuée, septième mineure",
   dim7: "tierce mineure, quinte diminuée, septième diminuée",
 };
+// Les cinq types tenaient dans harm-c3-02 avant sa coupe en deux : qui a déjà
+// fait la leçon d'après (harm-c3-03) sans la seconde moitié les a donc vus.
+const diminuesVus = (contexte) => {
+  const faites = contexte?.completedLessons;
+  return !faites || !!(faites["harm-c3-02b"] || (faites["harm-c3-02"] && faites["harm-c3-03"]));
+};
+
 const familleSeptiemes = {
   id: "accords-7", module: "harmony", lecon: "harm-c3-02", titre: "Accords de septième",
   niveaux: ["maj7, m7 et 7", "maj7, m7 et 7, plus de tonalités", "les 5 types"],
-  generer(niv, rng) {
-    const types = niv < 3 ? ["maj7", "m7", "7"] : ["maj7", "m7", "7", "m7b5", "dim7"];
+  generer(niv, rng, contexte) {
+    const types = niv < 3 || !diminuesVus(contexte) ? ["maj7", "m7", "7"] : ["maj7", "m7", "7", "m7b5", "dim7"];
     const t = choisir(rng, types), r = choisir(rng, RACINES[Math.max(1, niv)]), notes = notesAccord(r, t);
     if (!notes.every(simple)) return null;
     const bonne = liste(notes);
@@ -628,8 +635,8 @@ const familleIntervallesComplets = {
 const familleSeptiemesOreille = {
   id: "oreille-accords-7", module: "harmony", lecon: "harm-c3-02", titre: "Oreille : accords de septième", ecoute: true,
   niveaux: ["maj7, 7 ou m7", "maj7, 7, m7 ou demi-diminué", "les 5 types, parfois arpégés"],
-  generer(niv, rng) {
-    const types = niv === 1 ? ["maj7", "dom7", "min7"] : niv === 2 ? ["maj7", "dom7", "min7", "min7b5"] : ["maj7", "dom7", "min7", "min7b5", "dim7"];
+  generer(niv, rng, contexte) {
+    const types = niv === 1 || !diminuesVus(contexte) ? ["maj7", "dom7", "min7"] : niv === 2 ? ["maj7", "dom7", "min7", "min7b5"] : ["maj7", "dom7", "min7", "min7b5", "dim7"];
     const t = choisir(rng, types), racine = entre(rng, 48, 55), arpege = niv === 3 && rng() < 0.4;
     const o = melanger(rng, [t, ...melanger(rng, types.filter(x => x !== t)).slice(0, 3)]).map(x => QUALITES_OREILLE[x].nom);
     const notes = voicingAccord(racine, QUALITES_OREILLE[t].iv);

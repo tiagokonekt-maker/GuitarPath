@@ -57,7 +57,7 @@ test("les identifiants d'unité mis en service ne changent jamais", () => {
     "p2-reperes", "p2-notes-libres", "p3-rythme-ecrit", "p3-distances", "p3-premiers-riffs",
     "p4-tout-le-manche", "p4-barres", "p5-gamme-majeure", "p5-tonalites", "p5-arrangements", "p5-accords-gamme",
     "p6-penta-position-1", "p6-faire-parler", "p6-blues", "p6-toutes-positions", "p6-groove",
-    "p7-cinq-zones", "p7-septiemes", "p7-suivre-accords", "p7-sans-tab",
+    "p7-cinq-zones", "p7-septiemes", "p7-suivre-accords", "p7-sans-tab", "p4-accompagner",
     "p8-modes-utiles", "p8-changements", "p8-construire-solo", "p8-grooves",
     "p9-couleurs-modales", "p9-accords-riches", "p9-surprendre", "p9-ta-facon",
   ];
@@ -83,6 +83,15 @@ const PREREQUIS = [
   ["rhy-c4-02", "rhy-nuances-01"], ["neck-air-01", "rhy-chant-01"], ["scales-c2-05", "scales-majeure-02"], ["scales-c2-03", "scales-majeure-02"],
   ["scales-majeure-02", "scales-tonalites-01"], ["scales-tonalites-01", "scales-air-01"], ["scales-air-01", "impro-majeure-01"], ["impro-accord-01", "impro-majeure-01"],
   ["harm-c6-01", "harm-oreille-02"], ["scales-oreille-02", "harm-oreille-02"],
+  ["scales-c3-02", "impro-position-01"], ["impro-position-01", "impro-01"], ["impro-01", "scales-penta-tonalites-01"],
+  ["rhy-tech-01", "impro-voix-01"], ["rhy-tech-02", "impro-voix-01"], ["rhy-tech-03", "impro-voix-01"], ["rhy-tech-04", "impro-voix-01"],
+  ["impro-06", "impro-relever-lick-01"], ["rhy-c5-01", "impro-solo-blues-01"], ["scales-c3-04", "impro-solo-blues-01"], ["impro-01", "impro-solo-blues-01"],
+  ["scales-c3-07", "impro-une-corde-01"], ["scales-c3-07", "impro-traverser-01"], ["rhy-tech-04", "impro-traverser-01"],
+  ["neck-04", "neck-04b"], ["neck-04b", "neck-caged-02"], ["neck-04b", "scales-majeure-cinq-01"], ["scales-majeure-02", "scales-majeure-cinq-01"], ["scales-majeure-cinq-01", "impro-cinq-zones-01"],
+  ["harm-c2-04", "neck-05"], ["neck-05", "neck-05b"], ["neck-05b", "neck-triades-01"], ["neck-triades-01", "harm-triades-grille-01"], ["harm-triades-grille-01", "impro-triades-01"],
+  ["harm-c3-02", "harm-c3-02b"], ["harm-c3-02b", "harm-c3-03"], ["neck-04", "harmony-03"], ["harmony-03", "harmony-03b"], ["harmony-03", "impro-02"],
+  ["impro-02", "impro-penta-accords-01"], ["rhy-c5-01", "impro-penta-accords-01"], ["harm-oreille-02", "harm-tonalite-01"], ["scales-c4-01", "harm-tonalite-01"],
+  ["harm-tonalite-01", "harm-relever-grille-01"], ["harm-c5-01", "harm-relever-grille-01"], ["harm-tonalite-01", "impro-relever-chant-01"], ["scales-air-01", "impro-relever-chant-01"],
 ];
 test("une leçon vient après ses prérequis", () => {
   const rang = new Map(ordre.map((id, i) => [id, i]));
@@ -127,7 +136,7 @@ test("le point de départ ne bouge pas quand on commence à jouer, ni quand on p
   for (const date of [AVANT, APRES]) {
     const s = etat({ palierDepart: 7, overallTier: "B2" }, { completedLessons: { "neck-04": date, "scales-c1-01": date } });
     assert.equal(courante(s).id, "p7-cinq-zones");
-    assert.equal(getNextLesson(content, s).lesson.id, "neck-05");
+    assert.equal(getNextLesson(content, s).lesson.id, "neck-04b");
   }
 });
 
