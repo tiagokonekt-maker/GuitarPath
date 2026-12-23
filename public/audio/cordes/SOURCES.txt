@@ -1,0 +1,22 @@
+Guitares de l'entraîneur de rythmiques (Outils › Rythmique)
+
+Notes isolées, corde par corde : Meta Steel Guitar (a…) et Meta Nylon Guitar (n…)
+https://github.com/facebookincubator/Meta-open-sound
+Licence : CC0 1.0 (domaine public). Citation facultative, faite dans les Réglages.
+
+Nom d'un fichier : guitare (a acier, n nylon), corde (0 = Mi grave), case, prise
+(1 douce, 2 normale, 3 franche). a031.mp3 : acier, Mi grave, case 3, douce.
+Modifications : 3,2 s par note avec fondu de fin, MP3 mono 80 kbps ; justesse et
+niveau mesurés, inscrits dans cordes.json et corrigés à la lecture.
+a-etouffes.mp3 et n-etouffes.mp3 : attaques des mêmes notes, pour les « tchk ».
+
+Percussions (percussions.mp3) : golpes (doigt sur la table) et frappes (main à
+plat sur les cordes), aperçus MP3 haute qualité de Freesound, coups isolés
+découpés, ramenés au même niveau et regroupés :
+- CGEffex, « Guitar_taps.wav » (123034) et « Chk_noise_guitar1.wav » (123031),
+  https://freesound.org/people/CGEffex/packs/7711/ (CC BY 4.0, crédit obligatoire)
+- digifishmusic, « Tap.wav » (41990),
+  https://freesound.org/people/digifishmusic/sounds/41990/ (CC BY 4.0, crédit obligatoire)
+- ukkva, 113619, 113620, 113621, https://freesound.org/people/ukkva/ (CC0)
+
+repere.mp3 : une impulsion à 100 ms, pour mesurer le retard du décodeur MP3.

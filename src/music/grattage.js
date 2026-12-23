@@ -11,14 +11,21 @@
 //   P   frappe : la main s'abat à plat sur les cordes (en descendant), qui
 //       claquent sans sonner : la « caisse claire » de la pop percussive
 //   G   golpe seul : un doigt tape la table de la guitare, sans gratter
+//   N   notes pincées : le pouce et les doigts jouent des cordes choisies, sans
+//       balayage (fermeture du compás)
 //
 //   >   accent (plus fort)          ~   léger (fantôme, à peine joué)
 //   x   étouffé : « tchk », la main gauche posée sans appuyer
 //   .   court : l'accord est coupé juste après (skank, pompe)
 //   g   avec golpe : le doigt tape la table en même temps que le coup
 //       (compás flamenco)
+//   r   avec retour : un petit coup vers le haut, dans les basses, juste avant
+//       le temps (pompe manouche)
 //
 // Exemple, le passe-partout pop : "B> - B H - H B H" (↓ · ↓↑ · ↑↓↑).
+//
+// `style` : la façon de jouer (positions, étouffés, placement), décrite dans
+// jeuGrattage.js ; sans style, accords ouverts au médiator.
 //
 // `pas` : subdivisions par temps (1 noires, 2 croches, 3 croches en 6/8,
 // 4 doubles-croches). Le temps est l'unité du tempo : la noire en 4/4 et 3/4,
@@ -87,42 +94,45 @@ export const MOTIFS = [
   },
   {
     id: "reggae", nom: "Skank reggae", famille: "Grooves", niveau: 2,
-    mesure: "4/4", temps: 4, pas: 2, balancier: true, bpm: 75,
+    mesure: "4/4", temps: 4, pas: 2, balancier: true, bpm: 75, style: "skank",
     coups: "- H>. - H>. - H>. - H>.",
     resume: "Seulement les « et », coupés aussitôt : les temps restent muets.",
     conseil: "Relâche la pression de la main gauche juste après chaque coup : c'est elle qui coupe le son.",
   },
   {
     id: "funk", nom: "Funk en doubles-croches", famille: "Grooves", niveau: 3,
-    mesure: "4/4", temps: 4, pas: 4, balancier: true, bpm: 80,
+    mesure: "4/4", temps: 4, pas: 4, balancier: true, bpm: 98, style: "funk",
     coups: "B> Hx Bx Hx  Bx H> Bx H  B> Hx Bx Hx  Bx Hx B> Hx",
     resume: "La main ne s'arrête jamais ; l'accord ne sonne que sur quelques coups.",
-    conseil: "Les « tchk » se jouent légers mais ne se sautent jamais : ce sont eux qui font le groove.",
+    conseil: "L'accord sonne jusqu'au « tchk » suivant : relâche les doigts juste à ce moment-là. Les « tchk » sont presque aussi forts que l'accord, ce sont eux qui font le groove.",
   },
   {
     id: "bossa", nom: "Bossa-nova", famille: "Grooves", niveau: 3,
-    mesure: "4/4", temps: 8, pas: 2, balancier: true, bpm: 70, mesures: 2,
+    mesure: "4/4", temps: 8, pas: 2, balancier: true, bpm: 70, mesures: 2, style: "bossa",
     coups: "B> - - H> - - B> -  - - B> - - H> - -",
     resume: "Le motif de la clave bossa, sur deux mesures : 3 + 3 + 4 + 3 + 3 croches.",
     conseil: "Joue près de la rosace, sans médiator si tu peux, et garde des coups courts et ronds.",
   },
   {
     id: "pompe", nom: "Pompe manouche", famille: "Grooves", niveau: 3,
-    mesure: "4/4", temps: 4, pas: 1, balancier: false, bpm: 100,
-    coups: "B B>. B B>.",
-    resume: "Quatre coups bas ; les temps 2 et 4 courts et appuyés.",
-    conseil: "Relâche la main gauche juste après 2 et 4 : la pompe vient de ce son coupé.",
+    mesure: "4/4", temps: 4, pas: 1, balancier: false, bpm: 120, style: "pompe",
+    coups: "Br B>. Br B>.",
+    resume: "Quatre coups bas, 2 et 4 courts et claqués, avec un petit retour vers le haut avant 1 et 3.",
+    conseil: "Relâche la main gauche juste après 2 et 4 : la pompe vient de ce son coupé. Le petit retour effleure les basses ; travaille d'abord sans lui.",
   },
   {
     id: "compas-solea", nom: "Compás de soleá", famille: "Flamenco", niveau: 3,
-    mesure: "12 temps", temps: 12, pas: 1, balancier: false, bpm: 110,
-    coups: "B~ H~ B>g H~ B~ B>g H~ B>g H~ B>g H~ B>g",
-    resume: "Le cycle flamenco de douze temps, accents sur 3, 6, 8, 10 et 12, marqués d'un golpe.",
-    conseil: "Compte à voix haute en appuyant les accents ; les flamencos comptent souvent à partir du 12.",
+    mesure: "12 temps", temps: 12, pas: 4, balancier: false, bpm: 84, style: "solea",
+    // Rythme traditionnel : canteytoque.es/solsamp.htm (falseta 6) et
+    // nzmusician.co.nz/lessons/flamenco-compas. La fermeture (10 à 12) est une
+    // version simple écrite pour l'app.
+    coups: "B B B H  B B B H  B>g - H~ -  B B B H  B B B H  B>g - H~ -  B B B H  B>g - H~ -  B B B H  N>g - N N  N - N N  N> - N -",
+    resume: "Douze temps : le roulement monte vers 3, 6 et 8, puis les notes pincées ferment sur 10, 11 et 12.",
+    conseil: "Roulement sans médiator : annulaire, majeur, index vers le bas, puis index vers le haut. Commence très lentement, en comptant les douze temps à voix haute.",
   },
 ];
 
-const LETTRES = { B: "bas", H: "haut", P: "bas", "-": null, G: null };
+const LETTRES = { B: "bas", H: "haut", P: "bas", N: "bas", "-": null, G: null };
 
 /**
  * Lit une case (« B> », « Hx », « - ») et renvoie sa description.
@@ -132,7 +142,7 @@ export function lireCase(jeton, index = 0, balancier = true) {
   const lettre = jeton[0];
   if (!(lettre in LETTRES)) throw new Error(`Case de motif inconnue : « ${jeton} »`);
   const mods = jeton.slice(1);
-  for (const m of mods) if (!">~x.g".includes(m)) throw new Error(`Modificateur inconnu « ${m} » dans « ${jeton} »`);
+  for (const m of mods) if (!">~x.gr".includes(m)) throw new Error(`Modificateur inconnu « ${m} » dans « ${jeton} »`);
   const sensBalancier = !balancier ? "bas" : (index % 2 === 0 ? "bas" : "haut");
   // Un golpe seul ne gratte pas : pour la main, c'est un coup dans le vide.
   const joue = lettre !== "-" && lettre !== "G";
@@ -145,6 +155,8 @@ export function lireCase(jeton, index = 0, balancier = true) {
     court: mods.includes("."),
     frappe: lettre === "P",
     golpe: lettre === "G" || mods.includes("g"),
+    pincee: lettre === "N",
+    retour: mods.includes("r"),
   };
 }
 
@@ -161,7 +173,7 @@ export function etiquetteComptage(motif, index) {
 
 /**
  * Déplie un motif en cases : { index, temps, sous, comptage, joue, sens,
- * accent, leger, etouffe, court }. `temps` part de 0 ; `sous` est la place
+ * accent, leger, etouffe, court, frappe, golpe, pincee, retour }. `temps` part de 0 ; `sous` est la place
  * dans le temps.
  */
 export function deplierMotif(motif) {
@@ -182,60 +194,6 @@ export const dureeCase = (motif, bpm) => 60 / bornerBpm(bpm) / motif.pas;
 
 /** Durée d'un tour de motif en secondes. */
 export const dureeTour = (motif, bpm) => dureeCase(motif, bpm) * motif.temps * motif.pas;
-
-// ── Nuance ─────────────────────────────────────────────────────────────────
-// Gain relatif d'un coup, en dB, avant humanisation. Les prises étant toutes
-// ramenées au même volume, le coup haut (moins de cordes, attaque par les
-// aigus) est remis un peu en retrait, comme sous la main.
-export function nuanceDb(c) {
-  if (!c.joue) return null;
-  // Écarts mesurés : un vrai guitariste accentue de 2 ou 3 dB, et un coup
-  // léger reste audible. Au-delà, le volume semble sauter d'un coup à l'autre.
-  let db = 0;
-  if (c.accent) db += 2;
-  if (c.leger) db -= 4;
-  if (c.etouffe) db -= c.accent ? 0 : 2;
-  if (c.sens === "haut" && !c.frappe) db -= 1.5;
-  return db;
-}
-
-/** Nuance (dB) du golpe d'une case, ou null s'il n'y en a pas. */
-export function nuanceGolpe(c) {
-  if (!c.golpe) return null;
-  return (c.accent ? 2 : 0) - (c.leger ? 4 : 0);
-}
-
-// Percussions, par rapport à un coup d'accord de même nuance (dB) : elles
-// doivent claquer nettement au-dessus de la guitare, comme en vrai.
-export const NIVEAU_GOLPE_DB = 2;
-export const NIVEAU_FRAPPE_DB = 3;
-
-/**
- * Niveau visé (dB, 0 = coup normal vers le bas) d'un coup ou d'un golpe seul :
- * nuance plus percussion. Sert aussi à lire le niveau auquel un coup a été
- * enregistré, pour ne corriger que l'écart entre les deux.
- */
-export function niveauCoupDb(c) {
-  if (c.joue) return nuanceDb(c) + (c.frappe ? NIVEAU_FRAPPE_DB : 0);
-  if (c.golpe) return nuanceGolpe(c) + NIVEAU_GOLPE_DB;
-  return null;
-}
-
-// ── Humanisation ───────────────────────────────────────────────────────────
-// Un guitariste ne tombe jamais pile sur la grille : quelques millisecondes
-// d'écart, une nuance qui bouge d'un ou deux dB, jamais deux coups identiques.
-// `alea` : fonction () => [0, 1[ (Math.random en vrai, une graine en test).
-
-/** Variation humaine d'un coup : { decalage (s), gainDb, variante, desaccord (cents) }. */
-export function humaniser(c, alea = Math.random, { ecartMs = 8, ecartDb = 1.5, variantes = 1 } = {}) {
-  const centre = () => alea() + alea() - 1; // triangulaire, centrée sur 0
-  return {
-    decalage: (centre() * ecartMs) / 1000,
-    gainDb: centre() * ecartDb,
-    variante: Math.floor(alea() * variantes),
-    desaccord: centre() * 6,
-  };
-}
 
 /** Générateur pseudo-aléatoire à graine (mulberry32), pour des tests stables. */
 export function aleaGraine(graine = 1) {

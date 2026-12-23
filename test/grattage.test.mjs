@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   MOTIFS, BPM_MIN, BPM_MAX, bornerBpm, lireCase, deplierMotif, motifParId, etiquetteComptage,
-  dureeCase, dureeTour, nuanceDb, humaniser, aleaGraine, tempoAccelere, mesuresParTour,
+  dureeCase, dureeTour, aleaGraine, tempoAccelere, mesuresParTour,
 } from "../src/music/grattage.js";
 
 test("le catalogue contient les motifs demandés, avec des identifiants uniques", () => {
@@ -33,8 +33,8 @@ test("balancier : chaque coup joué respecte l'aller-retour de la main", () => {
 });
 
 test("lecture des cases : sens et modificateurs", () => {
-  assert.deepEqual(lireCase("B>", 0), { joue: true, sens: "bas", accent: true, leger: false, etouffe: false, court: false, frappe: false, golpe: false });
-  assert.deepEqual(lireCase("Hx", 1), { joue: true, sens: "haut", accent: false, leger: false, etouffe: true, court: false, frappe: false, golpe: false });
+  assert.deepEqual(lireCase("B>", 0), { joue: true, sens: "bas", accent: true, leger: false, etouffe: false, court: false, frappe: false, golpe: false, pincee: false, retour: false });
+  assert.deepEqual(lireCase("Hx", 1), { joue: true, sens: "haut", accent: false, leger: false, etouffe: true, court: false, frappe: false, golpe: false, pincee: false, retour: false });
   assert.equal(lireCase("-", 3).sens, "haut");
   assert.equal(lireCase("-", 3).joue, false);
   assert.equal(lireCase("-", 3, false).sens, "bas");
@@ -50,6 +50,10 @@ test("lecture des cases : sens et modificateurs", () => {
   assert.equal(lireCase("B>g", 0).golpe, true);
   assert.equal(lireCase("B>g", 0).joue, true);
   assert.throws(() => lireCase("B?", 0));
+  // notes pincées ; retour avant le temps
+  assert.equal(lireCase("N>", 0).pincee, true);
+  assert.equal(lireCase("N", 0).joue, true);
+  assert.equal(lireCase("Br", 0).retour, true);
 });
 
 test("passe-partout pop : ↓ ↓↑ ↑↓↑", () => {
@@ -60,8 +64,14 @@ test("passe-partout pop : ↓ ↓↑ ↑↓↑", () => {
 
 test("compás de soleá : accents sur 3, 6, 8, 10 et 12", () => {
   const cases = deplierMotif(motifParId("compas-solea"));
-  const accents = cases.filter(c => c.accent).map(c => c.index + 1);
-  assert.deepEqual(accents, [3, 6, 8, 10, 12]);
+  assert.ok(cases.filter(c => c.accent).every(c => c.sous === 0));
+  assert.deepEqual(cases.filter(c => c.accent).map(c => c.temps + 1), [3, 6, 8, 10, 12]);
+  assert.deepEqual(cases.filter(c => c.golpe).map(c => c.temps + 1), [3, 6, 8, 10]);
+  // roulement a-m-i-i sur 1-2, 4-5, 7 et 9 ; deux croches sur 3, 6 et 8 ; notes pincées de 10 à 12
+  const temps = (t) => cases.slice((t - 1) * 4, t * 4);
+  for (const t of [1, 2, 4, 5, 7, 9]) assert.deepEqual(temps(t).map(c => c.joue && c.sens), ["bas", "bas", "bas", "haut"]);
+  for (const t of [3, 6, 8]) assert.deepEqual(temps(t).map(c => c.joue), [true, false, true, false]);
+  assert.ok([10, 11, 12].flatMap(temps).filter(c => c.joue).every(c => c.pincee));
 });
 
 test("skank reggae : les temps sont muets, les « et » joués et coupés", () => {
@@ -97,26 +107,6 @@ test("tempo : bornes de 40 à 160 et durées des cases", () => {
   assert.equal(dureeTour(motifParId("ballade-68"), 60), 2);
 });
 
-test("nuance : accent plus fort, léger et étouffé plus doux, vide muet", () => {
-  assert.equal(nuanceDb(lireCase("-", 0)), null);
-  assert.ok(nuanceDb(lireCase("B>", 0)) > nuanceDb(lireCase("B", 0)));
-  assert.ok(nuanceDb(lireCase("B~", 0)) < nuanceDb(lireCase("B", 0)));
-  assert.ok(nuanceDb(lireCase("Bx", 0)) < nuanceDb(lireCase("B", 0)));
-});
-
-test("humanisation : petits écarts, bornés et reproductibles avec une graine", () => {
-  const alea = aleaGraine(42);
-  const c = lireCase("B", 0);
-  const tirages = Array.from({ length: 500 }, () => humaniser(c, alea, { variantes: 3 }));
-  assert.ok(tirages.every(h => Math.abs(h.decalage) <= 0.008));
-  assert.ok(tirages.every(h => Math.abs(h.gainDb) <= 1.5));
-  assert.ok(tirages.every(h => h.variante >= 0 && h.variante < 3));
-  assert.ok(new Set(tirages.map(h => h.variante)).size === 3);
-  assert.ok(tirages.some(h => h.decalage > 0) && tirages.some(h => h.decalage < 0));
-  const a = humaniser(c, aleaGraine(7)), b = humaniser(c, aleaGraine(7));
-  assert.deepEqual(a, b);
-});
-
 test("accélération : +5 toutes les 4 mesures, sans dépasser la cible", () => {
   assert.equal(tempoAccelere(80, 0, 120), 80);
   assert.equal(tempoAccelere(80, 3, 120), 80);
@@ -124,13 +114,4 @@ test("accélération : +5 toutes les 4 mesures, sans dépasser la cible", () => 
   assert.equal(tempoAccelere(80, 17, 120), 100);
   assert.equal(tempoAccelere(80, 400, 120), 120);
   assert.equal(tempoAccelere(150, 400), 160);
-});
-
-test("golpe : nuance seulement là où il y en a un ; le compás en porte sur ses accents", async () => {
-  const { nuanceGolpe } = await import("../src/music/grattage.js");
-  assert.equal(nuanceGolpe(lireCase("B>", 0)), null);
-  assert.ok(nuanceGolpe(lireCase("B>g", 0)) > nuanceGolpe(lireCase("Bg", 0)));
-  const cases = deplierMotif(motifParId("compas-solea"));
-  assert.deepEqual(cases.filter(c => c.golpe).map(c => c.index + 1), [3, 6, 8, 10, 12]);
-  assert.ok(deplierMotif(motifParId("pop-percussif")).some(c => c.frappe));
 });

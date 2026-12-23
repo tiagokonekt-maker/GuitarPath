@@ -1,9 +1,9 @@
 // Tocaí — screens/jam/creditsSons.js
 // Crédits des échantillons de la Jam et de l'entraîneur de rythmiques,
 // affichés dans les Réglages.
-// Les licences CC-BY (piano, Rhodes, guitare de la Rythmique) EXIGENT ce crédit visible dans l'app ;
+// Les licences CC-BY (piano, Rhodes, percussions de la Rythmique) EXIGENT ce crédit visible dans l'app ;
 // les sons CC0 n'en demandent pas, on les cite quand même.
-// Détail des fichiers : public/audio/hd/SOURCES.txt.
+// Détail des fichiers : public/audio/hd/SOURCES.txt et public/audio/cordes/SOURCES.txt.
 
 export const CREDITS_SONS = [
   {
@@ -23,13 +23,13 @@ export const CREDITS_SONS = [
     url: "https://github.com/sfzinstruments/jlearman.jRhodes3d",
   },
   {
-    instrument: "Guitare folk (Rythmique)",
-    oeuvre: "GuitarSet",
-    auteur: "Q. Xi, R. Bittner, J. Pauwels, X. Ye, J. P. Bello (NYU MARL)",
-    licence: "CC BY 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
-    url: "https://zenodo.org/records/3371780",
-    modifications: "coups isolés découpés dans les enregistrements micro, réaccordés, certains transposés d’un ou deux demi-tons",
+    instrument: "Guitares acier et nylon (Rythmique)",
+    oeuvre: "Meta Steel Guitar et Meta Nylon Guitar",
+    auteur: "Meta (Meta Open Sound)",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    url: "https://github.com/facebookincubator/Meta-open-sound",
+    modifications: "notes raccourcies, réaccordées à la lecture et converties en MP3",
   },
   {
     instrument: "Frappes et golpes (Rythmique)",

@@ -13,7 +13,7 @@ const { outputFiles } = await build({
 const { urlsHorsLigne } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`);
 
 const PUBLIC = fileURLToPath(new URL("../public", import.meta.url));
-const banque = JSON.parse(readFileSync(`${PUBLIC}/audio/grattage/banque.json`, "utf8"));
+const banque = JSON.parse(readFileSync(`${PUBLIC}/audio/cordes/cordes.json`, "utf8"));
 const urls = urlsHorsLigne(banque);
 
 test("chaque son listé existe, une seule fois", () => {
@@ -22,7 +22,7 @@ test("chaque son listé existe, une seule fois", () => {
 });
 
 test("aucun son utile n'est oublié", () => {
-  for (const d of ["guitar", "drums", "grattage", "hd/piano", "hd/rhodes", "hd/basse", "hd/batterie"]) {
+  for (const d of ["guitar", "drums", "cordes", "hd/piano", "hd/rhodes", "hd/basse", "hd/batterie"]) {
     const absents = readdirSync(`${PUBLIC}/audio/${d}`)
       .filter(f => /\.(mp3|wav)$/.test(f) && !urls.includes(`/audio/${d}/${f}`));
     assert.deepEqual(absents, [], d);

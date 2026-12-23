@@ -1,9 +1,9 @@
 // Tocaí — src/screens/toolbox/Rythmique.jsx
 // Entraîneur de rythmiques de grattage (Outils › Rythmique) : une grille de
 // flèches ↓↑ par subdivision, le coup en cours surligné, et un modèle joué
-// par de vrais grattages enregistrés, un échantillon par coup (sonsGrattage.js).
-// Deux sons : cordes étouffées (le rythme seul) ou un accord par-dessus.
-// Le catalogue des motifs est dans src/music/grattage.js.
+// corde par corde (sonsGrattage.js). Deux sons : cordes étouffées (le rythme
+// seul) ou accords. Les motifs sont dans src/music/grattage.js, la façon de les
+// jouer et les accords proposés dans src/music/jeuGrattage.js.
 import { useState, useRef, useEffect, useMemo } from "react";
 import { R, T } from "../../design/tokens.js";
 import { useC } from "../../design/ThemeContext.jsx";
@@ -11,8 +11,8 @@ import { Ti } from "../../design/Ti.jsx";
 import { relief } from "../../design/hooks.js";
 import { Button, Card, Chip, Eyebrow, Segmented } from "../../design/ui.jsx";
 import { MOTIFS, motifParId, deplierMotif, bornerBpm, BPM_MIN, BPM_MAX, ACCELERATION } from "../../music/grattage.js";
-import { SONS, accordsDeBanque } from "../../music/banqueGrattage.js";
-import { MODES, creerLecteur, chargerBanque } from "./sonsGrattage.js";
+import { SONS, NOMS_ACCORDS, ecrirePosition, accordsDuMotif, accordDuMotif } from "../../music/jeuGrattage.js";
+import { MODES, creerLecteur } from "./sonsGrattage.js";
 
 const STYLE_PAS = { flex: "1 1 44px", minWidth: 0, maxWidth: 54, padding: 0 };
 const CLE = "groply:rythmique";
@@ -21,18 +21,17 @@ function lireReglages() {
   try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; }
 }
 
-/** Colonnes de la grille : une mesure par ligne tant qu'elle tient. */
-const colonnes = (n) => (n <= 8 ? n : n % 8 === 0 ? 8 : 6);
+/** Colonnes de la grille : une mesure par ligne tant qu'elle tient ; en soleá, trois temps, soit un accord. */
+const colonnes = (motif, n) => (motif.style === "solea" ? 12 : n <= 8 ? n : n % 8 === 0 ? 8 : 6);
 
 export function Rythmique() {
   const C = useC();
-  const init = useMemo(lireReglages, []);
+  const init = useMemo(() => lireReglages(), []);
   const [motifId, setMotifId]   = useState(motifParId(init.motif) ? init.motif : "passe-partout");
   const motif = motifParId(motifId);
   const [bpm, setBpm]           = useState(bornerBpm(init.bpm ?? motif.bpm));
   const [mode, setMode]         = useState(MODES.some(m => m.id === init.mode) ? init.mode : "ecouter");
   const [son, setSon]           = useState(SONS.some(s => s.id === init.son) ? init.son : "etouffe");
-  const [accords, setAccords]   = useState([]);
   const [accord, setAccord]     = useState(init.accord ?? null);
   const [clic, setClic]         = useState(init.clic ?? true);
   const [decompte, setDecompte] = useState(init.decompte ?? true);
@@ -42,25 +41,15 @@ export function Rythmique() {
   const [erreur, setErreur]     = useState(null);
   const [courante, setCourante] = useState(-1);
   const [chiffre, setChiffre]   = useState(null);
+  const [enCours, setEnCours]   = useState(null); // position jouée par le modèle
 
   const cases = useMemo(() => deplierMotif(motif), [motif]);
-  const lecteurRef = useRef(null);
-  if (!lecteurRef.current) {
-    lecteurRef.current = creerLecteur({ onCase: setCourante, onDecompte: setChiffre, onTempo: setBpm });
-  }
-  const lecteur = lecteurRef.current;
+  const [lecteur] = useState(() => creerLecteur({ onCase: setCourante, onDecompte: setChiffre, onTempo: setBpm, onAccord: setEnCours }));
 
-  // Les accords proposés viennent de la banque de sons.
-  useEffect(() => {
-    let vivant = true;
-    chargerBanque().then(b => {
-      if (!vivant) return;
-      const liste = accordsDeBanque(b);
-      setAccords(liste);
-      setAccord(a => (liste.some(x => x.id === a) ? a : liste[0]?.id ?? null));
-    }).catch(() => { /* l'erreur s'affiche au démarrage */ });
-    return () => { vivant = false; };
-  }, []);
+  // Chaque style a ses accords ; le choix fait pour les accords ouverts est
+  // retrouvé en y revenant.
+  const accords = accordsDuMotif(motif);
+  const choixAccord = accordDuMotif(motif, accord);
 
   useEffect(() => {
     try { localStorage.setItem(CLE, JSON.stringify({ motif: motifId, bpm, mode, son, accord, clic, decompte })); } catch { /* noop */ }
@@ -82,17 +71,18 @@ export function Rythmique() {
 
   const reglages = (extra = {}) => ({ motif, bpm, mode, son, accord, clic, decompte, acceleration: accel, ...extra });
 
-  const demarrer = async () => {
+  const demarrer = async (extra) => {
     setErreur(null);
     setCharge(true);
     try {
-      await lecteur.demarrer(reglages());
+      // false : arrêté ou relancé sur un autre motif pendant le chargement.
+      if (await lecteur.demarrer(reglages(extra)) === false) return;
       setJoue(true);
     } catch {
       setErreur("Les sons n'ont pas pu se charger. Vérifie ta connexion et réessaie.");
-    } finally {
-      setCharge(false);
+      setJoue(false);
     }
+    setCharge(false);
   };
   const arreter = () => { lecteur.arreter(); setJoue(false); };
 
@@ -101,31 +91,29 @@ export function Rythmique() {
     const m = motifParId(id);
     setMotifId(id);
     setBpm(m.bpm);
-    if (joue) {
+    if (joue || charge) {
       lecteur.arreter();
-      lecteur.demarrer(reglages({ motif: m, bpm: m.bpm, decompte: false })).catch(() => setJoue(false));
+      demarrer({ motif: m, bpm: m.bpm, decompte: false });
     }
   };
   const changerTempo = (d) => { const v = bornerBpm(bpm + d); setBpm(v); lecteur.regler({ bpm: v }); };
   const changerMode = (v) => { setMode(v); lecteur.regler({ mode: v }); };
   const changerSon = (v) => { setSon(v); lecteur.regler({ son: v }); };
-  const changerAccord = (id) => { setAccord(id); lecteur.regler({ accord: id }); };
+  const changerAccord = (id) => {
+    setAccord(id);
+    if (charge) demarrer({ accord: id }); // le chargement repart avec cet accord
+    else lecteur.regler({ accord: id });
+  };
   const basculerClic = () => { lecteur.regler({ clic: !clic }); setClic(!clic); };
   const basculerAccel = () => { lecteur.regler({ acceleration: !accel }); setAccel(!accel); };
 
   const familles = [...new Set(MOTIFS.map(m => m.famille))];
-  const nbCol = colonnes(cases.length);
+  const nbCol = colonnes(motif, cases.length);
   const clicForce = mode === "seul";
+  const accordAffiche = choixAccord.grille.includes(enCours) ? enCours : choixAccord.grille[0];
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      {/* ── Outil en cours de développement : les sons sont provisoires ── */}
-      <p role="note" style={{
-        margin: 0, padding: "8px 12px", borderRadius: R.md, fontSize: T.small, lineHeight: 1.5,
-        color: C.amberD, background: C.amberL, border: `1px solid ${C.amberBorder}`,
-      }}>
-        <strong>En cours de développement.</strong> Les sons de guitare sont provisoires : des enchaînements plus naturels arrivent.
-      </p>
       {/* ── Choix du motif : une rangée qui défile, groupée par famille ── */}
       <div ref={rangeeRef} role="radiogroup" aria-label="Rythmique" style={{
         display: "flex", gap: 6, alignItems: "center", overflowX: "auto",
@@ -160,8 +148,8 @@ export function Rythmique() {
 
         <div style={{ position: "relative" }}>
           <div role="img" aria-label={descriptionGrille(cases)}
-            style={{ display: "grid", gridTemplateColumns: `repeat(${nbCol}, minmax(0, 1fr))`, gap: 4 }}>
-            {cases.map(c => <CaseGrille key={c.index} c={c} active={courante === c.index} C={C} />)}
+            style={{ display: "grid", gridTemplateColumns: `repeat(${nbCol}, minmax(0, 1fr))`, gap: nbCol > 8 ? 2 : 4 }}>
+            {cases.map(c => <CaseGrille key={c.index} c={c} active={courante === c.index} serree={nbCol > 8} balancier={motif.balancier} C={C} />)}
           </div>
           {chiffre != null && (
             <div aria-live="assertive" style={{
@@ -171,7 +159,13 @@ export function Rythmique() {
             }}>{chiffre}</div>
           )}
         </div>
-        <Legende C={C} cases={cases} />
+        <Legende C={C} cases={cases} balancier={motif.balancier} />
+        {son === "accord" && mode !== "seul" && (
+          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "center", gap: 8, minHeight: 22, fontVariantNumeric: "tabular-nums" }}>
+            <b style={{ fontSize: T.body, color: C.text }}>{NOMS_ACCORDS[accordAffiche]}</b>
+            <span aria-label="Position, du Mi grave au Mi aigu" style={{ fontSize: T.small, fontWeight: 700, color: C.text3 }}>{ecrirePosition(accordAffiche)}</span>
+          </div>
+        )}
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, paddingTop: 4, borderTop: `1px solid ${C.border}` }}>
           {[-5, -1].map(d => (
@@ -179,7 +173,7 @@ export function Rythmique() {
               aria-label={`Ralentir de ${-d}`} style={STYLE_PAS}>{d}</Button>
           ))}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, margin: "8px 4px 0" }}>
-            <button type="button" onClick={joue ? arreter : demarrer} disabled={charge}
+            <button type="button" onClick={joue ? arreter : () => demarrer()} disabled={charge}
               aria-label={joue ? "Arrêter" : "Démarrer"}
               className="gr-press gr-focus" style={{
                 ...relief(C.primaryEdge, 5),
@@ -217,12 +211,12 @@ export function Rythmique() {
           <Segmented label="Son du modèle" size="sm" value={son} onChange={changerSon}
             options={SONS.map(s => ({ value: s.id, label: s.label }))} />
           <p style={{ margin: "6px 2px 0", fontSize: T.micro, color: C.text3 }}>{SONS.find(s => s.id === son)?.detail}</p>
-          {son === "accord" && accords.length > 0 && (
+          {son === "accord" && accords.length > 1 && (
             <div role="radiogroup" aria-label="Accord" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
               {accords.map(a => (
-                <Chip key={a.id} role="radio" aria-checked={accord === a.id} aria-pressed={undefined}
-                  selected={accord === a.id} onClick={() => changerAccord(a.id)}
-                  style={{ flex: "1 0 52px", minWidth: 0, minHeight: 44, padding: "0 6px" }}>{a.nom}</Chip>
+                <Chip key={a.id} role="radio" aria-checked={choixAccord.id === a.id} aria-pressed={undefined}
+                  selected={choixAccord.id === a.id} onClick={() => changerAccord(a.id)}
+                  style={{ flex: a.grille.length > 1 ? "1 0 40%" : "1 0 52px", minWidth: 0, minHeight: 44, padding: "0 6px" }}>{a.nom}</Chip>
               ))}
             </div>
           )}
@@ -244,11 +238,12 @@ export function Rythmique() {
 }
 
 /** Une case de la grille : accent, flèche, marque de jeu, comptage. */
-function CaseGrille({ c, active, C }) {
+function CaseGrille({ c, active, serree, balancier, C }) {
   // Un golpe seul (G) n'est pas un coup de médiator : un point, pas une flèche.
   const golpeSeul = c.golpe && !c.joue;
   const sonne = c.joue || golpeSeul;
-  const fleche = golpeSeul ? "●" : c.sens === "bas" ? "↓" : "↑";
+  // Sans balancier, la main ne passe pas dans le vide : elle attend.
+  const fleche = golpeSeul || c.pincee ? "●" : !c.joue && !balancier ? "·" : c.sens === "bas" ? "↓" : "↑";
   const debutTemps = c.sous === 0;
   let couleur = !sonne ? C.borderStrong : c.accent ? C.primaryInk : c.leger ? C.text3 : C.text;
   if (active && sonne) couleur = C.onPrimaryBtn;
@@ -265,7 +260,7 @@ function CaseGrille({ c, active, C }) {
         {c.accent ? ">" : ""}
       </span>
       <span aria-hidden="true" style={{
-        position: "relative", fontSize: golpeSeul ? 18 : c.joue && !c.leger ? 32 : 24, lineHeight: "34px",
+        position: "relative", fontSize: golpeSeul || c.pincee ? (c.accent ? 18 : 13) : (c.joue && !c.leger ? 32 : 24) * (serree ? .75 : 1), lineHeight: "34px",
         fontWeight: c.accent ? 900 : 700, color: couleur, opacity: sonne ? 1 : 0.4,
       }}>
         {fleche}
@@ -275,6 +270,13 @@ function CaseGrille({ c, active, C }) {
             position: "absolute", left: "50%", bottom: 1, width: 18, height: 3, marginLeft: -9,
             borderRadius: 2, background: couleur,
           }} />
+        )}
+        {c.retour && (
+          // le petit coup vers le haut, juste avant le temps
+          <span style={{
+            position: "absolute", right: "100%", top: 5, fontSize: 18, fontWeight: 800, lineHeight: "24px",
+            color: active ? C.onPrimaryBtn : C.text3,
+          }}>↑</span>
         )}
         {c.etouffe && (
           <span style={{
@@ -287,22 +289,24 @@ function CaseGrille({ c, active, C }) {
         {marque}
       </span>
       <span aria-hidden="true" style={{
-        fontSize: 12, fontWeight: debutTemps ? 800 : 600,
+        fontSize: serree ? 11 : 12, fontWeight: debutTemps ? 800 : 600,
         color: active && sonne ? C.onPrimaryBtn : debutTemps ? C.text : C.text3,
       }}>{c.comptage}</span>
     </div>
   );
 }
 
-function Legende({ C, cases }) {
+function Legende({ C, cases, balancier }) {
   const items = [
-    cases.some(c => !c.joue && !c.golpe) && ["↓", "dans le vide", { opacity: .4 }],
+    balancier && cases.some(c => !c.joue && !c.golpe) && ["↓", "dans le vide", { opacity: .4 }],
     cases.some(c => c.accent) && [">", "accent"],
     cases.some(c => c.etouffe) && ["×", "étouffé, même avec un accord"],
     cases.some(c => c.court) && ["court", "coupé aussitôt"],
     cases.some(c => c.frappe) && ["frappe", "la main claque à plat sur les cordes"],
     cases.some(c => c.golpe) && ["golpe", "un doigt tape la table de la guitare"],
-    cases.some(c => c.leger) && ["↓", "léger", { color: C.text3 }],
+    cases.some(c => c.retour) && ["↑", "petit retour dans les basses, juste avant le temps", { color: C.text3 }],
+    cases.some(c => c.pincee) && ["●", "notes pincées aux doigts"],
+    cases.some(c => c.leger) && [cases.some(c => c.leger && c.sens === "haut") ? "↑" : "↓", "léger", { color: C.text3 }],
   ].filter(Boolean);
   if (!items.length) return null;
   return (
@@ -318,11 +322,12 @@ function Legende({ C, cases }) {
 function descriptionGrille(cases) {
   return "Motif : " + cases.map(c => {
     if (!c.joue) return c.golpe ? `${c.comptage} golpe seul` : `${c.comptage} vide`;
-    const mots = [c.comptage, c.frappe ? "frappe" : c.sens === "bas" ? "bas" : "haut"];
+    const mots = [c.comptage, c.frappe ? "frappe" : c.pincee ? "note pincée" : c.sens === "bas" ? "bas" : "haut"];
     if (c.golpe) mots.push("avec golpe");
     if (c.accent) mots.push("accent");
     if (c.etouffe) mots.push("étouffé");
     if (c.court) mots.push("court");
+    if (c.retour) mots.push("précédé d'un petit retour vers le haut");
     if (c.leger) mots.push("léger");
     return mots.join(" ");
   }).join(", ");
