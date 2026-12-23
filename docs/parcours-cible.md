@@ -1,6 +1,6 @@
 # Parcours cible
 
-Proposition du 22 décembre 2026. Les lots 1 (fondations), 2 (Premiers pas à palier 3), 3 (paliers 4 et 5) et 4 (paliers 6 et 7) sont codés : les 182 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. À partir du palier 8, les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
+Proposition du 22 décembre 2026. Les lots 1 (fondations), 2 (Premiers pas à palier 3), 3 (paliers 4 et 5), 4 (paliers 6 et 7) et 5 (paliers 8 et 9) sont codés : les 191 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. Il reste à essayer les défis à la guitare avec le micro.
 
 ## L'objectif
 
@@ -49,7 +49,7 @@ Chaque palier se termine par un jalon concret, indiqué plus bas.
 2. **Premiers pas à palier 3** (codé) : 7 leçons nouvelles, 2 coupées en deux ; tous les débutants y passent.
 3. **Paliers 4 et 5** (codé) : 13 leçons nouvelles ; barrés, manche complet, tonalité.
 4. **Paliers 6 et 7** (codé) : le cœur de l'objectif, improviser et relier le manche.
-5. **Paliers 8 et 9** : autonomie et projet final.
+5. **Paliers 8 et 9** (codé) : autonomie et projet final.
 6. **Défis à la guitare** avec le micro, si l'essai est concluant.
 
 Chaque lot peut être mis en ligne seul.
@@ -354,14 +354,14 @@ Chaque lot peut être mis en ligne seul.
 1. Construire un solo : motif et trois actes (`impro-05`, venait de : Palier 9)
 1. Construire un solo : le sommet (`impro-05b`, venait de : Palier 9)
 1. Les gammes en 3 notes par corde (3NPS) (`scales-3nps-01`)
-1. **Nouvelle** · Improviser en chantant : Chanter chaque phrase en même temps qu'on la joue : jouer ce qu'on entend, pas ce que les doigts connaissent.
+1. **Nouvelle** · Improviser en chantant (`impro-chanter-01`) : Chanter chaque phrase en même temps qu'on la joue : jouer ce qu'on entend, pas ce que les doigts connaissent.
 
 ### Autonome sur un morceau
 
-1. **Nouvelle** · Apprendre une chanson sans tab : La méthode complète : structure, tonalité, grille, rythmique, mélodie, puis détails.
-1. **Nouvelle** · Relever un solo court : Huit mesures à vitesse réduite. Comprendre chaque note par rapport à l'accord.
-1. **Nouvelle** · Jouer avec d’autres : Écouter, laisser de la place, suivre un signe, se rattraper. Lire une grille d'accords.
-1. **Nouvelle** · Une chanson à une seule guitare : Basse, accords et mélodie ensemble : arranger un air simple.
+1. **Nouvelle** · Apprendre une chanson sans tab (`impro-chanson-sans-tab-01`) : La méthode complète : structure, tonalité, grille, rythmique, mélodie, puis détails.
+1. **Nouvelle** · Relever un solo court (`impro-relever-solo-01`) : Huit mesures à vitesse réduite. Comprendre chaque note par rapport à l'accord.
+1. **Nouvelle** · Jouer avec d’autres (`rhy-jouer-ensemble-01`) : Écouter, laisser de la place, suivre un signe, se rattraper. Lire une grille d'accords.
+1. **Nouvelle** · Une chanson à une seule guitare (`harm-guitare-seule-01`) : Basse, accords et mélodie ensemble : arranger un air simple.
 
 ### Autres grooves
 
@@ -399,15 +399,15 @@ Chaque lot peut être mis en ligne seul.
 1. La substitution tritonique (`harm-c7-02`)
 1. Les modulations : changer de tonalité (`harm-c7-03`)
 1. Comment choisir une gamme en improvisation (`scales-c6-03`)
-1. **Nouvelle** · Analyser une grille inconnue : Tonalité, emprunts, modulations, cibles : préparer un solo en cinq minutes.
+1. **Nouvelle** · Analyser une grille inconnue (`harm-analyser-grille-01`) : Tonalité, emprunts, modulations, cibles : préparer un solo en cinq minutes.
 
 ### Ta façon de jouer
 
 1. Construire un riff rythmique personnel (`rhy-c6-02`)
 1. Construire un solo qui suit les accords (`harm-c8-02`)
-1. **Nouvelle** · Voler à trois guitaristes : Relever une idée chez chacun, la transformer, l'intégrer à ses solos.
-1. **Nouvelle** · Travailler seul, pour toujours : Se fixer un objectif, s'enregistrer, choisir quoi travailler sans l'app.
-1. **Nouvelle** · Projet final : ton solo, ton morceau : Une grille inconnue, un accompagnement, un solo improvisé et une version enregistrée.
+1. **Nouvelle** · Voler à trois guitaristes (`impro-trois-guitaristes-01`) : Relever une idée chez chacun, la transformer, l'intégrer à ses solos.
+1. **Nouvelle** · Progresser sans l’app (`impro-sans-app-01`) : Se fixer un objectif, s'enregistrer, choisir quoi travailler sans l'app.
+1. **Nouvelle** · Projet final : ton solo, ton morceau (`impro-projet-final-01`) : Une grille inconnue, un accompagnement, un solo improvisé et une version enregistrée.
 
 ## Annexes (3 leçons)
 

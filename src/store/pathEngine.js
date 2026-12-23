@@ -831,9 +831,12 @@ export function buildPath(content, state) {
   });
 
   // Tout est franchi : on propose de finir ce qui est commencé (leçon
-  // ajoutée depuis à une unité validée) avant d'annoncer la fin.
+  // ajoutée depuis à une unité validée), puis l'unité entièrement nouvelle
+  // apparue derrière le joueur, avant d'annoncer la fin.
+  const resteAFaire = path.filter(u => !u.annexe && !u.optional && u.unlocked && !u.complete);
   const courante = path.find(u => u._aFaire)
-    || path.find(u => !u.annexe && !u.optional && u.unlocked && u.done > 0 && !u.complete);
+    || resteAFaire.find(u => u.done > 0)
+    || resteAFaire.find(u => !u.headstart && !u.acquise);
   return path.map(({ _aFaire, ...u }) => (u.id !== courante?.id ? u : {
     ...u, isCurrent: true,
     testDirect: !u.lessonsComplete && !u.acquise && u.quizPoolSize >= UNIT_CHECK_MIN_QUESTIONS,

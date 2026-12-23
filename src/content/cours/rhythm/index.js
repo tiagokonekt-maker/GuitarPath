@@ -27,6 +27,7 @@ import * as rhyC503 from "./rhy-c5-03.js";
 import * as rhyC504 from "./rhy-c5-04.js";
 import * as rhyC505 from "./rhy-c5-05.js";
 import * as rhyC601 from "./rhy-c6-01.js";
+import * as rhyJouerEnsemble01 from "./rhy-jouer-ensemble-01.js";
 import * as rhyC602 from "./rhy-c6-02.js";
 import * as rhyRoutine01 from "./rhy-routine-01.js";
 import * as rhyMed01 from "./rhy-med-01.js";
@@ -73,6 +74,7 @@ export const LECONS = [
   rhyC504,
   rhyC505,
   rhyC601,
+  rhyJouerEnsemble01,
   rhyC602,
 ];
 

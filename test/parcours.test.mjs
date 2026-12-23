@@ -57,8 +57,8 @@ test("les identifiants d'unité mis en service ne changent jamais", () => {
     "p2-reperes", "p2-notes-libres", "p3-rythme-ecrit", "p3-distances", "p3-premiers-riffs",
     "p4-tout-le-manche", "p4-barres", "p5-gamme-majeure", "p5-tonalites", "p5-arrangements", "p5-accords-gamme",
     "p6-penta-position-1", "p6-faire-parler", "p6-blues", "p6-toutes-positions", "p6-groove",
-    "p7-cinq-zones", "p7-septiemes", "p7-suivre-accords", "p7-sans-tab", "p4-accompagner",
-    "p8-modes-utiles", "p8-changements", "p8-construire-solo", "p8-grooves",
+    "p7-cinq-zones", "p7-triades", "p7-septiemes", "p7-suivre-accords", "p7-sans-tab", "p4-accompagner",
+    "p8-modes-utiles", "p8-changements", "p8-construire-solo", "p8-grooves", "p8-morceau",
     "p9-couleurs-modales", "p9-accords-riches", "p9-surprendre", "p9-ta-facon",
   ];
   const ids = new Set(PARCOURS.flatMap(p => p.unites.map(u => u.id)));
@@ -78,6 +78,10 @@ const PREREQUIS = [
   ["harm-c3-03", "harm-c6-03"], ["scales-c4-01", "scales-c4-02"], ["harm-c6-03", "impro-04"], ["impro-03", "impro-03b"],
   ["impro-04", "impro-04b"], ["impro-05", "impro-05b"], ["scales-c5-03", "harm-c6-04"], ["scales-c5-04", "harm-c6-04"],
   ["scales-c5-03", "scales-c6-01"], ["scales-c6-01", "scales-c6-03"], ["harm-c4-01", "impro-06b"],
+  ["impro-05b", "impro-chanter-01"], ["harm-relever-grille-01", "impro-chanson-sans-tab-01"], ["impro-relever-chant-01", "impro-chanson-sans-tab-01"], ["harm-capo-01", "impro-chanson-sans-tab-01"],
+  ["impro-relever-lick-01", "impro-relever-solo-01"], ["impro-02", "impro-relever-solo-01"], ["harm-triades-grille-01", "rhy-jouer-ensemble-01"], ["rhy-doigts-01", "harm-guitare-seule-01"],
+  ["harm-c7-01", "harm-analyser-grille-01"], ["harm-c7-02", "harm-analyser-grille-01"], ["harm-c7-03", "harm-analyser-grille-01"], ["impro-relever-solo-01", "impro-trois-guitaristes-01"],
+  ["harm-analyser-grille-01", "impro-projet-final-01"], ["impro-05b", "impro-projet-final-01"], ["impro-trois-guitaristes-01", "impro-projet-final-01"], ["impro-sans-app-01", "impro-projet-final-01"],
   ["neck-c2-05", "neck-defi-01"], ["impro-intro-02", "impro-accord-01"], ["neck-c2-05", "impro-accord-01"],
   ["harm-barre-01", "harm-acc-03"], ["harm-acc-04", "harm-barre-02"], ["harm-acc-02", "harm-barre-02"], ["harm-acc-05", "harm-barre-03"],
   ["rhy-c4-02", "rhy-nuances-01"], ["neck-air-01", "rhy-chant-01"], ["scales-c2-05", "scales-majeure-02"], ["scales-c2-03", "scales-majeure-02"],
@@ -271,17 +275,26 @@ test("parcours terminé sous l'ancien découpage : tout reste acquis, seules les
   const fini = etapesAnciennes({ experience: "debutant", overallTier: "A1" }).at(-1);
   const dAlors = new Set(ANCIENS_COURS.flatMap(c => c.lessons.map(l => l.id)));
   const path = buildPath(content, fini).filter(u => !u.annexe);
+  // Une unité faite seulement de leçons écrites depuis est ouverte, à faire.
+  const inedite = (u) => u.lessons.every(l => !dAlors.has(l.id));
+  assert.deepEqual(path.filter(inedite).map(u => u.id), ["p8-morceau"]);
   for (const u of path) {
-    assert.ok(u.unlocked && u.acquise && u.bonusClaimed && !u.bonusClaimable && !u.needsCheck, u.id);
+    if (inedite(u)) assert.ok(u.unlocked && !u.acquise && !u.bonusClaimable && !u.needsCheck, u.id);
+    else assert.ok(u.unlocked && u.acquise && u.bonusClaimed && !u.bonusClaimable && !u.needsCheck, u.id);
     for (const l of u.lessons) assert.equal(!!fini.completedLessons[l.id], dAlors.has(l.id), l.id);
   }
   // On les propose une par une, puis le parcours est fini : rien à repasser.
   let s = fini;
   for (let suite = getNextLesson(content, s); suite; suite = getNextLesson(content, s)) {
+    if (suite.needsCheck) {
+      assert.ok(inedite(suite.unit), `à repasser : ${suite.unit.id}`);
+      s = { ...s, unitChecks: { ...s.unitChecks, [suite.unit.id]: { passed: true, attempts: 1, lastAttemptAt: APRES } } };
+      continue;
+    }
     assert.ok(suite.lesson && !dAlors.has(suite.lesson.id), `proposé : ${suite.lesson?.id}`);
     s = { ...s, completedLessons: { ...s.completedLessons, [suite.lesson.id]: APRES } };
   }
-  assert.ok(buildPath(content, s).filter(u => !u.annexe).every(u => u.complete && u.bonusClaimed));
+  assert.ok(buildPath(content, s).filter(u => !u.annexe).every(u => u.complete && (u.bonusClaimed || inedite(u))));
 });
 
 test("une nouveauté placée derrière un joueur ne le renvoie pas en arrière et ne le bloque pas", () => {

@@ -29,6 +29,8 @@ import * as harmC602 from "./harm-c6-02.js";
 import * as harmOreille02 from "./harm-oreille-02.js";
 import * as harmTonalite01 from "./harm-tonalite-01.js";
 import * as harmReleverGrille01 from "./harm-relever-grille-01.js";
+import * as harmGuitareSeule01 from "./harm-guitare-seule-01.js";
+import * as harmAnalyserGrille01 from "./harm-analyser-grille-01.js";
 import * as harmC603 from "./harm-c6-03.js";
 import * as harmC604 from "./harm-c6-04.js";
 import * as harmC701 from "./harm-c7-01.js";
@@ -81,6 +83,8 @@ export const LECONS = [
   harmOreille02,
   harmTonalite01,
   harmReleverGrille01,
+  harmGuitareSeule01,
+  harmAnalyserGrille01,
   harmC603,
   harmC604,
   harmC701,

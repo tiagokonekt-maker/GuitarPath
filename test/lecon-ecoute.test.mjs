@@ -26,7 +26,7 @@ const couleur = (notes) => {
   return ecarts.has(4) ? "Majeur" : "Mineur";
 };
 const TIERCE = { "": 4, " mineur": 3, " sus4": 5, " sus2": 2 };
-const nomAccord = (nom) => { const [, r, t = ""] = /^(\S+)( mineur| sus4| sus2)?$/.exec(nom.trim()); const b = pcFr(r); return ensemble([b, (b + TIERCE[t]) % 12, (b + 7) % 12]); };
+const nomAccord = (nom) => { const [, r, t = "", sept] = /^(\S+?)( mineur| sus4| sus2)?( 7)?$/.exec(nom.trim()); const b = pcFr(r); return ensemble([b, (b + TIERCE[t]) % 12, (b + 7) % 12, ...(sept ? [(b + 10) % 12] : [])]); };
 const fond = (notes) => Math.min(...notes.map(midi));
 const MAJEURE = [0, 2, 4, 5, 7, 9, 11];
 /** « 5, 6, 5 » : vrai s'il existe une tonique pour laquelle le 1 final est le plus grave et les écarts collent. */
@@ -163,6 +163,50 @@ test("les airs traditionnels des leçons sont ceux du catalogue de morceaux", ()
   });
   assert.equal(new Set(formes).size, 1);
   assert.equal(formes[0], "0,2,4,0,4,5,7");
+});
+
+// Une tab lue colonne par colonne : hauteurs, de la plus aiguë à la plus grave.
+const colonnes = (bloc) => {
+  const parCase = new Map();
+  bloc.data.lines.forEach((ligne, k) => { for (const m of ligne.slice(2).matchAll(/\d+/g)) parCase.set(m.index, [...(parCase.get(m.index) || []), [64, 59, 55, 50, 45, 40][k] + Number(m[0])]); });
+  return [...parCase].sort((a, b) => a[0] - b[0]).map(([, h]) => h.sort((a, b) => b - a));
+};
+const tabs = (id) => lecons.find(l => l.id === id).cartes.filter(c => c.bloc?.type === "tab").map(c => c.bloc);
+
+test("solo à relever : la solution en tab est exactement ce qui sonne, et chaque arrivée est dans l'accord", () => {
+  const joues = sons.filter(([id]) => id === "impro-relever-solo-01").map(([, s]) => s.audio);
+  const ecrits = tabs("impro-relever-solo-01");
+  assert.equal(joues.length, 2);
+  const arrivees = joues.flatMap((a, k) => {
+    assert.deepEqual(colonnes(ecrits[k]).flat(), a.notes.map(midi), ecrits[k].caption);
+    assert.equal(a.durees.reduce((x, y) => x + y, 0), 16, "quatre mesures à quatre temps");
+    const grille = ecrits[k].caption.split(" : ")[1].split(", ").map(nomAccord);
+    const longues = a.notes.filter((_, i) => a.durees[i] === 2).map(midi);
+    longues.forEach((n, i) => assert.ok(grille[i].split(" ").includes(String(n % 12)), `mesure ${k * 4 + i + 1}`));
+    return longues;
+  });
+  assert.deepEqual(colonnes(ecrits[2]).flat(), arrivees, "la tab des arrivées");
+});
+
+test("Ode à la joie arrangée : la note du haut est toujours l'air, la basse porte l'accord", () => {
+  const air = MORCEAUX.find(m => m.id === "ode-a-la-joie").melodie.split(/[\s|]+/).filter(Boolean).map(pcFr);
+  const [melodie, basses, tout] = tabs("harm-guitare-seule-01").map(colonnes);
+  assert.deepEqual(melodie.map(h => h[0] % 12), air.slice(0, melodie.length));
+  for (const t of [basses, tout]) {
+    const aigus = t.map(h => h[0]).filter(h => h >= 60);
+    assert.deepEqual(aigus, melodie.map(h => h[0]));
+    assert.deepEqual(t.map(h => h.at(-1)).filter(h => h < 50), [48, 43, 48, 48, 43]);
+  }
+});
+
+// « Une cible par mesure » : chaque cible appartient à l'accord de sa mesure.
+test("grilles à analyser : les cibles proposées sont des notes des accords", () => {
+  for (const id of ["harm-analyser-grille-01", "impro-projet-final-01"]) {
+    const grille = sons.filter(([i]) => i === id).flatMap(([, s]) => s.audio.accords.map(pcs));
+    const cibles = colonnes(tabs(id).find(t => /Une cible par mesure/.test(t.caption))).flat();
+    assert.equal(grille.length, 8); assert.equal(cibles.length, 8);
+    cibles.forEach((n, i) => assert.ok(grille[i].split(" ").includes(String(n % 12)), `${id}, mesure ${i + 1}`));
+  }
 });
 
 test("sequenceEcoute : chaque forme donne une séquence jouable, dans l'ordre", () => {

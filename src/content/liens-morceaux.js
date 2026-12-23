@@ -85,6 +85,8 @@ export const LIENS_MORCEAUX = {
   "scales-c3-01": ["riff-rock-mi"],
   // La phrase à relever dans la leçon.
   "impro-relever-chant-01": ["ode-a-la-joie"],
+  // L'air que la leçon arrange pour une guitare seule.
+  "harm-guitare-seule-01": ["ode-a-la-joie"],
   // Improviser sur les douze mesures en La.
   "impro-solo-blues-01": ["blues-en-la"],
   "impro-penta-accords-01": ["blues-en-la"],

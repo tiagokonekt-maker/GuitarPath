@@ -21,6 +21,12 @@ import * as impro04 from "./impro-04.js";
 import * as impro04b from "./impro-04b.js";
 import * as impro05 from "./impro-05.js";
 import * as impro05b from "./impro-05b.js";
+import * as improChanter01 from "./impro-chanter-01.js";
+import * as improChansonSansTab01 from "./impro-chanson-sans-tab-01.js";
+import * as improReleverSolo01 from "./impro-relever-solo-01.js";
+import * as improTroisGuitaristes01 from "./impro-trois-guitaristes-01.js";
+import * as improSansApp01 from "./impro-sans-app-01.js";
+import * as improProjetFinal01 from "./impro-projet-final-01.js";
 import * as impro06 from "./impro-06.js";
 import * as improReleverLick01 from "./impro-relever-lick-01.js";
 import * as improSoloBlues01 from "./impro-solo-blues-01.js";
@@ -48,6 +54,12 @@ export const LECONS = [
   impro04b,  // lot 4 : seconde moitié d'impro-04
   impro05,
   impro05b,  // lot 4 : seconde moitié d'impro-05
+  improChanter01,
+  improChansonSansTab01,
+  improReleverSolo01,
+  improTroisGuitaristes01,
+  improSansApp01,
+  improProjetFinal01,
   impro06,
   improReleverLick01,
   improSoloBlues01,
