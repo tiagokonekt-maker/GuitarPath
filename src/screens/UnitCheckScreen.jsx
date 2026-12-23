@@ -79,6 +79,9 @@ export function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
       if (!direct || valide) {
         dispatch({ type: "SUBMIT_UNIT_CHECK", unitId: unit.id, pct, passPct: seuil, wrongIds: direct ? [] : wrongIds });
       }
+      // Réussie ou non, une vérification menée au bout est une vraie pratique :
+      // elle compte pour la série du jour, comme un quiz ou une révision.
+      dispatch({ type: "MARK_STREAK" });
       // Unité validée : le retour haptique accompagne les confettis.
       if (valide) vibrer([12, 40, 18]);
       jouerSon(valide ? "fin" : "clic");

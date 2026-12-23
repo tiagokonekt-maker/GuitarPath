@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { serieActuelle, fusionnerSeries, messageSerie, prochainJalon } from "../src/store/serie.js";
 import { ajouterMoment, badgesAMontrer, momentDeBadges, momentDeSerie } from "../src/store/moments.js";
 import { mergeStates, defaultState } from "../src/store/state.js";
@@ -87,6 +88,17 @@ test("la série se fête une fois par jour, sur le premier MARK_STREAK", () => {
   assert.deepEqual(momentDeSerie(perdue, jouer(perdue)), { type: "serie", avant: 0, jours: 1, gelUtilise: false, gelGagne: false });
   const plein = { ...defaultState(), ...s(13, daysAgoStr(1), 2) };
   assert.equal(momentDeSerie(plein, jouer(plein)).gelGagne, false, "réserve déjà pleine");
+});
+
+// Un écran d'activité qui oublie MARK_STREAK casse la série de qui n'a fait
+// que ça dans la journée (c'était le cas de la vérification d'unité).
+test("chaque écran d'activité compte pour la série du jour", () => {
+  for (const f of ["CoursesScreen", "UnitCheckScreen", "QuizScreen", "ReviewSession", "ExercisesScreen", "ChallengeScreen", "PracticeScreen", "JamSession"]) {
+    assert.match(readFileSync(new URL(`../src/screens/${f}.jsx`, import.meta.url), "utf8"), /dispatch\(\{\s*type:\s*"MARK_STREAK"/, f);
+  }
+  // La vérification compte réussie OU ratée : hors du « if » de la réussite.
+  const src = readFileSync(new URL("../src/screens/UnitCheckScreen.jsx", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.match(src, /\n {6}dispatch\(\{ type: "MARK_STREAK" \}\);/);
 });
 
 test("file des récompenses : série d'abord, un seul lot de badges, rien pour le grade de départ", () => {
