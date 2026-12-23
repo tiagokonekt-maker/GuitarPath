@@ -49,7 +49,7 @@ Une leçon peut remplacer `content` par `cartes` : une carte par écran, la
 guitare en main, avec des questions et des moments « À toi de jouer » au fil
 de la leçon (écran : `src/lecon/LeconCartes.jsx`, logique pure et contrôles :
 `src/lecon/cartes.js`). Une leçon sans `cartes` garde son rendu article.
-Les 15 leçons de `debut` sont dans ce format ; on n'y garde plus `content`
+Les 18 leçons de `debut` sont dans ce format ; on n'y garde plus `content`
 (une seule version du texte, que le vérificateur contrôle vraiment).
 
 ```js
@@ -75,6 +75,11 @@ export default {
 
     // …ou une question propre à la carte (ne passe pas en révision).
     { type: "question", q: "Combien de cordes gratte-t-on ?", o: ["5", "6"], a: 1, exp: "Les six." },
+
+    // …ou une question d'oreille : un bouton « Écouter » au-dessus des choix,
+    // qui restent bloqués tant qu'on n'a pas écouté. Jamais avec `quizId`.
+    { type: "question", q: "Cet accord est…", o: ["Majeur", "Mineur"], a: 1, exp: "C'est Mi mineur.",
+      audio: { type: "accord", notes: ["E3", "G3", "B3"] } },
 
     // À toi de jouer : une consigne, un diagramme facultatif, un clic de
     // métronome facultatif (bpm, 30–240) et/ou un minuteur (secondes, 10–600).
@@ -112,6 +117,24 @@ toi de jouer », « Terminer la leçon » sur le récap), « Retour », balayage
 gauche/droite, flèches du clavier. La carte en cours est mémorisée dans
 `localStorage` (`groply:lecon-carte:<id>`) : on reprend là où on s'était
 arrêté.
+
+### Faire écouter
+
+Le bloc `ecoute` affiche une liste de sons, chacun avec son bouton :
+`{ type: "ecoute", caption: "…", data: { sons: [{ titre, sous, audio }] } }`.
+Le champ `audio` (le même que pour une question d'oreille) prend quatre formes,
+notes en notation anglaise avec leur octave (`"C#4"`) :
+
+- `{ type: "intervalle", notes: ["A3", "D4"], mode: "harmonic" }` : l'une après
+  l'autre, ou ensemble avec `mode: "harmonic"` ;
+- `{ type: "accord", notes: ["C3", "E3", "G3"] }` ;
+- `{ type: "suite", accords: [["A2", "C3", "E3"], ["F2", "A2", "C3"]] }` ;
+- `{ type: "melodie", notes: ["C4", "D4"], durees: [1, 0.5] }` : durées en temps
+  (facultatives).
+
+`test/lecon-ecoute.test.mjs` recalcule chaque son et le compare au texte : une
+bonne réponse fausse, ou un libellé qui ne correspond pas aux notes, fait
+échouer le test. Un choix d'un genre nouveau demande d'y ajouter sa règle.
 
 ## Ajouter une leçon
 

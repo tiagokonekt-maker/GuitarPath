@@ -363,6 +363,14 @@ test("lire une mesure : niveau 3 demandé mais leçon des silences non faite →
   }
 });
 
+test("le sens du geste : pas de doubles-croches avant leur leçon", () => {
+  const f = FAMILLES.find(x => x.id === "rythme-sens-du-geste"), r = rng(29);
+  const doubles = (faites) => Array.from({ length: 80 }, () => genererQuestion(f, 3, r, { completedLessons: faites })).some(q => /« [ea] du/.test(q.q));
+  assert.equal(doubles({ "rhy-c2-02": "x" }), false, "croches vues, doubles pas encore");
+  assert.equal(doubles({ "rhy-c2-02": "x", "rhy-c2-02b": "x" }), true);
+  assert.equal(doubles({ "rhy-c2-02": "x", "rhy-c4-01": "x" }), true, "vues avant la coupe de la leçon en deux");
+});
+
 test("le sens du geste : paire → vers le bas, impaire → vers le haut, sur toutes les positions", () => {
   const f = FAMILLES.find(x => x.id === "rythme-sens-du-geste"), r = rng(23);
   const vues = new Set();

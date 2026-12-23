@@ -38,6 +38,9 @@ const ANCIEN = {
     "palier-9-3": ["rhy-c6-02", "harm-c8-02", "impro-04", "impro-05"],
   },
 };
+// Leçons écrites après l'ancien découpage : elles restent elles aussi à faire.
+const D_ALORS = new Set(COURSES.flatMap(c => c.lessons.map(l => l.id)));
+const DEPUIS = CONTENU.filter(c => c.id !== "annexes").flatMap(c => c.lessons.map(l => l.id)).filter(id => !D_ALORS.has(id));
 const NOUVELLES = { 8: ["scales-3nps-01", "impro-03b", "impro-06b"], 9: ["impro-04b", "impro-05b"] };
 
 const unitesActuelles = (level) => buildUnits(COURSES).filter(u => u.level === level);
@@ -200,10 +203,10 @@ for (const date of ["2026-09-01", DATE_ENTRELACEMENT, "2026-10-20"]) {
     // est une, et aucune unité ne se croit terminée à tort.
     const suite = getNextLesson(actuel, s);
     assert.ok(suite?.lesson, "une prochaine leçon est proposée");
-    assert.ok([...NOUVELLES[8], ...NOUVELLES[9]].includes(suite.lesson.id), `prochaine leçon : ${suite.lesson.id}`);
+    assert.ok([...NOUVELLES[8], ...NOUVELLES[9], ...DEPUIS].includes(suite.lesson.id), `prochaine leçon : ${suite.lesson.id}`);
     for (const id of ["palier-8-4", "palier-9-3"]) assert.equal(path.find(u => u.id === id).complete, false, `${id} pas terminée`);
     const stats = getPathStats(actuel, s);
-    assert.equal(stats.totalLessons - stats.doneLessons, NOUVELLES[8].length + NOUVELLES[9].length);
+    assert.equal(stats.totalLessons - stats.doneLessons, NOUVELLES[8].length + NOUVELLES[9].length + DEPUIS.length);
   });
 }
 

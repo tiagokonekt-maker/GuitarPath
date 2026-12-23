@@ -3,11 +3,13 @@
 // ═══════════════════════════════════════════════════════════════════════
 // Ordre des leçons = ordre de cette liste.
 import * as scalesC101 from "./scales-c1-01.js";
+import * as scalesOreille01 from "./scales-oreille-01.js";
 import * as scalesC102 from "./scales-c1-02.js";
 import * as scalesC103 from "./scales-c1-03.js";
 import * as scalesC104 from "./scales-c1-04.js";
 import * as scalesC105 from "./scales-c1-05.js";
 import * as scalesC106 from "./scales-c1-06.js";
+import * as scalesOreille02 from "./scales-oreille-02.js";
 import * as scalesC201 from "./scales-c2-01.js";
 import * as scalesC202 from "./scales-c2-02.js";
 import * as scalesC203 from "./scales-c2-03.js";
@@ -37,11 +39,13 @@ import * as scalesC603 from "./scales-c6-03.js";
 
 export const LECONS = [
   scalesC101,
+  scalesOreille01,
   scalesC102,
   scalesC103,
   scalesC104,
   scalesC105,
   scalesC106,
+  scalesOreille02,
   scalesC201,
   scalesC202,
   scalesC203,

@@ -16,12 +16,16 @@ export const LIENS_MORCEAUX = {
   "debut-c2-04": ["premiers-accords"],
   "debut-c2-05": ["premiers-accords"],
   "debut-c2-06": ["premiers-accords"],
+  // Tenir une chanson entière : les mêmes quatre accords, sans s'arrêter.
+  "debut-c2-07": ["premiers-accords"],
   // Lire une tab : un riff sur une seule corde (cases 0, 3, 5), puis des notes répétées.
   "debut-c3-01": ["riff-rock-mi", "ah-vous-dirai-je"],
   // Les symboles de la tab : le riff folk est écrit avec des hammer-ons (h).
   "debut-c3-02": ["riff-folk-re"],
   // Les trois airs de la leçon, en version lecteur (tempo réglable, boucle).
   "debut-c3-03": ["frere-jacques", "au-clair-de-la-lune", "ode-a-la-joie"],
+  // Les airs cherchés à l'oreille, et celui du défi, pour comparer après coup.
+  "debut-c3-04": ["au-clair-de-la-lune", "frere-jacques", "ah-vous-dirai-je"],
 
   // ── Rythme ───────────────────────────────────────────────────────────
   // Croches régulières sur la corde grave.

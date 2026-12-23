@@ -188,8 +188,8 @@ test("révision espacée : REVIEW_ANSWER sans XP, une fois par jour, pas pour un
 // ── Le contenu réel ───────────────────────────────────────────────────────
 const debut = COURSES.find(c => c.id === "debut");
 
-test("les 15 leçons « Premiers pas » sont en cartes et respectent le format", () => {
-  assert.equal(debut.lessons.length, 15);
+test("les 18 leçons « Premiers pas » sont en cartes et respectent le format", () => {
+  assert.equal(debut.lessons.length, 18);
   for (const l of debut.lessons) {
     assert.ok(Array.isArray(l.cartes), `${l.id} : cartes`);
     assert.equal(l.content, undefined, `${l.id} : content retiré (une seule version du texte)`);

@@ -27,7 +27,9 @@ import { Ti } from "../design/Ti.jsx";
 import { ActionsBas, AnswerOption, Button, Card, EcranColore, Etapes, Feedback, IconButton, ResultScreen, Tag } from "../design/ui.jsx";
 import { Gropi, GropiCoach } from "../design/Gropi.jsx";
 import { useRenderers } from "../renderers.jsx";
-import { stopAll } from "../audioEngine.js";
+import { stopAll, playSequence } from "../audioEngine.js";
+import { useLecteurDiagramme } from "../fretboard/useLecteurDiagramme.js";
+import { sequenceEcoute } from "../fretboard/diagrammesSon.js";
 import { demarrerClic } from "./clic.js";
 import {
   resoudreQuestion, paragraphes, bornerIndex, estDerniere, progressionCartes, directionBalayage,
@@ -333,6 +335,7 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
 
 // ── Carte question : retour immédiat, jamais bloquant ─────────────────────
 function QuestionCarte({ question, choix, onChoisir }) {
+  const C = useC();
   const repondue = choix !== undefined;
   const ev = repondue ? evaluerReponse(question, choix) : null;
   // L'explication arrive sous les réponses : on la remonte au-dessus des
@@ -340,6 +343,16 @@ function QuestionCarte({ question, choix, onChoisir }) {
   const retourRef = useRef(null);
   const reduit = useReducedMotion();
   const dejaJouee = useRef(repondue);
+  // Question d'oreille : on écoute d'abord, on choisit ensuite. Sans son, le
+  // bouton « Passer » reste disponible.
+  const lecteur = useLecteurDiagramme();
+  const [ecoutee, setEcoutee] = useState(false);
+  const attend = !!question.audio && !ecoutee && !repondue;
+  const joue = lecteur.etat !== "repos";
+  const ecouter = () => {
+    lecteur.basculer("question", ({ onDone }) => playSequence(sequenceEcoute(question.audio), { onDone }));
+    setEcoutee(true);
+  };
   useEffect(() => {
     if (!repondue || dejaJouee.current) return undefined;
     dejaJouee.current = true;
@@ -347,12 +360,26 @@ function QuestionCarte({ question, choix, onChoisir }) {
   }, [repondue, reduit]);
   return (
     <>
+      {question.audio && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          <Button size="lg" full tone="purple" variant={ecoutee || repondue ? "secondary" : "primary"} onClick={ecouter}
+            icon={joue ? "player-stop-filled" : "volume"}>
+            {lecteur.etat === "chargement" ? "Chargement du son…" : joue ? "Arrêter" : ecoutee || repondue ? "Réécouter" : "Écouter"}
+          </Button>
+          {!repondue && (
+            <span style={{ fontSize: T.small, color: C.text2, textAlign: "center" }}>
+              {attend ? "Écoute d'abord, puis choisis. Pas de son ? Passe." : "Réécoute autant que tu veux."}
+            </span>
+          )}
+        </div>
+      )}
       <div role="group" aria-label="Choix de réponse" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {question.o.map((o, i) => {
           const bonne = i === question.a, choisie = i === choix;
           const etat = !repondue ? "idle" : bonne ? "correct" : choisie ? "wrong" : "muted";
           return (
             <AnswerOption key={i} etat={etat} marker={String.fromCharCode(65 + i)} locked={repondue}
+              disabled={attend} style={attend ? { opacity: .5 } : undefined}
               aria-pressed={choisie} onClick={() => onChoisir(i)}>
               {o}
             </AnswerOption>

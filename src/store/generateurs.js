@@ -520,7 +520,7 @@ const familleLectureMesure = {
 };
 
 // ── Le sens du geste (main droite, mouvement pendulaire) ─────────────────
-// Règle de rhy-c4-01 et rhy-c2-02 : la main ne s'arrête jamais. Elle descend
+// Règle de rhy-c4-01, rhy-c2-02 et rhy-c2-02b : la main ne s'arrête jamais. Elle descend
 // sur chaque temps et chaque subdivision paire, remonte sur chaque
 // subdivision impaire — un pur mouvement de pendule, qu'on joue la corde ou
 // non à cet instant.
@@ -533,7 +533,10 @@ const familleGeste = {
   id: "rythme-sens-du-geste", module: "rhythm", lecon: "rhy-c4-01", titre: "Rythme : le sens du geste",
   niveaux: ["sur les temps et les « et »", "sur toutes les doubles-croches", "sur les positions les plus piégeuses"],
   generer(niv, rng, contexte) {
-    const aDoubles = !!contexte?.completedLessons?.["rhy-c2-02"];
+    // Les doubles étaient dans rhy-c2-02 avant sa coupe en deux : qui avait
+    // déjà fait la leçon suivante (rhy-c4-01) les connaît.
+    const faites = contexte?.completedLessons || {};
+    const aDoubles = !!(faites["rhy-c2-02b"] || (faites["rhy-c2-02"] && faites["rhy-c4-01"]));
     const effectif = niv >= 2 && aDoubles ? niv : 1;
     const piege = effectif === 3 && rng() < 0.7;
     const pas = effectif === 1

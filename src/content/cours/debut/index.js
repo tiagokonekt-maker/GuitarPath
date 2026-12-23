@@ -18,12 +18,15 @@ import * as debutC106 from "./debut-c1-06.js";
 import * as debutC201 from "./debut-c2-01.js";
 import * as debutC202 from "./debut-c2-02.js";
 import * as debutC203 from "./debut-c2-03.js";
+import * as debutC203b from "./debut-c2-03b.js";
 import * as debutC204 from "./debut-c2-04.js";
 import * as debutC205 from "./debut-c2-05.js";
 import * as debutC206 from "./debut-c2-06.js";
+import * as debutC207 from "./debut-c2-07.js";
 import * as debutC301 from "./debut-c3-01.js";
 import * as debutC302 from "./debut-c3-02.js";
 import * as debutC303 from "./debut-c3-03.js";
+import * as debutC304 from "./debut-c3-04.js";
 
 export const LECONS = [
   debutC101,
@@ -35,12 +38,15 @@ export const LECONS = [
   debutC201,
   debutC202,
   debutC203,
+  debutC203b,
   debutC204,
   debutC205,
   debutC206,
+  debutC207,
   debutC301,
   debutC302,
   debutC303,
+  debutC304,
 ];
 
 export default {

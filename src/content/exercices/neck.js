@@ -475,4 +475,6 @@ export default [
     ],
     tip:"+2 cases dans le grave, +3 dans l'aigu : la cassure Sol-Si explique toute l'asymétrie."
   },
+
+  {id:"ex-neck-air-01-01",mod:"neck",lvl:1,title:"Le même air dans cinq tonalités",dur:8,bpm:70,unlockedBy:["neck-air-01"],courseLink:"neck-air-01",steps:["Frère Jacques sur la corde 5, départ case 3 : joue le début au clic à 70.","Sans t'arrêter, reprends depuis la case 5, puis la case 7, en nommant ta première note : Ré, puis Mi.","Sur deux cordes maintenant : départ corde 6, case 3, puis case 5.","Prends un autre air que tu sais jouer et déplace-le de deux cases, puis de cinq."],tip:"Pense « deux cases, deux cases, retour » plutôt que des numéros : c'est la forme que tu déplaces.",xp:50},
 ];

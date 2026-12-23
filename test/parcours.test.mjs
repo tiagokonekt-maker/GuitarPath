@@ -67,7 +67,10 @@ test("les identifiants d'unité mis en service ne changent jamais", () => {
 
 // [d'abord, ensuite] : la seconde leçon se sert de ce que la première explique.
 const PREREQUIS = [
-  ["debut-c1-04", "debut-c2-03"], ["debut-c1-06", "neck-c1-01"], ["scales-c1-05", "harm-c1-02"], ["rhy-c2-02", "rhy-c4-01"],
+  ["debut-c1-04", "debut-c2-03"], ["debut-c1-06", "neck-c1-01"], ["scales-c1-05", "harm-c1-02"], ["rhy-c2-02", "rhy-c2-02b"], ["rhy-c2-02b", "rhy-c4-01"],
+  ["debut-c2-03", "debut-c2-03b"], ["debut-c2-03b", "debut-c2-04"], ["debut-c2-06", "debut-c2-07"], ["debut-c3-03", "debut-c3-04"],
+  ["neck-c2-01", "neck-air-01"], ["scales-c1-03", "neck-air-01"], ["scales-oreille-01", "scales-oreille-02"], ["scales-c1-05", "scales-oreille-02"],
+  ["scales-oreille-02", "harm-oreille-01"], ["scales-oreille-02", "impro-oreille-01"], ["debut-c3-04", "impro-oreille-01"],
   ["scales-c2-02", "harm-c5-01"], ["harm-c2-02", "harm-c5-01"], ["harm-c5-01", "harm-c5-02"], ["harm-c5-02", "harm-c6-02"],
   ["harm-capo-01", "harm-c5-01"], ["scales-c2-03", "harm-c5-02"], ["harm-c6-01", "rhy-c5-01"], ["harm-c6-01", "impro-06"],
   ["scales-c3-02", "impro-06"], ["scales-c3-04", "impro-06"], ["rhy-tech-01", "impro-06"], ["rhy-c2-03", "rhy-c5-01"],
@@ -250,11 +253,21 @@ for (const [nom, onboarding] of PROFILS) {
   });
 }
 
-test("parcours terminé sous l'ancien découpage : terminé sous le nouveau", () => {
+test("parcours terminé sous l'ancien découpage : tout reste acquis, seules les leçons écrites depuis restent à faire", () => {
   const fini = etapesAnciennes({ experience: "debutant", overallTier: "A1" }).at(-1);
+  const dAlors = new Set(ANCIENS_COURS.flatMap(c => c.lessons.map(l => l.id)));
   const path = buildPath(content, fini).filter(u => !u.annexe);
-  assert.ok(path.every(u => u.complete && u.bonusClaimed));
-  assert.equal(getNextLesson(content, fini), null);
+  for (const u of path) {
+    assert.ok(u.unlocked && u.acquise && u.bonusClaimed && !u.bonusClaimable && !u.needsCheck, u.id);
+    for (const l of u.lessons) assert.equal(!!fini.completedLessons[l.id], dAlors.has(l.id), l.id);
+  }
+  // On les propose une par une, puis le parcours est fini : rien à repasser.
+  let s = fini;
+  for (let suite = getNextLesson(content, s); suite; suite = getNextLesson(content, s)) {
+    assert.ok(suite.lesson && !dAlors.has(suite.lesson.id), `proposé : ${suite.lesson?.id}`);
+    s = { ...s, completedLessons: { ...s.completedLessons, [suite.lesson.id]: APRES } };
+  }
+  assert.ok(buildPath(content, s).filter(u => !u.annexe).every(u => u.complete && u.bonusClaimed));
 });
 
 test("une nouveauté placée derrière un joueur ne le renvoie pas en arrière et ne le bloque pas", () => {

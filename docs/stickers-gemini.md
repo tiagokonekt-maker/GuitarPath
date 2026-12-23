@@ -79,7 +79,7 @@ Main accent color: bright blue #1E62C7, balanced with the mascot's warm browns a
 Rarity: common — the subject alone, no extra effects.
 ```
 
-## Badges · Streak
+## Badges · Série de jours
 
 ### 3 jours — `streak_3.png`
 

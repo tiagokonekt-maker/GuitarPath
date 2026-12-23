@@ -137,8 +137,9 @@ export const MORCEAUX_DEBUTANT = [
   { morceau: "frere-jacques",       requis: ["debut-c3-03"] },
   { morceau: "au-clair-de-la-lune", requis: ["debut-c3-03"] },
   { morceau: "ode-a-la-joie",       requis: ["debut-c3-03"] },
-  // Sol, Mim, Do, Ré : les deux leçons d'accords ouverts.
-  { morceau: "premiers-accords",    requis: ["debut-c2-02", "debut-c2-03"] },
+  // Sol, Mim, Do, Ré : les trois leçons d'accords ouverts. Do était dans
+  // debut-c2-03 avant sa coupe en deux : qui a déjà fait la suite le connaît.
+  { morceau: "premiers-accords",    requis: ["debut-c2-02", "debut-c2-03b"], ouBien: "debut-c2-04" },
 ];
 // Ordre de repli quand aucun morceau n'est encore jouable : d'abord les
 // changements d'accords, puis le reste de Premiers pas, du plus avancé au plus simple.
@@ -162,7 +163,7 @@ const rangDuJour = (today) => {
  */
 export function choisirJeuDebutant(state, content, today, exclu = null) {
   const faites = state?.completedLessons || {};
-  const jouables = MORCEAUX_DEBUTANT.filter(m => m.requis.every(id => faites[id]) && morceauParId(m.morceau));
+  const jouables = MORCEAUX_DEBUTANT.filter(m => (m.requis.every(id => faites[id]) || (m.ouBien && faites[m.ouBien])) && morceauParId(m.morceau));
   if (jouables.length) {
     const cle = jouables[0].requis.join("+");
     const derniers = jouables.filter(m => m.requis.join("+") === cle);

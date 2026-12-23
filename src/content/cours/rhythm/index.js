@@ -7,6 +7,7 @@ import * as rhyC102 from "./rhy-c1-02.js";
 import * as rhyC103 from "./rhy-c1-03.js";
 import * as rhyC201 from "./rhy-c2-01.js";
 import * as rhyC202 from "./rhy-c2-02.js";
+import * as rhyC202b from "./rhy-c2-02b.js";
 import * as rhyC203 from "./rhy-c2-03.js";
 import * as rhyC204 from "./rhy-c2-04.js";
 import * as rhyC301 from "./rhy-c3-01.js";
@@ -40,6 +41,7 @@ export const LECONS = [
   rhyRoutine01, // palier 2 : routine de pratique (après le métronome)
   rhyC201,
   rhyC202,
+  rhyC202b,
   rhyC203,
   rhyC204,
   rhyC301,

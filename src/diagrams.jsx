@@ -14,6 +14,7 @@
 //   { type: "circle_of_fifths", data: { ... } } → cercle des quintes (majeures + relatifs mineurs)
 //   { type: "degree_chart",  data: { ... } }   → les 7 degrés d'une gamme (nom, chiffrage, fonction)
 //   { type: "tab", text, data: { lines } }     → tablature ASCII (6 lignes, corde 1 en haut)
+//   { type: "ecoute", data: { sons } }         → sons à comparer, un bouton chacun
 //
 // UTILISATION dans content.js :
 //   { type: "fretboard", caption: "...", data: { ... } }
@@ -36,7 +37,7 @@ import { useLecteurDiagramme } from "./fretboard/useLecteurDiagramme.js";
 import {
   cordesDeFrets, cagedVersCordes, sequenceGrattage, sequenceArpege, nomAccordFr,
   scaleBlockToNotes, monteeDescente, sequenceMelodique, fretboardBlockToNotes, noteGridToNotes,
-  strumBlockToEvents, rhythmBlockToEvents, decalageLigneTab,
+  strumBlockToEvents, rhythmBlockToEvents, decalageLigneTab, sequenceEcoute,
   sequenceIntervalles, degreeBoxToNotes, contexteDegres, sequenceDegres, accordDuCercle,
 } from "./fretboard/diagrammesSon.js";
 
@@ -1183,6 +1184,37 @@ export function TabBlock({ data, caption, text }) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
+// 7ter. ÉCOUTE — des sons à comparer, sans diagramme
+//
+// data = { sons: [{ titre: "Majeur", sous: "La, Do#, Mi", audio: { type: "accord", notes: […] } }] }
+// Formes de `audio` : voir sequenceEcoute (fretboard/diagrammesSon.js).
+// ═══════════════════════════════════════════════════════════════════════════
+export function EcouteBlock({ data, caption }) {
+  const DC = useC();
+  const lecteur = useLecteurDiagramme();
+  const sons = Array.isArray(data?.sons) ? data.sons : [];
+  return (
+    <DiagramCard caption={caption}>
+      <ul style={{ margin: 0, padding: "4px 0", listStyle: "none" }}>
+        {sons.map((s, i) => {
+          const etat = etatBouton(lecteur, `son:${i}`);
+          return (
+            <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 14px", borderTop: i ? `1px solid ${DC.border}` : "none", background: etat.joue ? DC.primaryL : "transparent", transition: "background-color .15s" }}>
+              <BoutonEcoute {...etat} label={`Écouter : ${s.titre}`}
+                onClick={() => lecteur.basculer(`son:${i}`, jouerSequence(sequenceEcoute(s.audio)))} />
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: "block", fontSize: T.body, fontWeight: 700, color: DC.text }}>{s.titre}</span>
+                {s.sous && <span style={{ display: "block", fontSize: T.small, color: DC.text2 }}>{s.sous}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </DiagramCard>
+  );
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
 // RENDERER — function centrale, à appeler dans LessonView de App.jsx
 //
 // Usage dans App.jsx :
@@ -1209,6 +1241,7 @@ export function renderDiagramBlock(block, key) {
     case "circle_of_fifths": return <CircleOfFifths key={key} data={data} caption={caption} />;
     case "degree_chart":   return <DegreeChart key={key} data={data} caption={caption} />;
     case "tab":            return <TabBlock key={key} data={data} caption={caption} text={block.text} />;
+    case "ecoute":         return <EcouteBlock key={key} data={data} caption={caption} />;
     default:               return null;
   }
 }

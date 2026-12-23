@@ -27,9 +27,9 @@ export const PARCOURS = [
       { id: "p0-premiers-sons", titre: "Tes premiers sons",
         lecons: ["debut-c1-01", "debut-c1-02", "debut-c1-03", "debut-c1-05", "debut-c2-01", "debut-c2-02"] },
       { id: "p0-premiere-chanson", titre: "Ta première chanson",
-        lecons: ["debut-c1-04", "debut-c2-03", "debut-c2-04", "debut-c2-05", "debut-c2-06"] },
-      { id: "p0-lire-une-tab", titre: "Lire une tab, accorder à l'oreille",
-        lecons: ["debut-c3-01", "debut-c3-02", "debut-c3-03", "debut-c1-06"] },
+        lecons: ["debut-c1-04", "debut-c2-03", "debut-c2-03b", "debut-c2-04", "debut-c2-05", "debut-c2-06", "debut-c2-07"] },
+      { id: "p0-lire-une-tab", titre: "Lire une tab, puis t'en passer",
+        lecons: ["debut-c3-01", "debut-c3-02", "debut-c3-03", "debut-c1-06", "debut-c3-04"] },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const PARCOURS = [
     but: "Comprendre ce que tu joues déjà.",
     unites: [
       { id: "p1-sous-tes-doigts", titre: "La musique sous tes doigts",
-        lecons: ["rhy-c1-01", "harm-acc-01", "neck-c1-01", "scales-c1-01", "harm-c1-01", "rhy-c1-02"] },
+        lecons: ["rhy-c1-01", "harm-acc-01", "neck-c1-01", "scales-c1-01", "harm-c1-01", "rhy-c1-02", "scales-oreille-01"] },
     ],
   },
   {
@@ -47,7 +47,7 @@ export const PARCOURS = [
       { id: "p2-reperes", titre: "Tes repères",
         lecons: ["rhy-c1-03", "neck-c1-02", "scales-c1-02", "neck-c1-03", "scales-c1-03"] },
       { id: "p2-notes-libres", titre: "Tes premières notes libres",
-        lecons: ["rhy-routine-01", "neck-c2-01", "scales-c1-04", "impro-intro-01"] },
+        lecons: ["rhy-routine-01", "neck-c2-01", "scales-c1-04", "impro-intro-01", "neck-air-01"] },
     ],
   },
   {
@@ -55,11 +55,11 @@ export const PARCOURS = [
     but: "Lire le rythme et mesurer les distances entre les notes.",
     unites: [
       { id: "p3-rythme-ecrit", titre: "Le rythme écrit",
-        lecons: ["rhy-c2-01", "rhy-c2-02", "rhy-c4-01", "rhy-c2-04", "rhy-med-01"] },
+        lecons: ["rhy-c2-01", "rhy-c2-02", "rhy-c2-02b", "rhy-c4-01", "rhy-c2-04", "rhy-med-01"] },
       { id: "p3-distances", titre: "Les distances",
-        lecons: ["scales-c1-05", "scales-c1-06", "harm-c1-02"] },
+        lecons: ["scales-c1-05", "scales-c1-06", "harm-c1-02", "scales-oreille-02", "harm-oreille-01"] },
       { id: "p3-premiers-riffs", titre: "Tes premiers riffs",
-        lecons: ["neck-c2-02", "harm-acc-02", "neck-pow-01", "impro-intro-02"] },
+        lecons: ["neck-c2-02", "harm-acc-02", "neck-pow-01", "impro-intro-02", "impro-oreille-01"] },
     ],
   },
   {

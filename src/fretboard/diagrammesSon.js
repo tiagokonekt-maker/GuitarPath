@@ -589,3 +589,35 @@ export function nomAccordFr(nom) {
   const base = `${NOM_FR_PC[p.racine]} ${q}`.trim();
   return p.basse != null ? `${base}, ${NOM_FR_PC[p.basse]} à la basse` : base;
 }
+
+// ── Écoutes des leçons (bloc « ecoute » et questions à écouter) ─────────────
+/** Durée d'une noire dans une mélodie de leçon, en secondes (environ 100 BPM). */
+export const NOIRE_ECOUTE = 0.6;
+
+/**
+ * Une écoute de leçon → évènements pour playSequence. Mêmes formes que
+ * jouerEcoute (audioEngine.js), avec en plus le rythme d'une mélodie :
+ *   { type: "intervalle", notes: ["A3", "D4"], mode?: "harmonic" }
+ *   { type: "accord",  notes: [du grave à l'aigu] }
+ *   { type: "suite",   accords: [[notes], …] }
+ *   { type: "melodie", notes: [...], durees?: [en noires, 1 par défaut] }
+ */
+export function sequenceEcoute(spec) {
+  if (!spec) return [];
+  if (spec.type === "intervalle") {
+    if (spec.mode === "harmonic") return [{ t: 0, notes: [...spec.notes], duree: 1.6 }];
+    return spec.notes.map((n, i) => ({ t: i * 0.8, notes: n, duree: 0.75 }));
+  }
+  if (spec.type === "accord") return [{ t: 0, notes: [...spec.notes], duree: 2.2, strum: "down" }];
+  if (spec.type === "suite") return spec.accords.map((a, i) => ({ t: i * 1.6, notes: [...a], duree: 1.5, strum: "down" }));
+  if (spec.type === "melodie") {
+    let t = 0;
+    return spec.notes.map((n, i) => {
+      const d = (spec.durees?.[i] ?? 1) * NOIRE_ECOUTE;
+      const ev = { t, notes: n, duree: d * 0.92 };
+      t += d;
+      return ev;
+    });
+  }
+  return [];
+}

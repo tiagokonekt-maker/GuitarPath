@@ -5,6 +5,7 @@
 import * as harmony03 from "./harmony-03.js";
 import * as harmC101 from "./harm-c1-01.js";
 import * as harmC102 from "./harm-c1-02.js";
+import * as harmOreille01 from "./harm-oreille-01.js";
 import * as harmC201 from "./harm-c2-01.js";
 import * as harmC202 from "./harm-c2-02.js";
 import * as harmC203 from "./harm-c2-03.js";
@@ -37,6 +38,7 @@ import * as harmAcc05 from "./harm-acc-05.js";
 export const LECONS = [
   harmC101,
   harmC102,
+  harmOreille01,
   harmAcc01,   // palier 2 : La, Mi, Ré mineur (accords ouverts)
   harmAcc02,   // palier 3 : E7, A7, D7, B7
   harmAcc03,   // palier 4 : petit Fa puis Fa complet

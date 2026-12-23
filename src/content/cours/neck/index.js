@@ -10,6 +10,7 @@ import * as neckC101 from "./neck-c1-01.js";
 import * as neckC102 from "./neck-c1-02.js";
 import * as neckC103 from "./neck-c1-03.js";
 import * as neckC201 from "./neck-c2-01.js";
+import * as neckAir01 from "./neck-air-01.js";
 import * as neckC202 from "./neck-c2-02.js";
 import * as neckC203 from "./neck-c2-03.js";
 import * as neckC204 from "./neck-c2-04.js";
@@ -28,6 +29,7 @@ export const LECONS = [
   neckC102,
   neckC103,
   neckC201,
+  neckAir01,
   neckC202,
   neckPow01,   // palier 3 : power chords (fondamentale corde 6 ou 5, après neck-c2-01/02)
   neckC203,

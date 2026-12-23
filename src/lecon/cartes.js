@@ -13,6 +13,8 @@ export const TYPES_CARTE = ["idee", "question", "a-toi", "recap"];
 export const BLOCS_DIAGRAMME = [
   "fretboard", "scale_pattern", "interval_chart", "chord_diagram", "caged_form", "note_grid",
   "rhythm_grid", "strum_pattern", "circle_of_fifths", "degree_chart", "tab",
+  // Sons à comparer, un bouton chacun : data.sons = [{ titre, sous?, audio }].
+  "ecoute",
   // Manche interactif (Fretboard.jsx › FretboardLesson) : ses réglages sont
   // à plat dans le bloc (mode, root, scale, quizTarget…), sans `data`.
   "fretboard_interactive",
@@ -55,7 +57,24 @@ export function resoudreQuestion(carte, quizParId) {
     return { quizId: carte.quizId, q: src.q, o: src.o, a: src.a, exp: src.exp };
   }
   if (typeof carte.q !== "string" || !Array.isArray(carte.o)) return null;
-  return { quizId: null, q: carte.q, o: carte.o, a: carte.a, exp: carte.exp };
+  return { quizId: null, q: carte.q, o: carte.o, a: carte.a, exp: carte.exp, ...(carte.audio ? { audio: carte.audio } : {}) };
+}
+
+const NOTE_SON = /^[A-G][b#]?[1-6]$/;
+const notesValides = (l, min) => Array.isArray(l) && l.length >= min && l.every(n => NOTE_SON.test(n));
+
+/** Une écoute (question ou bloc « ecoute ») : null si elle est jouable, sinon ce qui cloche. */
+export function defautAudio(a) {
+  if (!a || typeof a !== "object") return "écoute absente";
+  if (a.type === "intervalle") return notesValides(a.notes, 2) && a.notes.length === 2 ? null : "un intervalle a 2 notes (« A3 »)";
+  if (a.type === "accord") return notesValides(a.notes, 2) ? null : "accord : au moins 2 notes (« A3 »)";
+  if (a.type === "suite") return Array.isArray(a.accords) && a.accords.length > 1 && a.accords.every(x => notesValides(x, 2)) ? null : "suite : au moins 2 accords valides";
+  if (a.type === "melodie") {
+    if (!notesValides(a.notes, 1)) return "mélodie : notes invalides (« A3 »)";
+    if (a.durees && (a.durees.length !== a.notes.length || a.durees.some(d => !(d > 0)))) return "mélodie : une durée par note";
+    return null;
+  }
+  return `type d'écoute inconnu « ${a.type} »`;
 }
 
 function validerBloc(bloc, ou, erreurs) {
@@ -64,6 +83,13 @@ function validerBloc(bloc, ou, erreurs) {
     erreurs.push(`${ou} : bloc de diagramme inconnu « ${bloc?.type} » (attendu : ${BLOCS_DIAGRAMME.join(", ")})`);
   } else if (!BLOCS_SANS_DATA.has(bloc.type) && (!bloc.data || typeof bloc.data !== "object")) {
     erreurs.push(`${ou} : bloc ${bloc.type} sans data`);
+  } else if (bloc.type === "ecoute") {
+    const sons = bloc.data.sons;
+    if (!Array.isArray(sons) || !sons.length) erreurs.push(`${ou} : bloc ecoute sans sons`);
+    else for (const s of sons) {
+      const defaut = !s?.titre ? "son sans titre" : defautAudio(s.audio);
+      if (defaut) erreurs.push(`${ou} : ${defaut}`);
+    }
   }
 }
 
@@ -103,6 +129,9 @@ export function validerCartes(lecon, quizParId = new Map()) {
         if (!src) erreurs.push(`${ou} : quizId « ${c.quizId} » introuvable`);
         else if (!Array.isArray(src.o)) erreurs.push(`${ou} : quizId « ${c.quizId} » n'est pas un QCM`);
         const doublons = CHAMPS_QUESTION.filter(k => c[k] !== undefined);
+        // Une question du quiz revient partout (quiz, vérification, révision),
+        // parfois sans son : l'écoute reste propre à la carte.
+        if (c.audio) erreurs.push(`${ou} : une question à écouter s'écrit dans la carte, sans quizId`);
         if (doublons.length) erreurs.push(`${ou} : avec quizId, ne pas réécrire ${doublons.join(", ")} (la question vient du quiz)`);
       } else {
         if (typeof c.q !== "string" || !c.q.trim()) erreurs.push(`${ou} : question sans énoncé (q)`);
@@ -112,6 +141,7 @@ export function validerCartes(lecon, quizParId = new Map()) {
           if (!Number.isInteger(c.a) || c.a < 0 || c.a >= c.o.length) erreurs.push(`${ou} : index de réponse hors bornes (a=${c.a}, ${c.o.length} choix)`);
         }
         if (typeof c.exp !== "string" || !c.exp.trim()) erreurs.push(`${ou} : pas d'explication (exp)`);
+        if (c.audio !== undefined && defautAudio(c.audio)) erreurs.push(`${ou} : ${defautAudio(c.audio)}`);
       }
     }
 
@@ -288,6 +318,8 @@ export function reponsesDonneesAvant(lecon, quizParId = new Map()) {
     if (i === 0 || c?.type !== "question") return;
     const qst = resoudreQuestion(c, quizParId);
     if (!qst || !Number.isInteger(qst.a)) return;
+    // À l'oreille, lire le mot « mineur » juste avant ne dit pas ce qu'on entend.
+    if (qst.audio) return;
     const reponse = normaliserTexte(qst.o[qst.a]);
     if (reponse.replace(/ /g, "").length < 4 || /^[0-9 ]+$/.test(reponse)) return;
     const avant = ` ${normaliserTexte(texteVisible(cartes[i - 1]))} `;

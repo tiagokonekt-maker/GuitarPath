@@ -1,6 +1,6 @@
 # Parcours cible
 
-Proposition du 22 décembre 2026. Le lot 1 (fondations) est codé : les 139 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. Les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
+Proposition du 22 décembre 2026. Les lots 1 (fondations) et 2 (Premiers pas à palier 3) sont codés : les 148 leçons actuelles suivent cet ordre, écrit dans `src/content/parcours.js`. À partir du palier 4, les leçons marquées « Nouvelle » ou « Coupée » restent à faire.
 
 ## L'objectif
 
@@ -46,7 +46,7 @@ Chaque palier se termine par un jalon concret, indiqué plus bas.
 ## Ordre de réalisation
 
 1. **Fondations** (codé) : ordre écrit à la main, noms d'unités, progression conservée, point de départ selon le niveau, « Je connais déjà ».
-2. **Premiers pas à palier 3** : tous les débutants y passent.
+2. **Premiers pas à palier 3** (codé) : 7 leçons nouvelles, 2 coupées en deux ; tous les débutants y passent.
 3. **Paliers 4 et 5** : barrés, manche complet, tonalité.
 4. **Paliers 6 et 7** : le cœur de l'objectif, improviser et relier le manche.
 5. **Paliers 8 et 9** : autonomie et projet final.
@@ -75,11 +75,11 @@ Chaque lot peut être mis en ligne seul.
 
 1. S'échauffer et jouer détendu (`debut-c1-04`)
 1. **Coupée 1/2** · Sol et Ré (`debut-c2-03`)
-1. **Coupée 2/2** · Do, et les cinq accords ensemble (`debut-c2-03`)
+1. **Coupée 2/2** · Do, et les cinq accords ensemble (`debut-c2-03b`)
 1. Changer d'accord sans s'arrêter (`debut-c2-04`)
 1. Tes premières rythmiques (`debut-c2-05`)
 1. Ta première progression : Sol, Ré, Mi mineur, Do (`debut-c2-06`)
-1. **Nouvelle** · Une chanson du début à la fin : Intro, couplet, refrain, fin. Suivre une structure, se rattraper après une erreur, s'arrêter proprement.
+1. **Nouvelle** · Une chanson du début à la fin (`debut-c2-07`) : Intro, couplet, refrain, fin. Suivre une structure, se rattraper après une erreur, s'arrêter proprement.
 
 ### Lire une tab, puis t’en passer
 
@@ -87,7 +87,7 @@ Chaque lot peut être mis en ligne seul.
 1. Les symboles de la tablature (`debut-c3-02`)
 1. Premières mélodies en tablature (`debut-c3-03`)
 1. Accorder à l'oreille : la méthode de la 5e case (`debut-c1-06`)
-1. **Nouvelle** · Rejouer un air sans la tab : Retrouver la suite d'un air connu sur une seule corde : plus haut, plus bas, pareil. Le premier pas vers l'autonomie.
+1. **Nouvelle** · Rejouer un air sans la tab (`debut-c3-04`) : Retrouver la suite d'un air connu sur une seule corde : plus haut, plus bas, pareil. Le premier pas vers l'autonomie.
 
 ## Palier 1 (7 leçons)
 
@@ -103,7 +103,7 @@ Chaque lot peut être mis en ligne seul.
 1. L'alphabet musical : les 7 notes naturelles (`scales-c1-01`)
 1. Qu'est-ce que l'harmonie ? (`harm-c1-01`)
 1. La mesure à 4/4 : le temps de référence (`rhy-c1-02`, venait de : Palier 2)
-1. **Nouvelle** · Écouter avant de jouer : Aigu ou grave, ça monte ou ça descend, même note ou non. Chanter une note, puis la trouver sur la guitare.
+1. **Nouvelle** · Écouter avant de jouer (`scales-oreille-01`) : Aigu ou grave, ça monte ou ça descend, même note ou non. Chanter une note, puis la trouver sur la guitare.
 
 ## Palier 2 (10 leçons)
 
@@ -125,7 +125,7 @@ Chaque lot peut être mis en ligne seul.
 1. Les notes de la corde de Mi grave (corde 6) (`neck-c2-01`, venait de : Palier 3)
 1. Les enharmonies : pourquoi Do# = Réb ? (`scales-c1-04`, venait de : Palier 3)
 1. Ta première improvisation : 3 notes, en rythme (`impro-intro-01`)
-1. **Nouvelle** · Un air connu, trois départs différents : Rejouer le même air depuis une autre case : la forme compte plus que les noms de notes. Première transposition.
+1. **Nouvelle** · Un air connu, trois départs différents (`neck-air-01`) : Rejouer le même air depuis une autre case : la forme compte plus que les noms de notes. Première transposition.
 
 ## Palier 3 (16 leçons)
 
@@ -137,7 +137,7 @@ Chaque lot peut être mis en ligne seul.
 
 1. Rondes, blanches, noires : les valeurs de base (`rhy-c2-01`)
 1. **Coupée 1/2** · Les croches (`rhy-c2-02`, venait de : Palier 4)
-1. **Coupée 2/2** · Les doubles-croches (`rhy-c2-02`, venait de : Palier 4)
+1. **Coupée 2/2** · Les doubles-croches (`rhy-c2-02b`, venait de : Palier 4)
 1. La main droite : mouvement pendulaire et continuité (`rhy-c4-01`)
 1. Les silences : la musique dans le vide (`rhy-c2-04`, venait de : Palier 4)
 1. Le médiator alterné : aller, retour (`rhy-med-01`)
@@ -147,8 +147,8 @@ Chaque lot peut être mis en ligne seul.
 1. Les intervalles simples : seconde, tierce, quarte, quinte (`scales-c1-05`)
 1. Les intervalles complets : sixtes, septièmes, octave (`scales-c1-06`)
 1. Consonance et dissonance (`harm-c1-02`, venait de : Palier 2)
-1. **Nouvelle** · Reconnaître un intervalle à l’oreille : Un air repère par intervalle, le chanter, puis le trouver sur le manche. Renvoie à l'Ear Training.
-1. **Nouvelle** · Majeur ou mineur ? : Reconnaître la couleur d'un accord sans le voir, puis d'une chanson entière.
+1. **Nouvelle** · Reconnaître un intervalle à l’oreille (`scales-oreille-02`) : Un air repère par intervalle, le chanter, puis le trouver sur le manche. Renvoie à l'Ear Training.
+1. **Nouvelle** · Majeur ou mineur ? (`harm-oreille-01`) : Reconnaître la couleur d'un accord sans le voir, puis d'une chanson entière.
 
 ### Tes premiers riffs
 
@@ -156,7 +156,7 @@ Chaque lot peut être mis en ligne seul.
 1. Les accords de septième : E7, A7, D7 et B7 (`harm-acc-02`)
 1. Power chords et premier riff rock (`neck-pow-01`)
 1. Question et réponse : ta première vraie phrase (`impro-intro-02`, venait de : Palier 4)
-1. **Nouvelle** · Relever un riff à l’oreille : Méthode : chanter le riff, trouver la première note, puis avancer note par note. Deux riffs courts, sans tab.
+1. **Nouvelle** · Relever un riff à l’oreille (`impro-oreille-01`) : Méthode : chanter le riff, trouver la première note, puis avancer note par note. Deux riffs courts, sans tab.
 
 ## Palier 4 (17 leçons)
 

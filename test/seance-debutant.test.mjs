@@ -51,9 +51,13 @@ test("l'étape Jouer d'un débutant n'envoie jamais en Jam, quelle que soit sa p
 });
 
 test("accords Sol, Mim, Do, Ré appris → Premiers accords", () => {
-  const e = jouer(debutant(jusqua("debut-c2-03")));
+  assert.equal(jouer(debutant(jusqua("debut-c2-03"))).morceau, undefined, "Do n'est pas encore vu");
+  const e = jouer(debutant(jusqua("debut-c2-03b")));
   assert.equal(e.morceau, "premiers-accords");
   assert.match(e.detail, /Premiers accords/);
+  // Do était dans debut-c2-03 avant sa coupe en deux : rien n'est retiré à qui l'a déjà appris.
+  const avant = debutant(jusqua("debut-c2-04").filter(id => id !== "debut-c2-03b"));
+  assert.equal(jouer(avant).morceau, "premiers-accords");
 });
 
 test("avant les accords : un exercice de Premiers pas débloqué, pas un morceau", () => {
@@ -84,7 +88,7 @@ test("30 min : l'exercice de « Jouer » n'est jamais celui de « Guitare en mai
 });
 
 test("l'étape se coche avec le temps joué dans le lecteur de morceaux (horsJam)", () => {
-  let st = debutant(jusqua("debut-c2-03"));
+  let st = debutant(jusqua("debut-c2-03b"));
   assert.equal(jouer(st).fait, false);
   st = reducer(st, { type: "JAM_PROGRES", secondes: 3600, horsJam: true });
   assert.equal(jouer(st).fait, true);

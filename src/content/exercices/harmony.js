@@ -487,4 +487,6 @@ export default [
     ],
     tip:"Ensuite, boucle Dm7, G7, Cmaj7 au clic et improvise en posant une note de l'accord en cours sur chaque temps 1."
   },
+
+  {id:"ex-harm-oreille-01-01",mod:"harmony",lvl:1,title:"Dix accords, dix réponses",dur:8,bpm:null,unlockedBy:["harm-oreille-01"],courseLink:"harm-oreille-01",steps:["Joue Mi, Mi mineur, La, La mineur, Ré, Ré mineur. À chaque paire, joue seule la note qui change.","Enregistre dix de ces accords dans le désordre, cinq secondes chacun, et note l'ordre sur une feuille.","Réécoute sans la feuille et réponds majeur ou mineur.","Lance trois chansons que tu aimes et cherche leur accord de repos : majeur ou mineur ?"],tip:"Réponds vite, à la première impression : elle est souvent plus juste que la réflexion.",xp:50},
 ];
