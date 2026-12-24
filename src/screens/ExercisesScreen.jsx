@@ -260,10 +260,16 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
 
   // Exercice fretboard interactif
   if (estFretboard) {
-    const finishFretboard = ({ totalXp, stages }) => {
-      dispatch({ type:"COMPLETE_EXERCISE", id:ex.id, title:ex.title, xp:totalXp||ex.xp });
-      dispatch({ type:"MARK_STREAK" });
-      dispatch({ type:"UPDATE_WEEKLY", field:"exercises" });
+    const finishFretboard = ({ totalXp, reussies, tentees, stages }) => {
+      // Seules les étapes réussies rapportent. Avant, tout passer donnait
+      // l'XP entière. Aucune réussie : l'exercice reste à faire (et ses XP à
+      // gagner) ; avoir essayé compte quand même comme un jour joué.
+      const credit = xpPreview(state, "exercise", ex.id, totalXp).xp;
+      if (reussies) dispatch({ type:"COMPLETE_EXERCISE", id:ex.id, title:ex.title, xp:totalXp });
+      if (tentees) {
+        dispatch({ type:"MARK_STREAK" });
+        dispatch({ type:"UPDATE_WEEKLY", field:"exercises" });
+      }
 
       // Score réel plutôt que le simple booléen d'avant : un exercice à
       // plusieurs étapes n'est "réussi" pour la répétition espacée que si
@@ -271,11 +277,11 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
       // fin d'unité, pour rester cohérent dans toute l'app). Un exercice
       // sauté (skipped) ne compte jamais comme réussi.
       const total = stages?.length || 1;
-      const passed = stages?.filter(s => s.result?.complete && !s.skipped).length || 0;
-      const resultat = choixSelonScore(passed, total);
+      const resultat = choixSelonScore(reussies, total);
       noter(resultat);
 
       if (resultat !== QUALITY.AGAIN) { setFete(true); vibrer([12, 40, 18]); }
+      return reussies ? credit : 0;
     };
     const linkedLesson = ex.courseLink ? content.courses.flatMap(c=>c.lessons).find(l=>l.id===ex.courseLink) : null;
     return (
@@ -284,7 +290,7 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
         <ExHeader ex={ex} gain={gain} onBack={onBack} />
         <div className="gr-stagger" style={{ padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
           {linkedLesson && <LinkedLesson lesson={linkedLesson} />}
-          {FretboardExercise && <FretboardExercise ex={ex} onComplete={finishFretboard} dispatch={dispatch} />}
+          {FretboardExercise && <FretboardExercise ex={ex} onComplete={finishFretboard} />}
           {choix && <>
             <ProchainPassage history={state.exerciseHistory} id={ex.id} />
             <Button size="lg" full tone="green" onClick={onBack}>Retour</Button>

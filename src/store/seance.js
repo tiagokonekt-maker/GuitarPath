@@ -29,6 +29,7 @@ import { buildUnits, debutFacultatif, DEBUT_MODULE } from "./pathEngine.js";
 import { morceauParId } from "../morceaux/catalogue.js";
 import { exercicesAReprendre } from "./autoEvaluation.js";
 import { todayStr } from "./dates.js";
+export { objectifJoursSemaine, joursDeLaSemaine, indexJour } from "./serie.js";
 
 export const DUREES = [5, 15, 30];
 
@@ -51,11 +52,6 @@ export function vivierDuDomaine(questions, domaine) {
 /** Durée proposée par défaut, d'après le temps indiqué au test d'accueil. */
 export function dureeParDefaut(timePerWeek) {
   return { short: 5, medium: 15, long: 30 }[timePerWeek] ?? 15;
-}
-
-/** Nombre de jours de pratique visé par semaine, d'après ce même temps. */
-export function objectifJoursSemaine(timePerWeek) {
-  return { short: 2, medium: 3, long: 5 }[timePerWeek] ?? 3;
 }
 
 const BASE = {
@@ -266,16 +262,4 @@ export function planSeance({ duree = 15, objectif = "global", state, content, to
 
   const prochaine = etapes.find(e => !e.fait) || null;
   return { etapes, prochaine, terminee: !prochaine, totalMinutes: etapes.reduce((s, e) => s + e.minutes, 0) };
-}
-
-/** Jours de pratique de la semaine en cours (dates locales "AAAA-MM-JJ"). */
-export function joursDeLaSemaine(state, semaineCourante) {
-  const s = state.semaine;
-  return s && s.cle === semaineCourante ? [...new Set(s.jours || [])] : [];
-}
-
-/** Lundi = 0 … dimanche = 6, pour une date locale "AAAA-MM-JJ". */
-export function indexJour(dateStr) {
-  const [a, m, j] = dateStr.split("-").map(Number);
-  return (new Date(a, m - 1, j).getDay() + 6) % 7;
 }

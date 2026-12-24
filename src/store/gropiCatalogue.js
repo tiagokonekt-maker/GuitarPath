@@ -24,6 +24,8 @@
 //            éligible et qu'aucun rappel n'a été montré récemment
 //   pose     facultatif : remplace la pose par défaut du type
 
+import { estUnRetour, serieSemaines, serieVisible } from "./serie.js";
+
 const nbLecons = (s) => Object.keys(s?.completedLessons || {}).length;
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 
@@ -36,20 +38,20 @@ export const GROPI_CATALOGUE = [
     cond: (s, c) => (c.toReview || 0) >= 10,
     text: (s, c) => `Tu as ${c.toReview} questions qui attendent d'être revues. La mémoire s'efface vite, c'est le bon moment pour les reprendre.` },
   { id: "p-serie-zero", type: "progress", modules: ["all"], priorite: true, pose: "wave",
-    cond: (s) => (s.streak || 0) === 0 && nbLecons(s) > 0,
-    text: () => "Ta série est retombée à zéro. Tu es là, c'est déjà l'essentiel : rallume-la aujourd'hui." },
+    cond: (s, c) => estUnRetour(s, c.jour) && nbLecons(s) > 0,
+    text: () => "Te revoilà ! Rejoue d'abord quelque chose que tu connais : les doigts se souviennent plus vite qu'on ne croit." },
   { id: "p-derniere-lecon-unite", type: "progress", modules: ["all"], priorite: true,
     cond: (s, c) => c.leconsRestantes === 1,
     text: () => "Dernière leçon de l'unité ! La vérification t'attend juste après, et le coffre derrière." },
   { id: "p-serie-7", type: "progress", modules: ["all"], pose: "rocker",
-    cond: (s) => (s.streak || 0) >= 7,
-    text: (s) => `${s.streak} jours d'affilée. La régularité, c'est 80 % du chemin, continue comme ça.` },
+    cond: (s, c) => serieVisible(s) && serieSemaines(s, c.jour) >= 4,
+    text: (s, c) => `${serieSemaines(s, c.jour)} semaines de série. Peu, mais souvent : c'est comme ça que les doigts apprennent.` },
   { id: "p-serie-3", type: "progress", modules: ["all"], pose: "rocker",
-    cond: (s) => (s.streak || 0) >= 3 && (s.streak || 0) < 7,
-    text: (s) => `Série de ${s.streak} jours. Tu construis une vraie habitude, ne la casse pas maintenant.` },
+    cond: (s, c) => { const n = serieVisible(s) ? serieSemaines(s, c.jour) : 0; return n >= 2 && n < 4; },
+    text: (s, c) => `${serieSemaines(s, c.jour)} semaines de série. Une vraie habitude s'installe.` },
   { id: "p-gel", type: "progress", modules: ["all"],
-    cond: (s) => (s.streak || 0) >= 3 && (s.streakFreezes || 0) >= 1,
-    text: (s) => `Tu as ${pluriel(s.streakFreezes, "gel")} de série en réserve : un jour manqué ne casse pas tout. Mais le meilleur gel, c'est de jouer 5 minutes.` },
+    cond: (s, c) => serieVisible(s) && serieSemaines(s, c.jour) >= 1,
+    text: () => "Une semaine chargée ? Elle ne casse pas ta série. Cinq minutes de guitare comptent déjà comme un jour joué." },
   { id: "p-lecons", type: "progress", modules: ["all"],
     cond: (s) => nbLecons(s) >= 3,
     text: (s) => `${nbLecons(s)} leçons déjà complétées. Chaque leçon ajoute une pierre à l'édifice, même les plus courtes.` },

@@ -33,6 +33,7 @@ import {
   availableModules, placementQuestionCount,
 } from "../store/placementEngine.js";
 import { PARCOURS } from "../content/parcours.js";
+import { objectifJoursSemaine } from "../store/serie.js";
 
 const GOAL_OPTIONS = [
   { id: "impro",   module: "impro",   label: "Improviser librement",                icon: "wand",    embleme: "module_impro" },
@@ -57,7 +58,7 @@ const TIME_OPTIONS = [
   { id: "short",  label: "15–30 min / semaine" },
   { id: "medium", label: "30–60 min / semaine" },
   { id: "long",   label: "1h ou plus / semaine" },
-];
+].map(o => ({ ...o, sub: `Objectif : ${objectifJoursSemaine(o.id)} jours par semaine` }));
 
 // TESTABLE_MODULES inclut désormais l'impro (elle en était exclue faute de
 // questions taguées). L'ancien `[...TESTABLE_MODULES, "impro"]` la ferait
@@ -519,9 +520,9 @@ export function OnboardingScreen({ content, onComplete, onEvent }) {
         {/* ── Temps disponible ──────────────────────────────────────── */}
         {phase === "time" && (
           <StepLayout pose={POSE_ROLE.bonne} eyebrow="Dernière question" title="Combien de temps veux-tu y consacrer ?"
-            subtitle="Ça règle tes objectifs hebdo, modifiable à tout moment dans les réglages.">
+            subtitle="Ça fixe ton objectif de la semaine. Tu peux le changer quand tu veux dans les réglages.">
             {TIME_OPTIONS.map(opt => (
-              <OptionCard key={opt.id} selected={timePerWeek === opt.id} onClick={() => setTimePerWeek(opt.id)} label={opt.label} />
+              <OptionCard key={opt.id} selected={timePerWeek === opt.id} onClick={() => setTimePerWeek(opt.id)} label={opt.label} sub={opt.sub} />
             ))}
             <Button size="lg" full style={{ marginTop: 8 }} disabled={!timePerWeek} onClick={finish}>
               C'est parti

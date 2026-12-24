@@ -36,6 +36,7 @@ import { CREDITS_SONS } from "./jam/creditsSons.js";
 import { statistiquesActivees, definirStatistiquesActivees, signalNavigateurRefus } from "../analytics.js";
 
 import { useC } from "../design/ThemeContext.jsx";
+import { OBJECTIFS, objectifSemaine, serieVisible } from "../store/serie.js";
 import { definirSonsActifs, jouerSon, useSonsActifs } from "../design/sons.js";
 
 const THEMES = [
@@ -93,6 +94,37 @@ function ReglageSons() {
       </button>
       <p id="reglage-sons-aide" style={{ margin:0, padding:"0 16px 14px", fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
         Clics, réponses et récompenses. La guitare, le métronome et Improviser ne changent pas.
+      </p>
+    </Card>
+  );
+}
+
+/** Réglages de la série : jours visés par semaine, et la montrer ou non. */
+function ReglageRythme({ state, dispatch }) {
+  const C = useC();
+  const visible = serieVisible(state);
+  return (
+    <Card pad={0} style={{ overflow:"hidden" }}>
+      <div style={{ padding:16, display:"flex", flexDirection:"column", gap:10 }}>
+        <div style={{ fontSize:14, fontWeight:700, color:C.text }}>Jours de guitare par semaine</div>
+        <Segmented label="Jours de guitare par semaine" options={OBJECTIFS.map(n => ({ value:n, label:String(n) }))}
+          value={objectifSemaine(state)} onChange={(jours) => dispatch({ type:"SET_RYTHME", jours })} />
+        <div style={{ fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
+          Une semaine plus légère ne casse pas ta série.
+        </div>
+      </div>
+      <button type="button" role="switch" aria-checked={visible}
+        aria-labelledby="reglage-serie-libelle" aria-describedby="reglage-serie-aide"
+        onClick={() => dispatch({ type:"SET_RYTHME", visible:!visible })} className="gr-row gr-focus"
+        style={{
+          width:"100%", minHeight:52, padding:"8px 16px", background:"none", border:"none", borderTop:`1px solid ${C.border}`,
+          display:"flex", alignItems:"center", gap:12, textAlign:"left", fontFamily:"inherit",
+        }}>
+        <span id="reglage-serie-libelle" style={{ flex:1, fontSize:14, fontWeight:700, color:C.text }}>Afficher ma série</span>
+        <Interrupteur actif={visible} />
+      </button>
+      <p id="reglage-serie-aide" style={{ margin:0, padding:"0 16px 14px", fontSize:T.micro, color:C.text2, lineHeight:1.5 }}>
+        Masquée, elle continue de compter en silence.
       </p>
     </Card>
   );
@@ -215,6 +247,10 @@ function SettingsScreen({ state, dispatch, content, onClose, user, onSignOut, on
               {THEMES.find(o => o.value === theme)?.desc}
             </div>
           </Card>
+        </SettingsSection>
+
+        <SettingsSection title="Rythme">
+          <ReglageRythme state={state} dispatch={dispatch} />
         </SettingsSection>
 
         {/* Compte */}

@@ -42,15 +42,16 @@ import { ExerciseDetail } from "./ExercisesScreen.jsx";
 import { QuizScreen } from "./QuizScreen.jsx";
 import { masteryStats } from "../store/mastery.js";
 import { buildPath, buildUnits, debutFacultatif, DEBUT_MODULE } from "../store/pathEngine.js";
-// todayStr / weekStr en heure LOCALE — ne jamais réimplémenter avec
+// todayStr en heure LOCALE — ne jamais réimplémenter avec
 // `new Date().toISOString()` (bug UTC déjà corrigé ailleurs dans l'app).
-import { todayStr, weekStr } from "../store/state.js";
+import { todayStr } from "../store/state.js";
 import { FAMILLES, domaineDe, progressionFamilles, itemsGeneres } from "../store/generateurs.js";
 import { getReviewStats } from "../store/reviewEngine.js";
 import { DAILY_CHALLENGES } from "../store/challenges.js";
 import { dansCombien, exercicesAReprendre, prochainPassage } from "../store/autoEvaluation.js";
 import { MotDeTo } from "./MotDeTo.jsx";
-import { exercicesDesModules, DUREES, dureeParDefaut, objectifJoursSemaine, planSeance, joursDeLaSemaine } from "../store/seance.js";
+import { exercicesDesModules, DUREES, dureeParDefaut, planSeance } from "../store/seance.js";
+import { etatSemaine, serieVisible, texteSemaine } from "../store/serie.js";
 
 const CLE_DUREE = "groply:duree-seance";
 const lireDuree = (defaut) => { try { const v = Number(localStorage.getItem(CLE_DUREE)); return DUREES.includes(v) ? v : defaut; } catch { return defaut; } };
@@ -165,7 +166,7 @@ export function TrainingScreen({ state, dispatch, content, navigate, vueInitiale
 
         <JouerLibrement C={C} state={state} navigate={navigate} />
 
-        <Semaine C={C} state={state} objectifJours={objectifJoursSemaine(state.onboarding?.timePerWeek)} />
+        {serieVisible(state) && <Semaine C={C} state={state} />}
 
         {uniteEnAttente && (
           <Card as="section" tone="amber" soft pad="12px 14px" style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -304,17 +305,17 @@ function JouerLibrement({ C, state, navigate }) {
 }
 
 // ── Cette semaine ──────────────────────────────────────────────────────────
-function Semaine({ C, state, objectifJours }) {
-  const n = joursDeLaSemaine(state, weekStr()).length;
+function Semaine({ C, state }) {
+  const semaine = etatSemaine(state);
   return (
     <Card as="section" aria-labelledby="titre-semaine" pad="12px 14px" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
         <h2 id="titre-semaine" style={{ margin: 0, fontSize: T.body, fontWeight: 800, color: C.text }}>Cette semaine</h2>
         <div style={{ fontSize: T.small, color: C.text2 }}>
-          <b style={{ color: C.text }}>{n} jour{n > 1 ? "s" : ""}</b> de pratique sur {objectifJours}
+          <b style={{ color: C.text }}>{texteSemaine(semaine)}</b>{semaine.tenue ? ", semaine tenue" : ""}
         </div>
       </div>
-      <SemaineJours state={state} flamme label={`Jours de pratique : ${n} sur ${objectifJours} visés`} />
+      <SemaineJours state={state} flamme label={`Jours de pratique : ${semaine.faits}, objectif ${semaine.objectif}`} />
     </Card>
   );
 }

@@ -82,22 +82,16 @@ test("le coffre d'unité reste réclamable une seule fois", () => {
   assert.equal(s.xp, 60);
 });
 
-test("la série continue, se gèle, puis repart", () => {
+test("jours d'affilée : +1 par jour, puis repart", () => {
   // Jour J-1 → J : +1
   let s = reducer(S({ streak: 4, lastSessionDate: daysAgoStr(1) }), { type: "MARK_STREAK" });
   assert.equal(s.streak, 5);
   // Deux sessions le même jour : pas de double comptage
   s = reducer(s, { type: "MARK_STREAK" });
   assert.equal(s.streak, 5);
-  // Un jour manqué + un gel disponible → sauvée
-  s = reducer(S({ streak: 6, streakFreezes: 1, lastSessionDate: daysAgoStr(2) }), { type: "MARK_STREAK" });
-  assert.equal(s.streak, 7);
-  assert.equal(s.streakFreezes, 1, "le gel dépensé est regagné au palier de 7 jours");
-  // Un jour manqué sans gel → repart à 1
-  s = reducer(S({ streak: 6, streakFreezes: 0, lastSessionDate: daysAgoStr(2) }), { type: "MARK_STREAK" });
-  assert.equal(s.streak, 1);
-  // Trois jours manqués → repart à 1
-  s = reducer(S({ streak: 6, streakFreezes: 2, lastSessionDate: daysAgoStr(3) }), { type: "MARK_STREAK" });
+  // Un jour manqué : les jours d'affilée repartent à 1 (la série affichée, elle,
+  // se compte en semaines : voir serie.test.mjs).
+  s = reducer(S({ streak: 6, lastSessionDate: daysAgoStr(2) }), { type: "MARK_STREAK" });
   assert.equal(s.streak, 1);
 });
 

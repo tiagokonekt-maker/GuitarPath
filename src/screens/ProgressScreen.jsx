@@ -14,6 +14,7 @@ import { masteryStats, prochainesAAncrer, MASTERY_LABELS } from "../store/master
 import { gradeForLevel } from "../store/grades.js";
 import { buildUnits, debutFacultatif } from "../store/pathEngine.js";
 import { SerieCarte } from "../design/Serie.jsx";
+import { serieVisible } from "../store/serie.js";
 import { jouerSon } from "../design/sons.js";
 import { stickerSrc } from "../design/stickers.js";
 import { Embleme, Sticker } from "../design/Sticker.jsx";
@@ -111,7 +112,7 @@ function ProgressScreen({ state, content, onOpenSettings }) {
       </ScreenHero>
 
       <div className="gr-stagger" style={{ padding:"16px 16px 28px", display:"flex", flexDirection:"column", gap:16 }}>
-        <SerieCarte state={state} />
+        {serieVisible(state) && <SerieCarte state={state} />}
 
         {/* ── STATS ────────────────────────────────────────────────────────── */}
         <div className="gr-stagger" style={{ display:"grid", gridTemplateColumns:"repeat(2, minmax(0, 1fr))", gap:8 }}>

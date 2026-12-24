@@ -74,10 +74,10 @@ const BADGES = [
   { id: "first_quiz",     cat: "Premiers pas", tint: "amber",   rarity: "commun", icon: "ti-help-circle",   label: "Premier quiz",     cond: s => Object.keys(s.quizResults).length >= 1 },
   { id: "debut_done",     cat: "Premiers pas", tint: "blue",    rarity: "commun", icon: "ti-guitar-pick",   label: "Premiers pas franchis", cond: (s, ctx) => debutTermine(s, ctx) },
 
-  // ── Série de jours
-  { id: "streak_3",  cat: "Série de jours", tint: "amber", rarity: "commun", icon: "ti-flame", label: "3 jours",  cond: s => s.streak >= 3 },
-  { id: "streak_7",  cat: "Série de jours", tint: "coral", rarity: "rare",   icon: "ti-flame", label: "7 jours",  cond: s => s.streak >= 7 },
-  { id: "streak_30", cat: "Série de jours", tint: "coral", rarity: "epique", icon: "ti-flame", label: "30 jours", cond: s => s.streak >= 30 },
+  // ── Jours de pratique (au total : un jour manqué n'enlève rien)
+  { id: "streak_3",  cat: "Jours de pratique", tint: "amber", rarity: "commun", icon: "ti-flame", label: "3 jours",  cond: s => s.joursPratique >= 3 },
+  { id: "streak_7",  cat: "Jours de pratique", tint: "coral", rarity: "rare",   icon: "ti-flame", label: "7 jours",  cond: s => s.joursPratique >= 7 },
+  { id: "streak_30", cat: "Jours de pratique", tint: "coral", rarity: "epique", icon: "ti-flame", label: "30 jours", cond: s => s.joursPratique >= 30 },
 
   // ── Expérience
   { id: "xp_500",  cat: "Expérience", tint: "primary", rarity: "commun", icon: "ti-star",   label: "500 XP",   cond: s => s.xp >= 500 },
@@ -113,7 +113,7 @@ const BADGES = [
   { id: "all_modules",   cat: "Pratique", tint: "green", rarity: "legend", icon: "ti-mountain", label: "5 modules finis",   cond: (s, ctx) => allModulesMastered(s, ctx) },
 
   // ── Régularité
-  { id: "full_week", cat: "Régularité", tint: "pink", rarity: "rare", icon: "ti-calendar-check", label: "Semaine pleine", cond: s => s.streak >= 7 && (s.weeklyGoals?.sessions || 0) >= 7 },
+  { id: "full_week", cat: "Régularité", tint: "pink", rarity: "rare", icon: "ti-calendar-check", label: "Semaine pleine", cond: s => (s.semaine?.jours || []).length >= 7 },
 
   // ── Maîtrise (paliers) ──────────────────────────────────────────────────
   // Le palier « ancré » ne s'obtient qu'en revenant sur une leçon plusieurs
@@ -157,9 +157,9 @@ const RAISONS = {
   first_exercise: "Tu as fait ton premier exercice, guitare en main.",
   first_quiz:     "Tu as répondu à ta première question de quiz.",
   debut_done:     "Tu as terminé toutes les leçons de Premiers pas.",
-  streak_3:  "Tu as pratiqué 3 jours d'affilée.",
-  streak_7:  "Tu as pratiqué 7 jours d'affilée.",
-  streak_30: "Tu as pratiqué 30 jours d'affilée.",
+  streak_3:  "Tu as pratiqué 3 jours.",
+  streak_7:  "Tu as pratiqué 7 jours en tout.",
+  streak_30: "Tu as pratiqué 30 jours en tout.",
   xp_500:  "Tu as cumulé 500 XP.",
   xp_2000: "Tu as cumulé 2 000 XP.",
   xp_5000: "Tu as cumulé 5 000 XP.",
@@ -179,7 +179,7 @@ const RAISONS = {
   practice_10: "Tu as relevé 10 défis libres.",
   daily_30:    "Tu as relevé 30 défis du jour.",
   all_modules: "Tu as terminé toutes les leçons des 5 grands modules.",
-  full_week: "Tu as pratiqué tous les jours d'une semaine, 7 séances sur 7.",
+  full_week: "Tu as pratiqué tous les jours d'une même semaine.",
   anchor_1:  "Tu as ancré ta première leçon en y revenant sur plusieurs semaines.",
   anchor_10: "Tu as ancré 10 leçons en y revenant sur plusieurs semaines.",
   anchor_30: "Tu as ancré 30 leçons en y revenant sur plusieurs semaines.",

@@ -938,7 +938,11 @@ function FretboardQuizCanvas({ targetPositions, contextPositions, selected, reve
 // ═══════════════════════════════════════════════════════════════════════════
 import { validate, getTargetPositions } from "./fretboardValidator.js";
 
-export function FretboardExercise({ ex, onComplete, dispatch }) {
+/**
+ * `onComplete({ totalXp, reussies, tentees, stages })` peut renvoyer l'XP
+ * vraiment créditée (moindre quand on refait l'exercice) : c'est elle qu'on affiche.
+ */
+export function FretboardExercise({ ex, onComplete }) {
   const C = useC();
   const [stageIdx, setStageIdx] = useState(0);
   const [stageSelected, setStageSelected] = useState([]);
@@ -947,6 +951,7 @@ export function FretboardExercise({ ex, onComplete, dispatch }) {
   const [totalXp, setTotalXp] = useState(0);
   const [completedStages, setCompletedStages] = useState([]);
   const [allDone, setAllDone] = useState(false);
+  const [credit, setCredit] = useState(0);
 
   const stage = ex.stages[stageIdx];
   const isLast = stageIdx === ex.stages.length - 1;
@@ -988,20 +993,23 @@ export function FretboardExercise({ ex, onComplete, dispatch }) {
     );
     setStageResult(result);
     setStageRevealed(true);
-    if (result.complete) {
-      const xp = stage.xp || 15;
-      setTotalXp(prev => prev + xp);
-      dispatch?.({ type: "ADD_XP", amount: xp });
-    }
+    if (result.complete) setTotalXp(prev => prev + (stage.xp || 15));
+  };
+
+  const terminer = (stages) => {
+    setAllDone(true);
+    setCredit(onComplete?.({
+      totalXp, stages,
+      reussies: stages.filter(s => s.result?.complete).length,
+      tentees: stages.filter(s => !s.skipped).length,
+    }) ?? totalXp);
   };
 
   const handleNext = () => {
     const updatedStages = [...completedStages, { stageIdx, result: stageResult }];
     setCompletedStages(updatedStages);
-    if (isLast) {
-      setAllDone(true);
-      onComplete?.({ totalXp, stages: updatedStages });
-    } else {
+    if (isLast) terminer(updatedStages);
+    else {
       setStageIdx(i => i + 1);
       setStageSelected([]);
       setStageRevealed(false);
@@ -1012,11 +1020,20 @@ export function FretboardExercise({ ex, onComplete, dispatch }) {
   const handleSkip = () => {
     const updatedStages = [...completedStages, { stageIdx, result: null, skipped: true }];
     setCompletedStages(updatedStages);
-    if (isLast) { setAllDone(true); onComplete?.({ totalXp, stages: updatedStages }); }
+    if (isLast) terminer(updatedStages);
     else { setStageIdx(i => i + 1); setStageSelected([]); setStageRevealed(false); setStageResult(null); }
   };
 
   if (allDone) {
+    const reussies = completedStages.filter(s => s.result?.complete).length;
+    if (!reussies) return (
+      <Card pad="20px 16px" className="gr-in-pop" style={{ textAlign: "center" }}>
+        <div style={{ fontSize: T.h3, fontWeight: 800, color: C.text }}>Pas encore cette fois</div>
+        <div style={{ fontSize: T.small, color: C.text2, marginTop: 6, lineHeight: 1.5 }}>
+          Aucune étape réussie : l'exercice reste à faire, avec tous ses XP.
+        </div>
+      </Card>
+    );
     return (
       <Card tone="green" soft pad="24px 16px" className="gr-in-pop"
         style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
@@ -1025,10 +1042,10 @@ export function FretboardExercise({ ex, onComplete, dispatch }) {
         </div>
         <div style={{ fontSize: T.h3, fontWeight: 800, color: C.greenD }}>Exercice terminé !</div>
         <div style={{ fontSize: T.small, fontWeight: 700, color: C.greenD, marginTop: 4, fontVariantNumeric: "tabular-nums" }}>
-          +<AnimatedNumber value={totalXp} /> XP gagnés
+          +<AnimatedNumber value={credit} /> XP gagnés
         </div>
         <div style={{ fontSize: 12, color: C.text2, marginTop: 8 }}>
-          {completedStages.filter(s => s.result?.complete).length}/{ex.stages.length} étapes réussies
+          {reussies}/{ex.stages.length} étape{reussies > 1 ? "s" : ""} réussie{reussies > 1 ? "s" : ""}
         </div>
       </Card>
     );

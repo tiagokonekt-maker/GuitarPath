@@ -41,7 +41,6 @@ import { ThemeProvider, useC } from "./design/ThemeContext.jsx";
 import { loadState, saveState, loadContent, mergeStates, defaultState, STATE_KEY } from "./store/state.js";
 import { preparerStockagePour, purgerDonneesPersonnelles, garderNonSynchronise, delaiNouvelEssai } from "./store/compte.js";
 import { reducer } from "./store/reducer.js";
-import { serieActuelle } from "./store/serie.js";
 import { computeNewBadges } from "./store/badges.js";
 import { ajouterMoment, momentDeBadges, momentDeSerie } from "./store/moments.js";
 import { buildReviewSession } from "./store/reviewEngine.js";
@@ -212,7 +211,7 @@ function AppInner({ onThemeChange }) {
   // avant, l'effet se redéclenchait à chaque action et re-parcourait les 142
   // quiz et 36 exercices pour chaque badge de maîtrise.
   const signatureBadges = useMemo(() => [
-    state.xp, state.streak, state.level,
+    state.xp, state.joursPratique, state.semaine?.jours?.length || 0, state.level,
     Object.keys(state.completedLessons).length,
     Object.keys(state.completedExercises).length,
     Object.keys(state.quizResults).length,
@@ -645,11 +644,7 @@ function AppInner({ onThemeChange }) {
   }
 
   // ── Rendu principal ────────────────────────────────────────────────────
-  // Les écrans reçoivent la série du JOUR : la valeur enregistrée ne change
-  // qu'à la séance suivante et restait affichée après des semaines d'absence.
-  const serie = serieActuelle(state);
-  const etatAffiche = serie === state.streak ? state : { ...state, streak: serie };
-  const props = { state: etatAffiche, dispatch, content, navigate };
+  const props = { state, dispatch, content, navigate };
   const rendreEcran = () => {
     if (showSettings) return (
       <SettingsScreen {...props}
@@ -670,7 +665,7 @@ function AppInner({ onThemeChange }) {
       case "quiz":      return <TrainingScreen {...props} />;
       // « exercises » ouvre directement la liste des exercices de Pratique.
       case "exercises": return <TrainingScreen key="exercices" {...props} vueInitiale="exercices" />;
-      case "progress":  return <ProgressScreen state={etatAffiche} content={content} onOpenSettings={ouvrirReglages} />;
+      case "progress":  return <ProgressScreen state={state} content={content} onOpenSettings={ouvrirReglages} />;
       case "ear":       return <EarTraining onBack={() => navigate(retourEcran || "training")} dispatch={dispatch} state={state} />;
       case "explorer":  return <FretboardExplorer onBack={() => navigate("home")} />;
       case "jam":       return <JamSession onBack={() => navigate(retourEcran || "training")} dispatch={dispatch} state={state} />;

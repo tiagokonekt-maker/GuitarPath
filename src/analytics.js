@@ -103,6 +103,7 @@ const IGNORED_ACTIONS = new Set([
   "MARK_STREAK",       // dérivé de app_open + date, pas un choix utilisateur
   "DISMISS_GROPI_TIP",
   "UPDATE_WEEKLY",
+  "SET_RYTHME",        // réglage personnel, inutile à la mesure d'audience
   "JAM_PROGRES",       // compteur de temps : la séance est déjà tracée par PRACTICE_DONE
   "UNLOCK_BADGES",     // App.jsx émet déjà un badge_unlocked par badge, avec son id
 ]);

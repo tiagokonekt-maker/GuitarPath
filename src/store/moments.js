@@ -3,11 +3,10 @@
 //
 // Un moment est soit { type: "serie", … } (première activité du jour), soit
 // { type: "badges", ids } (badges gagnés). La série passe avant les badges :
-// « 7 jours » d'abord, puis le badge des 7 jours.
+// la semaine d'abord, puis ce qu'elle a débloqué.
 import { BADGES } from "./badges.js";
 import { GRADES } from "./grades.js";
-import { serieActuelle, MAX_GELS } from "./serie.js";
-import { daysBetween } from "./dates.js";
+import { estUnRetour, etatSemaine, serieSemaines, serieVisible } from "./serie.js";
 
 const RARETES = ["commun", "rare", "epique", "legend"];
 const PAR_ID = new Map(BADGES.map(b => [b.id, b]));
@@ -18,18 +17,21 @@ const OFFERTS = new Set(GRADES.filter(g => g.minLevel <= 1).map(g => `grade_${g.
 export const MAX_BADGES_A_LA_SUITE = 3;
 
 /**
- * Le moment « série » si l'action vient de compter un nouveau jour, sinon null.
- * `avant` et `apres` : l'état autour de MARK_STREAK.
+ * Le moment « série » si l'action vient de compter un nouveau jour utile à la
+ * semaine, sinon null : une fois l'objectif atteint, les jours en plus ne
+ * font plus surgir de fenêtre. `avant` et `apres` : l'état autour de MARK_STREAK.
  */
 export function momentDeSerie(avant, apres) {
   if (!apres || avant?.lastSessionDate === apres.lastSessionDate) return null;
+  if (!serieVisible(apres)) return null;
   const jour = apres.lastSessionDate;
+  const { cle, faits, objectif, tenue } = etatSemaine(apres, jour);
+  if (faits > objectif || (avant?.semainesTenues || []).includes(cle)) return null;
   return {
-    type: "serie",
-    avant: serieActuelle(avant, jour),
-    jours: apres.streak,
-    gelUtilise: daysBetween(avant.lastSessionDate, jour) === 2 && apres.streak > 1,
-    gelGagne: apres.streak % 7 === 0 && (avant.streakFreezes || 0) < MAX_GELS,
+    type: "serie", faits, objectif, tenue,
+    semaines: serieSemaines(apres, jour),
+    premiere: !avant?.lastSessionDate,
+    retour: estUnRetour(avant, jour),
   };
 }
 

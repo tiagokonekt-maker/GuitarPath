@@ -5,7 +5,7 @@
 import { levelFromXp, sanitizeXp } from "./leveling.js";
 import { defaultDailyXp } from "./xp.js";
 import { fusionnerVus, GROPI_VUS_MAX } from "./gropiHistorique.js";
-import { fusionnerSeries } from "./serie.js";
+import { fusionnerRythmes, fusionnerSeries, reprendreAncienneSerie, rythmeParDefaut, unirSemaines, validerSemaine } from "./serie.js";
 // Les dates vivent maintenant dans dates.js (heure LOCALE, pas UTC).
 // Réexportées ici pour ne casser aucun import existant.
 import { todayStr, weekStr, dayStr, daysAgoStr, daysBetween, normalizeWeek, compareWeeks } from "./dates.js";
@@ -24,7 +24,6 @@ export const STATE_VERSION = 5;
 export const defaultState = () => ({
   version: STATE_VERSION,
   xp: 0, level: 1, streak: 0, lastSessionDate: "",
-  streakFreezes: 1,
   theme: "auto",
   completedExercises: {}, exerciseProgress: {}, exerciseHistory: {},
   quizResults: {}, wrongQuiz: [],
@@ -44,6 +43,11 @@ export const defaultState = () => ({
   // date de la dernière révision terminée : la séance du jour s'en sert
   // pour savoir ce qui est fait, sans dépendre de l'historique (10 entrées).
   semaine: { cle: "", jours: [] },
+  // Série à la semaine (store/serie.js) : semaines tenues, total de jours
+  // joués (ne baisse jamais) et réglages de rythme.
+  semainesTenues: [],
+  joursPratique: 0,
+  rythme: rythmeParDefaut(),
   derniereRevision: "",
   sessionHistory: [],
   gropiTipDate: "",
@@ -123,6 +127,9 @@ function migrate(parsed) {
   s.jam = { ...defaultState().jam, ...(s.jam && typeof s.jam === "object" ? s.jam : {}) };
   if (!s.semaine || typeof s.semaine !== "object" || !Array.isArray(s.semaine.jours)) s.semaine = defaultState().semaine;
   if (typeof s.derniereRevision !== "string") s.derniereRevision = "";
+  // Gels de l'ancienne série en jours : plus utilisés.
+  delete s.streakFreezes;
+  s.rythme = { ...rythmeParDefaut(), ...(s.rythme && typeof s.rythme === "object" ? s.rythme : {}) };
   if (typeof s.resetAt !== "string") s.resetAt = "";
   // Avant l'époque, seul resetAt existait : un état qui en porte un a vécu
   // un reset, il démarre donc à l'époque 1.
@@ -134,6 +141,11 @@ function migrate(parsed) {
   if (!parsed?.onboarding && Object.keys(parsed?.completedLessons || {}).length > 0) {
     s.onboarding = { ...s.onboarding, done: true, skipped: true };
   }
+
+  // Progression d'avant la série à la semaine : on la reconstruit depuis les
+  // jours connus, pour que personne ne reparte de zéro. (Après l'onboarding,
+  // qui fixe l'objectif.)
+  if (!Array.isArray(parsed?.semainesTenues) || !Number.isInteger(parsed?.joursPratique)) Object.assign(s, reprendreAncienneSerie(s));
 
   s.version = STATE_VERSION;
   return s;
@@ -206,7 +218,7 @@ export const mergeStates = (local, cloud) => {
   // Progression globale
   m.xp = sanitizeXp(maxNum(L.xp, C.xp));
   m.level = levelFromXp(m.xp);
-  Object.assign(m, fusionnerSeries(L, C));   // streak, streakFreezes
+  Object.assign(m, fusionnerSeries(L, C));   // streak
   m.lastSessionDate = maxStr(L.lastSessionDate, C.lastSessionDate);
 
   // Leçons : union, on conserve la date la plus ancienne (première complétion)
@@ -385,6 +397,14 @@ export const mergeStates = (local, cloud) => {
   if (!Number.isInteger(m.onboarding.palierDepart)) {
     m.onboarding.palierDepart = L.onboarding?.palierDepart ?? C.onboarding?.palierDepart ?? null;
   }
+
+  // Série à la semaine : union des semaines tenues. Deux jours sur le
+  // téléphone et un sur l'ordinateur font une semaine tenue : on la valide
+  // une fois les jours, l'objectif et l'onboarding réunis.
+  m.rythme = fusionnerRythmes(L.rythme, C.rythme);
+  m.joursPratique = maxNum(L.joursPratique, C.joursPratique);
+  m.semainesTenues = unirSemaines(L.semainesTenues, C.semainesTenues);
+  m.semainesTenues = validerSemaine(m);
 
   return m;
 };

@@ -14,7 +14,7 @@
 
 import { todayStr, weekStr, daysBetween, defaultState } from "./state.js";
 import { levelFromXp, sanitizeXp } from "./leveling.js";
-import { MAX_GELS } from "./serie.js";
+import { OBJECTIFS, validerSemaine } from "./serie.js";
 import { xpPreview, rollDaily, LESSON_XP, DAILY_PRACTICE_CAP } from "./xp.js";
 import { DAILY_CHALLENGES } from "./challenges.js";
 import { ajouterVu } from "./gropiHistorique.js";
@@ -160,8 +160,11 @@ function reducer(state, action) {
       {
         const cle = weekStr();
         const jours = s.semaine?.cle === cle ? (s.semaine.jours || []) : [];
-        if (!jours.includes(today)) s.semaine = { cle, jours: [...jours, today] };
-        else if (s.semaine?.cle !== cle) s.semaine = { cle, jours };
+        if (!jours.includes(today)) {
+          s.semaine = { cle, jours: [...jours, today] };
+          s.joursPratique = (s.joursPratique || 0) + 1;
+        }
+        s.semainesTenues = validerSemaine(s);
       }
       if (s.lastSessionDate === today) break;
 
@@ -170,21 +173,20 @@ function reducer(state, action) {
       // changements d'heure (l'écart passe par Date.UTC dans dates.js).
       const gap = daysBetween(s.lastSessionDate, today);
 
-      if (gap === 1) {
-        s.streak = (s.streak || 0) + 1;
-      } else if (gap === 2 && (s.streakFreezes || 0) > 0) {
-        s.streakFreezes = s.streakFreezes - 1;
-        s.streak = (s.streak || 0) + 1;
-        pushHistory(s, { type: "freeze", title: "Série sauvée par un gel", xp: 0, date: today });
-      } else {
-        s.streak = 1;
-      }
+      // Jours d'affilée : gardés pour la colonne `streak` du cloud, plus
+      // affichés. La série montrée se compte en semaines (serie.js).
+      s.streak = gap === 1 ? (s.streak || 0) + 1 : 1;
       s.lastSessionDate = today;
+      break;
+    }
 
-      // +1 gel tous les 7 jours de série (max 2)
-      if (s.streak > 0 && s.streak % 7 === 0) {
-        s.streakFreezes = Math.min(MAX_GELS, (s.streakFreezes || 0) + 1);
-      }
+    case "SET_RYTHME": {
+      const r = { ...s.rythme };
+      if (OBJECTIFS.includes(action.jours)) r.jours = action.jours;
+      if (typeof action.visible === "boolean") r.visible = action.visible;
+      s.rythme = { ...r, maj: new Date().toISOString() };
+      // Objectif abaissé en cours de semaine : elle est peut-être déjà tenue.
+      s.semainesTenues = validerSemaine(s);
       break;
     }
 
@@ -358,6 +360,7 @@ function reducer(state, action) {
       return {
         ...defaultState(),
         theme: s.theme,
+        rythme: { ...defaultState().rythme, visible: s.rythme?.visible !== false },
         resetAt: new Date().toISOString(),
         resetEpoch: (s.resetEpoch || 0) + 1,
       };

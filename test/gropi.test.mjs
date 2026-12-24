@@ -137,7 +137,7 @@ test("le palier filtre : pas de conseil de modes au palier 1", () => {
 });
 
 test("rappels de progression : au plus 1 sur 4", () => {
-  const s0 = S({ streak: 9, streakFreezes: 2, level: 5, unlockedBadges: ["a", "b"], dailyChallengeCount: 5,
+  const s0 = S({ streak: 9, semainesTenues: [], level: 5, unlockedBadges: ["a", "b"], dailyChallengeCount: 5,
     completedLessons: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`l${i}`, "2026-01-01"])),
     jam: { ...defaultState().jam, seances: 3 }, semaine: { cle: "2026-W42", jours: ["a", "b", "c"] } });
   const { ids } = simuler(s0, { moduleCourant: "neck", palier: 4, toReview: 25 }, 40);

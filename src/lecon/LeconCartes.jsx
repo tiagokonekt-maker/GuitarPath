@@ -36,6 +36,7 @@ import {
   libelleContinuer, lireReprise, ecrireReprise, effacerReprise, evaluerReponse, actionRevision,
 } from "./cartes.js";
 import { todayStr } from "../store/state.js";
+import { etatSemaine, serieVisible } from "../store/serie.js";
 import { MorceauxLies } from "./MorceauxLies.jsx";
 
 const stockage = () => { try { return typeof window !== "undefined" ? window.localStorage : null; } catch { return null; } };
@@ -210,7 +211,7 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
   if (bilan) {
     const questions = cartes.map((c, i) => [c, i]).filter(([c]) => c.type === "question");
     const bonnes = questions.filter(([c, i]) => reponses[i] !== undefined && reponses[i] === resoudreQuestion(c, quizParId)?.a).length;
-    const jours = state?.streak || 0;
+    const semaine = etatSemaine(state);
     return (
       <div ref={racineRef}>
         <ResultScreen
@@ -222,7 +223,9 @@ export function LeconCartes({ lesson, state, dispatch, onBack, quiz, carteInitia
             ...(questions.length > 0
               ? [{ value: bonnes, label: `juste${bonnes > 1 ? "s" : ""} sur ${questions.length}`, tone: "green" }]
               : []),
-            ...(jours > 1 ? [{ value: jours, label: "jours de suite", tone: "amber" }] : []),
+            ...(serieVisible(state) && semaine.faits > 0
+              ? [{ value: semaine.faits, label: `jour${semaine.faits > 1 ? "s" : ""} ${semaine.faits > semaine.objectif ? "cette semaine" : `sur ${semaine.objectif}`}`, tone: "amber" }]
+              : []),
           ]}
           actions={<>
             <Button tone="green" size="lg" full onClick={onBack}>Retour au parcours</Button>
