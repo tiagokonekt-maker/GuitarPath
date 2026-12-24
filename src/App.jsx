@@ -665,7 +665,7 @@ function AppInner({ onThemeChange }) {
       case "quiz":      return <TrainingScreen {...props} />;
       // « exercises » ouvre directement la liste des exercices de Pratique.
       case "exercises": return <TrainingScreen key="exercices" {...props} vueInitiale="exercices" />;
-      case "progress":  return <ProgressScreen state={state} content={content} onOpenSettings={ouvrirReglages} />;
+      case "progress":  return <ProgressScreen state={state} content={content} onOpenSettings={ouvrirReglages} onExercices={() => navigate("exercises")} />;
       case "ear":       return <EarTraining onBack={() => navigate(retourEcran || "training")} dispatch={dispatch} state={state} />;
       case "explorer":  return <FretboardExplorer onBack={() => navigate("home")} />;
       case "jam":       return <JamSession onBack={() => navigate(retourEcran || "training")} dispatch={dispatch} state={state} />;
