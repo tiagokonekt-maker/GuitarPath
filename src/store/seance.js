@@ -27,6 +27,8 @@
 import { familleDe, domaineDe } from "./generateurs.js";
 import { buildUnits, debutFacultatif, DEBUT_MODULE } from "./pathEngine.js";
 import { morceauParId } from "../morceaux/catalogue.js";
+import { exercicesAReprendre } from "./autoEvaluation.js";
+import { todayStr } from "./dates.js";
 
 export const DUREES = [5, 15, 30];
 
@@ -90,16 +92,30 @@ export function exercicesDesModules(content, state, modules) {
 }
 
 /**
- * Exercice de l'étape « Guitare en main » : débloqué, lié à une leçon déjà
- * faite, jamais fait de préférence (sinon le plus ancien), dans le module de
- * l'objectif si possible, et pas trop long.
+ * La dernière fois, était-ce déjà une reprise ? (un exercice refait le
+ * dernier jour de pratique avant aujourd'hui)
  */
-export function choisirExercice(state, content, objectif) {
+function reprisLaDerniereFois(fait, today) {
+  const avant = Object.values(fait).filter(x => x?.lastAt && x.lastAt < today);
+  const dernier = avant.reduce((m, x) => (x.lastAt > m ? x.lastAt : m), "");
+  return avant.some(x => x.lastAt === dernier && x.count > 1);
+}
+
+/**
+ * Exercice de l'étape « Guitare en main » : débloqué, lié à une leçon déjà
+ * faite. Un exercice arrivé à sa date passe d'abord, mais une fois sur deux
+ * seulement : reprendre ne doit pas empêcher de découvrir. Sinon, jamais fait
+ * de préférence (puis le plus ancien), dans le module de l'objectif si
+ * possible, et pas trop long.
+ */
+export function choisirExercice(state, content, objectif, today = todayStr()) {
   const faites = state.completedLessons || {};
   const fait = state.completedExercises || {};
   const prefere = MODULES_OBJECTIF[objectif] || [];
   const candidats = (content.exercises || []).filter(e => exerciceDebloque(e, faites));
   if (!candidats.length) return null;
+  const [reprise] = exercicesAReprendre(candidats, state.exerciseHistory, today);
+  if (reprise && !(reprisLaDerniereFois(fait, today) && candidats.some(e => !fait[e.id]))) return reprise;
   const cle = (e) => [
     fait[e.id] ? 1 : 0,                                   // jamais fait d'abord
     fait[e.id]?.lastAt || "",                             // sinon le plus ancien
@@ -209,14 +225,18 @@ export function planSeance({ duree = 15, objectif = "global", state, content, to
 
   let exGuitare = null;
   if (d === 30) {
-    const ex = choisirExercice(state, content, objectif);
+    // Exercice déjà fait aujourd'hui : l'étape le garde, au lieu de cocher le
+    // titre du suivant. (Débutant : l'étape « Jouer » peut aussi en être un.)
+    const dejaFait = !seanceDebutant(state, content)
+      && (content.exercises || []).find(e => state.completedExercises?.[e.id]?.lastAt === today);
+    const ex = dejaFait || choisirExercice(state, content, objectif, today);
     exGuitare = ex;
     if (ex) {
       const exFaitAujourdhui = Object.values(state.completedExercises || {}).some(x => x?.lastAt === today);
       const minutesEx = ex.dur ?? DUREE_EXERCICE_IDEALE;
       jouer = Math.max(5, 30 - revision - minutesEx);
       etapes.push({ id: "guitare", titre: "Guitare en main", minutes: minutesEx, exercice: ex,
-        detail: ex.title, fait: exFaitAujourdhui });
+        detail: !exFaitAujourdhui && state.completedExercises?.[ex.id] ? `À reprendre · ${ex.title}` : ex.title, fait: exFaitAujourdhui });
     } else {
       jouer = 30 - revision;   // aucun exercice disponible : le temps va au jeu
     }

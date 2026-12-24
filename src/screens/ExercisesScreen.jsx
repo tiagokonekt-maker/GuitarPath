@@ -6,10 +6,15 @@ import { Ti } from "../design/Ti.jsx";
 import { Embleme } from "../design/Sticker.jsx";
 import {
   AnimatedNumber, AnswerOption, Button, Card, Chip, Confetti, Eyebrow, IconTile,
-  ListGroup, ListRow, ProgressBar, ResultScreen, ScreenHero, StatTile, SubHeader, Tag, XPPop,
+  ListGroup, ListRow, ProgressBar, ResultScreen, ScreenHero, Segmented, StatTile, SubHeader, Tag, XPPop,
 } from "../design/ui.jsx";
-import { toneOf, vibrer } from "../design/hooks.js";
-import { updateReviewHistory } from "../store/reviewEngine.js";
+import { toneOf, useReducedMotion, vibrer } from "../design/hooks.js";
+import { defilerJusqua } from "../design/mouvement.js";
+import { useHauteurOnglets } from "../design/onglets.js";
+import { QUALITY } from "../store/reviewEngine.js";
+import { CHOIX, choixSelonScore, dansCombien, dateLongue, noterExercice, prochainIntervalle, prochainPassage } from "../store/autoEvaluation.js";
+import { todayStr } from "../store/dates.js";
+import { xpLabel, xpPreview } from "../store/xp.js";
 
 // ── Composants de rendu injectés par contexte ─────────────────────────────
 // Avant, App.jsx MUTAIT ce module au démarrage (`setXxx(...)`) : un singleton
@@ -231,6 +236,16 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
   // Exercice sur le manche réussi : confettis (l'exercice classique fête sa
   // fin dans son écran de résultat).
   const [fete, setFete]       = useState(false);
+  // Ce que l'élève a répondu, et l'historique d'AVANT : changer d'avis repart
+  // de là, sans compter l'exercice deux fois.
+  const [choix, setChoix]     = useState(null);
+  const [avant]               = useState(() => state.exerciseHistory?.[ex.id]);
+  // XP réelle (réduite quand on refait l'exercice), pas la valeur affichée au catalogue.
+  const [gain]                = useState(() => xpPreview(state, "exercise", ex.id, ex.xp));
+  const noter = (c) => {
+    setChoix(c);
+    dispatch({ type:"EXERCISE_MASTERY_ANSWER", history: noterExercice({ ...state.exerciseHistory, [ex.id]: avant }, ex.id, c) });
+  };
   const popTimerRef = useRef(null);
   useEffect(() => () => { if (popTimerRef.current) clearTimeout(popTimerRef.current); }, []);
 
@@ -257,21 +272,23 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
       // sauté (skipped) ne compte jamais comme réussi.
       const total = stages?.length || 1;
       const passed = stages?.filter(s => s.result?.complete && !s.skipped).length || 0;
-      const correct = (passed / total) >= 0.7;
-      const today = new Date().toISOString().split("T")[0];
-      const newHistory = updateReviewHistory(state.exerciseHistory, ex.id, correct, today);
-      dispatch({ type:"EXERCISE_MASTERY_ANSWER", history: newHistory });
+      const resultat = choixSelonScore(passed, total);
+      noter(resultat);
 
-      if (correct) { setFete(true); vibrer([12, 40, 18]); }
+      if (resultat !== QUALITY.AGAIN) { setFete(true); vibrer([12, 40, 18]); }
     };
     const linkedLesson = ex.courseLink ? content.courses.flatMap(c=>c.lessons).find(l=>l.id===ex.courseLink) : null;
     return (
       <div className="gr-in-push">
         {fete && <Confetti />}
-        <ExHeader ex={ex} onBack={onBack} />
+        <ExHeader ex={ex} gain={gain} onBack={onBack} />
         <div className="gr-stagger" style={{ padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
           {linkedLesson && <LinkedLesson lesson={linkedLesson} />}
           {FretboardExercise && <FretboardExercise ex={ex} onComplete={finishFretboard} dispatch={dispatch} />}
+          {choix && <>
+            <ProchainPassage history={state.exerciseHistory} id={ex.id} />
+            <Button size="lg" full tone="green" onClick={onBack}>Retour</Button>
+          </>}
           {ex.tip && <Tip text={ex.tip} />}
         </div>
       </div>
@@ -281,20 +298,15 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
   // Exercice classique
   const allDone = checked.length === (ex.steps||[]).length;
   const toggle = (i) => setChecked(prev => prev.includes(i) ? prev.filter(x=>x!==i) : [...prev, i]);
-  const finish = () => {
-    setPop(true);
+  const finish = (c) => {
+    setPop(gain.xp > 0);
     dispatch({ type:"COMPLETE_EXERCISE", id:ex.id, title:ex.title, xp:ex.xp });
     dispatch({ type:"MARK_STREAK" });
     dispatch({ type:"UPDATE_WEEKLY", field:"exercises" });
 
-    // Pas de score gradué possible sur une simple liste à cocher — la
-    // finalisation compte comme un succès. Ça reste un progrès net par
-    // rapport à l'ancien booléen : l'exercice revient maintenant selon
-    // le même calendrier de répétition espacée que le quiz (1 jour, puis
-    // 4, 10, 30...), au lieu de disparaître pour toujours une fois cochée.
-    const today = new Date().toISOString().split("T")[0];
-    const newHistory = updateReviewHistory(state.exerciseHistory, ex.id, true, today);
-    dispatch({ type:"EXERCISE_MASTERY_ANSWER", history: newHistory });
+    // Cocher les étapes ne dit pas comment ça sonnait : c'est la réponse de
+    // l'élève qui fixe la date du prochain passage.
+    noter(c);
 
     setDone(true);
     vibrer([12, 40, 18]);
@@ -304,8 +316,8 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
 
   return (
     <div className="gr-in-push">
-      {pop && <XPPop amount={ex.xp} onDone={()=>{}} />}
-      <ExHeader ex={ex} onBack={onBack} />
+      {pop && <XPPop amount={gain.xp} onDone={()=>{}} />}
+      <ExHeader ex={ex} gain={gain} onBack={onBack} />
       <div className="gr-stagger" style={{ padding: "16px 16px 24px", display: "flex", flexDirection: "column", gap: 12 }}>
         {linkedLesson && <LinkedLesson lesson={linkedLesson} />}
 
@@ -333,25 +345,30 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
               })}
             </div>
             {ex.tip && <Tip text={ex.tip} />}
-            <Button size="lg" full tone="green" icon={allDone ? "check" : undefined} disabled={!allDone} onClick={finish}>
-              {allDone
-                ? <>Exercice terminé · +{ex.xp} XP</>
-                : `${checked.length} / ${(ex.steps||[]).length} étapes complétées`
-              }
-            </Button>
+            {allDone ? <CommentCetait avant={avant} onChoix={finish} /> : (
+              <Button size="lg" full tone="green" disabled>
+                {checked.length} / {(ex.steps||[]).length} étapes complétées
+              </Button>
+            )}
           </>
         ) : (
           <Card tone="green" soft pad={0}>
             <ResultScreen
-              confetti pose="celebrate" anim="cheer" gropiSize={130}
-              title="Bien joué !"
-              subtitle="Tó a tout entendu depuis ici. Continue comme ça. 🎸"
+              confetti={choix === QUALITY.GOOD} anim="cheer" gropiSize={110} {...BILAN[choix]}
               actions={<Button size="lg" full tone="green" onClick={onBack}>Retour</Button>}
               style={{ padding: "20px 16px" }}
             >
-              <div style={{ display: "flex", justifyContent: "center" }}>
-                <StatTile tone="green" label="XP gagnés" value={<>+<AnimatedNumber value={ex.xp} /></>}
-                  style={{ minWidth: 150, background: C.surface }} />
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+                <ProchainPassage history={state.exerciseHistory} id={ex.id} />
+                {gain.xp > 0 && (
+                  <StatTile tone="green" label="XP gagnés" value={<>+<AnimatedNumber value={gain.xp} /></>}
+                    style={{ minWidth: 150, background: C.surface }} />
+                )}
+                <div style={{ width: "100%" }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: C.text2, marginBottom: 6, textAlign: "center" }}>Tu as changé d'avis ?</div>
+                  <Segmented label="Ta réponse" value={choix} onChange={noter}
+                    options={CHOIX.map(o => ({ value: o.id, label: o.titre }))} />
+                </div>
               </div>
             </ResultScreen>
           </Card>
@@ -362,15 +379,69 @@ function ExerciseDetail({ ex, state, dispatch, onBack, content }) {
 }
 
 // ── Micro-composants ──────────────────────────────────────────────────────────
+const BILAN = {
+  [QUALITY.GOOD]:  { pose: "celebrate", title: "Bien joué !", subtitle: "C'est en place. On espace un peu pour que ça le reste." },
+  [QUALITY.HARD]:  { pose: "happy", title: "Tu y es presque !", subtitle: "La prochaine fois, baisse un peu le tempo et vise zéro accroc." },
+  [QUALITY.AGAIN]: { pose: "zen", title: "C'est noté !", subtitle: "Reprends-le plus lentement la prochaine fois, une étape à la fois." },
+};
+
+/** Les trois réponses, chacune avec le moment où l'exercice reviendra. */
+function CommentCetait({ avant, onChoix }) {
+  const C = useC();
+  const ref = useRef(null);
+  const reduit = useReducedMotion();
+  const onglets = useHauteurOnglets();
+  // La dernière étape cochée est au-dessus : on amène la question à l'écran.
+  useEffect(() => defilerJusqua(ref.current, onglets + 16, { doux: !reduit }), [onglets, reduit]);
+  return (
+    <section ref={ref} className="gr-in-pop" aria-labelledby="titre-comment" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div>
+        <h2 id="titre-comment" style={{ margin: 0, fontSize: T.h3, fontWeight: 800, color: C.text, letterSpacing: "-.3px" }}>Alors, comment c'était ?</h2>
+        <p style={{ margin: "2px 0 4px", fontSize: T.small, color: C.text2, lineHeight: 1.45 }}>Ta réponse fixe son retour, pas tes XP.</p>
+      </div>
+      {CHOIX.map(o => (
+        <AnswerOption key={o.id} onClick={() => onChoix(o.id)}
+          aria-label={`${o.titre} : ${o.detail}. L'exercice revient ${dansCombien(prochainIntervalle(avant, o.id))}.`}>
+          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ flex: 1, minWidth: 0 }}>
+              <span style={{ display: "block", fontWeight: 800 }}>{o.titre}</span>
+              <span style={{ display: "block", fontSize: 12, fontWeight: 500, color: C.text2 }}>{o.detail}</span>
+            </span>
+            <span style={{ fontSize: 12, fontWeight: 700, color: C.text2, whiteSpace: "nowrap" }}>
+              {dansCombien(prochainIntervalle(avant, o.id))}
+            </span>
+          </span>
+        </AnswerOption>
+      ))}
+    </section>
+  );
+}
+
+/** « Revient dans 4 jours · dimanche 28 décembre » */
+function ProchainPassage({ history, id }) {
+  const C = useC();
+  const p = prochainPassage(history, id, todayStr());
+  if (!p) return null;
+  return (
+    <Card role="status" pad="12px 14px" style={{ width: "100%", boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12 }}>
+      <IconTile icon="calendar-check" tone="primary" size={36} />
+      <div style={{ minWidth: 0, textAlign: "left" }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color: C.text }}>Revient {dansCombien(p.jours)}</div>
+        <div style={{ fontSize: 12, color: C.text2 }}>{dateLongue(p.date)}, dans l'onglet Pratique</div>
+      </div>
+    </Card>
+  );
+}
+
 /** En-tête de l'exercice : teinte du module, niveau en étiquette. */
-function ExHeader({ ex, onBack }) {
+function ExHeader({ ex, gain, onBack }) {
   const C = useC();
   const lvl = ex.lvl || 1;
   const ton = tonModule(ex.mod);
   return (
     <SubHeader compact tone={ton} onBack={onBack} backLabel="Retour aux exercices"
       title={ex.title}
-      subtitle={`${ex.dur} min${ex.bpm ? ` · ♩ ${ex.bpm} BPM` : ""} · +${ex.xp} XP`}
+      subtitle={`${ex.dur} min${ex.bpm ? ` · ♩ ${ex.bpm} BPM` : ""} · ${xpLabel(gain)}`}
       right={<Embleme id={`module_${ex.mod}`} icon="guitar-pick" tone={ton} size={44} style={{ background: C.surface }} />}>
       <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
         <Tag tone={TON_NIVEAU[lvl]} style={{ textTransform: "uppercase", letterSpacing: ".06em" }}>{LEVEL_LABELS[lvl]}</Tag>

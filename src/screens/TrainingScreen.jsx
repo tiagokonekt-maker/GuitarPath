@@ -22,7 +22,7 @@
 //      pour qui en a besoin : obligatoire pour lui, ou déjà entamé.
 //   6. « Exercices » — les exercices guitare en main débloqués par les leçons
 //      faites (même règle que la séance : unlockedBy + courseLink), avec leur
-//      état (à faire, en cours, fait). Un aperçu ici, la liste complète par
+//      état (à faire, en cours, à reprendre, fait). Un aperçu ici, la liste complète par
 //      domaine en un geste ; chaque carte de domaine rappelle aussi son compte.
 //      (L'ancien écran Exercices n'était plus atteignable depuis l'interface.)
 
@@ -48,6 +48,7 @@ import { todayStr, weekStr } from "../store/state.js";
 import { FAMILLES, domaineDe, progressionFamilles, itemsGeneres } from "../store/generateurs.js";
 import { getReviewStats } from "../store/reviewEngine.js";
 import { DAILY_CHALLENGES } from "../store/challenges.js";
+import { dansCombien, exercicesAReprendre, prochainPassage } from "../store/autoEvaluation.js";
 import { MotDeTo } from "./MotDeTo.jsx";
 import { exercicesDesModules, DUREES, dureeParDefaut, objectifJoursSemaine, planSeance, joursDeLaSemaine } from "../store/seance.js";
 
@@ -445,17 +446,20 @@ function Bloc({ titre, embleme, children }) {
 }
 
 // ── Exercices ──────────────────────────────────────────────────────────────
-/** Aperçu sur l'écran Pratique : les prochains exercices à faire, et l'accès à la liste complète. */
+/** Aperçu sur l'écran Pratique : ceux à reprendre aujourd'hui, les prochains à découvrir, et l'accès à la liste complète. */
 function ApercuExercices({ C, domaines, state, content, onExercice, onTout }) {
   const groupes = domaines.map(d => exercicesDe(d, content, state));
   const dispo = groupes.flatMap(g => g.dispo);
   const nbVerrouilles = groupes.reduce((n, g) => n + g.verrouilles.length, 0);
   const faits = dispo.filter(e => exerciceFait(state, e)).length;
+  // Deux à reprendre au plus : un rappel, pas une dette. Et toujours un nouveau.
+  const aReprendre = exercicesAReprendre(dispo, state.exerciseHistory).slice(0, 2);
   // À faire d'abord : ceux entamés, puis les plus faciles.
   const enCours = (e) => (state.exerciseProgress?.[e.id]?.length || 0) > 0;
   const suivants = dispo.filter(e => !exerciceFait(state, e))
     .sort((a, b) => (enCours(b) - enCours(a)) || ((a.lvl || 1) - (b.lvl || 1)))
-    .slice(0, 2);
+    .slice(0, aReprendre.length ? 1 : 2);
+  const lignes = [...aReprendre, ...suivants];
   return (
     <section aria-labelledby="titre-exercices" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <SectionTitle id="titre-exercices"
@@ -465,10 +469,10 @@ function ApercuExercices({ C, domaines, state, content, onExercice, onTout }) {
       <ListGroup>
         {dispo.length === 0 ? (
           <ListRow title="Pas encore d'exercice" detail={nbVerrouilles ? `${pluriel(nbVerrouilles, "exercice")} se débloquent avec les leçons du parcours` : "Les exercices arrivent avec les leçons du parcours"} />
-        ) : suivants.length === 0 ? (
-          <ListRow title="Tout est fait !" detail="Refais-les quand tu veux : la répétition ancre le geste."
+        ) : lignes.length === 0 ? (
+          <ListRow title="Tout est à jour !" detail="Tes exercices reviendront ici à leur date. Tu peux aussi les refaire quand tu veux."
             lead={<IconTile icon="check" tone="green" solid size={36} />} />
-        ) : suivants.map(e => <LigneExercice key={e.id} C={C} e={e} state={state} onClick={() => onExercice(e)} />)}
+        ) : lignes.map(e => <LigneExercice key={e.id} C={C} e={e} state={state} onClick={() => onExercice(e)} />)}
         {dispo.length > 0 && (
           <li style={{ borderTop: `1px solid ${C.surface2}` }}>
             <button onClick={onTout} className="gr-row gr-focus" style={{
@@ -528,21 +532,24 @@ function BlocExercices({ titre, embleme, exercices, verrouilles, state, lecons, 
 function LigneExercice({ C, e, state, onClick }) {
   const fait = exerciceFait(state, e);
   const enCours = !fait && (state.exerciseProgress?.[e.id]?.length || 0) > 0;
-  const statut = fait ? "fait" : enCours ? "en cours" : "à faire";
-  const detail = [`${e.dur ?? "?"} min`, e.bpm ? `${e.bpm} BPM` : null, fait ? "Fait · à refaire quand tu veux" : enCours ? "En cours" : `+${e.xp} XP`].filter(Boolean).join(" · ");
-  const icone = fait ? "check" : enCours ? "player-pause" : "guitar-pick";
-  const ton = fait ? "green" : enCours ? "amber" : "neutral";
+  const passage = fait ? prochainPassage(state.exerciseHistory, e.id) : null;
+  const aReprendre = !!passage?.du;
+  const suite = aReprendre ? "À reprendre" : passage ? `Revient ${dansCombien(passage.jours)}` : "Fait · à refaire quand tu veux";
+  const statut = aReprendre ? "à reprendre" : passage ? `fait, revient ${dansCombien(passage.jours)}` : fait ? "fait" : enCours ? "en cours" : "à faire";
+  const detail = [`${e.dur ?? "?"} min`, e.bpm ? `${e.bpm} BPM` : null, fait ? suite : enCours ? "En cours" : `+${e.xp} XP`].filter(Boolean).join(" · ");
+  const icone = aReprendre ? "refresh" : fait ? "check" : enCours ? "player-pause" : "guitar-pick";
+  const ton = aReprendre ? "amber" : fait ? "green" : enCours ? "amber" : "neutral";
   return (
     <ListRow onClick={onClick} ariaLabel={`Exercice « ${e.title} », ${e.dur ?? "?"} minutes, ${statut}`}
-      title={e.title} detail={detail} detailColor={fait ? C.greenD : undefined}
-      lead={<StickerStatut C={C} id={`module_${e.mod}`} statut={fait ? "fait" : enCours ? "en cours" : null}
+      title={e.title} detail={detail} detailColor={aReprendre ? C.amberD : fait ? C.greenD : undefined}
+      lead={<StickerStatut C={C} id={`module_${e.mod}`} statut={aReprendre ? "à reprendre" : fait ? "fait" : enCours ? "en cours" : null}
         repli={<IconTile size={36} solid={fait} icon={icone} tone={ton} />} />} />
   );
 }
 
 /**
  * Sticker de 36 px en tête de ligne (emblème de module, étape de séance), le
- * statut « fait » ou « en cours » dans une pastille en coin, comme sur les
+ * statut « fait », « en cours » ou « à reprendre » dans une pastille en coin, comme sur les
  * leçons du parcours. `repli` : la tuile d'avant, statut compris.
  */
 function StickerStatut({ C, id, statut, repli }) {
@@ -556,7 +563,7 @@ function StickerStatut({ C, id, statut, repli }) {
             background: C.surface, border: `2px solid ${couleur}`,
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
-            <Ti name={statut === "fait" ? "check" : "player-pause"} size={12} color={couleur} stroke={3} />
+            <Ti name={statut === "fait" ? "check" : statut === "à reprendre" ? "refresh" : "player-pause"} size={12} color={couleur} stroke={3} />
           </span>
         )}
       </Sticker>

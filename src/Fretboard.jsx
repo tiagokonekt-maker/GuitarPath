@@ -1028,7 +1028,7 @@ export function FretboardExercise({ ex, onComplete, dispatch }) {
           +<AnimatedNumber value={totalXp} /> XP gagnés
         </div>
         <div style={{ fontSize: 12, color: C.text2, marginTop: 8 }}>
-          {completedStages.filter(s => s.result?.complete).length}/{ex.stages.length} stages réussis
+          {completedStages.filter(s => s.result?.complete).length}/{ex.stages.length} étapes réussies
         </div>
       </Card>
     );
