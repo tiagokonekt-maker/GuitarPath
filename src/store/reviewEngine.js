@@ -125,6 +125,51 @@ export const newItemsQuota = (timePerWeek) => NEW_PER_SESSION[timePerWeek] ?? 5;
 // ─────────────────────────────────────────────────────────────────────────
 // CONSTRUCTION DE LA SESSION (quiz)
 // ─────────────────────────────────────────────────────────────────────────
+/**
+ * Comment on répond : à l'oreille, sur le manche, ou en lisant. Ce sont les
+ * deux premiers qui servent à improviser.
+ */
+export const formatQuestion = (q) => (q?.audio ? "oreille" : q?.manche || q?.type === "fretboard" ? "manche" : "texte");
+const estManche = (q) => !!q.manche || q.type === "fretboard";
+
+/**
+ * Un format après l'autre, en gardant l'ordre à l'intérieur de chacun. Les
+ * questions générées arrivent après toute la banque écrite : sans ce mélange,
+ * l'oreille et le manche attendaient que des centaines de questions à lire
+ * soient passées.
+ */
+export function alternerFormats(questions) {
+  const files = { oreille: [], manche: [], texte: [] };
+  for (const q of questions) files[formatQuestion(q)].push(q);
+  const out = [];
+  while (out.length < questions.length) for (const f of ["manche", "texte", "oreille"]) if (files[f].length) out.push(files[f].shift());
+  return out;
+}
+
+/**
+ * Ordre final : jamais une écoute pour commencer (on entre dans la séance
+ * avant d'allumer le son), et deux questions de même format ne se suivent pas
+ * tant qu'on peut l'éviter. Le reste garde son ordre d'urgence.
+ */
+function ordonnerFormats(session) {
+  const reste = [...session], out = [];
+  while (reste.length) {
+    const dernier = out.length ? formatQuestion(out.at(-1)) : "oreille";
+    // Assez de manche pour en garder un sur deux jusqu'au bout : on en place
+    // un dès que possible, sinon ils se suivraient tous à la fin.
+    // (Une écoute peut aussi se répondre sur le manche : elle compte ici, mais
+    // n'ouvre pas la séance pour autant.)
+    const manches = reste.filter(estManche).length;
+    const k = manches * 2 > reste.length && !(out.length && estManche(out.at(-1)))
+      ? reste.findIndex(q => estManche(q) && formatQuestion(q) !== dernier) : -1;
+    const i = k >= 0 ? k
+      : dernier === "texte" ? 0
+      : reste.findIndex(q => formatQuestion(q) !== dernier);
+    out.push(...reste.splice(Math.max(0, i), 1));
+  }
+  return out;
+}
+
 export function buildReviewSession(allQuestions, reviewHistory, completedLessons, options = {}) {
   const {
     targetCount = 12,
@@ -137,12 +182,13 @@ export function buildReviewSession(allQuestions, reviewHistory, completedLessons
   const eligible = (allQuestions || []).filter(q => isEligible(q, completedLessons));
   if (eligible.length === 0) return { questions: [], reason: "no_lessons_completed", stats: emptyStats() };
 
-  const scored = [], fresh = [];
+  const scored = [], neuves = [];
   for (const q of eligible) {
     const score = getPriorityScore(q.id, reviewHistory, completedLessons, today);
-    if (score === NEW_SCORE) fresh.push(q);
+    if (score === NEW_SCORE) neuves.push(q);
     else if (score > 0) scored.push({ question: q, score });
   }
+  const fresh = alternerFormats(neuves);
 
   // Tri par priorité, ordre aléatoire entre items de score égal — sans ce
   // départage, deux sessions consécutives servent la même suite.
@@ -152,16 +198,15 @@ export function buildReviewSession(allQuestions, reviewHistory, completedLessons
   let fretboardCount = 0;
   const canAdd = (q) => {
     if (session.length >= targetCount) return false;
-    const isFret = q.type === "fretboard";
-    if (isFret) {
+    if (estManche(q)) {
       if (fretboardCount >= maxFretboard) return false;
       const lastTwo = session.slice(-2);
-      if (lastTwo.length === 2 && lastTwo.every(x => x.type === "fretboard")) return false;
+      if (lastTwo.length === 2 && lastTwo.every(estManche)) return false;
     }
     if (session.some(x => x.id === q.id)) return false;
     return true;
   };
-  const add = (q) => { session.push(q); if (q.type === "fretboard") fretboardCount++; };
+  const add = (q) => { session.push(q); if (estManche(q)) fretboardCount++; };
 
   // 1. Les items DUS d'abord — c'est la dette de mémoire, elle passe avant
   //    toute nouveauté. Un maximum de 70 % de la session leur est réservé
@@ -172,8 +217,28 @@ export function buildReviewSession(allQuestions, reviewHistory, completedLessons
     if (canAdd(question)) add(question);
   }
 
-  // 2. Les NOUVEAUX, plafonnés.
+  // 2. Une part d'oreille et de manche dans chaque session (une question sur
+  //    six pour chacun, au moins une), dès qu'il y en a une à poser : une
+  //    nouvelle, sinon la plus anciennement vue, jamais une déjà vue ce jour.
+  //    La place est prise sur les nouveautés, pas sur la dette de mémoire.
   let added = 0;
+  const part = Math.max(1, Math.round(targetCount / 6));
+  for (const format of ["oreille", "manche"]) {
+    const candidates = [
+      ...scored.map(s => s.question),
+      ...fresh,
+      ...eligible.filter(q => reviewHistory?.[q.id] && reviewHistory[q.id].lastSeen !== today)
+        .sort((a, b) => (reviewHistory[a.id].lastSeen || "").localeCompare(reviewHistory[b.id].lastSeen || "")),
+    ].filter(q => formatQuestion(q) === format);
+    for (const q of candidates) {
+      if (session.filter(x => formatQuestion(x) === format).length >= part) break;
+      const neuve = isNew(q.id, reviewHistory);
+      if (neuve && added >= maxNew) continue;
+      if (canAdd(q)) { add(q); if (neuve) added++; }
+    }
+  }
+
+  //    Puis les NOUVEAUX, plafonnés.
   for (const q of fresh) {
     if (added >= maxNew) break;
     if (canAdd(q)) { add(q); added++; }
@@ -212,7 +277,7 @@ export function buildReviewSession(allQuestions, reviewHistory, completedLessons
   }
 
   return {
-    questions: session,
+    questions: ordonnerFormats(session),
     reason: scored.length === 0 && fresh.length === 0 ? "all_recent" : "normal",
     stats: {
       total: session.length,

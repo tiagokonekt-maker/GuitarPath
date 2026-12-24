@@ -64,5 +64,5 @@ export default {
 export const quiz = [
   {id:"q-base-09",courseId:"scales",lessonId:"scales-c1-02",lvl:1,q:"Combien de sons différents existe-t-il avant que la boucle recommence à l'octave ?",o:["12","7","5","24"],a:0,exp:"7 notes naturelles plus 5 altérations donnent 12 sons — exactement les 12 cases d'une corde avant l'octave.",xp:30},
   {id:"q-base-10",courseId:"scales",lessonId:"scales-c1-02",lvl:1,q:"Un dièse (#) placé devant une note signifie…",o:["Un demi-ton plus bas","Un demi-ton plus haut","Un ton plus haut","Une octave plus haut"],a:1,exp:"Le dièse monte la note d'un demi-ton, le bémol la descend d'un demi-ton. Sur la guitare : une case dans un sens ou dans l'autre.",xp:30},
-  {id:"q-scales-50",courseId:"scales",lessonId:"scales-c1-02",lvl:1,q:"Si est à la case 7 de la corde 6. Où joues-tu Si♭ sur cette corde ?",o:["Case 6","Case 8","Case 5","Case 9"],a:0,exp:"Le bémol abaisse la note d'un demi-ton, soit une case vers le grave : Si♭ est à la case 6. Case 8, ce serait Do.",xp:30},
+  {id:"q-scales-50",courseId:"scales",lessonId:"scales-c1-02",lvl:1,q:"Si est à la case 7 de la corde 6. Où joues-tu Si♭ sur cette corde ?",o:["Case 6","Case 8","Case 5","Case 9"],a:0,manche:{cibles:[[6,6]],depart:[[6,7]]},exp:"Le bémol abaisse la note d'un demi-ton, soit une case vers le grave : Si♭ est à la case 6. Case 8, ce serait Do.",xp:30},
 ];

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FAMILLES, genererQuestion, niveauFamille, avantNiveauSuivant, famillesDisponibles, questionsGenereesPour, progressionFamilles, idQuestion } from "../src/store/generateurs.js";
+import { defautManche } from "../src/store/reponseManche.js";
 import { COURSES } from "../src/content/index.js";
 import { buildReviewSession, updateReviewHistory } from "../src/store/reviewEngine.js";
 
@@ -37,8 +38,61 @@ const IV_7 = { "Majeur 7 (maj7)": "0,4,7,11", "Septième (7)": "0,4,7,10", "Mine
 const ROMAIN = { maj: { I: 0, II: 2, III: 4, IV: 5, V: 7, VI: 9, VII: 11 }, min: { I: 0, II: 2, III: 3, IV: 5, V: 7, VI: 8, VII: 10 } };
 const QUAL = { Majeur: [0, 4, 7], Mineur: [0, 3, 7], "Diminué": [0, 3, 6], "Augmenté": [0, 4, 8] };
 
+const MIDI_VIDE = { 6: 40, 5: 45, 4: 50, 3: 55, 2: 59, 1: 64 };
+const haut = ([c, f]) => MIDI_VIDE[c] + f;
+const cle = (l) => l.map(p => p.join("-")).sort().join(" ");
+/** Toutes les cases affichées qui sonnent comme `pc`, recalculées ici. */
+const partout = (pc, [a, b], cordes = [1, 2, 3, 4, 5, 6]) => cordes.flatMap(c => Array.from({ length: b - a + 1 }, (_, i) => [c, a + i])).filter(p => haut(p) % 12 === pc);
+
+/** Questions qui se répondent en touchant la case. */
+function verifierManche(fid, niv, q) {
+  const { cibles, suite, depart, choix, fenetre } = q.manche; let m;
+  if (fid.startsWith("notes-corde-")) {
+    const corde = +fid.slice(-1); m = /touche (\S+)\.$/.exec(q.q);
+    const n = lire(m[1]);
+    if (niv < 3 && n.acc) return "dièse avant le niveau 3";
+    if (fenetre[1] !== (niv === 1 ? 7 : 12)) return "mauvaise fenêtre";
+    return cle(cibles) === cle(partout(n.pc, fenetre, [corde])) ? null : `cases justes de ${m[1]} : ${cle(cibles)}`;
+  }
+  if (fid.startsWith("octaves")) {
+    const [, d, a] = /octaves-(\d)-(\d)/.exec(fid).map(Number); m = /(?:Voici|Trouve) (\S+?),? (?:sur la )?corde/.exec(q.q);
+    const [c, f] = cibles[0], base = haut([c, f]) - 12 - MIDI_VIDE[d];
+    if (cibles.length !== 1 || c !== a || base < 1) return "octave mal placée";
+    if ((MIDI_VIDE[d] + base) % 12 !== lire(m[1]).pc) return "la note annoncée n'est pas celle de départ";
+    if ((niv < 3) !== !!depart) return "note de départ montrée au mauvais niveau";
+    return !depart || cle(depart) === `${d}-${base}` ? null : "départ mal posé";
+  }
+  if (fid === "intervalles-manche") {
+    m = /Voici (\S+)\. Touche sa (.+), n'importe où/.exec(q.q); const r = lire(m[1]), [num, dt] = INTERV[m[2]];
+    if (haut(depart[0]) % 12 !== r.pc) return "la note posée n'est pas la fondamentale";
+    const dite = lire(/est (\S+) \(/.exec(q.exp)[1]);
+    if (!estA(dite, r, num, dt)) return `orthographe de ${m[2]} de ${m[1]}`;
+    const f = /corde (\d), case (\d+)\)/.exec(q.exp).slice(1).map(Number);
+    if (haut(f) - haut(depart[0]) !== dt) return "la forme à retenir ne donne pas l'intervalle";
+    return cle(cibles) === cle(partout((r.pc + dt) % 12, fenetre)) ? null : `cases justes : ${cle(cibles)}`;
+  }
+  if (fid === "oreille-manche") {
+    const [a1, a2] = q.audio.notes.map(midi);
+    if (a1 !== 40 || cibles.length !== 1 || haut(cibles[0]) !== a2 || cibles[0][0] !== 6) return "la case ne donne pas la note jouée";
+    return choix.length === (niv === 1 ? 3 : 4) && new Set(choix.map(String)).size === choix.length ? null : "choix";
+  }
+  if (fid === "oreille-phrase") {
+    const joue = q.audio.notes.map(midi), ecrit = [...depart, ...suite].map(haut);
+    if (JSON.stringify(joue) !== JSON.stringify(ecrit)) return "la phrase jouée n'est pas la phrase corrigée";
+    if (suite.length !== niv + 1) return "nombre de notes";
+    const t = lire(/part de (\S+)\./.exec(q.q)[1]).pc;
+    if (joue[0] % 12 !== t) return "la phrase ne part pas de la tonique";
+    if (choix.some(p => ![0, 3, 5, 7, 10].includes(((haut(p) - t) % 12 + 12) % 12))) return "note proposée hors pentatonique";
+    if (new Set(choix.map(haut)).size !== 12) return "deux cases proposées sonnent pareil";
+    if (joue.some((x, i) => i && x === joue[i - 1])) return "note répétée";
+    return null;
+  }
+  return `famille sur le manche non couverte par l'oracle : ${fid}`;
+}
+
 /** Renvoie null si la question est juste, sinon la raison. */
 function verifier(fid, niv, q) {
+  if (q.manche) return verifierManche(fid, niv, q);
   const bonne = q.o[q.a]; let m;
   if (fid.startsWith("notes-corde-")) {
     const corde = +fid.slice(-1);
@@ -49,12 +103,8 @@ function verifier(fid, niv, q) {
       if (niv === 2 && n.acc) return "niveau 2 : dièse";
       return null;
     }
-    m = /à quelle case se trouve (\S+) \?/.exec(q.q); const cas = +/Case (\d+)/.exec(bonne)[1];
-    if (lire(m[1]).pc !== (OUVERT[corde] + cas) % 12) return `case ${cas} ≠ ${m[1]}`;
-    for (const o of q.o) if (o !== bonne && (OUVERT[corde] + +/\d+/.exec(o)[0]) % 12 === lire(m[1]).pc) return "un leurre est aussi juste";
-    return null;
+    return "énoncé inconnu";
   }
-  if (fid.startsWith("octaves")) { m = /case (\d+)/.exec(q.q); return bonne === `Case ${+m[1] + 2}` ? null : `octave de case ${m[1]} ≠ ${bonne}`; }
   if (fid === "tons-demi-tons") {
     m = /est (un ton|un demi-ton) (au-dessus de|en dessous de) (\S+) \?/.exec(q.q);
     const d = lire(m[3]), pas = m[1] === "un ton" ? 2 : 1, sens = m[2].startsWith("au") ? 1 : -1, n = lire(bonne);
@@ -125,10 +175,6 @@ function verifier(fid, niv, q) {
     if (!pasOk) return "subdivision incohérente";
     if (niv < 3 && q.audio.attaques.some(i => i >= 8)) return "attaque hors mesure";
     return null;
-  }
-  if (fid === "oreille-manche") {
-    const [a1, a2] = q.audio.notes.map(midi);
-    return a1 === 40 && bonne === `Case ${a2 - a1}` ? null : `écart ${a2 - a1} ≠ ${bonne}`;
   }
   if (fid === "oreille-fonctions") {
     const [I, X] = q.audio.accords.map(acc => acc.map(midi));
@@ -227,7 +273,8 @@ test("toutes les questions générées sont justes (oracle indépendant, 400 par
   for (const f of FAMILLES) for (const niv of [1, 2, 3]) for (let i = 0; i < 400; i++) {
     const q = genererQuestion(f, niv, r);
     assert.ok(q, `${f.id} niveau ${niv} : aucune question produite`);
-    assert.ok(q.o.length >= 2 && q.o.length <= 4, `${f.id} : ${q.o.length} options`); assert.equal(new Set(q.o).size, q.o.length, `${f.id} : options en double`);
+    if (q.manche) assert.equal(defautManche(q.manche), null, `${f.id} : ${defautManche(q.manche)}`);
+    else assert.ok(q.o.length >= 2 && q.o.length <= 4, `${f.id} : ${q.o.length} options`); assert.equal(new Set(q.o).size, q.o.length, `${f.id} : options en double`);
     if (f.ecoute) assert.ok(q.audio && q.ecoute, `${f.id} : question d'écoute sans description audio`); else assert.ok(!q.audio, `${f.id} : audio inattendu`);
     const raison = verifier(f.id, niv, q); total++;
     if (raison) erreurs.push(`${f.id} niv.${niv} — ${raison} | ${q.q} → ${q.o.join(" / ")}`);
@@ -238,7 +285,7 @@ test("toutes les questions générées sont justes (oracle indépendant, 400 par
 test("aucun leurre n'a le même son que la bonne réponse (il serait juste lui aussi)", () => {
   const r = rng(7);
   for (const f of FAMILLES) for (const niv of [1, 2, 3]) for (let i = 0; i < 150; i++) {
-    const q = genererQuestion(f, niv, r), b = lire(q.o[q.a]); if (!b) continue;
+    const q = genererQuestion(f, niv, r), b = q.manche ? null : lire(q.o[q.a]); if (!b) continue;
     for (const o of q.o) if (o !== q.o[q.a]) { const x = lire(o); if (x) assert.notEqual(x.pc, b.pc, `${f.id} : ${o} sonne comme ${q.o[q.a]}`); }
   }
 });

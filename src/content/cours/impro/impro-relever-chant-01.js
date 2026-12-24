@@ -52,7 +52,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-impro-73",courseId:"impro",lessonId:"impro-relever-chant-01",lvl:3,q:"Une phrase fait 3, 2, 1, en La majeur. Tu la joues avec le 1 en case 5 de la corde 6. Où commence-t-elle ?",o:["Corde 5, case 4", "Corde 5, case 5", "Corde 6, case 9", "Corde 4, case 4"],a:0,exp:"Le 3 de La est Do#. Il est en case 4 de la corde 5. La case 9 de la corde 6 existe aussi, mais elle sort de la position.",xp:40},
+  {id:"q-impro-73",courseId:"impro",lessonId:"impro-relever-chant-01",lvl:3,q:"Une phrase fait 3, 2, 1, en La majeur. Tu la joues avec le 1 en case 5 de la corde 6, sans quitter la position. Où commence-t-elle ?",o:["Corde 5, case 4", "Corde 5, case 5", "Corde 6, case 9", "Corde 4, case 4"],a:0,exp:"Le 3 de La est Do#. Il est en case 4 de la corde 5. La case 9 de la corde 6 existe aussi, mais elle sort de la position.",xp:40},
   {id:"q-impro-74",courseId:"impro",lessonId:"impro-relever-chant-01",lvl:1,q:"Tes notes sont justes, et pourtant personne ne reconnaît l'air. Que vérifies-tu en premier ?",o:["La tonalité choisie", "Le son de la guitare", "La position sur le manche", "La durée des notes et les silences"],a:3,exp:"Une mélodie se reconnaît d'abord à son rythme. Réécoute les notes tenues et les respirations du chant.",xp:30},
   {id:"q-impro-75",courseId:"impro",lessonId:"impro-relever-chant-01",lvl:2,q:"Où couper une mélodie de chant pour la relever ?",o:["Toutes les quatre notes", "Là où la voix respire", "À chaque changement d'accord", "Au milieu de chaque mesure"],a:1,exp:"Une respiration, une phrase. Elle a un début et une fin : ta mémoire la garde beaucoup mieux.",xp:35},
 ];

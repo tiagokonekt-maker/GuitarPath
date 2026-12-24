@@ -44,7 +44,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-neck-52",courseId:"neck",lessonId:"neck-04b",lvl:3,q:"Tu joues Bb en forme de G. Où tombe la fondamentale de la corde 6 ?",o:["Case 3", "Case 8", "Case 6", "Case 1"],a:2,exp:"Si♭ est en case 6 de la corde 6. L'accord s'écrit 6-5-3-3-3-6 : le G ouvert, trois cases plus haut.",xp:40},
+  {id:"q-neck-52",courseId:"neck",lessonId:"neck-04b",lvl:3,q:"Tu joues Bb en forme de G. Où tombe la fondamentale de la corde 6 ?",o:["Case 3", "Case 8", "Case 6", "Case 1"],a:2,manche:{cibles:[[6,6]]},exp:"Si♭ est en case 6 de la corde 6. L'accord s'écrit 6-5-3-3-3-6 : le G ouvert, trois cases plus haut.",xp:40},
   {id:"q-neck-53",courseId:"neck",lessonId:"neck-04b",lvl:3,q:"Et F, avec cette petite forme sur quatre cordes : où est la fondamentale ?",o:["Corde 4, case 3", "Corde 4, case 5", "Corde 3, case 3", "Corde 5, case 8"],a:0,exp:"Fa est trois demi-tons au-dessus de Ré : corde 4, case 3. L'accord devient x-x-3-5-6-5.",xp:40},
   {id:"q-neck-13",courseId:"neck",lessonId:"neck-04b",lvl:2,q:"Quelle forme du CAGED a sa fondamentale la plus grave sur la corde 4 ?",o:["La forme D","La forme A","La forme E","La forme G"],a:0,exp:"Comme le D ouvert (xx0232), la forme D part de la corde 4. Les formes C et A ont leur fondamentale grave sur la corde 5, les formes G et E sur la corde 6.",xp:40},
   {id:"q-neck-54",courseId:"neck",lessonId:"neck-04b",lvl:3,q:"Tu joues C en forme de A, case 3, et tu veux monter d'une seule forme. Quelle note commune te sert de charnière ?",o:["Mi, corde 2 case 5", "Do, corde 5 case 3", "Sol, corde 4 case 5", "Do, corde 3 case 5"],a:3,exp:"Après A vient G. Les deux formes contiennent Do en case 5 de la corde 3 : c'est de là que tu pivotes.",xp:40},

@@ -47,6 +47,6 @@ export default {
 
 export const quiz = [
   {id:"q-neck-55",courseId:"neck",lessonId:"neck-caged-02",lvl:3,q:"Tu pars du A ouvert et tu montes. Dans quel ordre viennent les formes suivantes ?",o:["E, D, C, G", "C, D, E, G", "G, E, D, C", "D, C, G, E"],a:2,exp:"Le mot tourne en boucle : après A viennent G, E, D, puis C, et de nouveau A en case 12.",xp:40},
-  {id:"q-neck-56",courseId:"neck",lessonId:"neck-caged-02",lvl:3,q:"Tu joues E en forme de C. Où se place la fondamentale, corde 5 ?",o:["Case 3", "Case 7", "Case 5", "Case 12"],a:1,exp:"Mi est en case 7 de la corde 5. La forme de C monte de quatre cases : x-7-6-4-5-4.",xp:40},
+  {id:"q-neck-56",courseId:"neck",lessonId:"neck-caged-02",lvl:3,q:"Tu joues E en forme de C. Où se place la fondamentale, corde 5 ?",o:["Case 3", "Case 7", "Case 5", "Case 12"],a:1,manche:{cibles:[[5,7]]},exp:"Mi est en case 7 de la corde 5. La forme de C monte de quatre cases : x-7-6-4-5-4.",xp:40},
   {id:"q-neck-57",courseId:"neck",lessonId:"neck-caged-02",lvl:3,q:"Un accord a sa fondamentale en case 7 de la corde 6, en barré forme de E. Quelle forme trouves-tu juste au-dessus ?",o:["La forme D, fondamentale en case 9 de la corde 4", "La forme A, fondamentale en case 7 de la corde 5", "La forme G, fondamentale en case 7 de la corde 6", "La forme C, fondamentale en case 14 de la corde 5"],a:0,exp:"C'est un B. Après E vient D : la fondamentale passe sur la corde 4, en case 9.",xp:40},
 ];

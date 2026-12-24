@@ -67,8 +67,8 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-neck-21",courseId:"neck",lessonId:"neck-c2-04",lvl:2,q:"Sur la corde 3 (Sol), à quelle case trouve-t-on la note Si ?",o:["Case 7","Case 5","Case 2","Case 4"],a:3,exp:"De Sol à Si, il y a 4 demi-tons : Si arrive dès la case 4, alors qu'il est en case 7 sur les cordes de Mi. C'est le même Si que la corde 2 à vide.",xp:35},
-  {id:"q-neck-21-app",courseId:"neck",lessonId:"neck-c2-04",lvl:2,q:"Sur la corde 3 (Sol), à quelle case trouve-t-on la note Do ?",o:["Case 8","Case 5","Case 3","Case 6"],a:1,exp:"Si est en case 4 sur la corde 3, et Si-Do n'est qu'un demi-ton : Do arrive juste après, case 5. La case 8, c'est Do sur les cordes de Mi.",xp:30},
+  {id:"q-neck-21",courseId:"neck",lessonId:"neck-c2-04",lvl:2,q:"Sur la corde 3 (Sol), à quelle case trouve-t-on la note Si ?",o:["Case 7","Case 5","Case 2","Case 4"],a:3,manche:{cibles:[[3,4]]},exp:"De Sol à Si, il y a 4 demi-tons : Si arrive dès la case 4, alors qu'il est en case 7 sur les cordes de Mi. C'est le même Si que la corde 2 à vide.",xp:35},
+  {id:"q-neck-21-app",courseId:"neck",lessonId:"neck-c2-04",lvl:2,q:"Sur la corde 3 (Sol), à quelle case trouve-t-on la note Do ?",o:["Case 8","Case 5","Case 3","Case 6"],a:1,manche:{cibles:[[3,5]]},exp:"Si est en case 4 sur la corde 3, et Si-Do n'est qu'un demi-ton : Do arrive juste après, case 5. La case 8, c'est Do sur les cordes de Mi.",xp:30},
   {id:"q-neck-22",courseId:"neck",lessonId:"neck-c2-04",lvl:2,q:"Sur la corde 3 (Sol), quelle note trouve-t-on à la case 5 ?",o:["Do","Ré","La","Si"],a:0,exp:"Case 0 Sol, 2 La, 4 Si, 5 Do : le demi-ton Si-Do tombe entre les cases 4 et 5, exactement comme sur les autres cordes.",xp:35},
   {id:"q-neck-45",courseId:"neck",lessonId:"neck-c2-04",lvl:1,q:"Sur la corde 3, quelle note joues-tu à la case 9 ?",o:["Mi","Ré","Fa","Do#"],a:0,exp:"Corde 3 : Sol (0), La (2), Si (4), Do (5), Ré (7), Mi (9). Le demi-ton Mi-Fa tombe entre les cases 9 et 10.",xp:30},
 ];

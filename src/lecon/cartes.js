@@ -54,7 +54,7 @@ export function resoudreQuestion(carte, quizParId) {
   if (carte.quizId) {
     const src = quizParId?.get ? quizParId.get(carte.quizId) : quizParId?.[carte.quizId];
     if (!src || !Array.isArray(src.o)) return null;
-    return { quizId: carte.quizId, q: src.q, o: src.o, a: src.a, exp: src.exp };
+    return { quizId: carte.quizId, q: src.q, o: src.o, a: src.a, exp: src.exp, ...(src.manche ? { manche: src.manche } : {}) };
   }
   if (typeof carte.q !== "string" || !Array.isArray(carte.o)) return null;
   return { quizId: null, q: carte.q, o: carte.o, a: carte.a, exp: carte.exp, ...(carte.audio ? { audio: carte.audio } : {}) };

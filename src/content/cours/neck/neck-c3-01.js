@@ -71,7 +71,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-neck-32",courseId:"neck",lessonId:"neck-c3-01",lvl:1,q:"Tu cherches La sur la corde 4. Il est case 5 sur la corde 6 : où le trouves-tu ?",o:["Case 5","Case 9","Case 7","Case 3"],a:2,exp:"Pattern c6 → c4 : deux cases plus loin. La, corde 6 case 5 → corde 4 case 7.",xp:30},
+  {id:"q-neck-32",courseId:"neck",lessonId:"neck-c3-01",lvl:1,q:"Tu cherches La sur la corde 4. Il est case 5 sur la corde 6 : où le trouves-tu ?",o:["Case 5","Case 9","Case 7","Case 3"],a:2,manche:{cibles:[[4,7]],depart:[[6,5]]},exp:"Pattern c6 → c4 : deux cases plus loin. La, corde 6 case 5 → corde 4 case 7.",xp:30},
   {id:"q-neck-33",courseId:"neck",lessonId:"neck-c3-01",lvl:1,q:"Quelle forme dessine le pattern d'octave c6 → c4 sur le manche ?",o:["Une ligne droite verticale","Un carré de quatre cases","Une diagonale de trois cordes","Un « L » à l'envers"],a:3,exp:"Une corde sautée, deux cases plus loin : une forme en « L » à l'envers, qui se déplace telle quelle sur tout le manche.",xp:30},
   {id:"q-neck-34",courseId:"neck",lessonId:"neck-c3-01",lvl:2,q:"À quoi ce pattern sert-il souvent en jeu ?",o:["Jouer une mélodie en octaves doublées","Accorder la corde 4 à l'oreille","Trouver rapidement les accords barrés en forme de A","Éviter les notes à vide dans un riff"],a:0,exp:"Deux notes à une octave d'écart, jouées ensemble : la technique des octaves, popularisée à la guitare par Wes Montgomery.",xp:40},
 ];

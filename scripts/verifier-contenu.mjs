@@ -18,6 +18,7 @@ import { LESSON_XP } from "../src/store/xp.js";
 import { GROPI_CATALOGUE } from "../src/store/gropiCatalogue.js";
 import { validerCartes, texteDeCarte, controlerQuestionsCadeaux } from "../src/lecon/cartes.js";
 import { controlerNotation } from "./notation.mjs";
+import { defautManche } from "../src/store/reponseManche.js";
 import { MORCEAUX } from "../src/morceaux/catalogue.js";
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -84,6 +85,7 @@ for (const q of QUIZ) {
   if (bonne.length > 6 && String(q.q || "").toLowerCase().includes(bonne)) {
     ko(`${q.id} : la bonne réponse apparaît dans l'énoncé`);
   }
+  if (q.manche !== undefined && defautManche(q.manche)) ko(`${q.id} : réponse sur le manche — ${defautManche(q.manche)}`);
   if (!q.exp) ko(`${q.id} : pas d'explication`);
   if (!(q.xp > 0)) ko(`${q.id} : xp manquant ou nul`);
 }

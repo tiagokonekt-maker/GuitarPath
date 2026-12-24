@@ -69,7 +69,7 @@ export default {
 };
 
 export const quiz = [
-  {id:"q-scales-71",courseId:"scales",lessonId:"scales-majeure-02",lvl:2,q:"En position 2 de Do majeur, où se trouve le Do une octave au-dessus de la fondamentale ?",o:["Corde 3, case 4","Corde 2, case 1","Corde 1, case 3","Corde 4, case 5"],a:1,exp:"La fondamentale est corde 5, case 3. Son octave tombe sur la corde 2, case 1 : le Do de ton accord ouvert.",xp:30},
+  {id:"q-scales-71",courseId:"scales",lessonId:"scales-majeure-02",lvl:2,q:"En position 2 de Do majeur, où se trouve le Do une octave au-dessus de la fondamentale ?",o:["Corde 3, case 4","Corde 2, case 1","Corde 1, case 3","Corde 4, case 5"],a:1,manche:{cibles:[[2,1]],depart:[[5,3]]},exp:"La fondamentale est corde 5, case 3. Son octave tombe sur la corde 2, case 1 : le Do de ton accord ouvert.",xp:30},
   {id:"q-scales-72",courseId:"scales",lessonId:"scales-majeure-02",lvl:2,q:"Tu places la position 2 avec la fondamentale en case 7 de la corde 5. Quelle gamme joues-tu ?",o:["Mi majeur","Ré majeur","Fa majeur","Si majeur"],a:0,exp:"La corde 5 en case 7 donne Mi : la forme entière devient Mi majeur.",xp:30},
-  {id:"q-scales-73",courseId:"scales",lessonId:"scales-majeure-02",lvl:3,q:"Tu joues Ré majeur en position 2, fondamentale en case 5 de la corde 5. Où est la fondamentale de la position 1, dans la même gamme ?",o:["Corde 6, case 5","Corde 6, case 12","Corde 6, case 7","Corde 6, case 10"],a:3,exp:"Ré se trouve en case 10 de la corde 6. En Do, l'écart était le même : case 3, puis case 8.",xp:35},
+  {id:"q-scales-73",courseId:"scales",lessonId:"scales-majeure-02",lvl:3,q:"Tu joues Ré majeur en position 2, fondamentale en case 5 de la corde 5. Où est la fondamentale de la position 1, dans la même gamme ?",o:["Corde 6, case 5","Corde 6, case 12","Corde 6, case 7","Corde 6, case 10"],a:3,manche:{cibles:[[6,10]],depart:[[5,5]]},exp:"Ré se trouve en case 10 de la corde 6. En Do, l'écart était le même : case 3, puis case 8.",xp:35},
 ];

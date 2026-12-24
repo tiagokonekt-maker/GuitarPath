@@ -189,6 +189,17 @@ reste (un test échoue s'ils sont périmés et affiche la commande).
 
 ## Questions de quiz
 
+Quand la réponse est une case, ajoute `manche` : on la touche sur le manche au
+lieu de choisir « Case 7 ». Les options `o` et `a` restent (elles servent au
+test de niveau et à la correction).
+
+```js
+manche: { cibles: [[5, 3]], depart: [[6, 8]] }   // [corde, case] ; 0 = à vide
+```
+
+`cibles` liste toutes les cases justes, `depart` les notes déjà posées. Cases 0
+à 12 seulement. Détail : `src/store/reponseManche.js`.
+
 Format compact, une question par ligne :
 `{ id, courseId, lessonId, lvl, q, o: [choix…], a: index de la bonne réponse, exp, xp }`.
 `courseId` est le module **évalué** par la question, qui peut différer du

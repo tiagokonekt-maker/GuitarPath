@@ -24,6 +24,7 @@ import { jouerEcoute, stopAll, unlockAudio } from "../audioEngine.js";
 // fragilité — si un écran se rendait avant l'injection, le composant valait
 // null. Un contexte React rend l'ordre de rendu sans importance.
 import { useRenderers } from "../renderers.jsx";
+import { ReponseManche } from "../fretboard/ReponseManche.jsx";
 
 const LETTRES = ["A", "B", "C", "D"];
 
@@ -274,7 +275,7 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
       <CarteQuestion cle={idx} carteRef={carteRef} tone={ton} reste={questions.length - 1 - idx} question={q.q} eyebrow={
         <span style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           <Tag solid tone={ton} style={{ padding: "5px 11px" }}>
-            {q.genere ? `${q.famille} · niveau ${q.niveauFamille}/3` : `${isFret ? "Manche" : "QCM"} · Niv. ${q.lvl}`}
+            {q.genere ? `${q.famille} · niveau ${q.niveauFamille}/3` : `${isFret || q.manche ? "Manche" : "QCM"} · Niv. ${q.lvl}`}
           </Tag>
           {q.genere && <span style={{ fontWeight: 600 }}>{q.libelleNiveau}</span>}
         </span>
@@ -295,7 +296,7 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
             {ecoutee ? "Réécouter" : "Écouter"}
           </Button>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 4 }}>
-            <span style={{ fontSize: 12, color: C.text3 }}>{attendEcoute ? "Écoute d'abord, puis choisis." : "Tu peux réécouter autant que tu veux."}</span>
+            <span style={{ fontSize: 12, color: C.text3 }}>{attendEcoute ? `Écoute d'abord, puis ${q.manche ? "touche" : "choisis"}.` : "Tu peux réécouter autant que tu veux."}</span>
             {!answered && (
               <Button variant="ghost" tone="neutral" size="sm" onClick={passerSansSon} style={{ padding: "0 4px", minHeight: 44, color: C.text2 }}>
                 Pas de son maintenant
@@ -308,7 +309,9 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
       {/* QCM */}
       {!isFret && (
         <>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {q.manche
+            ? <ReponseManche key={idx} question={q} repondu={answered} attend={attendEcoute} onRepondre={choose} />
+            : <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {q.o.map((opt, i) => (
               <AnswerOption key={i} etat={etatDe(i)} marker={LETTRES[i]} locked={answered}
                 disabled={attendEcoute} aria-label={q.grilles ? opt : undefined}
@@ -319,7 +322,7 @@ export function ReviewSession({ questions, state, dispatch, onDone }) {
                   : opt}
               </AnswerOption>
             ))}
-          </div>
+          </div>}
 
           {answered && retour(q.exp || q.x, suiviFamille && (
             <div role="status" style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12, lineHeight: 1.45, color: C.text2, background: C.surface, border: `2px solid ${C.border}`, borderRadius: R.md, padding: "10px 12px" }}>

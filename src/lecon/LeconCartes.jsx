@@ -38,6 +38,7 @@ import {
 import { todayStr } from "../store/state.js";
 import { etatSemaine, serieVisible } from "../store/serie.js";
 import { MorceauxLies } from "./MorceauxLies.jsx";
+import { ReponseManche } from "../fretboard/ReponseManche.jsx";
 
 const stockage = () => { try { return typeof window !== "undefined" ? window.localStorage : null; } catch { return null; } };
 
@@ -382,7 +383,8 @@ function QuestionCarte({ question, choix, onChoisir }) {
           )}
         </div>
       )}
-      <div role="group" aria-label="Choix de réponse" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      {question.manche && <ReponseManche question={question} repondu={repondue} basLibre={92} onRepondre={onChoisir} />}
+      {!question.manche && <div role="group" aria-label="Choix de réponse" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {question.o.map((o, i) => {
           const bonne = i === question.a, choisie = i === choix;
           const etat = !repondue ? "idle" : bonne ? "correct" : choisie ? "wrong" : "muted";
@@ -394,7 +396,7 @@ function QuestionCarte({ question, choix, onChoisir }) {
             </AnswerOption>
           );
         })}
-      </div>
+      </div>}
       {/* Zone d'annonce toujours présente : le retour y est lu dès qu'il arrive. */}
       <div ref={retourRef} role="status" aria-live="polite">
         {ev && (

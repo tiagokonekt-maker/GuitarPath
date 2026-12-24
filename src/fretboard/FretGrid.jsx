@@ -105,6 +105,8 @@ const VARIANTES = {
  * interactive    : cases activables (souris, tactile, clavier)
  * onCellClick    : (corde, case) => void
  * isCellSelected : (corde, case) => boolean — expose aria-selected (optionnel)
+ * sillet         : trait épais avant la première case (false quand la fenêtre
+ *                  commence plus haut que la case 1)
  * ariaLabel      : résumé du manche (lu en entier en mode non interactif)
  * nomNote        : (note interne) => nom lu — orthographié selon la tonalité
  *                  quand l'appelant en connaît une (défaut : noteToFr, dièses)
@@ -122,6 +124,7 @@ export function FretGrid({
   onCellClick,
   isCellSelected,
   ariaLabel = "Manche de guitare",
+  sillet = true,
   nomNote = noteToFr,
 }) {
   const C = useC();
@@ -294,8 +297,8 @@ export function FretGrid({
               <div style={{
                 position: "absolute",
                 left: 0, top: 0, bottom: 0,
-                width: fi === 0 ? V.sillet : V.filet,
-                background: fi === 0 ? C.text : C.border,
+                width: fi === 0 && sillet ? V.sillet : V.filet,
+                background: fi === 0 && sillet ? C.text : C.border,
               }} />
               {ligneCorde(s, { zIndex: 0 })}
               <div style={{ position: "relative", zIndex: 2 }}>{renderCell(s, f)}</div>

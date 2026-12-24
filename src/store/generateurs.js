@@ -23,6 +23,7 @@
 // Lettres, demi-tons naturels et noms chromatiques : définis une seule fois
 // dans music/notes.js (partagés avec le manche, la Jam, la boîte à outils).
 import { LETTRES_FR, LETTRES_EN, NATUREL, NOTES_DIESES_FR, NOTES_DIESES_EN } from "../music/notes.js";
+import { casesDeLaNote, defautManche, midiCase, toneCase } from "./reponseManche.js";
 import { INTERVALLES as INTERVALLES_OREILLE, QUALITES as QUALITES_OREILLE, PROGRESSIONS, NIVEAUX_DICTEE, voicingAccord, tirerDictee, tirerProgression, romainDe, formatSuite, toniquesPour, libelleNomsSuite, nomTonique, correctionSuite } from "./oreille.js";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -98,6 +99,7 @@ const estNaturelle = (corde, cas) => !noteManche(corde, cas).includes("#");
 // ─────────────────────────────────────────────────────────────────────────
 const choisir = (rng, arr) => arr[Math.floor(rng() * arr.length)];
 function melanger(rng, arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const entre = (rng, a, b) => a + Math.floor(rng() * (b - a + 1));
 const RARES = new Set(["Mi#", "Si#", "Fab", "Dob"]);
 /** Classe de hauteur d'un nom de note FR (null si ce n'est pas une note). */
 function pcDeNom(n) {
@@ -125,7 +127,12 @@ const liste = (notes) => notes.map(nom).join(" - ");
 // FAMILLES
 // Chaque famille : { id, titre, module, lecon (prérequis), niveaux: [libellé
 // par niveau], generer(niveau, rng) → { q, o, a, exp } | null }
+// Une question qui se répond en touchant la case renvoie `manche` au lieu
+// d'options (voir store/reponseManche.js).
 // ─────────────────────────────────────────────────────────────────────────
+/** Question sans options : la réponse est une case (ou une suite de cases) du manche. */
+const surLeManche = (manche) => ({ o: [], a: 0, manche });
+
 /**
  * Explication « méthode » : le chemin par les notes naturelles, depuis la
  * corde à vide (cases 0-7) ou depuis la case 12, l'octave (cases 8-12) —
@@ -153,13 +160,12 @@ function familleCorde(corde, lecon, suffixeId) {
       const cases = []; for (let c = a; c <= b; c++) if (!nat || estNaturelle(corde, c)) cases.push(c);
       const cas = choisir(rng, cases), bonne = noteManche(corde, cas);
       const chemin = cheminManche(corde, cas);
-      // Retrouver une case (niveau 2+) ou nommer une note
-      if (niv >= 2 && rng() < 0.5) {
-        const positions = cases.filter(c => noteManche(corde, c) === bonne);
-        if (positions.length === 1) {
-          const r = qcm(rng, `Case ${cas}`, [cas - 1, cas + 1, cas + 2, cas - 2, cas + 3, cas + 5].filter(c => c >= 0 && c <= 12 && noteManche(corde, c) !== bonne).map(c => `Case ${c}`));
-          if (r) return { q: `Sur la corde ${corde} (${NOM_CORDE[corde]}), à quelle case se trouve ${bonne} ?`, ...r, exp: chemin };
-        }
+      // Trouver la case d'une note, sur le manche : c'est ce geste qui sert
+      // quand on joue. Nommer la note d'une case reste demandé, moins souvent.
+      if (rng() < 0.65) {
+        const positions = casesDeLaNote((CORDE_MIDI[corde] + cas) % 12, [0, b], [corde]);
+        return { q: `Sur la corde ${corde} (${NOM_CORDE[corde]}), touche ${bonne}.`,
+          ...surLeManche({ cibles: positions, fenetre: [0, b] }), exp: chemin };
       }
       const voisins = [cas - 2, cas - 1, cas + 1, cas + 2, cas + 3].filter(c => c >= 0 && c <= 13).map(c => noteManche(corde, c))
         .filter(n => !nat || !n.includes("#"));
@@ -170,18 +176,55 @@ function familleCorde(corde, lecon, suffixeId) {
 }
 
 function familleOctave(depart, arrivee, lecon, id) {
+  // +2 cases, ou +3 quand on franchit l'écart plus petit entre les cordes 3 et 2.
+  const ecart = CORDE_MIDI[depart] + 12 - CORDE_MIDI[arrivee], derniere = 12 - ecart;
   return {
     id, module: "neck", lecon, titre: `Octaves : corde ${depart} → corde ${arrivee}`,
-    niveaux: ["cases 1 à 7", "cases 1 à 10", "cases 1 à 10, en partant de la note"],
+    niveaux: ["cases 1 à 7, la note est montrée", `cases 1 à ${derniere}, la note est montrée`, `cases 1 à ${derniere}, à toi de trouver la note`],
     generer(niv, rng) {
-      const max = niv === 1 ? 7 : 10, cas = 1 + Math.floor(rng() * max), note = noteManche(depart, cas), bonne = `Case ${cas + 2}`;
-      const r = qcm(rng, bonne, [cas, cas + 1, cas + 3, cas - 2, cas + 5, cas - 1].filter(c => c >= 0 && c <= 12).map(c => `Case ${c}`));
-      const q = niv === 3 ? `Tu joues ${note} sur la corde ${depart}, case ${cas}. Sur quelle case de la corde ${arrivee} est son octave ?`
-                          : `Corde ${depart}, case ${cas}. Où est l'octave, sur la corde ${arrivee} ?`;
-      return r && { q, ...r, exp: `Pattern corde ${depart} → corde ${arrivee} : deux cordes plus haut, deux cases plus loin. Case ${cas} → case ${cas + 2} (${note}).` };
+      const max = niv === 1 ? 7 : derniere, cas = entre(rng, 1, max), note = noteManche(depart, cas);
+      const cible = [arrivee, cas + ecart];
+      const q = niv === 3 ? `Trouve ${note} sur la corde ${depart}, puis touche son octave sur la corde ${arrivee}.`
+                          : `Voici ${note}, corde ${depart}. Touche son octave sur la corde ${arrivee}.`;
+      return { q, ...surLeManche(niv === 3 ? { cibles: [cible], fenetre: [0, 12] } : { cibles: [cible], depart: [[depart, cas]] }),
+        exp: `De la corde ${depart} à la corde ${arrivee} : ${ecart === 2 ? "deux" : "trois"} cases plus loin${ecart === 3 ? ", car les cordes 3 et 2 sont plus proches" : ""}. Case ${cas} → case ${cas + ecart} (${note}).` };
     },
   };
 }
+
+/**
+ * Les intervalles vus DEPUIS une note posée sur le manche : c'est ainsi qu'on
+ * vise la tierce ou la quinte d'un accord en improvisant. Toutes les cases
+ * justes de la fenêtre sont acceptées, puis montrées à la correction.
+ */
+const familleIntervallesManche = {
+  id: "intervalles-manche", module: "neck", lecon: "neck-03", titre: "Intervalles sur le manche",
+  niveaux: ["quarte, quinte et tierce majeure", "avec la tierce mineure et la septième mineure", "avec les sixtes et la septième majeure, 12 fondamentales"],
+  generer(niv, rng) {
+    const cles = { 1: ["quarte", "quinte", "tierce_maj"], 2: ["quarte", "quinte", "tierce_maj", "tierce_min", "septieme_min"],
+      3: ["quarte", "quinte", "tierce_maj", "tierce_min", "septieme_min", "sixte_min", "sixte_maj", "septieme_maj"] }[niv];
+    const [nomI, num, dt] = INTERVALLES[choisir(rng, cles)];
+    const r = choisir(rng, RACINES[niv]), c = intervalle(r, num, dt);
+    if (!simple(c) || RARES.has(nom(c))) return null;
+    const corde = choisir(rng, niv === 1 ? [6, 5] : [6, 5, 4]);
+    const places = casesDeLaNote(pc(r), [2, 9], [corde]);
+    if (!places.length) return null;
+    const depart = choisir(rng, places);
+    const debut = Math.max(1, Math.min(6, depart[1] - entre(rng, 1, 4)));
+    const fenetre = [debut, debut + 6];
+    const cibles = casesDeLaNote(pc(c), fenetre);
+    // La plus proche au-dessus de la note de départ : c'est la forme à retenir.
+    const auDessus = cibles.filter(p => midiCase(p) - midiCase(depart) === dt)
+      .sort((x, y) => (Math.abs(x[0] - corde) - Math.abs(y[0] - corde)) || (Math.abs(x[1] - depart[1]) - Math.abs(y[1] - depart[1])));
+    const forme = auDessus.find(p => p[0] !== corde) || auDessus[0];
+    if (!forme) return null;
+    const d = forme[1] - depart[1], sauts = corde - forme[0];
+    const geste = `${sauts === 0 ? "même corde" : sauts === 1 ? "corde voisine" : `${sauts} cordes plus haut`}, ${d === 0 ? "même case" : `${Math.abs(d)} case${Math.abs(d) > 1 ? "s" : ""} ${d > 0 ? "plus loin" : "en arrière"}`}`;
+    return { q: `Voici ${nom(r)}. Touche sa ${nomI}, n'importe où.`,
+      ...surLeManche({ cibles, depart: [depart], fenetre, noms: { [pc(r)]: nom(r), [pc(c)]: nom(c) } }),
+      exp: `La ${nomI} de ${nom(r)} est ${nom(c)} (${dt} demi-tons). La forme à retenir : ${geste} (corde ${forme[0]}, case ${forme[1]}).` };
+  },
+};
 
 /**
  * Voisin à un ton ou un demi-ton, orthographié comme dans les leçons :
@@ -390,7 +433,6 @@ function familleMode(nomMode, lecon, num, dt, descr) {
 const NOMS_TONE = NOTES_DIESES_EN;
 export const midiVersTone = (m) => `${NOMS_TONE[m % 12]}${Math.floor(m / 12) - 1}`;
 const nomMidi = (m) => NOMS_PC[m % 12];
-const entre = (rng, a, b) => a + Math.floor(rng() * (b - a + 1));
 
 const familleHauteur = {
   id: "oreille-hauteur", module: "scales", lecon: "scales-c1-03", titre: "Oreille : hauteur, ton, demi-ton", ecoute: true,
@@ -583,10 +625,44 @@ const familleOreilleManche = {
     const nb = niv === 1 ? 3 : 4;
     const autres = melanger(rng, leurres.filter(c => c !== cas)).slice(0, nb - 1);
     if (autres.length < nb - 1) return null;
-    const o = melanger(rng, [cas, ...autres]).map(c => `Case ${c}`);
-    return { q: "Tu entends la corde 6 à vide, puis une note de la même corde. À quelle case est-elle ?", o, a: o.indexOf(`Case ${cas}`),
+    return { q: "Tu entends la corde 6 à vide, puis une note de la même corde. Touche-la.",
+      ...surLeManche({ cibles: [[6, cas]], depart: [[6, 0]], choix: [cas, ...autres].sort((a, b) => a - b).map(c => [6, c]), fenetre: [0, Math.max(cas, ...autres) > 7 ? 12 : 7] }),
       audio: { type: "intervalle", notes: [midiVersTone(40), midiVersTone(40 + cas)], mode: "ascending" },
       exp: `La corde à vide sonne Mi. La note entendue est ${noteManche(6, cas)}, ${cas} demi-tons plus haut : case ${cas}.${cas === 12 ? " C'est l'octave : la même note, plus aiguë." : ""}` };
+  },
+};
+
+/**
+ * Rejouer une phrase entendue, note après note, dans la position 1 de la
+ * pentatonique : relever à l'oreille, sans tablature. La tonique est déjà
+ * posée ; seules les notes de la position sont proposées.
+ */
+const PENTA_POSITION_1 = [[6, 0], [6, 3], [5, 0], [5, 2], [4, 0], [4, 2], [3, 0], [3, 2], [2, 0], [2, 3], [1, 0], [1, 3]];
+const famillePhrase = {
+  id: "oreille-phrase", module: "scales", lecon: "scales-c3-02", titre: "Oreille : rejouer une phrase", ecoute: true,
+  niveaux: ["2 notes à trouver, en La, sans saut", "3 notes à trouver, en La", "4 notes à trouver, dans d'autres tonalités"],
+  generer(niv, rng) {
+    // Tonalités dont la position 1 tient entre les cases 1 et 12.
+    const r = niv === 3 ? choisir(rng, [N(3, 1), N(4), N(5), N(6), N(0)]) : N(5);
+    const p = pentaMineure(r);
+    if (!p.every(simple)) return null;
+    const barre = casesDeLaNote(pc(r), [1, 9], [6])[0][1];
+    const position = PENTA_POSITION_1.map(([c, f]) => [c, barre + f]);
+    const debut = choisir(rng, niv === 1 ? [5, 10] : [0, 5, 10]);   // les trois toniques de la position
+    const nb = niv + 1, saut = niv === 1 ? 1 : 2, rangs = [debut];
+    while (rangs.length <= nb) {
+      const ici = rangs.at(-1);
+      const possibles = [];
+      for (let k = Math.max(0, ici - saut); k <= Math.min(position.length - 1, ici + saut); k++) if (k !== ici) possibles.push(k);
+      rangs.push(choisir(rng, possibles));
+    }
+    const phrase = rangs.map(k => position[k]);
+    const noms = Object.fromEntries(p.map(n => [pc(n), nom(n)]));
+    const dire = ([c, f]) => `${noms[midiCase([c, f]) % 12]} (corde ${c}, case ${f})`;
+    return { q: `La phrase part de ${nom(r)}. Écoute, puis touche les ${nb} notes suivantes.`,
+      ...surLeManche({ suite: phrase.slice(1), depart: [phrase[0]], choix: position, fenetre: [Math.max(1, barre - 2), Math.max(1, barre - 2) + 6], noms }),
+      audio: { type: "melodie", notes: phrase.map(toneCase) },
+      exp: `La phrase : ${phrase.map(dire).join(" → ")}.` };
   },
 };
 
@@ -721,6 +797,9 @@ export const FAMILLES = [
   familleIntervalles("intervalles-complets", "scales-c1-06", "Intervalles : sixte et septième", ["sixte_min", "sixte_maj", "septieme_min", "septieme_maj"]),
   familleOctave(6, 4, "neck-c3-01", "octaves-6-4"),
   familleOctave(5, 3, "neck-c3-02", "octaves-5-3"),
+  familleOctave(4, 2, "neck-c3-03", "octaves-4-2"),
+  familleOctave(3, 1, "neck-c3-03", "octaves-3-1"),
+  familleIntervallesManche,
   familleDegres,
   familleTriades,
   familleArmures,
@@ -739,6 +818,7 @@ export const FAMILLES = [
   familleDictee,
   familleBinaire,
   familleOreilleManche,
+  famillePhrase,
   familleFonctions,
   familleIntervallesComplets,
   familleSeptiemesOreille,
@@ -793,7 +873,7 @@ export const famillesDisponibles = (completedLessons) => FAMILLES.filter(f => co
 export function genererQuestion(famille, niveau, rng = Math.random, contexte = null) {
   for (let essai = 0; essai < 25; essai++) {
     const q = famille.generer(niveau, rng, contexte);
-    if (q && q.o.length >= 2 && new Set(q.o).size === q.o.length && q.a >= 0 && q.a < q.o.length) {
+    if (q && (q.manche ? !defautManche(q.manche) : q.o.length >= 2 && new Set(q.o).size === q.o.length && q.a >= 0 && q.a < q.o.length)) {
       return {
         ...q,
         id: idQuestion(famille.id),

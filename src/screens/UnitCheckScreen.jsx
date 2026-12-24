@@ -30,6 +30,7 @@ import { UNIT_CHECK_PASS_PCT, UNIT_CHECK_DIRECT_PCT, bonnesReponsesRequises } fr
 // spécifique à React, et ça la rend testable par `node --test`, qui ne sait
 // pas analyser un fichier .jsx.
 import { buildSample, melangerOptions } from "../store/unitCheckSampler.js";
+import { ReponseManche } from "../fretboard/ReponseManche.jsx";
 
 const REPERES = ["A", "B", "C", "D"];
 
@@ -164,14 +165,15 @@ export function UnitCheckScreen({ unit, content, dispatch, onDone, state }) {
 
       <CarteQuestion cle={idx} carteRef={carteRef} tone={ton} reste={questions.length - 1 - idx} question={q.q}
         eyebrow={`${direct ? "Je connais déjà" : "Vérification"} · ${unit.title}`}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        {q.manche && <ReponseManche key={idx} question={q} repondu={answered} onRepondre={choose} />}
+        {!q.manche && <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {q.o.map((opt, i) => (
             <AnswerOption key={i} marker={REPERES[i]} locked={answered} onClick={() => choose(i)}
               etat={!answered ? "idle" : i === q.a ? "correct" : i === sel ? "wrong" : "muted"}>
               {opt}
             </AnswerOption>
           ))}
-        </div>
+        </div>}
         {/* Réaction éclair de Tourinho, sans bloquer « Continuer ». */}
         {answered && (
           <Feedback correct={juste} remonter title={!juste ? "Pas tout à fait" : serie >= 3 ? `${serie} d'affilée !` : "Correct"}>

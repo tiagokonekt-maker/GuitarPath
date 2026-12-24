@@ -16,6 +16,7 @@ import { POSE_ROLE } from "../design/gropiPoses.js";
 import { makeEarQuizQuestion, loadAudio } from "../audioEngine.js";
 import { makeShapeQuestion } from "../music/shapeQuestions.js";
 import { buildReviewSession } from "../store/reviewEngine.js";
+import { ReponseManche } from "../fretboard/ReponseManche.jsx";
 
 // ── Composants de rendu injectés par contexte ─────────────────────────────
 // Avant, App.jsx MUTAIT ce module au démarrage (`setXxx(...)`) : un singleton
@@ -349,7 +350,7 @@ function QuizPlayer({ pool, title, state, dispatch, content, embedded = false, o
         etapes={etapesReponses(questions.length, idx, i => bilans[i], ton)} />
 
       <CarteQuestion cle={idx} carteRef={carteRef} tone={ton} reste={questions.length - 1 - idx} question={q.q} eyebrow={<>
-        {q.type === "ear" ? MODULE.ear.label : linkedCourse?.title} · Niv. {q.lvl}{isFretQ && " · Manche"}
+        {q.type === "ear" ? MODULE.ear.label : linkedCourse?.title} · Niv. {q.lvl}{(isFretQ || q.manche) && " · Manche"}
       </>}>
         {/* Bouton d'écoute — questions d'oreille uniquement */}
         {q.type === "ear" && (
@@ -357,7 +358,8 @@ function QuizPlayer({ pool, title, state, dispatch, content, embedded = false, o
             Écouter
           </Button>
         )}
-        {!isFretQ && (
+        {q.manche && <ReponseManche key={idx} question={q} repondu={answered} onRepondre={choose} />}
+        {!isFretQ && !q.manche && (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {q.o.map((opt, i) => (
               <AnswerOption key={i} etat={etatDe(i)} marker={LETTRES[i]} locked={answered} onClick={() => choose(i)}>
